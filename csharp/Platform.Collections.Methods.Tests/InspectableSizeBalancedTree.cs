@@ -10,7 +10,7 @@ namespace Platform.Collections.Methods.Tests
     /// </summary>
     public class InspectableSizeBalancedTree<TElement> : SizeBalancedTree<TElement>, IInspectableTree<TElement> where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
-        private RotationDetector<TElement> _rotations;
+        private readonly RotationDetector<TElement> _rotations = new();
 
         public InspectableSizeBalancedTree(int capacity) : base(capacity) { }
 

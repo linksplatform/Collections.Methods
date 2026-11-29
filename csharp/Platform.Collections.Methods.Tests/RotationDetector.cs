@@ -10,10 +10,10 @@ namespace Platform.Collections.Methods.Tests
     /// <para>LeftRotate(root) sets the right link of root, which held its right child, and right after it makes root the left child of that child; RightRotate is the mirror image. No other change of links moves a node below its former child, so every rotation is recognized once.</para>
     /// <para>LeftRotate(root) задаёт правую ссылку root, которая указывала на его правого потомка, и сразу после этого делает root левым потомком этого потомка; RightRotate — зеркальный случай. Никакое другое изменение ссылок не опускает узел под его бывшего потомка, поэтому каждый поворот распознаётся один раз.</para>
     /// </remarks>
-    public struct RotationDetector<TElement> where TElement : IUnsignedNumber<TElement>
+    public sealed class RotationDetector<TElement> where TElement : IUnsignedNumber<TElement>
     {
-        private TElement _parent;
-        private TElement _formerChild;
+        private TElement _parent = TElement.Zero;
+        private TElement _formerChild = TElement.Zero;
         private bool _isRight;
 
         /// <summary>
