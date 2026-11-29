@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { getJobs } from "./workflow-jobs.mjs";
 
@@ -219,14 +220,18 @@ test("runs the C# benchmarks only on request", () => {
 test("maps every character of the C# sources in the PDF preamble", () => {
   const script = readFileSync(new URL("./generate-csharp-pdf.sh", import.meta.url), "utf8");
   const declared = new Set([...script.matchAll(/\\DeclareUnicodeCharacter\{([0-9A-F]+)\}/g)].map(([, code]) => Number.parseInt(code, 16)));
+  // The workflow runs the tests from csharp/, so pathspecs and files are
+  // resolved against the repository root, not the working directory.
+  const repositoryUrl = new URL("../../", import.meta.url);
+  const repository = fileURLToPath(repositoryUrl);
   const mappedByInputenc = (code) => code < 0x100 || (code >= 0x400 && code <= 0x4ff) || (code >= 0x2013 && code <= 0x2026);
-  const sources = execFileSync("git", ["ls-files", "-z", "--", "csharp/Platform.Collections.Methods/*.cs", "csharp/Platform.Collections.Methods.Tests/*.cs"], { encoding: "utf8" })
+  const sources = execFileSync("git", ["ls-files", "-z", "--", "csharp/Platform.Collections.Methods/*.cs", "csharp/Platform.Collections.Methods.Tests/*.cs"], { cwd: repository, encoding: "utf8" })
     .split("\0")
     .filter(Boolean);
   assert.ok(sources.length > 0);
   const unmapped = new Set();
   for (const source of sources) {
-    for (const character of readFileSync(source, "utf8").replace(/^﻿/, "")) {
+    for (const character of readFileSync(new URL(source, repositoryUrl), "utf8").replace(/^﻿/, "")) {
       const code = character.codePointAt(0);
       if (!mappedByInputenc(code) && !declared.has(code)) {
         unmapped.add(`U+${code.toString(16).toUpperCase().padStart(4, "0")} ${character} in ${source}`);
