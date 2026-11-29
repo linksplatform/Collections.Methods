@@ -145,11 +145,11 @@ namespace Platform::Collections::Methods::Tests
 
         public: bool IsCircular() const { return Circular; }
 
-        public: std::uint32_t First() const { if constexpr (Relative) { return List->First[Head]; } else { return List->First; } }
+        public: std::uint32_t First() const { if constexpr (Relative) { return List->GetFirst(Head); } else { return List->GetFirst(); } }
 
-        public: std::uint32_t Last() const { if constexpr (Relative) { return List->Last[Head]; } else { return List->Last; } }
+        public: std::uint32_t Last() const { if constexpr (Relative) { return List->GetLast(Head); } else { return List->GetLast(); } }
 
-        public: std::uint32_t Size() const { if constexpr (Relative) { return List->Size[Head]; } else { return List->Size; } }
+        public: std::uint32_t Size() const { if constexpr (Relative) { return List->GetSize(Head); } else { return List->GetSize(); } }
 
         public: std::uint32_t PreviousOf(std::uint32_t element) const { return List->Links.Previous[element]; }
 

@@ -22,13 +22,14 @@ namespace Platform.Collections.Methods.Tests
         private readonly TreeElement[] _elements;
         private TElement _allocated;
 
-        private TElement _root = TElement.Zero;
+        // A one-element array: the field stays readonly while the root it holds changes.
+        private readonly TElement[] _root = { TElement.Zero };
 
         /// <summary>
         /// <para>The root of the tree, by reference, so attach and detach can replace it.</para>
         /// <para>Корень дерева по ссылке, чтобы присоединение и отсоединение могли его заменить.</para>
         /// </summary>
-        public ref TElement Root => ref _root;
+        public ref TElement Root => ref _root[0];
 
         public TElement Count => GetSizeOrZero(Root);
 

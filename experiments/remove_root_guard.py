@@ -1,17 +1,10 @@
-"""
-Remove the unreachable `root != 0` guard of LeftMaintain/RightMaintain.
-
-A one-off refactoring helper. The position is never empty: it is on a path or a
-child of a node that was just rotated. The helper also dedents the guarded body.
-"""
+"""Remove the unreachable `root != 0` guard of LeftMaintain/RightMaintain."""
+# A one-off refactoring helper. The position is never empty: it is on a path or
+# a child of a node that was just rotated. The helper also dedents the body.
 import re, sys
 
 def rewrite(path, guard):
-    """
-    Drop the guard line and its braces from both Maintain methods of a file.
-
-    The body inside the braces is dedented by one level and the BOM is kept.
-    """
+    """Drop the guard and its braces from the Maintain methods, keeping the BOM."""
     lines = open(path, encoding='utf-8-sig').read().split('\n')
     had_bom = open(path, 'rb').read(3) == b'\xef\xbb\xbf'
     out, i = [], 0

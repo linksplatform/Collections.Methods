@@ -36,15 +36,15 @@ including the
 
 ## Trees
 
-*   `SizeBalancedTreeMethods` runs Chen's recursive *Maintain* on the way back
-    from every attach and detach. Its height is at most the AVL bound
-    1.44 log₂(n + 2).
-*   `RecursionlessSizeBalancedTreeMethods` makes the same rotations as the
-    recursive tree, without recursion: the attach path is remembered while
-    descending and only its nodes are maintained. It builds identical trees to
-    `SizeBalancedTreeMethods`.
-*   `SizedAndThreadedAVLBalancedTreeMethods` keeps AVL balance factors and
-    threaded leaves. Its height is at most the AVL bound.
+* `SizeBalancedTreeMethods` runs Chen's recursive *Maintain* on the way back
+  from every attach and detach. Its height is at most the AVL bound
+  1.44 log₂(n + 2).
+* `RecursionlessSizeBalancedTreeMethods` makes the same rotations as the
+  recursive tree, without recursion: the attach path is remembered while
+  descending and only its nodes are maintained. It builds identical trees to
+  `SizeBalancedTreeMethods`.
+* `SizedAndThreadedAVLBalancedTreeMethods` keeps AVL balance factors and
+  threaded leaves. Its height is at most the AVL bound.
 
 Every node `t` of a size balanced tree satisfies Chen's property:
 `size(t.left) >= size(t.right.left), size(t.right.right)` and
