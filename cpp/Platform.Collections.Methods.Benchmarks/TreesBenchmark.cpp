@@ -1,67 +1,89 @@
 #include <benchmark/benchmark.h>
-#include <iostream>
-#include <chrono>
+#include <algorithm>
+#include <cstdint>
+#include <memory>
+#include <numeric>
+#include <random>
+#include <vector>
 
 #include <Platform.Collections.Methods.h>
 #include "../Platform.Collections.Methods.Tests/Trees.h"
 
 using namespace Platform::Collections::Methods::Tests;
 
-static void BM_RecursionlessSizeBalancedTree(benchmark::State& state) {
-    const int _n = state.range(0);
+namespace
+{
+    // The trees hold this many nodes; the largest benchmark uses all of them but the zero node.
+    constexpr std::size_t Capacity = 100001;
 
-    RecursionlessSizeBalancedTree<10000, std::uint32_t> recursionlessSizeBalancedTree;
+    enum Order : std::int64_t { Ascending, Descending, Random };
 
-    for (auto _ : state) {
-        TestExtensions::TestMultipleCreationsAndDeletions(recursionlessSizeBalancedTree,
-            [&]() -> std::size_t { return recursionlessSizeBalancedTree.Allocate(); },
-            [&](std::uint32_t link) -> auto { recursionlessSizeBalancedTree.Free(link); },
-            &recursionlessSizeBalancedTree.Root,
-            [&]() -> std::size_t { return recursionlessSizeBalancedTree.Count(); },
-            _n);
+    // The attach and the detach orders of the nodes 1..n.
+    std::pair<std::vector<std::uint32_t>, std::vector<std::uint32_t>> Orders(std::size_t n, std::int64_t order)
+    {
+        std::vector<std::uint32_t> nodes(n);
+        std::iota(nodes.begin(), nodes.end(), 1u);
+        if (order == Descending)
+        {
+            std::reverse(nodes.begin(), nodes.end());
+        }
+        if (order != Random)
+        {
+            return { nodes, nodes };
+        }
+        std::mt19937 random(115);
+        auto detach = nodes;
+        std::shuffle(nodes.begin(), nodes.end(), random);
+        std::shuffle(detach.begin(), detach.end(), random);
+        return { nodes, detach };
     }
 
-    state.SetItemsProcessed(state.iterations() * _n);
-}
-
-static void BM_SizeBalancedTree(benchmark::State& state) {
-    const int _n = state.range(0);
-
-    SizeBalancedTree<10000, std::uint32_t> sizeBalancedTree;
-
-    for (auto _ : state) {
-        TestExtensions::TestMultipleCreationsAndDeletions(sizeBalancedTree,
-            [&]() -> std::size_t { return sizeBalancedTree.Allocate(); },
-            [&](std::uint32_t link) -> auto { sizeBalancedTree.Free(link); },
-            &sizeBalancedTree.Root,
-            [&]() -> std::size_t { return sizeBalancedTree.Count(); },
-            _n);
+    // Attaches the nodes 1..n to a tree and then detaches all of them.
+    template <typename TTree> void AttachAndDetach(benchmark::State& state)
+    {
+        auto n = static_cast<std::size_t>(state.range(0));
+        auto [attach, detach] = Orders(n, state.range(1));
+        auto tree = std::make_unique<TTree>();
+        for (std::size_t i = 0; i < n; i++)
+        {
+            tree->Allocate();
+        }
+        for (auto _ : state)
+        {
+            for (auto node : attach)
+            {
+                tree->Attach(&tree->Root, node);
+            }
+            benchmark::DoNotOptimize(tree->Root);
+            for (auto node : detach)
+            {
+                tree->Detach(&tree->Root, node);
+            }
+        }
+        state.SetItemsProcessed(state.iterations() * static_cast<std::int64_t>(n) * 2);
     }
 
-    state.SetItemsProcessed(state.iterations() * _n);
-}
-
-static void BM_SizedAndThreadedAVLBalancedTree(benchmark::State& state) {
-    const int _n = state.range(0);
-
-    SizedAndThreadedAVLBalancedTree<10000, std::uint32_t> avlTree;
-
-    for (auto _ : state) {
-        TestExtensions::TestMultipleCreationsAndDeletions(avlTree,
-            [&]() -> std::size_t { return avlTree.Allocate(); },
-            [&](std::uint32_t link) -> auto { avlTree.Free(link); },
-            &avlTree.Root,
-            [&]() -> std::size_t { return avlTree.Count(); },
-            _n);
+    void Arguments(benchmark::internal::Benchmark* benchmark)
+    {
+        benchmark->ArgNames({ "N", "Order" });
+        for (auto n : { 1000, 100000 })
+        {
+            for (auto order : { Ascending, Descending, Random })
+            {
+                benchmark->Args({ n, order });
+            }
+        }
     }
-
-    state.SetItemsProcessed(state.iterations() * _n);
 }
 
-// Define the benchmarks
-BENCHMARK(BM_RecursionlessSizeBalancedTree)->Arg(2000);
-BENCHMARK(BM_SizeBalancedTree)->Arg(2000);
-BENCHMARK(BM_SizedAndThreadedAVLBalancedTree)->Arg(2000);
+static void BM_SizeBalancedTree(benchmark::State& state) { AttachAndDetach<SizeBalancedTree<Capacity, std::uint32_t>>(state); }
 
-// Run the benchmarks
+static void BM_RecursionlessSizeBalancedTree(benchmark::State& state) { AttachAndDetach<RecursionlessSizeBalancedTree<Capacity, std::uint32_t>>(state); }
+
+static void BM_SizedAndThreadedAVLBalancedTree(benchmark::State& state) { AttachAndDetach<SizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>>(state); }
+
+BENCHMARK(BM_SizeBalancedTree)->Apply(Arguments);
+BENCHMARK(BM_RecursionlessSizeBalancedTree)->Apply(Arguments);
+BENCHMARK(BM_SizedAndThreadedAVLBalancedTree)->Apply(Arguments);
+
 BENCHMARK_MAIN();
