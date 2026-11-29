@@ -8,92 +8,115 @@
         using base = SizedBinaryTreeMethodsBase<TSelf, TElement>;
         friend base;
 
+        /// <remarks>
+        /// <para>Chen's size balanced tree: every attach and detach restores the size balanced property with Maintain, so the height never exceeds GetMaximumBalancedHeight(size). If an operation passes more nodes than that bound, the tree was built by other code, so it is rebuilt once in linear time.</para>
+        /// <para>Дерево Чена, сбалансированное по размеру: каждое присоединение и отсоединение восстанавливает свойство баланса через Maintain, поэтому высота никогда не превышает GetMaximumBalancedHeight(size). Если операция проходит больше узлов, чем эта граница, дерево было построено другим кодом и один раз перестраивается за линейное время.</para>
+        /// </remarks>
         protected: void AttachCore(TElement* root, TElement node)
         {
-            if (*root == 0)
+            auto size = this->object().GetSizeOrZero(*root);
+            if (this->AttachCounting(root, node) > base::GetMaximumBalancedHeight(size))
             {
-                *root = node;
-                this->object().IncrementSize(*root);
-            }
-            else
-            {
-                this->object().IncrementSize(*root);
-                if (this->object().FirstIsToTheLeftOfSecond(node, *root))
-                {
-                    this->object().AttachCore(this->object().GetLeftReference(*root), node);
-                    this->object().LeftMaintain(root);
-                }
-                else
-                {
-                    this->object().AttachCore(this->object().GetRightReference(*root), node);
-                    this->object().RightMaintain(root);
-                }
+                // The path was longer than in any size balanced tree, so the tree was built by other code.
+                this->RebuildComplete(root);
             }
         }
 
-        protected: void DetachCore(TElement* root, TElement nodeToDetach)
+        private: int AttachCounting(TElement* root, TElement node)
         {
-            auto* currentNode = root;
-            auto* parent = root;
-            auto replacementNode = 0;
-            while (*currentNode != nodeToDetach)
+            if (*root == 0)
             {
-                this->object().DecrementSize(*currentNode);
-                if (this->object().FirstIsToTheLeftOfSecond(nodeToDetach, *currentNode))
+                this->object().SetSize(node, 1);
+                *root = node;
+                return 0;
+            }
+            this->object().IncrementSize(*root);
+            int passed;
+            if (this->object().FirstIsToTheLeftOfSecond(node, *root))
+            {
+                passed = this->AttachCounting(this->object().GetLeftReference(*root), node);
+                this->LeftMaintain(root);
+            }
+            else
+            {
+                passed = this->AttachCounting(this->object().GetRightReference(*root), node);
+                this->RightMaintain(root);
+            }
+            return passed + 1;
+        }
+
+        protected: void DetachCore(TElement* root, TElement node)
+        {
+            auto size = this->object().GetSizeOrZero(*root);
+            if (this->DetachCounting(root, node) > base::GetMaximumBalancedHeight(size))
+            {
+                // The path was longer than in any size balanced tree, so the tree was built by other code.
+                this->RebuildComplete(root);
+            }
+        }
+
+        private: int DetachCounting(TElement* root, TElement node)
+        {
+            if (*root == 0)
+            {
+                throw std::runtime_error("The node is not in the tree.");
+            }
+            if (this->object().FirstIsToTheLeftOfSecond(node, *root))
+            {
+                auto passed = this->DetachCounting(this->object().GetLeftReference(*root), node);
+                this->object().DecrementSize(*root);
+                // The left subtree became smaller, so the right one may become too heavy.
+                this->RightMaintain(root);
+                return passed + 1;
+            }
+            if (this->object().FirstIsToTheRightOfSecond(node, *root))
+            {
+                auto passed = this->DetachCounting(this->object().GetRightReference(*root), node);
+                this->object().DecrementSize(*root);
+                // The right subtree became smaller, so the left one may become too heavy.
+                this->LeftMaintain(root);
+                return passed + 1;
+            }
+            if (*root != node)
+            {
+                throw std::runtime_error("Duplicate link found in the tree.");
+            }
+            auto left = this->object().GetLeft(node);
+            auto right = this->object().GetRight(node);
+            if (left != 0 && right != 0)
+            {
+                // Replace the node with its neighbour from the larger subtree, so that the smaller subtree does not shrink.
+                TElement replacement;
+                int passed;
+                auto fromLeft = this->object().GetSize(left) > this->object().GetSize(right);
+                if (fromLeft)
                 {
-                    parent = currentNode;
-                    currentNode = this->object().GetLeftReference(*currentNode);
-                }
-                else if (this->object().FirstIsToTheRightOfSecond(nodeToDetach, *currentNode))
-                {
-                    parent = currentNode;
-                    currentNode = this->object().GetRightReference(*currentNode);
+                    replacement = this->object().GetRightest(left);
+                    passed = this->DetachCounting(this->object().GetLeftReference(node), replacement);
                 }
                 else
                 {
-                    throw std::runtime_error("Duplicate link found in the tree.");
+                    replacement = this->object().GetLeftest(right);
+                    passed = this->DetachCounting(this->object().GetRightReference(node), replacement);
                 }
-            }
-            auto nodeToDetachLeft = this->object().GetLeft(nodeToDetach);
-            auto node = this->object().GetRight(nodeToDetach);
-            if (nodeToDetachLeft != 0 && node != 0)
-            {
-                auto leftestNode = this->object().GetLeftest(node);
-                this->object().DetachCore(this->object().GetRightReference(nodeToDetach), leftestNode);
-                this->object().SetLeft(leftestNode, nodeToDetachLeft);
-                node = this->object().GetRight(nodeToDetach);
-                if (node != 0)
+                this->object().SetLeft(replacement, this->object().GetLeft(node));
+                this->object().SetRight(replacement, this->object().GetRight(node));
+                this->object().SetSize(replacement, this->object().GetSize(node) - 1);
+                *root = replacement;
+                this->object().ClearNode(node);
+                if (fromLeft)
                 {
-                    this->object().SetRight(leftestNode, node);
-                    this->object().SetSize(leftestNode, (this->object().GetSize(nodeToDetachLeft) + this->object().GetSize(node)) + 1);
+                    this->RightMaintain(root);
                 }
                 else
                 {
-                    this->object().SetSize(leftestNode, this->object().GetSize(nodeToDetachLeft) + 1);
+                    this->LeftMaintain(root);
                 }
-                replacementNode = leftestNode;
+                return passed + 1;
             }
-            else if (nodeToDetachLeft != 0)
-            {
-                replacementNode = nodeToDetachLeft;
-            }
-            else if (node != 0)
-            {
-                replacementNode = node;
-            }
-            if (*root == nodeToDetach)
-            {
-                *root = replacementNode;
-            }
-            else if (this->object().GetLeft(*parent) == nodeToDetach)
-            {
-                this->object().SetLeft(*parent, replacementNode);
-            }
-            else if (this->object().GetRight(*parent) == nodeToDetach)
-            {
-                this->object().SetRight(*parent, replacementNode);
-            }
-            this->object().ClearNode(nodeToDetach);
+            *root = left != 0 ? left : right;
+            this->object().ClearNode(node);
+            return 1;
         }
 
         private: void LeftMaintain(TElement* root)
@@ -125,10 +148,10 @@
                             return;
                         }
                     }
-                    this->object().LeftMaintain(this->object().GetLeftReference(*root));
-                    this->object().RightMaintain(this->object().GetRightReference(*root));
-                    this->object().LeftMaintain(root);
-                    this->object().RightMaintain(root);
+                    this->LeftMaintain(this->object().GetLeftReference(*root));
+                    this->RightMaintain(this->object().GetRightReference(*root));
+                    this->RightMaintain(root);
+                    this->LeftMaintain(root);
                 }
             }
         }
@@ -162,10 +185,10 @@
                             return;
                         }
                     }
-                    this->object().LeftMaintain(this->object().GetLeftReference(*root));
-                    this->object().RightMaintain(this->object().GetRightReference(*root));
-                    this->object().LeftMaintain(root);
-                    this->object().RightMaintain(root);
+                    this->LeftMaintain(this->object().GetLeftReference(*root));
+                    this->RightMaintain(this->object().GetRightReference(*root));
+                    this->RightMaintain(root);
+                    this->LeftMaintain(root);
                 }
             }
         }

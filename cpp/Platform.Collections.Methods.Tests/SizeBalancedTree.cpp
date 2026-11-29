@@ -21,6 +21,23 @@
 
         public: TElement Count() { return this->GetSizeOrZero(Root); }
 
+        public: TElement LeftOf(TElement node) { return this->GetLeftOrDefault(node); }
+
+        public: TElement RightOf(TElement node) { return this->GetRightOrDefault(node); }
+
+        public: TElement SizeOf(TElement node) { return this->GetSizeOrZero(node); }
+
+        /// <summary>
+        /// <para>Writes a node directly, so that tests can build trees that other code could have built.</para>
+        /// <para>Записывает узел напрямую, чтобы тесты могли строить деревья, которые мог построить другой код.</para>
+        /// </summary>
+        public: void SetNode(TElement node, TElement left, TElement right, TElement size)
+        {
+            this->SetLeft(node, left);
+            this->SetRight(node, right);
+            this->SetSize(node, size);
+        }
+
         public: SizeBalancedTree() { _allocated = 1; }
 
         public: TElement Allocate()

@@ -1,6 +1,10 @@
 #pragma once
 
+#include <algorithm>
 #include <functional>
+#include <memory>
+#include <random>
+#include <string>
 #include <unordered_set>
 
 bool iszero(void* ptr, int bytes)

@@ -24,6 +24,12 @@
 
         public: TElement Count() { return this->GetSizeOrZero(Root); }
 
+        public: TElement LeftOf(TElement node) { return node != 0 && this->GetLeftIsChild(node) ? this->GetLeft(node) : 0; }
+
+        public: TElement RightOf(TElement node) { return node != 0 && this->GetRightIsChild(node) ? this->GetRight(node) : 0; }
+
+        public: TElement SizeOf(TElement node) { return this->GetSizeOrZero(node); }
+
         public: SizedAndThreadedAVLBalancedTree() { _allocated = 1; }
 
         public: TElement Allocate()

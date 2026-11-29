@@ -1,7 +1,10 @@
 #pragma once
 
+#include <bit>
 #include <cstdint>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 #include "Polymorph.h"
 

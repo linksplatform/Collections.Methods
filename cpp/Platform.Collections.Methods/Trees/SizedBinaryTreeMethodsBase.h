@@ -55,6 +55,82 @@
             return left;
         }
 
+        /// <summary>
+        /// <para>Returns the largest height that a size balanced tree with the given number of nodes can have.</para>
+        /// <para>Возвращает наибольшую высоту, которую может иметь дерево, сбалансированное по размеру, с заданным числом узлов.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>The smallest size balanced tree of height h has m(h) = m(h - 1) + m(h - 2) + 1 nodes, the same bound as for AVL trees, so the height never exceeds about 1.44 * log2(n).</para>
+        /// <para>Наименьшее дерево, сбалансированное по размеру, высоты h содержит m(h) = m(h - 1) + m(h - 2) + 1 узлов, как и AVL-дерево, поэтому высота не превышает примерно 1.44 * log2(n).</para>
+        /// </remarks>
+        public: static int GetMaximumBalancedHeight(TElement size)
+        {
+            auto count = static_cast<std::uint64_t>(size);
+            auto height = 0;
+            std::uint64_t previous = 0;
+            std::uint64_t current = 1;
+            while (current <= count)
+            {
+                height++;
+                if (current > UINT64_MAX - previous - 1)
+                {
+                    break;
+                }
+                auto next = current + previous + 1;
+                previous = current;
+                current = next;
+            }
+            return height;
+        }
+
+        /// <summary>
+        /// <para>Rebuilds the tree into a complete tree in linear time with the Day-Stout-Warren algorithm, using only rotations.</para>
+        /// <para>Перестраивает дерево в полное за линейное время алгоритмом Day-Stout-Warren, используя только повороты.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>The last level is filled from the left, so the result is also a size balanced tree. Not for threaded trees.</para>
+        /// <para>Последний уровень заполняется слева, поэтому результат также является деревом, сбалансированным по размеру. Не для прошитых деревьев.</para>
+        /// </remarks>
+        protected: void RebuildComplete(TElement* root)
+        {
+            if (*root == 0)
+            {
+                return;
+            }
+            // Turn the tree into a vine: a path of right children in key order.
+            auto* position = root;
+            while (*position != 0)
+            {
+                if (this->object().GetLeft(*position) != 0)
+                {
+                    this->object().RightRotate(position);
+                }
+                else
+                {
+                    position = this->object().GetRightReference(*position);
+                }
+            }
+            // Fold the vine: first the nodes of the incomplete last level, then halve the rest until one node is left.
+            auto size = static_cast<std::uint64_t>(this->object().GetSize(*root));
+            auto lastLevel = size + 1 - std::bit_floor(size + 1);
+            this->Fold(root, lastLevel);
+            for (auto vine = size - lastLevel; vine > 1; )
+            {
+                vine /= 2;
+                this->Fold(root, vine);
+            }
+        }
+
+        private: void Fold(TElement* root, std::uint64_t rotations)
+        {
+            auto* position = root;
+            for (std::uint64_t i = 0; i < rotations; i++)
+            {
+                this->object().LeftRotate(position);
+                position = this->object().GetRightReference(*position);
+            }
+        }
+
         protected: TElement GetRightest(TElement current)
         {
             auto currentRight = this->object().GetRight(current);
