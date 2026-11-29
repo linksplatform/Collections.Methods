@@ -731,9 +731,13 @@ namespace Platform.Collections.Methods.Trees
         /// </para>
         /// </summary>
         /// <param name="root">
-        /// <para>The reference to the root of the subtree.</para>
-        /// <para>Ссылка на корень поддерева.</para>
+        /// <para>The root of the subtree.</para>
+        /// <para>Корень поддерева.</para>
         /// </param>
+        /// <returns>
+        /// <para>The new root of the subtree.</para>
+        /// <para>Новый корень поддерева.</para>
+        /// </returns>
         /// <remarks>
         /// <para>
         /// The last level is filled from the left, so the result is also a size balanced tree.
@@ -744,11 +748,11 @@ namespace Platform.Collections.Methods.Trees
         /// Только для деревьев, узлы которых хранят лишь левого потомка, правого потомка и размер (не для прошитых деревьев).
         /// </para>
         /// </remarks>
-        protected void RebuildComplete(ref TElement root)
+        protected TElement RebuildComplete(TElement root)
         {
             if (root == TElement.Zero)
             {
-                return;
+                return root;
             }
             // Turn the tree into a vine: a path of right children in key order.
             ref var position = ref root;
@@ -767,11 +771,13 @@ namespace Platform.Collections.Methods.Trees
             var size = ulong.CreateTruncating(GetSize(root));
             var lastLevel = size + 1 - (1UL << BitOperations.Log2(size + 1));
             Fold(ref root, lastLevel);
-            for (var vine = size - lastLevel; vine > 1; )
+            var vine = size - lastLevel;
+            while (vine > 1)
             {
                 vine /= 2;
                 Fold(ref root, vine);
             }
+            return root;
         }
 
         private void Fold(ref TElement root, ulong rotations)

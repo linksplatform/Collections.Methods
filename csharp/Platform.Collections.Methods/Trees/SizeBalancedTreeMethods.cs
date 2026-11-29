@@ -52,7 +52,7 @@ namespace Platform.Collections.Methods.Trees
             if (AttachCounting(ref root, node) > GetMaximumBalancedHeight(size))
             {
                 // The path was longer than in any size balanced tree, so the tree was built by other code.
-                RebuildComplete(ref root);
+                root = RebuildComplete(root);
             }
         }
 
@@ -106,7 +106,7 @@ namespace Platform.Collections.Methods.Trees
             if (DetachCounting(ref root, node) > GetMaximumBalancedHeight(size))
             {
                 // The path was longer than in any size balanced tree, so the tree was built by other code.
-                RebuildComplete(ref root);
+                root = RebuildComplete(root);
             }
         }
 

@@ -173,14 +173,23 @@ namespace Platform.Collections.Methods.Tests
             switch (workload)
             {
                 case "Ascending":
-                    for (uint i = 1; i <= N; i++) yield return i;
+                    for (uint i = 1; i <= N; i++)
+                    {
+                        yield return i;
+                    }
                     break;
                 case "Descending":
-                    for (uint i = N; i >= 1; i--) yield return i;
+                    for (uint i = N; i >= 1; i--)
+                    {
+                        yield return i;
+                    }
                     break;
                 case "Random":
                     var random = new System.Random(577);
-                    foreach (var key in Enumerable.Range(1, N).OrderBy(_ => random.Next())) yield return (uint)key;
+                    foreach (var key in Enumerable.Range(1, N).OrderBy(_ => random.Next()))
+                    {
+                        yield return (uint)key;
+                    }
                     break;
                 case "InterleavedHotAndCold":
                     // The pattern of issue linksplatform/Data.Doublets#577: links that share one source
@@ -317,8 +326,14 @@ namespace Platform.Collections.Methods.Tests
                     {
                         var left = _tree.LeftOf(current);
                         var right = _tree.RightOf(current);
-                        if (left != 0) next.Add(left);
-                        if (right != 0) next.Add(right);
+                        if (left != 0)
+                        {
+                            next.Add(left);
+                        }
+                        if (right != 0)
+                        {
+                            next.Add(right);
+                        }
                     }
                     level = next;
                 }
@@ -341,8 +356,14 @@ namespace Platform.Collections.Methods.Tests
                     // Size balanced tree properties (Chen, 2007): each subtree is at least as large as both subtrees of its sibling.
                     Assert.True(_tree.SizeOf(left) >= _tree.SizeOf(_tree.LeftOf(right)) && _tree.SizeOf(left) >= _tree.SizeOf(_tree.RightOf(right)), $"Node {node} breaks the size balanced tree property on its left side.");
                     Assert.True(_tree.SizeOf(right) >= _tree.SizeOf(_tree.LeftOf(left)) && _tree.SizeOf(right) >= _tree.SizeOf(_tree.RightOf(left)), $"Node {node} breaks the size balanced tree property on its right side.");
-                    if (left != 0) stack.Push(left);
-                    if (right != 0) stack.Push(right);
+                    if (left != 0)
+                    {
+                        stack.Push(left);
+                    }
+                    if (right != 0)
+                    {
+                        stack.Push(right);
+                    }
                 }
             }
         }

@@ -214,7 +214,7 @@ namespace Platform.Collections.Methods.Trees
         {
             if (passed > GetMaximumBalancedHeight(size))
             {
-                RebuildComplete(ref root);
+                root = RebuildComplete(root);
             }
         }
 

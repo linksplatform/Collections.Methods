@@ -114,7 +114,8 @@
             auto size = static_cast<std::uint64_t>(this->object().GetSize(*root));
             auto lastLevel = size + 1 - std::bit_floor(size + 1);
             this->Fold(root, lastLevel);
-            for (auto vine = size - lastLevel; vine > 1; )
+            auto vine = size - lastLevel;
+            while (vine > 1)
             {
                 vine /= 2;
                 this->Fold(root, vine);
