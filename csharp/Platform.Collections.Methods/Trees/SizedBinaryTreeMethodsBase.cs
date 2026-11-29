@@ -350,7 +350,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected TElement LeftRotate(TElement root)
+        protected virtual TElement LeftRotate(TElement root)
         {
             var right = GetRight(root);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -394,7 +394,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected TElement RightRotate(TElement root)
+        protected virtual TElement RightRotate(TElement root)
         {
             var left = GetLeft(root);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -576,22 +576,24 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine("--BeforeAttach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
-            var sizeBefore = GetSize(root);
+            var sizeBefore = GetSizeOrZero(root);
 #endif
             if (root == TElement.Zero)
             {
                 SetSize(node, TElement.One);
                 root = node;
-                return;
             }
-            AttachCore(ref root, node);
+            else
+            {
+                AttachCore(ref root, node);
+            }
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             Debug.WriteLine("--AfterAttach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
             ValidateSizes(root);
             var sizeAfter = GetSize(root);
-            if (!(sizeBefore + TElement.One != sizeAfter))
+            if (sizeBefore + TElement.One != sizeAfter)
             {
                 throw new InvalidOperationException("Tree was broken after attach.");
             }
@@ -645,11 +647,11 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine("--BeforeDetach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
-            var sizeBefore = GetSize(root);
             if (root == TElement.Zero)
             {
-                throw new InvalidOperationException($"Элемент с {node} не содержится в дереве.");
+                throw new InvalidOperationException($"The node {node} is not in the tree.");
             }
+            var sizeBefore = GetSize(root);
 #endif
             DetachCore(ref root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -657,8 +659,8 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
             ValidateSizes(root);
-            var sizeAfter = GetSize(root);
-            if (!(Arithmetic.sizeBefore - TElement.One != sizeAfter))
+            var sizeAfter = GetSizeOrZero(root);
+            if (sizeBefore - TElement.One != sizeAfter)
             {
                 throw new InvalidOperationException("Tree was broken after detach.");
             }
@@ -806,8 +808,8 @@ namespace Platform.Collections.Methods.Trees
             {
                 return;
             }
-            FixSizes(GetLeft(node));
-            FixSizes(GetRight(node));
+            FixSizes(GetLeftOrDefault(node));
+            FixSizes(GetRightOrDefault(node));
             FixSize(node);
         }
 
@@ -839,8 +841,8 @@ namespace Platform.Collections.Methods.Trees
             {
                 throw new InvalidOperationException($"Size of {node} is not valid. Expected size: {expectedSize}, actual size: {size}.");
             }
-            ValidateSizes(GetLeft(node));
-            ValidateSizes(GetRight(node));
+            ValidateSizes(GetLeftOrDefault(node));
+            ValidateSizes(GetRightOrDefault(node));
         }
 
         /// <summary>
@@ -931,10 +933,10 @@ namespace Platform.Collections.Methods.Trees
             {
                 return;
             }
-            PrintNodes(GetLeft(node), sb, level + 1);
+            PrintNodes(GetLeftOrDefault(node), sb, level + 1);
             PrintNode(node, sb, level);
             sb.AppendLine();
-            PrintNodes(GetRight(node), sb, level + 1);
+            PrintNodes(GetRightOrDefault(node), sb, level + 1);
         }
 
         /// <summary>

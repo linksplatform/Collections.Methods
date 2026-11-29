@@ -17,6 +17,8 @@ namespace Platform.Collections.Methods.Trees
     /// <para>
     /// The algorithm is the same as in <see cref="SizeBalancedTreeMethods{TElement}"/> and builds the same trees.
     /// The path from the root and the pending <c>Maintain</c> steps are kept in explicit stacks instead of the call stack.
+    /// An attach also remembers the direction it took at every node of the path, so on the way back up it compares only the size of the grandchild that grew,
+    /// until a rotation changes the children (see <c>MaintainAttachPath</c>).
     /// </para>
     /// <para>
     /// A position in the tree is stored as its parent and the side of the parent, because a rotation replaces the node at a position but not the position itself.
@@ -92,7 +94,7 @@ namespace Platform.Collections.Methods.Trees
             SetSize(node, TElement.One);
             current = node;
             var passed = _pathLength;
-            MaintainPath(ref root, 0);
+            MaintainAttachPath(ref root);
             RebuildIfDeeperThanBalanced(ref root, passed, size);
         }
 
@@ -254,53 +256,177 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>
+        /// Maintains the path of an attach from the deepest position up to the root, using the directions that the attach took.
+        /// </para>
+        /// <para>
+        /// Поддерживает путь присоединения от самой глубокой позиции до корня, используя направления, по которым шло присоединение.
+        /// </para>
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Before the attach the tree was size balanced, and the attach made only one grandchild of each position on the path larger: the one on the path.
+        /// So while the child on the path has not been rotated, <c>Maintain</c> in the paper can rotate only because of that grandchild,
+        /// and checking only it gives the same rotations with half of the size comparisons.
+        /// After a rotation of the child its children are other nodes, so the position is checked fully.
+        /// The parent of the attached node is skipped: the attached node has no children, so it cannot be too heavy there.
+        /// </para>
+        /// <para>
+        /// До присоединения дерево было сбалансировано по размеру, а присоединение увеличило только одного внука каждой позиции пути: того, что на пути.
+        /// Поэтому, пока потомок на пути не повёрнут, <c>Maintain</c> из статьи может сделать поворот только из-за этого внука,
+        /// и проверка только его даёт те же повороты за половину сравнений размеров.
+        /// После поворота потомка его потомками становятся другие узлы, поэтому позиция проверяется полностью.
+        /// Родитель присоединённого узла пропускается: у присоединённого узла нет потомков, поэтому он не может быть там слишком тяжёлым.
+        /// </para>
+        /// </remarks>
+        private void MaintainAttachPath(ref TElement root)
+        {
+            var childRotated = false;
+            for (var i = _pathLength - 2; i >= 0; i--)
+            {
+                var step = _path[i];
+                ref var position = ref Position(ref root, step.Parent, step.IsLeft);
+                var rotated = childRotated ? Rotate(ref position, step.LeftMayBeHeavy) : RotateIfGrandchildIsHeavy(ref position, step.LeftMayBeHeavy, _path[i + 1].LeftMayBeHeavy);
+                if (rotated)
+                {
+                    MaintainRotated(ref root, step);
+                }
+                childRotated = rotated;
+            }
+            _pathLength = 0;
+        }
+
+        /// <summary>
+        /// <para>
         /// Restores the size balanced tree properties at the position (<c>Maintain</c> in the paper).
-        /// The pending steps run in the same order as the recursive calls of <see cref="SizeBalancedTreeMethods{TElement}"/>.
         /// </para>
         /// <para>
         /// Восстанавливает свойства дерева, сбалансированного по размеру, в позиции (<c>Maintain</c> в статье).
-        /// Отложенные шаги выполняются в том же порядке, что и рекурсивные вызовы в <see cref="SizeBalancedTreeMethods{TElement}"/>.
         /// </para>
         /// </summary>
         private void Maintain(ref TElement root, Step step)
         {
-            var count = 0;
-            _maintenance[count++] = step;
-            while (count > 0)
+            if (Rotate(ref Position(ref root, step.Parent, step.IsLeft), step.LeftMayBeHeavy))
             {
-                step = _maintenance[--count];
-                ref var position = ref Position(ref root, step.Parent, step.IsLeft);
-                if (!Rotate(ref position, step.LeftMayBeHeavy))
-                {
-                    continue;
-                }
+                MaintainRotated(ref root, step);
+            }
+        }
+
+        /// <summary>
+        /// <para>
+        /// Finishes <c>Maintain</c> in the paper after the subtree at the position was rotated.
+        /// The pending steps run in the same order as the recursive calls of <see cref="SizeBalancedTreeMethods{TElement}"/>.
+        /// </para>
+        /// <para>
+        /// Завершает <c>Maintain</c> из статьи после того, как поддерево в позиции было повёрнуто.
+        /// Отложенные шаги выполняются в том же порядке, что и рекурсивные вызовы в <see cref="SizeBalancedTreeMethods{TElement}"/>.
+        /// </para>
+        /// </summary>
+        private void MaintainRotated(ref TElement root, Step step)
+        {
+            var count = 0;
+            while (true)
+            {
                 if (count + 4 > _maintenance.Length)
                 {
                     Array.Resize(ref _maintenance, _maintenance.Length * 2);
                 }
-                var top = position;
+                var top = Position(ref root, step.Parent, step.IsLeft);
                 // Pushed in reverse order: maintain the left child, then the right child, then the position for each side.
                 _maintenance[count++] = step with { LeftMayBeHeavy = true };
                 _maintenance[count++] = step with { LeftMayBeHeavy = false };
                 _maintenance[count++] = new Step(top, false, false);
                 _maintenance[count++] = new Step(top, true, true);
+                do
+                {
+                    if (count == 0)
+                    {
+                        return;
+                    }
+                    step = _maintenance[--count];
+                }
+                while (!Rotate(ref Position(ref root, step.Parent, step.IsLeft), step.LeftMayBeHeavy));
             }
+        }
+
+        /// <summary>
+        /// <para>Rotates the subtree at the position if the grandchild on the side of the attach is heavier than the other child.</para>
+        /// <para>Поворачивает поддерево в позиции, если внук на стороне присоединения тяжелее другого потомка.</para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The position, which is not empty and whose child on the specified side is not empty.</para>
+        /// <para>Позиция, которая не пуста и потомок которой с указанной стороны не пуст.</para>
+        /// </param>
+        /// <param name="leftMayBeHeavy">
+        /// <para>Whether the attach went to the left child; otherwise to the right child.</para>
+        /// <para>Шло ли присоединение в левого потомка; иначе в правого.</para>
+        /// </param>
+        /// <param name="grandchildIsLeft">
+        /// <para>Whether the attach went from the child to its left child; otherwise to its right child.</para>
+        /// <para>Шло ли присоединение от потомка в его левого потомка; иначе в правого.</para>
+        /// </param>
+        /// <returns>
+        /// <para>Whether the subtree was rotated.</para>
+        /// <para>Было ли поддерево повёрнуто.</para>
+        /// </returns>
+        private bool RotateIfGrandchildIsHeavy(ref TElement root, bool leftMayBeHeavy, bool grandchildIsLeft)
+        {
+            if (leftMayBeHeavy)
+            {
+                var left = GetLeft(root);
+                var rightSize = GetSizeOrZero(GetRight(root));
+                if (grandchildIsLeft)
+                {
+                    if (GetSize(GetLeft(left)) > rightSize)
+                    {
+                        RightRotate(ref root);
+                        return true;
+                    }
+                }
+                else if (GetSize(GetRight(left)) > rightSize)
+                {
+                    LeftRotate(ref GetLeftReference(root));
+                    RightRotate(ref root);
+                    return true;
+                }
+                return false;
+            }
+            var right = GetRight(root);
+            var leftSize = GetSizeOrZero(GetLeft(root));
+            if (grandchildIsLeft)
+            {
+                if (GetSize(GetLeft(right)) > leftSize)
+                {
+                    RightRotate(ref GetRightReference(root));
+                    LeftRotate(ref root);
+                    return true;
+                }
+            }
+            else if (GetSize(GetRight(right)) > leftSize)
+            {
+                LeftRotate(ref root);
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
         /// <para>Rotates the subtree at the position if the specified side is too heavy.</para>
         /// <para>Поворачивает поддерево в позиции, если указанная сторона слишком тяжёлая.</para>
         /// </summary>
+        /// <param name="root">
+        /// <para>The position, which is not empty: positions on a path and children of a rotated node always hold nodes.</para>
+        /// <para>Позиция, которая не пуста: позиции на пути и потомки повёрнутого узла всегда содержат узлы.</para>
+        /// </param>
+        /// <param name="leftMayBeHeavy">
+        /// <para>Whether the left side may be too heavy; otherwise the right side.</para>
+        /// <para>Может ли левая сторона быть слишком тяжёлой; иначе правая сторона.</para>
+        /// </param>
         /// <returns>
         /// <para>Whether the subtree was rotated.</para>
         /// <para>Было ли поддерево повёрнуто.</para>
         /// </returns>
         private bool Rotate(ref TElement root, bool leftMayBeHeavy)
         {
-            if (root == TElement.Zero)
-            {
-                return false;
-            }
             if (leftMayBeHeavy)
             {
                 var left = GetLeft(root);
