@@ -57,20 +57,23 @@ namespace Platform.Collections.Methods.Benchmarks
             DetachOrder = Order == Order.Random ? nodes.OrderBy(_ => random.Next()).ToArray() : AttachOrder;
         }
 
-        protected static void AttachAll(SizedBinaryTreeMethodsBase<uint> tree, ref uint root, uint[] nodes)
+        // Both return the new root, so the callers decide where the root is kept.
+        protected static uint AttachAll(SizedBinaryTreeMethodsBase<uint> tree, uint root, uint[] nodes)
         {
             foreach (var node in nodes)
             {
                 tree.Attach(ref root, node);
             }
+            return root;
         }
 
-        protected static void DetachAll(SizedBinaryTreeMethodsBase<uint> tree, ref uint root, uint[] nodes)
+        protected static uint DetachAll(SizedBinaryTreeMethodsBase<uint> tree, uint root, uint[] nodes)
         {
             foreach (var node in nodes)
             {
                 tree.Detach(ref root, node);
             }
+            return root;
         }
     }
 
@@ -85,19 +88,19 @@ namespace Platform.Collections.Methods.Benchmarks
         public void Setup() => CreateTrees();
 
         [Benchmark(Baseline = true)]
-        public uint SizeBalancedTree() => AttachAndDetach(SizeBalanced, ref SizeBalanced.Root);
+        public uint SizeBalancedTree() => AttachAndDetach(SizeBalanced);
 
         [Benchmark]
-        public uint RecursionlessSizeBalancedTree() => AttachAndDetach(RecursionlessSizeBalanced, ref RecursionlessSizeBalanced.Root);
+        public uint RecursionlessSizeBalancedTree() => AttachAndDetach(RecursionlessSizeBalanced);
 
         [Benchmark]
-        public uint SizedAndThreadedAVLBalancedTree() => AttachAndDetach(Avl, ref Avl.Root);
+        public uint SizedAndThreadedAVLBalancedTree() => AttachAndDetach(Avl);
 
-        private uint AttachAndDetach(SizedBinaryTreeMethodsBase<uint> tree, ref uint root)
+        // Every iteration starts and ends with an empty tree, so the root stays local.
+        private uint AttachAndDetach(SizedBinaryTreeMethodsBase<uint> tree)
         {
-            AttachAll(tree, ref root, AttachOrder);
-            var fullRoot = root;
-            DetachAll(tree, ref root, DetachOrder);
+            var fullRoot = AttachAll(tree, 0, AttachOrder);
+            DetachAll(tree, fullRoot, DetachOrder);
             return fullRoot;
         }
     }
@@ -113,9 +116,9 @@ namespace Platform.Collections.Methods.Benchmarks
         public void Setup()
         {
             CreateTrees();
-            AttachAll(SizeBalanced, ref SizeBalanced.Root, AttachOrder);
-            AttachAll(RecursionlessSizeBalanced, ref RecursionlessSizeBalanced.Root, AttachOrder);
-            AttachAll(Avl, ref Avl.Root, AttachOrder);
+            SizeBalanced.Root = AttachAll(SizeBalanced, SizeBalanced.Root, AttachOrder);
+            RecursionlessSizeBalanced.Root = AttachAll(RecursionlessSizeBalanced, RecursionlessSizeBalanced.Root, AttachOrder);
+            Avl.Root = AttachAll(Avl, Avl.Root, AttachOrder);
         }
 
         [Benchmark(Baseline = true)]
