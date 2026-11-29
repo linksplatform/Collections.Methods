@@ -61,14 +61,10 @@
         protected: void AttachCore(TElement* root, TElement node)
         {
             {
-#if USEARRAYPOOL
-                auto path = ArrayPool.Allocate<TElement>(MaxPath);
-                auto pathPosition = 0;
-                path[pathPosition++] = 0;
-#else
-                TElement path[_maxPath] = {0};
+                // at() throws std::out_of_range for a tree deeper than any AVL tree, which only
+                // other code can build, instead of writing past the end of the stack array.
+                std::array<TElement, _maxPath> path{};
                 auto pathPosition = 1;
-#endif
                 auto currentNode = *root;
                 while (true)
                 {
@@ -77,7 +73,7 @@
                         if (this->object().GetLeftIsChild(currentNode))
                         {
                             this->object().IncrementSize(currentNode);
-                            path[pathPosition++] = currentNode;
+                            path.at(pathPosition++) = currentNode;
                             currentNode = this->object().GetLeft(currentNode);
                         }
                         else
@@ -97,7 +93,7 @@
                         if (this->object().GetRightIsChild(currentNode))
                         {
                             this->object().IncrementSize(currentNode);
-                            path[pathPosition++] = currentNode;
+                            path.at(pathPosition++) = currentNode;
                             currentNode = this->object().GetRight(currentNode);
                         }
                         else
@@ -114,7 +110,7 @@
                     }
                     else
                     {
-                        this->UndoSizeChanges(path, pathPosition, true);
+                        this->UndoSizeChanges(path.data(), pathPosition, true);
                         throw std::runtime_error("Node with the same key already attached to a tree.");
                     }
                 }
@@ -156,9 +152,6 @@
                     }
                     currentNode = parent;
                 }
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
 
@@ -321,14 +314,10 @@
         protected: void DetachCore(TElement* root, TElement node)
         {
             {
-#if USEARRAYPOOL
-                auto path = ArrayPool.Allocate<TElement>(MaxPath);
-                auto pathPosition = 0;
-                path[pathPosition++] = 0;
-#else
-                TElement path[_maxPath] = {0};
+                // at() throws std::out_of_range for a tree deeper than any AVL tree, which only
+                // other code can build, instead of writing past the end of the stack array.
+                std::array<TElement, _maxPath> path{};
                 auto pathPosition = 1;
-#endif
                 auto currentNode = *root;
                 while (true)
                 {
@@ -336,22 +325,22 @@
                     {
                         if (!this->object().GetLeftIsChild(currentNode))
                         {
-                            this->UndoSizeChanges(path, pathPosition, false);
+                            this->UndoSizeChanges(path.data(), pathPosition, false);
                             throw std::runtime_error("Cannot find a node.");
                         }
                         this->object().DecrementSize(currentNode);
-                        path[pathPosition++] = currentNode;
+                        path.at(pathPosition++) = currentNode;
                         currentNode = this->object().GetLeft(currentNode);
                     }
                     else if (this->object().FirstIsToTheRightOfSecond(node, currentNode))
                     {
                         if (!this->object().GetRightIsChild(currentNode))
                         {
-                            this->UndoSizeChanges(path, pathPosition, false);
+                            this->UndoSizeChanges(path.data(), pathPosition, false);
                             throw std::runtime_error("Cannot find a node.");
                         }
                         this->object().DecrementSize(currentNode);
-                        path[pathPosition++] = currentNode;
+                        path.at(pathPosition++) = currentNode;
                         currentNode = this->object().GetRight(currentNode);
                     }
                     else
@@ -434,14 +423,14 @@
                         std::int32_t previousPathPosition = ++pathPosition;
                         while (this->object().GetLeftIsChild(successor))
                         {
-                            path[++pathPosition] = successorParent = successor;
+                            path.at(++pathPosition) = successorParent = successor;
                             successor = this->object().GetLeft(successor);
                             if (successorParent != currentNode)
                             {
                                 this->object().DecrementSize(successorParent);
                             }
                         }
-                        path[previousPathPosition] = successor;
+                        path.at(previousPathPosition) = successor;
                         balanceNode = path[pathPosition];
                         if (successorParent != currentNode)
                         {
@@ -525,9 +514,6 @@
                     }
                 }
                 this->object().ClearNode(node);
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
 

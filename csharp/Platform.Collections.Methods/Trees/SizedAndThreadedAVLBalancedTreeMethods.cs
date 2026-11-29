@@ -2,9 +2,6 @@ using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
-#if USEARRAYPOOL
-using Platform.Collections;
-#endif
 using Platform.Reflection;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
@@ -331,14 +328,8 @@ namespace Platform.Collections.Methods.Trees
         {
             unchecked
             {
-#if USEARRAYPOOL
-                var path = ArrayPool.Allocate<TElement>(MaxPath);
-                var pathPosition = 0;
-                path[pathPosition++] = default;
-#else
                 var path = _path;
                 var pathPosition = 1;
-#endif
                 var currentNode = root;
                 while (true)
                 {
@@ -431,9 +422,6 @@ namespace Platform.Collections.Methods.Trees
                     }
                     currentNode = parent;
                 }
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
         protected TElement Balance(TElement node)
@@ -690,14 +678,8 @@ namespace Platform.Collections.Methods.Trees
         {
             unchecked
             {
-#if USEARRAYPOOL
-                var path = ArrayPool.Allocate<TElement>(MaxPath);
-                var pathPosition = 0;
-                path[pathPosition++] = default;
-#else
                 var path = _path;
                 var pathPosition = 1;
-#endif
                 var currentNode = root;
                 while (true)
                 {
@@ -899,9 +881,6 @@ namespace Platform.Collections.Methods.Trees
                     }
                 }
                 ClearNode(node);
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
 

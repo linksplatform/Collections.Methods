@@ -112,6 +112,74 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        [Fact]
+        public static void TreesHoldAsManyNodesAsTheirElementTypeCanCount()
+        {
+            // Node 0 is the null node, so byte trees hold the nodes 1..255 and the size of their root reaches byte.MaxValue.
+            FillAndEmpty(new InspectableSizeBalancedTree<byte>(byte.MaxValue + 1), tree => ref tree.Root);
+            FillAndEmpty(new InspectableRecursionlessSizeBalancedTree<byte>(byte.MaxValue + 1), tree => ref tree.Root);
+            FillAndEmpty(new InspectableSizedAndThreadedAVLBalancedTree<byte>(byte.MaxValue + 1), tree => ref tree.Root);
+
+            static void FillAndEmpty<TTree>(TTree tree, RootOf<TTree> rootOf) where TTree : SizedBinaryTreeMethodsBase<byte>, IInspectableTree<byte>
+            {
+                var random = new System.Random(115);
+                var nodes = Enumerable.Range(1, byte.MaxValue).Select(node => (byte)node).OrderBy(_ => random.Next()).ToArray();
+                foreach (var node in nodes)
+                {
+                    tree.Attach(ref rootOf(tree), node);
+                }
+                Assert.Equal(byte.MaxValue, tree.SizeOf(rootOf(tree)));
+                Assert.InRange(HeightOf(tree, rootOf(tree)), 8, SizedBinaryTreeMethodsBase<byte>.GetMaximumBalancedHeight(byte.MaxValue));
+                Assert.All(nodes, node => Assert.True(tree.Contains(node, rootOf(tree))));
+                foreach (var node in nodes.AsEnumerable().Reverse())
+                {
+                    tree.Detach(ref rootOf(tree), node);
+                }
+                Assert.Equal(0, rootOf(tree));
+            }
+
+            static int HeightOf(IInspectableTree<byte> tree, byte node) => node == 0 ? 0 : 1 + Math.Max(HeightOf(tree, tree.LeftOf(node)), HeightOf(tree, tree.RightOf(node)));
+        }
+
+        private delegate ref byte RootOf<TTree>(TTree tree);
+
+        [Fact]
+        public static void AVLTreeDeeperThanAnyAVLTreeThrowsInsteadOfOverflowingItsPath()
+        {
+            // No AVL tree of byte nodes is deeper than 15 levels, so the path buffer
+            // holds 15 nodes. A chain of 20 nodes is only possible when other code
+            // links the nodes, and then attach and detach throw instead of writing
+            // past the end of the path.
+            var tree = new ChainedAVLTree();
+            tree.LinkRightChain(20);
+            Assert.Throws<IndexOutOfRangeException>(() => tree.Attach(ref tree.Root, 21));
+            tree.LinkRightChain(20);
+            Assert.Throws<IndexOutOfRangeException>(() => tree.Detach(ref tree.Root, 20));
+        }
+
+        private sealed class ChainedAVLTree : InspectableSizedAndThreadedAVLBalancedTree<byte>
+        {
+            public ChainedAVLTree() : base(byte.MaxValue + 1) { }
+
+            /// <summary>
+            /// <para>Links the nodes 1..count into a path of right children that no AVL tree has.</para>
+            /// <para>Связывает узлы 1..count в путь из правых потомков, которого нет ни в одном АВЛ-дереве.</para>
+            /// </summary>
+            public void LinkRightChain(byte count)
+            {
+                for (byte node = 1; node <= count; node++)
+                {
+                    SetLeft(node, (byte)(node - 1));
+                    SetLeftIsChild(node, false);
+                    SetRight(node, node < count ? (byte)(node + 1) : (byte)0);
+                    SetRightIsChild(node, node < count);
+                    SetSize(node, (byte)(count - node + 1));
+                    SetBalance(node, node < count ? (sbyte)1 : (sbyte)0);
+                }
+                Root = 1;
+            }
+        }
+
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void RebuildMakesACompleteTree(bool recursionless)

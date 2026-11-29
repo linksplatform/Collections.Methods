@@ -1,4 +1,4 @@
-namespace Platform::Collections::Methods::Tests
+﻿namespace Platform::Collections::Methods::Tests
 {
     /// <summary>
     /// <para>Checks failed operations, the helper methods of the trees and the rotations of the AVL tree.</para>
@@ -188,6 +188,62 @@ namespace Platform::Collections::Methods::Tests
             return height;
         }
 
+        template <typename TTree> int HeightOf(TTree& tree, std::uint8_t node)
+        {
+            return node == 0 ? 0 : 1 + std::max(HeightOf(tree, tree.LeftOf(node)), HeightOf(tree, tree.RightOf(node)));
+        }
+
+        // Node 0 is the null node, so byte trees hold the nodes 1..255 and the size of their root reaches UINT8_MAX.
+        template <typename TTree> void TreeHoldsAsManyNodesAsItsElementTypeCanCount()
+        {
+            auto tree = std::make_unique<TTree>();
+            std::vector<std::uint8_t> nodes;
+            for (unsigned node = 1; node <= UINT8_MAX; node++)
+            {
+                nodes.push_back(static_cast<std::uint8_t>(node));
+            }
+            std::mt19937 random(115);
+            std::shuffle(nodes.begin(), nodes.end(), random);
+            for (auto node : nodes)
+            {
+                tree->Attach(&tree->Root, node);
+            }
+            ASSERT_EQ(UINT8_MAX, tree->SizeOf(tree->Root));
+            auto height = HeightOf(*tree, tree->Root);
+            ASSERT_GE(height, 8);
+            ASSERT_LE(height, TTree::GetMaximumBalancedHeight(UINT8_MAX));
+            for (auto node : nodes)
+            {
+                ASSERT_TRUE(tree->Contains(node, tree->Root));
+            }
+            for (auto node = nodes.rbegin(); node != nodes.rend(); ++node)
+            {
+                tree->Detach(&tree->Root, *node);
+            }
+            ASSERT_EQ(0, tree->Root);
+        }
+
+        /// <summary>
+        /// <para>A byte AVL tree that can link its nodes into a path of right children that no AVL tree has.</para>
+        /// <para>АВЛ-дерево из байтовых узлов, которое может связать узлы в путь из правых потомков, которого нет ни в одном АВЛ-дереве.</para>
+        /// </summary>
+        class ChainedAVLTree : public InspectableSizedAndThreadedAVLBalancedTree<UINT8_MAX + 1, std::uint8_t>
+        {
+            public: void LinkRightChain(std::uint8_t count)
+            {
+                for (std::uint8_t node = 1; node <= count; node++)
+                {
+                    this->SetLeft(node, node - 1);
+                    this->SetLeftIsChild(node, false);
+                    this->SetRight(node, node < count ? node + 1 : 0);
+                    this->SetRightIsChild(node, node < count);
+                    this->SetSize(node, count - node + 1);
+                    this->SetBalance(node, node < count ? 1 : 0);
+                }
+                this->Root = 1;
+            }
+        };
+
         using SizeBalanced = InspectableSizeBalancedTree<130, std::uint32_t>;
         using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<130, std::uint32_t>;
     }
@@ -199,6 +255,25 @@ namespace Platform::Collections::Methods::Tests
     TEST(TreeEdgeCaseTests, SizeBalancedTreeDetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact) { TreeEdgeCase::DetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact<TreeEdgeCase::SizeBalanced>(); }
 
     TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeDetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact) { TreeEdgeCase::DetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact<TreeEdgeCase::RecursionlessSizeBalanced>(); }
+
+    TEST(TreeEdgeCaseTests, SizeBalancedTreeHoldsAsManyNodesAsItsElementTypeCanCount) { TreeEdgeCase::TreeHoldsAsManyNodesAsItsElementTypeCanCount<InspectableSizeBalancedTree<UINT8_MAX + 1, std::uint8_t>>(); }
+
+    TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeHoldsAsManyNodesAsItsElementTypeCanCount) { TreeEdgeCase::TreeHoldsAsManyNodesAsItsElementTypeCanCount<InspectableRecursionlessSizeBalancedTree<UINT8_MAX + 1, std::uint8_t>>(); }
+
+    TEST(TreeEdgeCaseTests, AVLTreeHoldsAsManyNodesAsItsElementTypeCanCount) { TreeEdgeCase::TreeHoldsAsManyNodesAsItsElementTypeCanCount<InspectableSizedAndThreadedAVLBalancedTree<UINT8_MAX + 1, std::uint8_t>>(); }
+
+    // No AVL tree of byte nodes is deeper than 15 levels, so the path buffer holds
+    // 15 nodes. A chain of 20 nodes is only possible when other code links the
+    // nodes, and then attach and detach throw instead of writing past the end of
+    // the path.
+    TEST(TreeEdgeCaseTests, AVLTreeDeeperThanAnyAVLTreeThrowsInsteadOfOverflowingItsPath)
+    {
+        auto tree = std::make_unique<TreeEdgeCase::ChainedAVLTree>();
+        tree->LinkRightChain(20);
+        ASSERT_THROW(tree->Attach(&tree->Root, 21), std::out_of_range);
+        tree->LinkRightChain(20);
+        ASSERT_THROW(tree->Detach(&tree->Root, 20), std::out_of_range);
+    }
 
     TEST(TreeEdgeCaseTests, SizeBalancedTreeRebuildMakesACompleteTree) { TreeEdgeCase::RebuildMakesACompleteTree<TreeEdgeCase::SizeBalanced>(); }
 
