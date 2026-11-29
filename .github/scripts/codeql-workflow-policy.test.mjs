@@ -49,3 +49,11 @@ test("turns off the C# feed check that warns about an empty feed set", () => {
   // empty set even when nuget.org is reachable.
   assert.match(workflow, /CODEQL_EXTRACTOR_CSHARP_BUILDLESS_NUGET_FEEDS_CHECK: 'false'/);
 });
+
+test("excludes only the queries that report the unity builds of the C++ tests and benchmarks", () => {
+  assert.match(workflow, /config-file: \.\/\.github\/codeql\/codeql-config\.yml/);
+  const config = readFileSync(new URL("../codeql/codeql-config.yml", import.meta.url), "utf8");
+  const excluded = [...config.matchAll(/^\s+id: (\S+)$/gm)].map(([, id]) => id);
+  assert.deepEqual(excluded, ["cpp/include-non-header", "cpp/unused-static-variable"]);
+  assert.doesNotMatch(config, /paths-ignore|disable-default-queries/);
+});
