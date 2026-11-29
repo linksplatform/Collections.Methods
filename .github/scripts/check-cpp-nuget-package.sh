@@ -63,6 +63,11 @@ while read -r dependency_id dependency_version; do
   [ -n "$dependency_id" ] || continue
   include_flags+=(-I "$work/packages/$(lowercase "$dependency_id")/$dependency_version/lib/native/include")
 done <<< "$dependencies"
+# nuget.org shows README.md, which carries the benchmark results.
+if ! grep -q '<!-- benchmarks:start -->' "$extracted/README.md" 2>/dev/null; then
+  echo "::error title=C++ NuGet package unusable::README.md with the benchmark results is missing"
+  exit 1
+fi
 if [ ! -f "$extracted/build/native/$id.targets" ]; then
   echo "::error title=C++ NuGet package unusable::build/native/$id.targets is missing"
   exit 1

@@ -21,6 +21,11 @@ test("reads the package identity and release notes from the nuspec", () => {
   assert.ok(info.releaseNotes.length > 0);
 });
 
+test("shows the README with the benchmark results on nuget.org", () => {
+  assert.match(nuspec, /<readme>README\.md<\/readme>/);
+  assert.match(nuspec, /<description>[^<]*benchmark/);
+});
+
 test("fails loudly when a required nuspec element is missing", () => {
   assert.throws(
     () => readPackageInfo("<package><metadata><id>x</id></metadata></package>"),
@@ -35,8 +40,9 @@ test("adds the staged content after the metadata without editing it", () => {
   assert.throws(() => withStagedFiles(staged), /already lists <files>/);
 });
 
-test("expects the layout of the last package published to nuget.org (0.3.0)", () => {
+test("expects the layout of the last package published to nuget.org (0.3.0) and the README", () => {
   assert.deepEqual(expectedEntries("Id", ["A.h", "B[T].h"]), [
+    "README.md",
     "images/icon.png",
     "build/native/Id.targets",
     "lib/native/include/A.h",

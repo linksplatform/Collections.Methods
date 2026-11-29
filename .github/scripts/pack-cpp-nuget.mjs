@@ -10,6 +10,7 @@
  * published package (0.3.0) and packs it with the .NET SDK through a throwaway
  * project that points at the nuspec:
  *
+ *   README.md (the repository README with the benchmark results, added in 0.4.0)
  *   images/icon.png
  *   build/native/<id>.targets
  *   lib/native/include/[Lists/|Trees/]<header>.h
@@ -57,6 +58,7 @@ export const readPackageInfo = (nuspec) => ({
 });
 
 export const expectedEntries = (id, headers) => [
+  "README.md",
   "images/icon.png",
   `build/native/${id}.targets`,
   ...headers.map((header) => `lib/native/include/${header}`),
@@ -121,6 +123,7 @@ export const run = (args = process.argv.slice(2), environment = process.env) => 
     for (const directory of ["images", "build/native", "lib/native/include"]) {
       mkdirSync(path.join(content, directory), { recursive: true });
     }
+    copyFileSync(path.join(repositoryRoot, "README.md"), path.join(content, "README.md"));
     copyFileSync(path.join(assetsDirectory, "icon.png"), path.join(content, "images/icon.png"));
     copyFileSync(
       path.join(assetsDirectory, "TemplateLibrary.targets"),

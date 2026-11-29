@@ -40,4 +40,10 @@ for expected_file in README.md icon.png lib/net8.0/Platform.Collections.Methods.
   fi
 done
 
+# nuget.org shows README.md, which carries the benchmark results.
+if ! unzip -p "${packages[0]}" README.md | grep -q '<!-- benchmarks:start -->'; then
+  echo "${packages[0]} has no benchmark results in README.md." >&2
+  exit 1
+fi
+
 echo "Validated ${packages[0]} with embedded symbols."

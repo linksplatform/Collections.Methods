@@ -48,6 +48,12 @@ test("restores and compiles against the packed package", options, () => {
   assert.match(result.stdout, /NuGet restore and use of Platform\.Collections\.Methods\.TemplateLibrary .*: OK/);
 });
 
+test("fails when the README with the benchmark results is missing", options, () => {
+  const result = checkWithout("no-readme", ["README.md"]);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stdout, /README\.md with the benchmark results is missing/);
+});
+
 test("fails when the MSBuild targets are missing", options, () => {
   const result = checkWithout("no-targets", ["build/native/*"]);
   assert.notEqual(result.status, 0);

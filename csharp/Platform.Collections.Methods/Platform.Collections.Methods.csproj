@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Description>LinksPlatform's Platform.Collections.Methods Class Library</Description>
+    <Description>LinksPlatform's Platform.Collections.Methods Class Library: methods of size balanced, recursionless size balanced and AVL trees and of four doubly linked lists over storage you provide. README.md compares them by speed, memory and limits, with C# and C++ benchmark results.</Description>
     <Copyright>Konstantin Diachenko</Copyright>
     <AssemblyTitle>Platform.Collections.Methods</AssemblyTitle>
     <VersionPrefix>0.8.0</VersionPrefix>
