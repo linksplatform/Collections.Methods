@@ -8,7 +8,7 @@ using Platform.Converters;
 
 namespace Platform.Collections.Methods.Tests
 {
-    public class RecursionlessSizeBalancedTree<TElement> : RecursionlessSizeBalancedTreeMethods<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
+    public class RecursionlessSizeBalancedTree<TElement> : RecursionlessSizeBalancedTreeMethods<TElement>, IInspectableTree<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         private struct TreeElement
         {
@@ -22,6 +22,12 @@ namespace Platform.Collections.Methods.Tests
         public TElement Root;
 
         public TElement Count => GetSizeOrZero(Root);
+
+        public TElement LeftOf(TElement node) => GetLeftOrDefault(node);
+
+        public TElement RightOf(TElement node) => GetRightOrDefault(node);
+
+        public TElement SizeOf(TElement node) => GetSizeOrZero(node);
 
         public RecursionlessSizeBalancedTree(int capacity) => (_elements, _allocated) = (new TreeElement[capacity], TElement.One);
 
