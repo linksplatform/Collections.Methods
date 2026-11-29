@@ -12,9 +12,6 @@ namespace Platform::Collections::Methods::Tests
 
     template <std::size_t N> class AbsoluteCircularDoublyLinkedList : public Platform::Collections::Methods::Lists::AbsoluteCircularDoublyLinkedListMethods<AbsoluteCircularDoublyLinkedList<N>, std::uint32_t>
     {
-
-        public: static constexpr bool IsCircular = true;
-
         public: ListLinks<N> Links;
         public: std::uint32_t First = 0;
         public: std::uint32_t Last = 0;
@@ -43,9 +40,6 @@ namespace Platform::Collections::Methods::Tests
 
     template <std::size_t N> class AbsoluteOpenDoublyLinkedList : public Platform::Collections::Methods::Lists::AbsoluteOpenDoublyLinkedListMethods<AbsoluteOpenDoublyLinkedList<N>, std::uint32_t>
     {
-
-        public: static constexpr bool IsCircular = false;
-
         public: ListLinks<N> Links;
         public: std::uint32_t First = 0;
         public: std::uint32_t Last = 0;
@@ -78,9 +72,6 @@ namespace Platform::Collections::Methods::Tests
     /// </summary>
     template <std::size_t N, std::size_t Heads> class RelativeCircularDoublyLinkedList : public Platform::Collections::Methods::Lists::RelativeCircularDoublyLinkedListMethods<RelativeCircularDoublyLinkedList<N, Heads>, std::uint32_t>
     {
-
-        public: static constexpr bool IsCircular = true;
-
         public: ListLinks<N> Links;
         public: std::uint32_t First[Heads] = { 0 };
         public: std::uint32_t Last[Heads] = { 0 };
@@ -113,9 +104,6 @@ namespace Platform::Collections::Methods::Tests
     /// </summary>
     template <std::size_t N, std::size_t Heads> class RelativeOpenDoublyLinkedList : public Platform::Collections::Methods::Lists::RelativeOpenDoublyLinkedListMethods<RelativeOpenDoublyLinkedList<N, Heads>, std::uint32_t>
     {
-
-        public: static constexpr bool IsCircular = false;
-
         public: ListLinks<N> Links;
         public: std::uint32_t First[Heads] = { 0 };
         public: std::uint32_t Last[Heads] = { 0 };
@@ -151,7 +139,11 @@ namespace Platform::Collections::Methods::Tests
         public: TList* List;
         public: std::uint32_t Head;
 
-        public: bool IsCircular() const { return TList::IsCircular; }
+        // A list is circular exactly when it is built on one of the circular list methods.
+        public: static constexpr bool Circular = std::is_base_of_v<Platform::Collections::Methods::Lists::AbsoluteCircularDoublyLinkedListMethods<TList, std::uint32_t>, TList>
+            || std::is_base_of_v<Platform::Collections::Methods::Lists::RelativeCircularDoublyLinkedListMethods<TList, std::uint32_t>, TList>;
+
+        public: bool IsCircular() const { return Circular; }
 
         public: std::uint32_t First() const { if constexpr (Relative) { return List->First[Head]; } else { return List->First; } }
 
@@ -173,4 +165,12 @@ namespace Platform::Collections::Methods::Tests
 
         public: void Detach(std::uint32_t element) { if constexpr (Relative) { List->Detach(Head, element); } else { List->Detach(element); } }
     };
+}
+
+namespace Platform::Collections::Methods::Tests
+{
+    static_assert(ListView<AbsoluteCircularDoublyLinkedList<2>, false>::Circular);
+    static_assert(!ListView<AbsoluteOpenDoublyLinkedList<2>, false>::Circular);
+    static_assert(ListView<RelativeCircularDoublyLinkedList<2, 1>, true>::Circular);
+    static_assert(!ListView<RelativeOpenDoublyLinkedList<2, 1>, true>::Circular);
 }

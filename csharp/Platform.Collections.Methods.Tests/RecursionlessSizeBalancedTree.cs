@@ -19,7 +19,13 @@ namespace Platform.Collections.Methods.Tests
         private readonly TreeElement[] _elements;
         private TElement _allocated;
 
-        public TElement Root = TElement.Zero;
+        private TElement _root = TElement.Zero;
+
+        /// <summary>
+        /// <para>The root of the tree, by reference, so attach and detach can replace it.</para>
+        /// <para>Корень дерева по ссылке, чтобы присоединение и отсоединение могли его заменить.</para>
+        /// </summary>
+        public ref TElement Root => ref _root;
 
         public TElement Count => GetSizeOrZero(Root);
 
@@ -33,19 +39,19 @@ namespace Platform.Collections.Methods.Tests
         /// <para>The number of rotations made since the counter was last reset.</para>
         /// <para>Число поворотов, сделанных с момента последнего сброса счётчика.</para>
         /// </summary>
-        public long Rotations;
+        public long Rotations { get; set; }
 
         /// <summary>
         /// <para>The number of node sizes read since the counter was last reset.</para>
         /// <para>Число прочитанных размеров узлов с момента последнего сброса счётчика.</para>
         /// </summary>
-        public long SizeReads;
+        public long SizeReads { get; set; }
 
         /// <summary>
         /// <para>When set, every rotation is recorded as "L" or "R" followed by the node that moved down.</para>
         /// <para>Если задан, каждый поворот записывается как "L" или "R" и узел, который опустился вниз.</para>
         /// </summary>
-        public List<string>? RotationLog;
+        public List<string>? RotationLog { get; set; }
 
         public TElement NextOf(TElement node) => GetNext(node);
 

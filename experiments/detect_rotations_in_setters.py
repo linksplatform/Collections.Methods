@@ -1,4 +1,7 @@
-"""Move rotation counting of the C# test trees from LeftRotate/RightRotate overrides into SetLeft/SetRight.
+"""
+Move rotation counting of the C# test trees from rotation overrides into the link setters.
+
+The counting moves from LeftRotate/RightRotate overrides into SetLeft/SetRight.
 
 With --cross-check the overrides stay and assert that the setters detected exactly the rotation the
 override saw, and that the setters detect nothing outside rotations (run the tests, then rerun without it).
