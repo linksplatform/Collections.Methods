@@ -30,6 +30,23 @@ void* operator new(std::size_t size) { return Platform::Collections::Methods::Te
 
 void* operator new[](std::size_t size) { return Platform::Collections::Methods::Tests::AllocateCounted(size); }
 
+// The standard library also allocates with the nothrow forms (std::stable_sort
+// in GoogleTest does), and frees that memory with the operator delete below,
+// so they have to come from malloc too or AddressSanitizer reports a mismatch.
+void* operator new(std::size_t size, const std::nothrow_t&) noexcept
+{
+    try
+    {
+        return Platform::Collections::Methods::Tests::AllocateCounted(size);
+    }
+    catch (const std::bad_alloc&)
+    {
+        return nullptr;
+    }
+}
+
+void* operator new[](std::size_t size, const std::nothrow_t& tag) noexcept { return operator new(size, tag); }
+
 void operator delete(void* memory) noexcept { std::free(memory); }
 
 void operator delete[](void* memory) noexcept { std::free(memory); }
@@ -37,3 +54,7 @@ void operator delete[](void* memory) noexcept { std::free(memory); }
 void operator delete(void* memory, std::size_t) noexcept { std::free(memory); }
 
 void operator delete[](void* memory, std::size_t) noexcept { std::free(memory); }
+
+void operator delete(void* memory, const std::nothrow_t&) noexcept { std::free(memory); }
+
+void operator delete[](void* memory, const std::nothrow_t&) noexcept { std::free(memory); }
