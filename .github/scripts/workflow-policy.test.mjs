@@ -4,6 +4,7 @@
 // fix applied to one workflow cannot regress in another.
 
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { getJobs } from "./workflow-jobs.mjs";
@@ -145,4 +146,14 @@ test("runs the extra zizmor pass offline on purpose, so it prints no fallback wa
   // action step before it already runs the online audits.
   assert.match(workflow, /uses: zizmorcore\/zizmor-action@/);
   assert.match(workflow, /pipx run zizmor==[\d.]+ --offline /);
+});
+
+test("keeps every shell script executable, since the workflows run them directly", () => {
+  // A script added without the executable bit fails in CI with "Permission denied" (exit code 126).
+  const repository = new URL("../../", import.meta.url).pathname;
+  const failures = execFileSync("git", ["ls-files", "--stage", "--", "*.sh"], { cwd: repository, encoding: "utf8" })
+    .split("\n")
+    .filter((line) => line && !line.startsWith("100755 "))
+    .map((line) => line.split("\t")[1]);
+  assert.deepEqual(failures, []);
 });
