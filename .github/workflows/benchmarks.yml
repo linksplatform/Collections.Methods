@@ -1,0 +1,128 @@
+name: Benchmarks
+
+# Benchmarks take long and are noisy on shared runners, so they only run on
+# request (Actions > Benchmarks > Run workflow). Pull requests and main run the
+# unit tests in csharp.yml and cpp-test.yml instead, which also keep the
+# benchmarks compiling.
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Which benchmarks to run
+        type: choice
+        options: [both, csharp, cpp]
+        default: both
+      csharp-filter:
+        description: BenchmarkDotNet --filter pattern
+        type: string
+        default: '*'
+      cpp-filter:
+        description: Google Benchmark --benchmark_filter regular expression
+        type: string
+        default: '.*'
+      cpp-repetitions:
+        description: Google Benchmark --benchmark_repetitions
+        type: number
+        default: 5
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  csharp:
+    if: ${{ inputs.language != 'cpp' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: csharp
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      # Attach and detach of every node of the recursive and recursionless
+      # size balanced trees and of the AVL tree (the baseline), in ascending,
+      # descending and random order.
+      - name: Run C# benchmarks
+        env:
+          FILTER: ${{ inputs.csharp-filter }}
+        run: >-
+          dotnet run --project Platform.Collections.Methods.Benchmarks
+          --configuration Release --framework net8
+          -- --filter "$FILTER" --exporters github json
+          --artifacts "$RUNNER_TEMP/csharp-benchmarks"
+
+      - name: Summarize C# benchmarks
+        run: cat "$RUNNER_TEMP"/csharp-benchmarks/results/*-report-github.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload C# benchmark results
+        uses: actions/upload-artifact@v7
+        with:
+          name: csharp-benchmarks
+          path: ${{ runner.temp }}/csharp-benchmarks/results
+          if-no-files-found: error
+          retention-days: 30
+
+  cpp:
+    if: ${{ inputs.language != 'csharp' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the benchmarks and run the tests
+        env:
+          CC: gcc
+          CXX: g++
+          BENCHMARKS: '1'
+        run: cpp/build-and-test.sh
+
+      - name: Run C++ benchmarks
+        env:
+          FILTER: ${{ inputs.cpp-filter }}
+          REPETITIONS: ${{ inputs.cpp-repetitions }}
+        run: >-
+          cpp/build/bin/Platform.Collections.Methods.Benchmarks
+          --benchmark_filter="$FILTER"
+          --benchmark_repetitions="$REPETITIONS"
+          --benchmark_report_aggregates_only=true
+          --benchmark_out="$RUNNER_TEMP/cpp-benchmarks.json"
+          --benchmark_out_format=json
+          | tee "$RUNNER_TEMP/cpp-benchmarks.txt"
+
+      - name: Summarize C++ benchmarks
+        run: |
+          {
+            echo '### C++ benchmarks'
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/cpp-benchmarks.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload C++ benchmark results
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpp-benchmarks
+          path: |
+            ${{ runner.temp }}/cpp-benchmarks.json
+            ${{ runner.temp }}/cpp-benchmarks.txt
+          if-no-files-found: error
+          retention-days: 30
