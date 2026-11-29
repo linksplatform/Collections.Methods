@@ -129,13 +129,11 @@ namespace Platform.Collections.Methods.Benchmarks
 
         private int ContainsAll(SizedBinaryTreeMethodsBase<uint> tree, uint root)
         {
+            // Counts without LINQ, so the measured time is the search alone.
             var found = 0;
             foreach (var node in DetachOrder)
             {
-                if (tree.Contains(node, root))
-                {
-                    found++;
-                }
+                found += tree.Contains(node, root) ? 1 : 0;
             }
             return found;
         }
