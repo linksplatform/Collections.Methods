@@ -6,8 +6,10 @@ site=${1:?Usage: validate-csharp-docs.sh SITE_DIRECTORY}
 
 for file in \
   index.html \
-  api/Platform.Collections.Methods.html \
+  api/Platform.Collections.Methods.Lists.html \
+  api/Platform.Collections.Methods.Trees.html \
   api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html \
+  api/Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods-1.html \
   Platform.Collections.Methods.Documentation.pdf \
   xrefmap.yml; do
   if [[ ! -s "$site/$file" ]]; then
