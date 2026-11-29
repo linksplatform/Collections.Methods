@@ -18,8 +18,10 @@ import {
   parseParameters,
   readBenchmarkDotNet,
   readGoogleBenchmark,
+  LINE_WIDTH,
   renderSection,
   replaceSection,
+  wrap,
 } from "./render-benchmarks.mjs";
 
 const withDirectory = (body) => {
@@ -209,14 +211,34 @@ test("renders a table for every group with ratios against the first structure", 
   });
   assert.ok(section.startsWith(START_MARKER) && section.endsWith(END_MARKER));
   for (const group of GROUPS) {
-    assert.match(section, new RegExp(`#### ${group.title}`));
+    assert.match(section, new RegExp(`^### ${group.title}$`, "m"));
   }
-  assert.match(section, /\[Benchmarks workflow run\]\(https:\/\/github\.com\/linksplatform\/Collections\.Methods\/actions\/runs\/1\) of commit `abcdef0` on 2026-01-02/);
-  assert.match(section, /- C\+\+: not measured yet\./);
+  assert.match(section, /\[Benchmarks\s+workflow\s+run\]\(https:\/\/github\.com\/linksplatform\/Collections\.Methods\/actions\/runs\/1\)\s+of\s+commit\s+`abcdef0`\s+on\s+2026-01-02/);
+  assert.match(section, /^\* C\+\+: not measured yet\./m);
+  // markdownlint (MD013) allows longer table rows and lines whose overflow is one word, such as a link.
+  for (const line of section.split("\n")) {
+    const fits = line.startsWith("|") || line.length <= LINE_WIDTH || !/\s/.test(line.slice(LINE_WIDTH));
+    assert.ok(fits, `${line.length} characters: ${line}`);
+  }
   assert.match(section, /\| 1000 \| Random \| SizeBalancedTree \| 100 ns \| 1\.00 \| 0 B \| 40 ns \| 1\.00 \| 0 B \|/);
   assert.match(section, /\| 1000 \| Random \| SizedAndThreadedAVLBalancedTree \| 50 ns \| 0\.50 \| 0 B \| – \| – \| – \|/);
   assert.doesNotMatch(section, /RecursionlessSizeBalancedTree \|/);
   assert.match(section, /\| 1000 \| AbsoluteOpenDoublyLinkedList \| – \| – \| 7\.83 KB \| 8\.0 \|/);
+});
+
+test("wraps prose at the line width without starting markdown on a new line", () => {
+  assert.equal(wrap("short text", "* "), "* short text");
+  const words = Array.from({ length: 30 }, (_, index) => `word${index}`).join(" ");
+  const wrapped = wrap(words, "* ").split("\n");
+  assert.ok(wrapped.length > 1);
+  assert.ok(wrapped.every((line) => line.length <= LINE_WIDTH));
+  assert.ok(wrapped[0].startsWith("* word0 ") && wrapped.slice(1).every((line) => line.startsWith("  word")));
+  assert.equal(wrapped.join(" ").replace(/\s+/g, " ").slice(2), words);
+  const link = `[run](https://example.com/${"x".repeat(LINE_WIDTH)})`;
+  assert.equal(wrap(`see ${link} now`), `see\n${link}\nnow`);
+  const beforeList = `${"a".repeat(LINE_WIDTH - 2)} - b`;
+  assert.equal(wrap(beforeList), `${"a".repeat(LINE_WIDTH - 2)} -\nb`);
+  assert.equal(wrap(`${"a".repeat(LINE_WIDTH - 5)} 1. # > + b`), `${"a".repeat(LINE_WIDTH - 5)} 1. # > +\nb`);
 });
 
 test("replaces the section between the markers", () => {
