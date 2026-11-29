@@ -381,6 +381,7 @@ namespace Platform.Collections.Methods.Trees
                     }
                     else
                     {
+                        UndoSizeChanges(path, pathPosition, true);
                         throw new InvalidOperationException("Node with the same key already attached to a tree.");
                     }
                 }
@@ -637,6 +638,29 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>
+        /// Undoes the size changes that the search made on the path, so that a failed attach or detach leaves the tree intact.
+        /// </para>
+        /// <para>
+        /// Отменяет изменения размеров, сделанные поиском на пути, чтобы неудачное присоединение или отсоединение оставляло дерево нетронутым.
+        /// </para>
+        /// </summary>
+        private void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
+        {
+            while (--pathPosition > 0)
+            {
+                if (sizesWereIncremented)
+                {
+                    DecrementSize(path[pathPosition]);
+                }
+                else
+                {
+                    IncrementSize(path[pathPosition]);
+                }
+            }
+        }
+
+        /// <summary>
+        /// <para>
         /// Detaches the core using the specified root.
         /// </para>
         /// <para></para>
@@ -676,6 +700,7 @@ namespace Platform.Collections.Methods.Trees
                     {
                         if (!GetLeftIsChild(currentNode))
                         {
+                            UndoSizeChanges(path, pathPosition, false);
                             throw new InvalidOperationException("Cannot find a node.");
                         }
                         DecrementSize(currentNode);
@@ -686,6 +711,7 @@ namespace Platform.Collections.Methods.Trees
                     {
                         if (!GetRightIsChild(currentNode))
                         {
+                            UndoSizeChanges(path, pathPosition, false);
                             throw new InvalidOperationException("Cannot find a node.");
                         }
                         DecrementSize(currentNode);

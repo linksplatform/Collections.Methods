@@ -114,6 +114,7 @@
                     }
                     else
                     {
+                        this->UndoSizeChanges(path, pathPosition, true);
                         throw std::runtime_error("Node with the same key already attached to a tree.");
                     }
                 }
@@ -301,6 +302,22 @@
             return current;
         }
 
+        // Undoes the size changes that the search made on the path, so that a failed attach or detach leaves the tree intact.
+        private: void UndoSizeChanges(const TElement* path, std::int32_t pathPosition, bool sizesWereIncremented)
+        {
+            while (--pathPosition > 0)
+            {
+                if (sizesWereIncremented)
+                {
+                    this->object().DecrementSize(path[pathPosition]);
+                }
+                else
+                {
+                    this->object().IncrementSize(path[pathPosition]);
+                }
+            }
+        }
+
         protected: void DetachCore(TElement* root, TElement node)
         {
             {
@@ -319,6 +336,7 @@
                     {
                         if (!this->object().GetLeftIsChild(currentNode))
                         {
+                            this->UndoSizeChanges(path, pathPosition, false);
                             throw std::runtime_error("Cannot find a node.");
                         }
                         this->object().DecrementSize(currentNode);
@@ -329,6 +347,7 @@
                     {
                         if (!this->object().GetRightIsChild(currentNode))
                         {
+                            this->UndoSizeChanges(path, pathPosition, false);
                             throw std::runtime_error("Cannot find a node.");
                         }
                         this->object().DecrementSize(currentNode);
