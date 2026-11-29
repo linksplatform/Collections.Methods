@@ -6,11 +6,13 @@ on:
       - 'main'
     paths:
       - 'README.md'
+      - 'benchmarks/**'
       - '.github/workflows/**'
       - '.github/scripts/**'
   pull_request:
     paths:
       - 'README.md'
+      - 'benchmarks/**'
       - '.github/workflows/**'
       - '.github/scripts/**'
   workflow_dispatch:
@@ -44,3 +46,7 @@ jobs:
         run: node --test .github/scripts/check-readme-badges.test.mjs
       - name: Check that README badges reference existing workflows
         run: node .github/scripts/check-readme-badges.mjs --verbose
+      - name: Test the benchmark report
+        run: node --test .github/scripts/render-benchmarks.test.mjs
+      - name: Check that README shows the committed benchmark results
+        run: node .github/scripts/render-benchmarks.mjs readme --check

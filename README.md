@@ -52,6 +52,81 @@ Every node `t` of a size balanced tree satisfies Chen's property:
 version left unbalanced are rebuilt once, in linear time, when an attach or
 detach passes more levels than any size balanced tree of their size has.
 
+## Lists
+
+The four doubly linked lists keep `previous` and `next` links in every
+element:
+
+* `Absolute*` lists keep one list: its first and last element and its size
+  are stored once, for example in fields.
+* `Relative*` lists keep a list per head element, so one storage can hold many
+  lists, for example the lists of all links that share a source.
+* `*Circular*` lists link the last element back to the first one; `*Open*`
+  lists end with 0 on both sides.
+
+Attach and detach are O(1) for all of them.
+
+## Choosing a structure
+
+* Use `RecursionlessSizeBalancedTreeMethods` as the default tree: it is the
+  size balanced tree without recursion, so its stack use does not depend on
+  the tree.
+* Use `SizeBalancedTreeMethods` when the simplest code matters more than the
+  stack: it is the same algorithm, written recursively.
+* Use `SizedAndThreadedAVLBalancedTreeMethods` when the inheritor walks the
+  nodes in order: its threads give the next and previous node (`GetNext`,
+  `GetPrevious`) without a stack, at the price of a balance factor and two
+  thread flags per node.
+* Use a list when the order of the elements is the order they were added in
+  and no search by key is needed.
+
+The [benchmarks](https://github.com/linksplatform/Collections.Methods#benchmarks)
+below compare their speed and memory.
+
+## Memory
+
+The methods store nothing per node: the inheritor decides where the fields of
+a node live (an array, memory mapped file and so on) and the methods read and
+write them through abstract accessors. The bytes per node are those of the
+test and benchmark storages, which keep the fields in an array of structs;
+they double for `ulong` nodes.
+
+| Structure | Fields of a node | Bytes per node (`uint`) | Memory besides the nodes |
+|-|-|-|-|
+| `SizeBalancedTreeMethods` | left, right, size | 12 | one stack frame per level of the path, at most 1.44 log₂(n + 2) levels |
+| `RecursionlessSizeBalancedTreeMethods` | left, right, size | 12 | a reused path of steps (parent and two flags, 8 bytes for `uint`): C# allocates 64 + 8 steps with the tree and doubles them when a path is longer; C++ grows a `std::vector` on the first attach |
+| `SizedAndThreadedAVLBalancedTreeMethods` | left, right, size, balance, two thread flags | 16 | a path of 11 · sizeof(TElement) + 4 nodes (192 bytes for `uint`): a field array allocated with the tree in C#, a `std::array` on the stack in C++ |
+| Doubly linked lists | previous, next | 8 | first, last and size once (`Absolute*`) or per head element (`Relative*`) |
+
+Attach and detach allocate nothing on the heap once the path buffers have
+grown to the height of the tree; the tests count the allocated bytes in both
+languages to prove it.
+
+## Limits
+
+* Nodes are the numbers 1..`TElement.MaxValue`, 0 means no node. A tree or a
+  list holds at most 255 `byte`, 65 535 `ushort`, 4 294 967 295 `uint` or
+  2⁶⁴ − 1 `ulong` nodes, and the size of a tree always fits in `TElement`.
+  The tests fill `byte` trees with all 255 nodes. In practice the storage is
+  the limit: 4 294 967 295 `uint` nodes take 48 GiB in the size balanced tree
+  storage above.
+* A tree of n nodes is at most 1.44 log₂(n + 2) levels high, which is 91
+  levels for 2⁶⁴ − 1 nodes, so search, attach and detach are O(log n) in the
+  worst case.
+* Keys must be unique. The AVL tree refuses to attach a node whose key is in
+  the tree; the size balanced trees attach it, but cannot detach nodes whose
+  key is shared and throw `InvalidOperationException`.
+* Detaching a node that is not in the tree throws `InvalidOperationException`
+  and leaves the tree intact.
+* A tree that other code linked deeper than any balanced tree: the size
+  balanced trees rebuild it on the next attach or detach (the recursive tree
+  recurses along that path once, so prefer the recursionless tree for such
+  data); the AVL tree throws `IndexOutOfRangeException` in C# and
+  `std::out_of_range` in C++ instead of overflowing its path.
+* An instance is not thread-safe: the recursionless and AVL trees reuse their
+  path buffers, and all structures write the nodes. Use an instance per
+  thread or a lock.
+
 ## Tests
 
 The C# and C++ tests run on every pull request and on `main`
@@ -80,14 +155,64 @@ so it costs nothing when it is off.
 
 ## Benchmarks
 
-Benchmarks are noisy on shared runners, so they run only on request: Actions >
-[Benchmarks](https://github.com/linksplatform/Collections.Methods/blob/main/.github/workflows/benchmarks.yml)
-\> Run workflow. Results are in the run summary and its artifacts. Locally:
+The benchmarks compare the three trees with each other and the four lists with
+each other, in C# ([BenchmarkDotNet](https://benchmarkdotnet.org)) and C++
+([Google Benchmark](https://github.com/google/benchmark)), with the same
+storages as the tests: time and allocated bytes of attach and detach, of
+search, and the memory of the storage itself. Shared runners are noisy, so
+they run only on request: Actions >
+[Benchmarks](https://github.com/linksplatform/Collections.Methods/actions/workflows/benchmarks.yml)
+\> Run workflow. The run summary shows the tables below for that run; with
+`commit-results` the workflow also commits them to this README and to
+[benchmarks/results.json](https://github.com/linksplatform/Collections.Methods/blob/main/benchmarks/results.json).
+Locally:
 
 ```sh
-cd csharp && dotnet run -c Release --project Platform.Collections.Methods.Benchmarks
-BENCHMARKS=1 cpp/build-and-test.sh && cpp/build/bin/Platform.Collections.Methods.Benchmarks
+cd csharp && dotnet run -c Release --project Platform.Collections.Methods.Benchmarks -- --filter '*' --exporters json
+BENCHMARKS=1 cpp/build-and-test.sh && cpp/build/bin/Platform.Collections.Methods.Benchmarks --benchmark_out=cpp.json --benchmark_out_format=json
+node .github/scripts/render-benchmarks.mjs normalize --csharp csharp/BenchmarkDotNet.Artifacts/results --cpp cpp.json
+node .github/scripts/render-benchmarks.mjs readme
 ```
+
+<!-- benchmarks:start -->
+<!-- Generated by .github/scripts/render-benchmarks.mjs from benchmarks/results.json; do not edit by hand. -->
+
+Run the [Benchmarks workflow](https://github.com/linksplatform/Collections.Methods/actions/workflows/benchmarks.yml) with commit-results to update these results, which come from:
+
+- C#: not measured yet.
+- C++: not measured yet.
+
+Mean is the time of one invocation, which handles all N nodes; ratio compares it with the first structure of the same table, language and parameters; allocated is the heap memory one invocation allocates. Shared runners are noisy, so compare ratios rather than absolute times, and measure on your own hardware for decisions.
+
+#### Trees: attach and detach
+
+Attaches the nodes 1..N to an empty tree in the given order, then detaches all of them (in another random order for Random).
+
+| N | Order | Tree | C# mean | C# ratio | C# allocated | C++ mean | C++ ratio | C++ allocated |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+
+#### Trees: search
+
+Looks every one of the N nodes up (Contains) in a tree built by attaching them in the given order.
+
+| N | Order | Tree | C# mean | C# ratio | C# allocated | C++ mean | C++ ratio | C++ allocated |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+
+#### Lists: attach and detach
+
+Attaches the elements 1..N to an empty list as last ones, then detaches all of them from the first one.
+
+| N | List | C# mean | C# ratio | C# allocated | C++ mean | C++ ratio | C++ allocated |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+
+#### Memory: storage of N nodes
+
+Creates an empty tree or list that can hold N nodes besides the zero node; the allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
+
+| N | Structure | C# allocated | C# bytes per node | C++ allocated | C++ bytes per node |
+| --- | --- | ---: | ---: | ---: | ---: |
+
+<!-- benchmarks:end -->
 
 ## Releasing
 
