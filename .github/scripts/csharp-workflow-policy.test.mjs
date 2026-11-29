@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { getJobs } from "./workflow-jobs.mjs";
@@ -210,4 +211,38 @@ test("runs the C# benchmarks only on request", () => {
   assert.doesNotMatch(benchmarks, /\n {2}(?:push|pull_request|schedule):/);
   // The tests build the whole solution, so the benchmarks keep compiling.
   assert.match(readFileSync(new URL("./validate-csharp-package.sh", import.meta.url), "utf8"), /dotnet (?:build|test)/);
+});
+
+// pdflatex stops at the first character it has no mapping for. inputenc maps
+// Latin-1, Cyrillic and the typographic dashes, quotes and dots; every other
+// character of the C# sources needs a \DeclareUnicodeCharacter of its own.
+test("maps every character of the C# sources in the PDF preamble", () => {
+  const script = readFileSync(new URL("./generate-csharp-pdf.sh", import.meta.url), "utf8");
+  const declared = new Set([...script.matchAll(/\\DeclareUnicodeCharacter\{([0-9A-F]+)\}/g)].map(([, code]) => Number.parseInt(code, 16)));
+  const mappedByInputenc = (code) => code < 0x100 || (code >= 0x400 && code <= 0x4ff) || (code >= 0x2013 && code <= 0x2026);
+  const sources = execFileSync("git", ["ls-files", "-z", "--", "csharp/Platform.Collections.Methods/*.cs", "csharp/Platform.Collections.Methods.Tests/*.cs"], { encoding: "utf8" })
+    .split("\0")
+    .filter(Boolean);
+  assert.ok(sources.length > 0);
+  const unmapped = new Set();
+  for (const source of sources) {
+    for (const character of readFileSync(source, "utf8").replace(/^﻿/, "")) {
+      const code = character.codePointAt(0);
+      if (!mappedByInputenc(code) && !declared.has(code)) {
+        unmapped.add(`U+${code.toString(16).toUpperCase().padStart(4, "0")} ${character} in ${source}`);
+      }
+    }
+  }
+  assert.deepEqual([...unmapped], []);
+});
+
+// docfx builds README.md into the documentation site, which contains only the
+// README and the API pages, so a relative link to any other repository file
+// is an invalid link there and fails the --warningsAsErrors build.
+test("links the README only to absolute URLs and anchors", () => {
+  const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+  const relative = [...readme.matchAll(/\]\(([^)\s]+)\)|(?:src|href)="([^"]+)"/g)]
+    .map(([, markdown, html]) => markdown ?? html)
+    .filter((target) => !/^(?:https?:|mailto:|#)/.test(target));
+  assert.deepEqual(relative, []);
 });

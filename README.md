@@ -42,7 +42,7 @@ detach passes more levels than any size balanced tree of their size has.
 ## Tests
 
 The C# and C++ tests run on every pull request and on `main`
-([csharp](.github/workflows/csharp.yml), [Test cpp](.github/workflows/cpp-test.yml)). They check
+([csharp](https://github.com/linksplatform/Collections.Methods/blob/main/.github/workflows/csharp.yml), [Test cpp](https://github.com/linksplatform/Collections.Methods/blob/main/.github/workflows/cpp-test.yml)). They check
 after every attach and detach that the trees keep their sizes, order and
 balance property, that the height stays within the AVL bound, that the recursive
 and the recursionless tree build identical trees with the minimum number of
@@ -65,7 +65,7 @@ validation mode is a compile-time switch, so it costs nothing when it is off.
 ## Benchmarks
 
 Benchmarks are noisy on shared runners, so they run only on request:
-Actions > [Benchmarks](.github/workflows/benchmarks.yml) > Run workflow. Results are in
+Actions > [Benchmarks](https://github.com/linksplatform/Collections.Methods/blob/main/.github/workflows/benchmarks.yml) > Run workflow. Results are in
 the run summary and its artifacts. Locally:
 
 ```sh
