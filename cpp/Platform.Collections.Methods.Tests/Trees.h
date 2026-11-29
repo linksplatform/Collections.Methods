@@ -28,5 +28,6 @@ bool iszero(void* ptr, int bytes)
 #include "RecursionlessSizeBalancedTree.cpp"
 #include "SizeBalancedTree.cpp"
 #include "SizedAndThreadedAVLBalancedTree.cpp"
+#include "InspectableTree.cpp"
 #include "TestExtensions.cpp"
 #include "DoublyLinkedLists.cpp"

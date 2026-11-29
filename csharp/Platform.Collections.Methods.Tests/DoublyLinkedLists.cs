@@ -133,6 +133,8 @@ namespace Platform.Collections.Methods.Tests
 
         public IInspectableList For(uint head) => new View(this, head);
 
+        public uint SizeOf(uint head) => _size[head];
+
         protected override uint GetFirst(uint headElement) => _first[headElement];
 
         protected override uint GetLast(uint headElement) => _last[headElement];
@@ -166,7 +168,7 @@ namespace Platform.Collections.Methods.Tests
 
             public uint Last => _list._last[_head];
 
-            public uint Size => _list._size[_head];
+            public uint Size => _list.SizeOf(_head);
 
             public uint PreviousOf(uint element) => _list._previous[element];
 
@@ -199,6 +201,8 @@ namespace Platform.Collections.Methods.Tests
         public RelativeOpenDoublyLinkedList(int capacity, int heads) => (_previous, _next, _first, _last, _size) = (new uint[capacity], new uint[capacity], new uint[heads], new uint[heads], new uint[heads]);
 
         public IInspectableList For(uint head) => new View(this, head);
+
+        public uint SizeOf(uint head) => _size[head];
 
         protected override uint GetFirst(uint headElement) => _first[headElement];
 
@@ -233,7 +237,7 @@ namespace Platform.Collections.Methods.Tests
 
             public uint Last => _list._last[_head];
 
-            public uint Size => _list._size[_head];
+            public uint Size => _list.SizeOf(_head);
 
             public uint PreviousOf(uint element) => _list._previous[element];
 

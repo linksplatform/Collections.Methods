@@ -245,9 +245,9 @@ namespace Platform::Collections::Methods::Tests
             }
         }
 
-        using SizeBalanced = SizeBalancedTree<Capacity, std::uint32_t>;
-        using RecursionlessSizeBalanced = RecursionlessSizeBalancedTree<Capacity, std::uint32_t>;
-        using AVL = SizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>;
+        using SizeBalanced = InspectableSizeBalancedTree<Capacity, std::uint32_t>;
+        using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<Capacity, std::uint32_t>;
+        using AVL = InspectableSizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>;
     }
 
     TEST(TreeBalanceTests, SizeBalancedTreeAttachKeepsHeightNearOptimal) { TreeBalance::AttachKeepsHeightNearOptimal<TreeBalance::SizeBalanced>(true); }

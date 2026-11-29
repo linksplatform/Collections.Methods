@@ -1,4 +1,4 @@
-namespace Platform::Collections::Methods::Tests
+﻿namespace Platform::Collections::Methods::Tests
 {
     /// <summary>
     /// <para>Checks that size balanced trees rotate only when the size balanced tree properties require it and that both implementations make the same rotations.</para>
@@ -10,15 +10,19 @@ namespace Platform::Collections::Methods::Tests
         using TreeBalance::N;
 
         // The trees pay nothing for being inspected: the library trees have no virtual functions, so no table
-        // pointer and only direct calls. The test trees count rotations and size reads by shadowing LeftRotate,
-        // RightRotate and GetSize, which the library calls through CRTP and the compiler resolves statically.
+        // pointer and only direct calls, and the plain trees are exactly the size of their nodes and root. Only
+        // the inspectable test trees, which inherit the plain ones, count rotations and size reads, by shadowing
+        // LeftRotate, RightRotate and GetSize, which the library calls through CRTP and the compiler resolves statically.
         using Platform::Collections::Methods::Trees::RecursionlessSizeBalancedTreeMethods;
         using Platform::Collections::Methods::Trees::SizeBalancedTreeMethods;
+        using Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods;
         static_assert(!std::is_polymorphic_v<SizeBalancedTreeMethods<SizeBalancedTree<Capacity, std::uint32_t>, std::uint32_t>>);
         static_assert(!std::is_polymorphic_v<RecursionlessSizeBalancedTreeMethods<RecursionlessSizeBalancedTree<Capacity, std::uint32_t>, std::uint32_t>>);
-        static_assert(!std::is_polymorphic_v<SizeBalancedTree<Capacity, std::uint32_t>>);
-        static_assert(!std::is_polymorphic_v<RecursionlessSizeBalancedTree<Capacity, std::uint32_t>>);
-        static_assert(!std::is_polymorphic_v<Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<SizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<SizedAndThreadedAVLBalancedTreeMethods<SizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<InspectableSizeBalancedTree<Capacity, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<InspectableRecursionlessSizeBalancedTree<Capacity, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<InspectableSizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>>);
+        static_assert(sizeof(SizeBalancedTree<Capacity, std::uint32_t>) == Capacity * 3 * sizeof(std::uint32_t) + 2 * sizeof(std::uint32_t));
 
         /// <summary>
         /// <para>Whether inserting the key with a plain binary search tree insertion would break a size balanced tree property.</para>
@@ -93,8 +97,8 @@ namespace Platform::Collections::Methods::Tests
 
         inline const std::string Workloads[] = { "Ascending", "Descending", "Random", "InterleavedHotAndCold", "AlternatingEnds" };
 
-        using SizeBalanced = SizeBalancedTree<Capacity, std::uint32_t>;
-        using RecursionlessSizeBalanced = RecursionlessSizeBalancedTree<Capacity, std::uint32_t>;
+        using SizeBalanced = InspectableSizeBalancedTree<Capacity, std::uint32_t>;
+        using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<Capacity, std::uint32_t>;
     }
 
     /// <summary>
@@ -254,9 +258,9 @@ namespace Platform::Collections::Methods::Tests
             std::iota(order.begin(), order.end(), 1u);
             do
             {
-                auto recursive = std::make_unique<SizeBalancedTree<10, std::uint32_t>>();
-                auto recursionless = std::make_unique<RecursionlessSizeBalancedTree<10, std::uint32_t>>();
-                auto avl = std::make_unique<SizedAndThreadedAVLBalancedTree<10, std::uint32_t>>();
+                auto recursive = std::make_unique<InspectableSizeBalancedTree<10, std::uint32_t>>();
+                auto recursionless = std::make_unique<InspectableRecursionlessSizeBalancedTree<10, std::uint32_t>>();
+                auto avl = std::make_unique<InspectableSizedAndThreadedAVLBalancedTree<10, std::uint32_t>>();
                 recursive->LogRotations = recursionless->LogRotations = true;
                 for (std::uint32_t i = 0; i < count; i++)
                 {

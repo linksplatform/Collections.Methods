@@ -61,7 +61,7 @@ namespace Platform.Collections.Methods.Tests
         [Fact]
         public static void FailedAttachAndDetachOfTheAVLTreeLeaveTheTreeIntact()
         {
-            var tree = new SizedAndThreadedAVLBalancedTree<uint>(34);
+            var tree = new InspectableSizedAndThreadedAVLBalancedTree<uint>(34);
             Assert.Equal("Cannot find a node.", Assert.Throws<InvalidOperationException>(() => tree.Detach(ref tree.Root, 1)).Message);
             for (uint node = 2; node <= 32; node += 2)
             {
@@ -163,7 +163,7 @@ namespace Platform.Collections.Methods.Tests
         [Fact]
         public static void SizesOfTheAVLTreeAreValidatedAndFixed()
         {
-            var tree = new SizedAndThreadedAVLBalancedTree<uint>(8);
+            var tree = new InspectableSizedAndThreadedAVLBalancedTree<uint>(8);
             for (uint node = 1; node <= 7; node++)
             {
                 tree.Attach(ref tree.Root, node);
@@ -193,7 +193,7 @@ namespace Platform.Collections.Methods.Tests
         [Fact]
         public static void NodesOfTheAVLTreeArePrinted()
         {
-            var tree = new SizedAndThreadedAVLBalancedTree<uint>(4);
+            var tree = new InspectableSizedAndThreadedAVLBalancedTree<uint>(4);
             for (uint node = 1; node <= 3; node++)
             {
                 tree.Attach(ref tree.Root, node);
@@ -233,7 +233,7 @@ namespace Platform.Collections.Methods.Tests
         public static void NeighboursAreFoundInTheAVLTree()
         {
             const uint count = 100;
-            var tree = new SizedAndThreadedAVLBalancedTree<uint>((int)count + 1);
+            var tree = new InspectableSizedAndThreadedAVLBalancedTree<uint>((int)count + 1);
             var random = new System.Random(605);
             foreach (var node in Enumerable.Range(1, (int)count).OrderBy(_ => random.Next()))
             {
@@ -261,7 +261,7 @@ namespace Platform.Collections.Methods.Tests
             for (var trial = 0; trial < 300; trial++)
             {
                 var count = random.Next(2, 40);
-                var tree = new SizedAndThreadedAVLBalancedTree<uint>(count + 1);
+                var tree = new InspectableSizedAndThreadedAVLBalancedTree<uint>(count + 1);
                 foreach (var node in Enumerable.Range(1, count).OrderBy(_ => random.Next()))
                 {
                     tree.Attach(ref tree.Root, (uint)node);
@@ -287,7 +287,7 @@ namespace Platform.Collections.Methods.Tests
             Assert.True(branches.Count == 2 * 3 * 3, string.Join(",", branches));
         }
 
-        private static void AssertAvlLinks(SizedAndThreadedAVLBalancedTree<uint> tree, int count)
+        private static void AssertAvlLinks(InspectableSizedAndThreadedAVLBalancedTree<uint> tree, int count)
         {
             var keys = new List<uint>();
             Height(tree.Root);
@@ -319,7 +319,7 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
-        private static string AvlShape(SizedAndThreadedAVLBalancedTree<uint> tree, int count)
+        private static string AvlShape(InspectableSizedAndThreadedAVLBalancedTree<uint> tree, int count)
         {
             var shape = new StringBuilder().Append(tree.Root).Append(';');
             for (uint node = 1; node <= count; node++)
@@ -372,14 +372,14 @@ namespace Platform.Collections.Methods.Tests
             void PrintNodeTo(uint node, StringBuilder sb);
         }
 
-        private sealed class RecursiveTestTree : SizeBalancedTree<uint>, ISizeBalancedTestTree
+        private sealed class RecursiveTestTree : InspectableSizeBalancedTree<uint>, ISizeBalancedTestTree
         {
             public RecursiveTestTree(int capacity) : base(capacity) { }
 
             ref uint ISizeBalancedTestTree.Root => ref Root;
         }
 
-        private sealed class RecursionlessTestTree : RecursionlessSizeBalancedTree<uint>, ISizeBalancedTestTree
+        private sealed class RecursionlessTestTree : InspectableRecursionlessSizeBalancedTree<uint>, ISizeBalancedTestTree
         {
             public RecursionlessTestTree(int capacity) : base(capacity) { }
 
@@ -390,7 +390,7 @@ namespace Platform.Collections.Methods.Tests
         /// <para>A tree whose key of a node is half of the node, so that two nodes can share one key.</para>
         /// <para>Дерево, в котором ключ узла равен половине узла, поэтому два узла могут иметь один ключ.</para>
         /// </summary>
-        private sealed class HalfKeySizeBalancedTree : SizeBalancedTree<uint>
+        private sealed class HalfKeySizeBalancedTree : InspectableSizeBalancedTree<uint>
         {
             public HalfKeySizeBalancedTree() : base(8) { }
 
@@ -399,7 +399,7 @@ namespace Platform.Collections.Methods.Tests
             protected override bool FirstIsToTheRightOfSecond(uint first, uint second) => first / 2 > second / 2;
         }
 
-        private sealed class HalfKeyRecursionlessSizeBalancedTree : RecursionlessSizeBalancedTree<uint>
+        private sealed class HalfKeyRecursionlessSizeBalancedTree : InspectableRecursionlessSizeBalancedTree<uint>
         {
             public HalfKeyRecursionlessSizeBalancedTree() : base(8) { }
 

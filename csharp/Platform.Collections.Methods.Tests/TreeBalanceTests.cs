@@ -146,12 +146,12 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
-        private sealed class ChainedSizeBalancedTree : SizeBalancedTree<uint>
+        private sealed class ChainedSizeBalancedTree : InspectableSizeBalancedTree<uint>
         {
             public ChainedSizeBalancedTree(uint count) : base((int)count + 2) => Root = BuildChain(count, Allocate, SetLeft, SetRight, SetSize);
         }
 
-        private sealed class ChainedRecursionlessSizeBalancedTree : RecursionlessSizeBalancedTree<uint>
+        private sealed class ChainedRecursionlessSizeBalancedTree : InspectableRecursionlessSizeBalancedTree<uint>
         {
             public ChainedRecursionlessSizeBalancedTree(uint count) : base((int)count + 2) => Root = BuildChain(count, Allocate, SetLeft, SetRight, SetSize);
         }
@@ -253,9 +253,9 @@ namespace Platform.Collections.Methods.Tests
 
         private static ITestTree Create(string treeName, int capacity) => treeName switch
         {
-            "SizeBalancedTree" => new TestTree<SizeBalancedTree<uint>>(new SizeBalancedTree<uint>(capacity), t => ref t.Root),
-            "RecursionlessSizeBalancedTree" => new TestTree<RecursionlessSizeBalancedTree<uint>>(new RecursionlessSizeBalancedTree<uint>(capacity), t => ref t.Root),
-            "SizedAndThreadedAVLBalancedTree" => new TestTree<SizedAndThreadedAVLBalancedTree<uint>>(new SizedAndThreadedAVLBalancedTree<uint>(capacity), t => ref t.Root),
+            "SizeBalancedTree" => new TestTree<InspectableSizeBalancedTree<uint>>(new InspectableSizeBalancedTree<uint>(capacity), t => ref t.Root),
+            "RecursionlessSizeBalancedTree" => new TestTree<InspectableRecursionlessSizeBalancedTree<uint>>(new InspectableRecursionlessSizeBalancedTree<uint>(capacity), t => ref t.Root),
+            "SizedAndThreadedAVLBalancedTree" => new TestTree<InspectableSizedAndThreadedAVLBalancedTree<uint>>(new InspectableSizedAndThreadedAVLBalancedTree<uint>(capacity), t => ref t.Root),
             _ => throw new ArgumentOutOfRangeException(nameof(treeName)),
         };
 

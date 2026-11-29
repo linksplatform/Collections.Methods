@@ -27,8 +27,8 @@ namespace Platform.Collections.Methods.Tests
         [MemberData(nameof(Workloads))]
         public void AttachRotatesOnlyWhenThePropertiesRequireIt(string workload)
         {
-            var recursive = new SizeBalancedTree<uint>(2 * N + 2) { RotationLog = new List<string>() };
-            var recursionless = new RecursionlessSizeBalancedTree<uint>(2 * N + 2) { RotationLog = new List<string>() };
+            var recursive = new InspectableSizeBalancedTree<uint>(2 * N + 2) { RotationLog = new List<string>() };
+            var recursionless = new InspectableRecursionlessSizeBalancedTree<uint>(2 * N + 2) { RotationLog = new List<string>() };
             var attachesWithRotations = 0;
             var keys = Keys(workload).ToList();
             foreach (var key in keys)
@@ -54,8 +54,8 @@ namespace Platform.Collections.Methods.Tests
         public void LevelOrderAttachOfACompleteTreeMakesNoRotations()
         {
             const uint count = 1023;
-            var recursive = new SizeBalancedTree<uint>((int)count + 2);
-            var recursionless = new RecursionlessSizeBalancedTree<uint>((int)count + 2);
+            var recursive = new InspectableSizeBalancedTree<uint>((int)count + 2);
+            var recursionless = new InspectableRecursionlessSizeBalancedTree<uint>((int)count + 2);
             var level = new List<(uint Low, uint High)> { (1, count) };
             while (level.Count > 0)
             {
@@ -89,8 +89,8 @@ namespace Platform.Collections.Methods.Tests
         [Fact]
         public void RecursiveAndRecursionlessTreesMakeTheSameRotations()
         {
-            var recursive = new SizeBalancedTree<uint>(N + 2) { RotationLog = new List<string>() };
-            var recursionless = new RecursionlessSizeBalancedTree<uint>(N + 2) { RotationLog = new List<string>() };
+            var recursive = new InspectableSizeBalancedTree<uint>(N + 2) { RotationLog = new List<string>() };
+            var recursionless = new InspectableRecursionlessSizeBalancedTree<uint>(N + 2) { RotationLog = new List<string>() };
             var random = new System.Random(116);
             var present = new HashSet<uint>();
             for (var step = 0; step < 16 * N; step++)
@@ -121,7 +121,7 @@ namespace Platform.Collections.Methods.Tests
         [MemberData(nameof(Workloads))]
         public void RotationsPerAttachAreConstantOnAverage(string workload)
         {
-            var tree = new RecursionlessSizeBalancedTree<uint>(2 * N + 2);
+            var tree = new InspectableRecursionlessSizeBalancedTree<uint>(2 * N + 2);
             var count = 0;
             foreach (var key in Keys(workload))
             {
@@ -140,8 +140,8 @@ namespace Platform.Collections.Methods.Tests
         [MemberData(nameof(Workloads))]
         public void RecursionlessAttachReadsFewerSizes(string workload)
         {
-            var recursive = new SizeBalancedTree<uint>(2 * N + 2);
-            var recursionless = new RecursionlessSizeBalancedTree<uint>(2 * N + 2);
+            var recursive = new InspectableSizeBalancedTree<uint>(2 * N + 2);
+            var recursionless = new InspectableRecursionlessSizeBalancedTree<uint>(2 * N + 2);
             foreach (var key in Keys(workload))
             {
                 recursive.Attach(ref recursive.Root, key);
@@ -177,9 +177,9 @@ namespace Platform.Collections.Methods.Tests
             {
                 foreach (var order in Permutations(count))
                 {
-                    var recursive = new SizeBalancedTree<uint>(count + 2) { RotationLog = new List<string>() };
-                    var recursionless = new RecursionlessSizeBalancedTree<uint>(count + 2) { RotationLog = new List<string>() };
-                    var avl = new SizedAndThreadedAVLBalancedTree<uint>(count + 2);
+                    var recursive = new InspectableSizeBalancedTree<uint>(count + 2) { RotationLog = new List<string>() };
+                    var recursionless = new InspectableRecursionlessSizeBalancedTree<uint>(count + 2) { RotationLog = new List<string>() };
+                    var avl = new InspectableSizedAndThreadedAVLBalancedTree<uint>(count + 2);
                     for (var i = 0; i < count; i++)
                     {
                         var needsRotations = InsertionBreaksSizeBalance(recursive, recursive.Root, order[i]);

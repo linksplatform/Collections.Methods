@@ -188,8 +188,8 @@ namespace Platform::Collections::Methods::Tests
             return height;
         }
 
-        using SizeBalanced = SizeBalancedTree<130, std::uint32_t>;
-        using RecursionlessSizeBalanced = RecursionlessSizeBalancedTree<130, std::uint32_t>;
+        using SizeBalanced = InspectableSizeBalancedTree<130, std::uint32_t>;
+        using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<130, std::uint32_t>;
     }
 
     TEST(TreeEdgeCaseTests, SizeBalancedTreeDetachOfAMissingNodeLeavesTheTreeIntact) { TreeEdgeCase::DetachOfAMissingNodeLeavesTheTreeIntact<TreeEdgeCase::SizeBalanced>(); }
@@ -215,7 +215,7 @@ namespace Platform::Collections::Methods::Tests
     TEST(TreeEdgeCaseTests, FailedAttachAndDetachOfTheAVLTreeLeaveTheTreeIntact)
     {
         using namespace TreeEdgeCase;
-        auto tree = std::make_unique<SizedAndThreadedAVLBalancedTree<34, std::uint32_t>>();
+        auto tree = std::make_unique<InspectableSizedAndThreadedAVLBalancedTree<34, std::uint32_t>>();
         ASSERT_EQ("Cannot find a node.", MessageOf([&] { tree->Detach(&tree->Root, 1); }));
         for (std::uint32_t node = 2; node <= 32; node += 2)
         {
@@ -249,8 +249,8 @@ namespace Platform::Collections::Methods::Tests
             ASSERT_EQ(TreeBalance::MaximumHeight(count), Base::GetMaximumBalancedHeight(count));
         }
         // The largest sizes stop the sequence before it overflows.
-        using ByteBase = Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase<SizeBalancedTree<2, std::uint8_t>, std::uint8_t>;
-        using LongBase = Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase<SizeBalancedTree<2, std::uint64_t>, std::uint64_t>;
+        using ByteBase = Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase<InspectableSizeBalancedTree<2, std::uint8_t>, std::uint8_t>;
+        using LongBase = Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase<InspectableSizeBalancedTree<2, std::uint64_t>, std::uint64_t>;
         ASSERT_EQ(ReferenceMaximumBalancedHeight(static_cast<double>(UINT8_MAX)), ByteBase::GetMaximumBalancedHeight(UINT8_MAX));
         ASSERT_EQ(ReferenceMaximumBalancedHeight(static_cast<double>(UINT32_MAX)), Base::GetMaximumBalancedHeight(UINT32_MAX));
         ASSERT_EQ(ReferenceMaximumBalancedHeight(static_cast<double>(UINT64_MAX)), LongBase::GetMaximumBalancedHeight(UINT64_MAX));
@@ -259,7 +259,7 @@ namespace Platform::Collections::Methods::Tests
 
     TEST(TreeEdgeCaseTests, SizesOfTheAVLTreeAreValidatedAndFixed)
     {
-        auto tree = std::make_unique<SizedAndThreadedAVLBalancedTree<8, std::uint32_t>>();
+        auto tree = std::make_unique<InspectableSizedAndThreadedAVLBalancedTree<8, std::uint32_t>>();
         for (std::uint32_t node = 1; node <= 7; node++)
         {
             tree->Attach(&tree->Root, node);
@@ -272,7 +272,7 @@ namespace Platform::Collections::Methods::Tests
     TEST(TreeEdgeCaseTests, NeighboursAreFoundInTheAVLTree)
     {
         const std::uint32_t count = 100;
-        auto tree = std::make_unique<SizedAndThreadedAVLBalancedTree<count + 1, std::uint32_t>>();
+        auto tree = std::make_unique<InspectableSizedAndThreadedAVLBalancedTree<count + 1, std::uint32_t>>();
         std::vector<std::uint32_t> nodes(count);
         std::iota(nodes.begin(), nodes.end(), 1u);
         std::mt19937 random(605);
@@ -303,7 +303,7 @@ namespace Platform::Collections::Methods::Tests
         for (auto trial = 0; trial < 300; trial++)
         {
             auto count = std::uniform_int_distribution<std::uint32_t>(2, 39)(random);
-            auto tree = std::make_unique<SizedAndThreadedAVLBalancedTree<40, std::uint32_t>>();
+            auto tree = std::make_unique<InspectableSizedAndThreadedAVLBalancedTree<40, std::uint32_t>>();
             std::vector<std::uint32_t> nodes(count);
             std::iota(nodes.begin(), nodes.end(), 1u);
             std::shuffle(nodes.begin(), nodes.end(), random);
