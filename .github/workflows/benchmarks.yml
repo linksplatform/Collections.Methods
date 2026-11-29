@@ -7,11 +7,6 @@ name: Benchmarks
 # README.md, which both NuGet packages ship; commit-results commits them to the
 # branch the workflow runs on.
 on:
-  # TEMPORARY: measures the results for README before the workflow is on main;
-  # the next commit removes this trigger.
-  push:
-    branches: [issue-577-sbt-balance]
-    paths: ['.github/workflows/benchmarks.yml']
   workflow_dispatch:
     inputs:
       language:
