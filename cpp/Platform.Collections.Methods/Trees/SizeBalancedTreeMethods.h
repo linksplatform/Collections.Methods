@@ -126,19 +126,16 @@
                 auto rootLeftNode = this->object().GetLeft(*root);
                 if (rootLeftNode != 0)
                 {
-                    auto rootRightNode = this->object().GetRight(*root);
-                    auto rootRightNodeSize = this->object().GetSize(rootRightNode);
+                    auto rootRightNodeSize = this->object().GetSizeOrZero(this->object().GetRight(*root));
                     auto rootLeftNodeLeftNode = this->object().GetLeft(rootLeftNode);
-                    if (rootLeftNodeLeftNode != 0 &&
-                        (rootRightNode == 0 || this->object().GetSize(rootLeftNodeLeftNode) > rootRightNodeSize))
+                    if (rootLeftNodeLeftNode != 0 && this->object().GetSize(rootLeftNodeLeftNode) > rootRightNodeSize)
                     {
                         this->object().RightRotate(root);
                     }
                     else
                     {
                         auto rootLeftNodeRightNode = this->object().GetRight(rootLeftNode);
-                        if (rootLeftNodeRightNode != 0 &&
-                            (rootRightNode == 0 || this->object().GetSize(rootLeftNodeRightNode) > rootRightNodeSize))
+                        if (rootLeftNodeRightNode != 0 && this->object().GetSize(rootLeftNodeRightNode) > rootRightNodeSize)
                         {
                             this->object().LeftRotate(this->object().GetLeftReference(*root));
                             this->object().RightRotate(root);
@@ -163,19 +160,16 @@
                 auto rootRightNode = this->object().GetRight(*root);
                 if (rootRightNode != 0)
                 {
-                    auto rootLeftNode = this->object().GetLeft(*root);
-                    auto rootLeftNodeSize = this->object().GetSize(rootLeftNode);
+                    auto rootLeftNodeSize = this->object().GetSizeOrZero(this->object().GetLeft(*root));
                     auto rootRightNodeRightNode = this->object().GetRight(rootRightNode);
-                    if (rootRightNodeRightNode != 0 &&
-                        (rootLeftNode == 0 || this->object().GetSize(rootRightNodeRightNode) > rootLeftNodeSize))
+                    if (rootRightNodeRightNode != 0 && this->object().GetSize(rootRightNodeRightNode) > rootLeftNodeSize)
                     {
                         this->object().LeftRotate(root);
                     }
                     else
                     {
                         auto rootRightNodeLeftNode = this->object().GetLeft(rootRightNode);
-                        if (rootRightNodeLeftNode != 0 &&
-                            (rootLeftNode == 0 || this->object().GetSize(rootRightNodeLeftNode) > rootLeftNodeSize))
+                        if (rootRightNodeLeftNode != 0 && this->object().GetSize(rootRightNodeLeftNode) > rootLeftNodeSize)
                         {
                             this->object().RightRotate(this->object().GetRightReference(*root));
                             this->object().LeftRotate(root);

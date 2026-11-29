@@ -22,8 +22,8 @@
         private: std::vector<Step> _maintenance;
 
         /// <remarks>
-        /// <para>The same algorithm as SizeBalancedTreeMethods, with explicit stacks instead of recursion, so both build trees of identical shape.</para>
-        /// <para>Тот же алгоритм, что и в SizeBalancedTreeMethods, но с явными стеками вместо рекурсии, поэтому оба строят деревья одинаковой формы.</para>
+        /// <para>The same algorithm as SizeBalancedTreeMethods, with explicit stacks instead of recursion, so both build trees of identical shape. The attach also remembers the direction it took at every node of the path, so on the way back up it compares only the size of the grandchild that grew, until a rotation changes the children (see MaintainAttachPath).</para>
+        /// <para>Тот же алгоритм, что и в SizeBalancedTreeMethods, но с явными стеками вместо рекурсии, поэтому оба строят деревья одинаковой формы. Присоединение также запоминает направление, по которому шло в каждом узле пути, поэтому на обратном пути сравнивает только размер выросшего внука, пока поворот не изменит потомков (см. MaintainAttachPath).</para>
         /// </remarks>
         protected: void AttachCore(TElement* root, TElement node)
         {
@@ -45,7 +45,7 @@
             this->object().SetSize(node, 1);
             *current = node;
             auto passed = static_cast<int>(_path.size());
-            this->MaintainPath(root, 0);
+            this->MaintainAttachPath(root);
             this->RebuildIfDeeperThanBalanced(root, passed, size);
         }
 
@@ -161,34 +161,122 @@
             }
         }
 
+        /// <summary>
+        /// <para>Maintains the path of an attach from the deepest position up to the root, using the directions that the attach took.</para>
+        /// <para>Поддерживает путь присоединения от самой глубокой позиции до корня, используя направления, по которым шло присоединение.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>Before the attach the tree was size balanced, and the attach made only one grandchild of each position on the path larger: the one on the path. So while the child on the path has not been rotated, Maintain in the paper can rotate only because of that grandchild, and checking only it gives the same rotations with half of the size comparisons. After a rotation of the child its children are other nodes, so the position is checked fully. The parent of the attached node is skipped: the attached node has no children, so it cannot be too heavy there.</para>
+        /// <para>До присоединения дерево было сбалансировано по размеру, а присоединение увеличило только одного внука каждой позиции пути: того, что на пути. Поэтому, пока потомок на пути не повёрнут, Maintain из статьи может сделать поворот только из-за этого внука, и проверка только его даёт те же повороты за половину сравнений размеров. После поворота потомка его потомками становятся другие узлы, поэтому позиция проверяется полностью. Родитель присоединённого узла пропускается: у присоединённого узла нет потомков, поэтому он не может быть там слишком тяжёлым.</para>
+        /// </remarks>
+        private: void MaintainAttachPath(TElement* root)
+        {
+            auto childRotated = false;
+            for (auto i = static_cast<std::ptrdiff_t>(_path.size()) - 2; i >= 0; i--)
+            {
+                auto step = _path[i];
+                auto* position = this->Position(root, step.Parent, step.IsLeft);
+                auto rotated = childRotated ? this->Rotate(position, step.LeftMayBeHeavy) : this->RotateIfGrandchildIsHeavy(position, step.LeftMayBeHeavy, _path[i + 1].LeftMayBeHeavy);
+                if (rotated)
+                {
+                    this->MaintainRotated(root, step);
+                }
+                childRotated = rotated;
+            }
+            _path.clear();
+        }
+
+        /// <summary>
+        /// <para>Restores the size balanced tree properties at the position (Maintain in the paper).</para>
+        /// <para>Восстанавливает свойства дерева, сбалансированного по размеру, в позиции (Maintain в статье).</para>
+        /// </summary>
         private: void Maintain(TElement* root, Step step)
         {
-            _maintenance.clear();
-            _maintenance.push_back(step);
-            while (!_maintenance.empty())
+            if (this->Rotate(this->Position(root, step.Parent, step.IsLeft), step.LeftMayBeHeavy))
             {
-                step = _maintenance.back();
-                _maintenance.pop_back();
-                auto* position = this->Position(root, step.Parent, step.IsLeft);
-                if (!this->Rotate(position, step.LeftMayBeHeavy))
-                {
-                    continue;
-                }
-                auto top = *position;
+                this->MaintainRotated(root, step);
+            }
+        }
+
+        /// <summary>
+        /// <para>Finishes Maintain in the paper after the subtree at the position was rotated. The pending steps run in the same order as the recursive calls of SizeBalancedTreeMethods.</para>
+        /// <para>Завершает Maintain из статьи после того, как поддерево в позиции было повёрнуто. Отложенные шаги выполняются в том же порядке, что и рекурсивные вызовы в SizeBalancedTreeMethods.</para>
+        /// </summary>
+        private: void MaintainRotated(TElement* root, Step step)
+        {
+            _maintenance.clear();
+            while (true)
+            {
+                auto top = *this->Position(root, step.Parent, step.IsLeft);
                 // Pushed in reverse order: maintain the left child, then the right child, then the position for each side.
                 _maintenance.push_back(Step{step.Parent, step.IsLeft, true});
                 _maintenance.push_back(Step{step.Parent, step.IsLeft, false});
                 _maintenance.push_back(Step{top, false, false});
                 _maintenance.push_back(Step{top, true, true});
+                do
+                {
+                    if (_maintenance.empty())
+                    {
+                        return;
+                    }
+                    step = _maintenance.back();
+                    _maintenance.pop_back();
+                }
+                while (!this->Rotate(this->Position(root, step.Parent, step.IsLeft), step.LeftMayBeHeavy));
             }
         }
 
-        private: bool Rotate(TElement* root, bool leftMayBeHeavy)
+        /// <summary>
+        /// <para>Rotates the subtree at the position, which is not empty and whose child on the side of the attach is not empty, if the grandchild on the side of the attach is heavier than the other child.</para>
+        /// <para>Поворачивает поддерево в позиции, которая не пуста и потомок которой на стороне присоединения не пуст, если внук на стороне присоединения тяжелее другого потомка.</para>
+        /// </summary>
+        private: bool RotateIfGrandchildIsHeavy(TElement* root, bool leftMayBeHeavy, bool grandchildIsLeft)
         {
-            if (*root == 0)
+            if (leftMayBeHeavy)
             {
+                auto left = this->object().GetLeft(*root);
+                auto rightSize = this->object().GetSizeOrZero(this->object().GetRight(*root));
+                if (grandchildIsLeft)
+                {
+                    if (this->object().GetSize(this->object().GetLeft(left)) > rightSize)
+                    {
+                        this->object().RightRotate(root);
+                        return true;
+                    }
+                }
+                else if (this->object().GetSize(this->object().GetRight(left)) > rightSize)
+                {
+                    this->object().LeftRotate(this->object().GetLeftReference(*root));
+                    this->object().RightRotate(root);
+                    return true;
+                }
                 return false;
             }
+            auto right = this->object().GetRight(*root);
+            auto leftSize = this->object().GetSizeOrZero(this->object().GetLeft(*root));
+            if (grandchildIsLeft)
+            {
+                if (this->object().GetSize(this->object().GetLeft(right)) > leftSize)
+                {
+                    this->object().RightRotate(this->object().GetRightReference(*root));
+                    this->object().LeftRotate(root);
+                    return true;
+                }
+            }
+            else if (this->object().GetSize(this->object().GetRight(right)) > leftSize)
+            {
+                this->object().LeftRotate(root);
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// <para>Rotates the subtree at the position, which is not empty (positions on a path and children of a rotated node always hold nodes), if the specified side is too heavy.</para>
+        /// <para>Поворачивает поддерево в позиции, которая не пуста (позиции на пути и потомки повёрнутого узла всегда содержат узлы), если указанная сторона слишком тяжёлая.</para>
+        /// </summary>
+        private: bool Rotate(TElement* root, bool leftMayBeHeavy)
+        {
             if (leftMayBeHeavy)
             {
                 auto left = this->object().GetLeft(*root);

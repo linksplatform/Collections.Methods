@@ -189,22 +189,18 @@
         {
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             this->object().ValidateSizes(*root);
-            Debug.WriteLine("--BeforeAttach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
-            auto sizeBefore = this->object().GetSize(*root);
+            auto sizeBefore = this->object().GetSizeOrZero(*root);
 #endif
             if (*root == 0)
             {
                 this->object().SetSize(node, 1);
                 *root = node;
-                return;
             }
-            this->object().AttachCore(root, node);
+            else
+            {
+                this->object().AttachCore(root, node);
+            }
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            Debug.WriteLine("--AfterAttach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
             this->object().ValidateSizes(*root);
             auto sizeAfter = this->object().GetSize(*root);
             if ((sizeBefore + 1) != sizeAfter)
@@ -218,27 +214,65 @@
         {
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             this->object().ValidateSizes(*root);
-            Debug.WriteLine("--BeforeDetach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
-            auto sizeBefore = this->object().GetSize(*root);
             if (*root == 0)
             {
-                throw std::runtime_error(std::string("Элемент с ").append(Platform::Converters::To<std::string>(node)).append(" не содержится в дереве."));
+                throw std::runtime_error(std::string("The node ").append(std::to_string(node)).append(" is not in the tree."));
             }
+            auto sizeBefore = this->object().GetSize(*root);
 #endif
             this->object().DetachCore(root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            Debug.WriteLine("--AfterDetach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
             this->object().ValidateSizes(*root);
-            auto sizeAfter = this->object().GetSize(*root);
+            auto sizeAfter = this->object().GetSizeOrZero(*root);
             if ((sizeBefore - 1) != sizeAfter)
             {
                 throw std::runtime_error("Tree was broken after detach.");
             }
 #endif
+        }
+
+        /// <summary>
+        /// <para>Recalculates the sizes of all nodes of the subtree from the sizes of their children.</para>
+        /// <para>Пересчитывает размеры всех узлов поддерева по размерам их потомков.</para>
+        /// </summary>
+        public: void FixSizes(TElement node)
+        {
+            if (node == 0)
+            {
+                return;
+            }
+            this->object().FixSizes(this->object().GetLeftOrDefault(node));
+            this->object().FixSizes(this->object().GetRightOrDefault(node));
+            this->object().FixSize(node);
+        }
+
+        /// <summary>
+        /// <para>Throws an exception if the size of any node of the subtree is not the sum of the sizes of its children plus one.</para>
+        /// <para>Выбрасывает исключение, если размер любого узла поддерева не равен сумме размеров его потомков плюс один.</para>
+        /// </summary>
+        public: void ValidateSizes(TElement node)
+        {
+            if (node == 0)
+            {
+                return;
+            }
+            this->object().ValidateSize(node);
+            this->object().ValidateSizes(this->object().GetLeftOrDefault(node));
+            this->object().ValidateSizes(this->object().GetRightOrDefault(node));
+        }
+
+        /// <summary>
+        /// <para>Throws an exception if the size of the node is not the sum of the sizes of its children plus one.</para>
+        /// <para>Выбрасывает исключение, если размер узла не равен сумме размеров его потомков плюс один.</para>
+        /// </summary>
+        public: void ValidateSize(TElement node)
+        {
+            auto size = this->object().GetSize(node);
+            auto expectedSize = this->object().GetLeftSize(node) + this->object().GetRightSize(node) + 1;
+            if (size != expectedSize)
+            {
+                throw std::runtime_error(std::string("Size of ").append(std::to_string(node)).append(" is not valid. Expected size: ").append(std::to_string(expectedSize)).append(", actual size: ").append(std::to_string(size)).append("."));
+            }
         }
     };
 }
