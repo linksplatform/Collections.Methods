@@ -30,6 +30,57 @@
 
         public: TElement SizeOf(TElement node) { return this->GetSizeOrZero(node); }
 
+        /// <summary>
+        /// <para>The number of rotations and of size reads, and the log of the rotations when LogRotations is set.</para>
+        /// <para>Число поворотов и чтений размера, а также журнал поворотов, если установлен LogRotations.</para>
+        /// </summary>
+        public: std::int64_t Rotations = 0;
+
+        public: std::int64_t SizeReads = 0;
+
+        public: bool LogRotations = false;
+
+        public: std::vector<std::string> RotationLog;
+
+        public: TElement NextOf(TElement node) { return this->GetNext(node); }
+
+        public: TElement PreviousOf(TElement node) { return this->GetPrevious(node); }
+
+        public: TElement LeftestOf(TElement node) { return this->GetLeftest(node); }
+
+        public: TElement RightestOf(TElement node) { return this->GetRightest(node); }
+
+        public: std::int8_t BalanceOf(TElement node) { return this->GetBalance(node); }
+
+        public: bool LeftIsChildOf(TElement node) { return this->GetLeftIsChild(node); }
+
+        public: bool RightIsChildOf(TElement node) { return this->GetRightIsChild(node); }
+
+        public: TElement LeftLinkOf(TElement node) { return this->GetLeft(node); }
+
+        public: TElement RightLinkOf(TElement node) { return this->GetRight(node); }
+
+        public: TElement RotateLeftWithBalance(TElement node)
+        {
+            this->CountRotation("L", node);
+            return this->LeftRotateWithBalance(node);
+        }
+
+        public: TElement RotateRightWithBalance(TElement node)
+        {
+            this->CountRotation("R", node);
+            return this->RightRotateWithBalance(node);
+        }
+
+        private: void CountRotation(const char* direction, TElement root)
+        {
+            Rotations++;
+            if (LogRotations)
+            {
+                RotationLog.push_back(direction + std::to_string(root));
+            }
+        }
+
         public: SizedAndThreadedAVLBalancedTree() { _allocated = 1; }
 
         public: TElement Allocate()
@@ -83,7 +134,11 @@
 
         protected: TElement GetRight(TElement node) { return this->GetElement(node)->Right; }
 
-        protected: TElement GetSize(TElement node) { return this->GetElement(node)->Size; }
+        protected: TElement GetSize(TElement node)
+        {
+            SizeReads++;
+            return this->GetElement(node)->Size;
+        }
 
         protected: void SetBalance(TElement node, std::int8_t value) { this->GetElement(node)->Balance = value; }
 

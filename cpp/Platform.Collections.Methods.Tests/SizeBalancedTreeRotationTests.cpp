@@ -1,0 +1,277 @@
+namespace Platform::Collections::Methods::Tests
+{
+    /// <summary>
+    /// <para>Checks that size balanced trees rotate only when the size balanced tree properties require it and that both implementations make the same rotations.</para>
+    /// <para>Проверяет, что деревья, сбалансированные по размеру, делают повороты только тогда, когда этого требуют свойства дерева, и что обе реализации делают одинаковые повороты.</para>
+    /// </summary>
+    namespace SizeBalancedTreeRotation
+    {
+        using TreeBalance::Capacity;
+        using TreeBalance::N;
+
+        /// <summary>
+        /// <para>Whether inserting the key with a plain binary search tree insertion would break a size balanced tree property.</para>
+        /// <para>Нарушила бы вставка ключа простой вставкой в двоичное дерево поиска свойство дерева, сбалансированного по размеру.</para>
+        /// </summary>
+        /// <remarks>
+        /// Only the sizes of the nodes on the path grow, so only the checks of a grandparent g against its child p on the path
+        /// and the sibling of p can fail: the sibling must stay at least as large as the grown child c of p.
+        /// </remarks>
+        template <typename TTree> bool InsertionBreaksSizeBalance(TTree& tree, std::uint32_t root, std::uint32_t key)
+        {
+            std::vector<std::uint32_t> path;
+            for (auto node = root; node != 0; node = key < node ? tree.LeftOf(node) : tree.RightOf(node))
+            {
+                path.push_back(node);
+            }
+            path.push_back(0); // The new node.
+            for (std::size_t i = 2; i < path.size(); i++)
+            {
+                auto grandparent = path[i - 2];
+                auto parent = path[i - 1];
+                auto sibling = tree.LeftOf(grandparent) == parent ? tree.RightOf(grandparent) : tree.LeftOf(grandparent);
+                auto grownChildSize = tree.SizeOf(path[i]) + 1;
+                if (tree.SizeOf(sibling) < grownChildSize)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// <para>Checks the sizes, the order of the keys, the height bound and, for size balanced trees, Chen's properties.</para>
+        /// <para>Проверяет размеры, порядок ключей, ограничение высоты и, для деревьев, сбалансированных по размеру, свойства Чена.</para>
+        /// </summary>
+        template <typename TTree> void AssertValid(TTree& tree, std::uint32_t root, std::uint32_t count, bool sizeBalanced = true)
+        {
+            ASSERT_EQ(count, tree.SizeOf(root));
+            ASSERT_LE(TreeBalance::Height(tree, root), TreeBalance::MaximumHeight(count));
+            std::vector<std::uint32_t> keys;
+            std::function<void(std::uint32_t)> walk = [&](std::uint32_t node)
+            {
+                if (node == 0)
+                {
+                    return;
+                }
+                auto left = tree.LeftOf(node);
+                auto right = tree.RightOf(node);
+                ASSERT_EQ(tree.SizeOf(left) + tree.SizeOf(right) + 1, tree.SizeOf(node));
+                if (sizeBalanced)
+                {
+                    ASSERT_GE(tree.SizeOf(left), std::max(tree.SizeOf(tree.LeftOf(right)), tree.SizeOf(tree.RightOf(right))));
+                    ASSERT_GE(tree.SizeOf(right), std::max(tree.SizeOf(tree.LeftOf(left)), tree.SizeOf(tree.RightOf(left))));
+                }
+                walk(left);
+                keys.push_back(node);
+                walk(right);
+            };
+            walk(root);
+            ASSERT_TRUE(std::is_sorted(keys.begin(), keys.end()));
+        }
+
+        template <typename TTree> std::string Shape(TTree& tree, std::uint32_t root, std::uint32_t count)
+        {
+            auto shape = std::to_string(root) + ";";
+            for (std::uint32_t node = 1; node <= count; node++)
+            {
+                shape += std::to_string(tree.LeftOf(node)) + "," + std::to_string(tree.RightOf(node)) + "," + std::to_string(tree.SizeOf(node)) + ";";
+            }
+            return shape;
+        }
+
+        inline const std::string Workloads[] = { "Ascending", "Descending", "Random", "InterleavedHotAndCold", "AlternatingEnds" };
+
+        using SizeBalanced = SizeBalancedTree<Capacity, std::uint32_t>;
+        using RecursionlessSizeBalanced = RecursionlessSizeBalancedTree<Capacity, std::uint32_t>;
+    }
+
+    /// <summary>
+    /// <para>An attach rotates if and only if the plain binary search tree insertion would break a size balanced tree property.</para>
+    /// <para>Присоединение делает поворот тогда и только тогда, когда простая вставка в двоичное дерево поиска нарушила бы свойство дерева, сбалансированного по размеру.</para>
+    /// </summary>
+    TEST(SizeBalancedTreeRotationTests, AttachRotatesOnlyWhenThePropertiesRequireIt)
+    {
+        using namespace SizeBalancedTreeRotation;
+        for (const auto& workload : Workloads)
+        {
+            SCOPED_TRACE(workload);
+            auto recursive = std::make_unique<SizeBalanced>();
+            auto recursionless = std::make_unique<RecursionlessSizeBalanced>();
+            recursive->LogRotations = recursionless->LogRotations = true;
+            auto keys = TreeBalance::Keys(workload);
+            auto attachesWithRotations = 0;
+            for (auto key : keys)
+            {
+                auto needsRotations = InsertionBreaksSizeBalance(*recursive, recursive->Root, key);
+                recursive->RotationLog.clear();
+                recursionless->RotationLog.clear();
+                recursive->Attach(&recursive->Root, key);
+                recursionless->Attach(&recursionless->Root, key);
+                ASSERT_EQ(needsRotations, !recursive->RotationLog.empty()) << "key " << key;
+                ASSERT_EQ(recursive->RotationLog, recursionless->RotationLog) << "key " << key;
+                attachesWithRotations += needsRotations ? 1 : 0;
+            }
+            auto count = static_cast<std::uint32_t>(keys.size());
+            ASSERT_EQ(Shape(*recursive, recursive->Root, count), Shape(*recursionless, recursionless->Root, count));
+            std::cout << workload << ": " << attachesWithRotations << " of " << count << " attaches rotated, " << recursive->Rotations << " rotations in total." << std::endl;
+        }
+    }
+
+    /// <summary>
+    /// <para>Inserting the keys of a complete tree level by level never breaks the properties, so no rotations happen and the tree stays complete.</para>
+    /// <para>Вставка ключей полного дерева по уровням никогда не нарушает свойств, поэтому поворотов нет и дерево остаётся полным.</para>
+    /// </summary>
+    TEST(SizeBalancedTreeRotationTests, LevelOrderAttachOfACompleteTreeMakesNoRotations)
+    {
+        using namespace SizeBalancedTreeRotation;
+        const std::uint32_t count = 1023;
+        auto recursive = std::make_unique<SizeBalanced>();
+        auto recursionless = std::make_unique<RecursionlessSizeBalanced>();
+        std::vector<std::pair<std::uint32_t, std::uint32_t>> level { { 1, count } };
+        while (!level.empty())
+        {
+            std::vector<std::pair<std::uint32_t, std::uint32_t>> next;
+            for (auto [low, high] : level)
+            {
+                auto middle = (low + high) / 2;
+                recursive->Attach(&recursive->Root, middle);
+                recursionless->Attach(&recursionless->Root, middle);
+                if (low < middle)
+                {
+                    next.emplace_back(low, middle - 1);
+                }
+                if (middle < high)
+                {
+                    next.emplace_back(middle + 1, high);
+                }
+            }
+            level = next;
+        }
+        ASSERT_EQ(0, recursive->Rotations);
+        ASSERT_EQ(0, recursionless->Rotations);
+        ASSERT_EQ(10, TreeBalance::Height(*recursive, recursive->Root));
+        ASSERT_EQ(Shape(*recursive, recursive->Root, count), Shape(*recursionless, recursionless->Root, count));
+    }
+
+    /// <summary>
+    /// <para>Both implementations make exactly the same rotations in any mix of attaches and detaches.</para>
+    /// <para>Обе реализации делают в точности одинаковые повороты при любом сочетании присоединений и отсоединений.</para>
+    /// </summary>
+    TEST(SizeBalancedTreeRotationTests, RecursiveAndRecursionlessTreesMakeTheSameRotations)
+    {
+        using namespace SizeBalancedTreeRotation;
+        auto recursive = std::make_unique<SizeBalanced>();
+        auto recursionless = std::make_unique<RecursionlessSizeBalanced>();
+        recursive->LogRotations = recursionless->LogRotations = true;
+        std::mt19937 random(116);
+        std::uniform_int_distribution<std::uint32_t> keys(1, N);
+        std::unordered_set<std::uint32_t> present;
+        for (std::uint32_t step = 0; step < 16 * N; step++)
+        {
+            auto key = keys(random);
+            if (present.erase(key) != 0)
+            {
+                recursive->Detach(&recursive->Root, key);
+                recursionless->Detach(&recursionless->Root, key);
+            }
+            else
+            {
+                present.insert(key);
+                recursive->Attach(&recursive->Root, key);
+                recursionless->Attach(&recursionless->Root, key);
+            }
+            ASSERT_EQ(recursive->RotationLog.size(), recursionless->RotationLog.size()) << "step " << step;
+        }
+        ASSERT_EQ(recursive->RotationLog, recursionless->RotationLog);
+        ASSERT_GT(recursive->Rotations, 0);
+    }
+
+    /// <summary>
+    /// <para>Size balanced trees make O(1) rotations per attach on average (Chen, 2007), so the total stays linear even for sorted input.</para>
+    /// <para>Деревья, сбалансированные по размеру, делают в среднем O(1) поворотов на присоединение (Чэнь, 2007), поэтому общее число остаётся линейным даже для упорядоченного ввода.</para>
+    /// </summary>
+    TEST(SizeBalancedTreeRotationTests, RotationsPerAttachAreConstantOnAverage)
+    {
+        using namespace SizeBalancedTreeRotation;
+        for (const auto& workload : Workloads)
+        {
+            SCOPED_TRACE(workload);
+            auto tree = std::make_unique<RecursionlessSizeBalanced>();
+            auto keys = TreeBalance::Keys(workload);
+            for (auto key : keys)
+            {
+                tree->Attach(&tree->Root, key);
+            }
+            std::cout << workload << ": " << tree->Rotations << " rotations for " << keys.size() << " attaches." << std::endl;
+            ASSERT_LE(tree->Rotations, static_cast<std::int64_t>(2 * keys.size()));
+        }
+    }
+
+    /// <summary>
+    /// <para>The recursionless attach uses the direction of the attach to skip the checks that cannot fail, so it reads fewer sizes than Chen's Maintain.</para>
+    /// <para>Нерекурсивное присоединение использует направление присоединения, чтобы пропускать проверки, которые не могут не пройти, поэтому читает меньше размеров, чем Maintain Чэня.</para>
+    /// </summary>
+    TEST(SizeBalancedTreeRotationTests, RecursionlessAttachReadsFewerSizes)
+    {
+        using namespace SizeBalancedTreeRotation;
+        for (const auto& workload : Workloads)
+        {
+            SCOPED_TRACE(workload);
+            auto recursive = std::make_unique<SizeBalanced>();
+            auto recursionless = std::make_unique<RecursionlessSizeBalanced>();
+            for (auto key : TreeBalance::Keys(workload))
+            {
+                recursive->Attach(&recursive->Root, key);
+                recursionless->Attach(&recursionless->Root, key);
+            }
+            std::cout << workload << ": recursive " << recursive->SizeReads << ", recursionless " << recursionless->SizeReads << " size reads." << std::endl;
+            ASSERT_LT(recursionless->SizeReads, recursive->SizeReads);
+        }
+    }
+
+    /// <summary>
+    /// <para>Every order of attaches and detaches of up to 8 nodes keeps the properties and gives the same tree in both implementations.</para>
+    /// <para>Любой порядок присоединений и отсоединений до 8 узлов сохраняет свойства и даёт одинаковое дерево в обеих реализациях.</para>
+    /// </summary>
+    TEST(SizeBalancedTreeRotationTests, EveryOrderOfUpToEightNodesKeepsTheProperties)
+    {
+        using namespace SizeBalancedTreeRotation;
+        for (std::uint32_t count = 1; count <= 8; count++)
+        {
+            std::vector<std::uint32_t> order(count);
+            std::iota(order.begin(), order.end(), 1u);
+            do
+            {
+                auto recursive = std::make_unique<SizeBalancedTree<10, std::uint32_t>>();
+                auto recursionless = std::make_unique<RecursionlessSizeBalancedTree<10, std::uint32_t>>();
+                auto avl = std::make_unique<SizedAndThreadedAVLBalancedTree<10, std::uint32_t>>();
+                recursive->LogRotations = recursionless->LogRotations = true;
+                for (std::uint32_t i = 0; i < count; i++)
+                {
+                    auto needsRotations = InsertionBreaksSizeBalance(*recursive, recursive->Root, order[i]);
+                    auto rotations = recursive->Rotations;
+                    recursive->Attach(&recursive->Root, order[i]);
+                    recursionless->Attach(&recursionless->Root, order[i]);
+                    avl->Attach(&avl->Root, order[i]);
+                    ASSERT_EQ(needsRotations, recursive->Rotations > rotations);
+                    AssertValid(*recursive, recursive->Root, i + 1);
+                    AssertValid(*avl, avl->Root, i + 1, false);
+                    ASSERT_EQ(Shape(*recursive, recursive->Root, count), Shape(*recursionless, recursionless->Root, count));
+                }
+                // Detach in the same order, so that every order of detaches is also checked.
+                for (std::uint32_t i = 0; i < count; i++)
+                {
+                    recursive->Detach(&recursive->Root, order[i]);
+                    recursionless->Detach(&recursionless->Root, order[i]);
+                    avl->Detach(&avl->Root, order[i]);
+                    AssertValid(*recursive, recursive->Root, count - i - 1);
+                    AssertValid(*avl, avl->Root, count - i - 1, false);
+                    ASSERT_EQ(Shape(*recursive, recursive->Root, count), Shape(*recursionless, recursionless->Root, count));
+                }
+                ASSERT_EQ(recursive->RotationLog, recursionless->RotationLog);
+            }
+            while (std::next_permutation(order.begin(), order.end()));
+        }
+    }
+}

@@ -59,7 +59,7 @@
         {
             if (*root == 0)
             {
-                throw std::runtime_error("The node is not in the tree.");
+                throw std::runtime_error(std::string("The node ").append(std::to_string(node)).append(" is not in the tree."));
             }
             if (this->object().FirstIsToTheLeftOfSecond(node, *root))
             {

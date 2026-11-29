@@ -28,6 +28,63 @@
         public: TElement SizeOf(TElement node) { return this->GetSizeOrZero(node); }
 
         /// <summary>
+        /// <para>The number of rotations and of size reads, and the log of the rotations when LogRotations is set.</para>
+        /// <para>Число поворотов и чтений размера, а также журнал поворотов, если установлен LogRotations.</para>
+        /// </summary>
+        public: std::int64_t Rotations = 0;
+
+        public: std::int64_t SizeReads = 0;
+
+        public: bool LogRotations = false;
+
+        public: std::vector<std::string> RotationLog;
+
+        public: TElement NextOf(TElement node) { return this->GetNext(node); }
+
+        public: TElement PreviousOf(TElement node) { return this->GetPrevious(node); }
+
+        public: TElement LeftestOf(TElement node) { return this->GetLeftest(node); }
+
+        public: TElement RightestOf(TElement node) { return this->GetRightest(node); }
+
+        /// <summary>
+        /// <para>Nodes are compared by node >> KeyShift, so that tests can give several nodes the same key.</para>
+        /// <para>Узлы сравниваются по node >> KeyShift, чтобы тесты могли дать нескольким узлам один ключ.</para>
+        /// </summary>
+        public: int KeyShift = 0;
+
+        public: TElement Rebuild(TElement root)
+        {
+            this->RebuildComplete(&root);
+            return root;
+        }
+
+        public: using base::LeftRotate;
+
+        public: using base::RightRotate;
+
+        public: TElement LeftRotate(TElement root)
+        {
+            this->CountRotation("L", root);
+            return base::LeftRotate(root);
+        }
+
+        public: TElement RightRotate(TElement root)
+        {
+            this->CountRotation("R", root);
+            return base::RightRotate(root);
+        }
+
+        private: void CountRotation(const char* direction, TElement root)
+        {
+            Rotations++;
+            if (LogRotations)
+            {
+                RotationLog.push_back(direction + std::to_string(root));
+            }
+        }
+
+        /// <summary>
         /// <para>Writes a node directly, so that tests can build trees that other code could have built.</para>
         /// <para>Записывает узел напрямую, чтобы тесты могли строить деревья, которые мог построить другой код.</para>
         /// </summary>
@@ -73,9 +130,9 @@
 
         public: bool IsEmpty(TElement node) { return iszero(this->GetElement(node), sizeof(TreeElement)); }
 
-        protected: bool FirstIsToTheLeftOfSecond(TElement first, TElement second) { return first < second; }
+        protected: bool FirstIsToTheLeftOfSecond(TElement first, TElement second) { return (first >> KeyShift) < (second >> KeyShift); }
 
-        protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return first > second; }
+        protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return (first >> KeyShift) > (second >> KeyShift); }
 
         protected: TElement* GetLeftReference(TElement node) { return &GetElement(node)->Left; }
 
@@ -85,7 +142,11 @@
 
         protected: TElement GetRight(TElement node) { return this->GetElement(node)->Right; }
 
-        protected: TElement GetSize(TElement node) { return this->GetElement(node)->Size; }
+        protected: TElement GetSize(TElement node)
+        {
+            SizeReads++;
+            return this->GetElement(node)->Size;
+        }
 
         protected: void SetLeft(TElement node, TElement left) { this->GetElement(node)->Left = left; }
 
