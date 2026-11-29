@@ -6,7 +6,7 @@
         public: using base = SizedBinaryTreeMethodsBase<TSelf, TElement>;
         friend base;
 
-        private: inline static const std::int32_t _maxPath = 11 * sizeof(TElement) + 4;
+        protected: inline static const std::int32_t _maxPath = 11 * sizeof(TElement) + 4;
 
         protected: TElement GetRightest(TElement current)
         {
@@ -162,7 +162,7 @@
             }
         }
 
-        private: TElement Balance(TElement node)
+        protected: TElement Balance(TElement node)
         {
             {
                 auto rootBalance = this->object().GetBalance(node);
@@ -303,7 +303,7 @@
         }
 
         // Undoes the size changes that the search made on the path, so that a failed attach or detach leaves the tree intact.
-        private: void UndoSizeChanges(const TElement* path, std::int32_t pathPosition, bool sizesWereIncremented)
+        protected: void UndoSizeChanges(const TElement* path, std::int32_t pathPosition, bool sizesWereIncremented)
         {
             while (--pathPosition > 0)
             {

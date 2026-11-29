@@ -17,10 +17,17 @@ namespace Platform.Collections.Methods.Trees
     /// <remarks>
     /// Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>.
     /// Which itself based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>.
+    /// The path buffer belongs to the instance, so one instance must not be used by several threads at once.
     /// </remarks>
     public abstract class SizedAndThreadedAVLBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
-        private static readonly int _maxPath = 11 * NumericType<TElement>.BytesSize + 4;
+        protected static readonly int _maxPath = 11 * NumericType<TElement>.BytesSize + 4;
+
+        /// <summary>
+        /// <para>The path from the root that an attach or a detach walks; it is reused, so the operations allocate nothing. Its first element always stays zero.</para>
+        /// <para>Путь от корня, который проходит присоединение или отсоединение; он используется повторно, поэтому операции ничего не выделяют. Его первый элемент всегда остаётся нулём.</para>
+        /// </summary>
+        protected readonly TElement[] _path = new TElement[_maxPath];
 
         /// <summary>
         /// <para>
@@ -324,14 +331,12 @@ namespace Platform.Collections.Methods.Trees
         {
             unchecked
             {
-                // TODO: Check what is faster to use simple array or array from array pool
-                // TODO: Try to use stackalloc as an optimization (requires code generation, because of generics)
 #if USEARRAYPOOL
                 var path = ArrayPool.Allocate<TElement>(MaxPath);
                 var pathPosition = 0;
                 path[pathPosition++] = default;
 #else
-                var path = new TElement[_maxPath];
+                var path = _path;
                 var pathPosition = 1;
 #endif
                 var currentNode = root;
@@ -431,7 +436,7 @@ namespace Platform.Collections.Methods.Trees
 #endif
             }
         }
-        private TElement Balance(TElement node)
+        protected TElement Balance(TElement node)
         {
             unchecked
             {
@@ -644,7 +649,7 @@ namespace Platform.Collections.Methods.Trees
         /// Отменяет изменения размеров, сделанные поиском на пути, чтобы неудачное присоединение или отсоединение оставляло дерево нетронутым.
         /// </para>
         /// </summary>
-        private void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
+        protected void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
         {
             while (--pathPosition > 0)
             {
@@ -690,7 +695,7 @@ namespace Platform.Collections.Methods.Trees
                 var pathPosition = 0;
                 path[pathPosition++] = default;
 #else
-                var path = new TElement[_maxPath];
+                var path = _path;
                 var pathPosition = 1;
 #endif
                 var currentNode = root;

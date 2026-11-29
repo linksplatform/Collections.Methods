@@ -779,7 +779,7 @@ namespace Platform.Collections.Methods.Trees
             return root;
         }
 
-        private void Fold(ref TElement root, ulong rotations)
+        protected void Fold(ref TElement root, ulong rotations)
         {
             ref TElement position = ref root;
             for (ulong i = 0; i < rotations; i++)

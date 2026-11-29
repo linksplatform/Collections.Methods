@@ -18,9 +18,13 @@
     <PackageReference Include="coverlet.collector" Version="3.1.2" PrivateAssets="All" />
   </ItemGroup>
 
+  <!-- dotnet test -p:TreeValidation=true validates the trees, which allocates, so the tests learn about it too. -->
+  <PropertyGroup Condition="'$(TreeValidation)' == 'true'">
+    <DefineConstants>$(DefineConstants);ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Platform.Collections.Methods\Platform.Collections.Methods.csproj" />
   </ItemGroup>
-
 
 </Project>

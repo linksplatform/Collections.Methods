@@ -57,7 +57,7 @@ namespace Platform.Collections.Methods.Trees
         }
 
         /// <returns>The number of nodes of the tree that the path passed before the node was attached.</returns>
-        private int AttachCounting(ref TElement root, TElement node)
+        protected int AttachCounting(ref TElement root, TElement node)
         {
             if (root == TElement.Zero)
             {
@@ -111,7 +111,7 @@ namespace Platform.Collections.Methods.Trees
         }
 
         /// <returns>The number of nodes that the paths to the node and to its replacement passed.</returns>
-        private int DetachCounting(ref TElement root, TElement node)
+        protected int DetachCounting(ref TElement root, TElement node)
         {
             if (root == TElement.Zero)
             {
@@ -187,7 +187,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.</para>
         /// <para>Поддерево никогда не пусто: оно лежит на пути операции или является потомком узла, который только что поднял поворот.</para>
         /// </remarks>
-        private void LeftMaintain(ref TElement root)
+        protected void LeftMaintain(ref TElement root)
         {
             var rootLeftNode = GetLeft(root);
             if (rootLeftNode != TElement.Zero)
@@ -231,7 +231,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.</para>
         /// <para>Поддерево никогда не пусто: оно лежит на пути операции или является потомком узла, который только что поднял поворот.</para>
         /// </remarks>
-        private void RightMaintain(ref TElement root)
+        protected void RightMaintain(ref TElement root)
         {
             var rootRightNode = GetRight(root);
             if (rootRightNode != TElement.Zero)
