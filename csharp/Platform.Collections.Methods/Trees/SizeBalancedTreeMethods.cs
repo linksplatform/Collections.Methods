@@ -183,38 +183,39 @@ namespace Platform.Collections.Methods.Trees
         /// Восстанавливает свойства дерева, сбалансированного по размеру, когда его левая сторона могла стать слишком тяжёлой (<c>Maintain(t, false)</c> в статье).
         /// </para>
         /// </summary>
+        /// <remarks>
+        /// <para>The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.</para>
+        /// <para>Поддерево никогда не пусто: оно лежит на пути операции или является потомком узла, который только что поднял поворот.</para>
+        /// </remarks>
         private void LeftMaintain(ref TElement root)
         {
-            if (root != TElement.Zero)
+            var rootLeftNode = GetLeft(root);
+            if (rootLeftNode != TElement.Zero)
             {
-                var rootLeftNode = GetLeft(root);
-                if (rootLeftNode != TElement.Zero)
+                var rootRightNode = GetRight(root);
+                var rootRightNodeSize = GetSizeOrZero(rootRightNode);
+                var rootLeftNodeLeftNode = GetLeft(rootLeftNode);
+                if (rootLeftNodeLeftNode != TElement.Zero && GetSize(rootLeftNodeLeftNode) > rootRightNodeSize)
                 {
-                    var rootRightNode = GetRight(root);
-                    var rootRightNodeSize = GetSizeOrZero(rootRightNode);
-                    var rootLeftNodeLeftNode = GetLeft(rootLeftNode);
-                    if (rootLeftNodeLeftNode != TElement.Zero && GetSize(rootLeftNodeLeftNode) > rootRightNodeSize)
+                    RightRotate(ref root);
+                }
+                else
+                {
+                    var rootLeftNodeRightNode = GetRight(rootLeftNode);
+                    if (rootLeftNodeRightNode != TElement.Zero && GetSize(rootLeftNodeRightNode) > rootRightNodeSize)
                     {
+                        LeftRotate(ref GetLeftReference(root));
                         RightRotate(ref root);
                     }
                     else
                     {
-                        var rootLeftNodeRightNode = GetRight(rootLeftNode);
-                        if (rootLeftNodeRightNode != TElement.Zero && GetSize(rootLeftNodeRightNode) > rootRightNodeSize)
-                        {
-                            LeftRotate(ref GetLeftReference(root));
-                            RightRotate(ref root);
-                        }
-                        else
-                        {
-                            return;
-                        }
+                        return;
                     }
-                    LeftMaintain(ref GetLeftReference(root));
-                    RightMaintain(ref GetRightReference(root));
-                    RightMaintain(ref root);
-                    LeftMaintain(ref root);
                 }
+                LeftMaintain(ref GetLeftReference(root));
+                RightMaintain(ref GetRightReference(root));
+                RightMaintain(ref root);
+                LeftMaintain(ref root);
             }
         }
 
@@ -226,38 +227,39 @@ namespace Platform.Collections.Methods.Trees
         /// Восстанавливает свойства дерева, сбалансированного по размеру, когда его правая сторона могла стать слишком тяжёлой (<c>Maintain(t, true)</c> в статье).
         /// </para>
         /// </summary>
+        /// <remarks>
+        /// <para>The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.</para>
+        /// <para>Поддерево никогда не пусто: оно лежит на пути операции или является потомком узла, который только что поднял поворот.</para>
+        /// </remarks>
         private void RightMaintain(ref TElement root)
         {
-            if (root != TElement.Zero)
+            var rootRightNode = GetRight(root);
+            if (rootRightNode != TElement.Zero)
             {
-                var rootRightNode = GetRight(root);
-                if (rootRightNode != TElement.Zero)
+                var rootLeftNode = GetLeft(root);
+                var rootLeftNodeSize = GetSizeOrZero(rootLeftNode);
+                var rootRightNodeRightNode = GetRight(rootRightNode);
+                if (rootRightNodeRightNode != TElement.Zero && GetSize(rootRightNodeRightNode) > rootLeftNodeSize)
                 {
-                    var rootLeftNode = GetLeft(root);
-                    var rootLeftNodeSize = GetSizeOrZero(rootLeftNode);
-                    var rootRightNodeRightNode = GetRight(rootRightNode);
-                    if (rootRightNodeRightNode != TElement.Zero && GetSize(rootRightNodeRightNode) > rootLeftNodeSize)
+                    LeftRotate(ref root);
+                }
+                else
+                {
+                    var rootRightNodeLeftNode = GetLeft(rootRightNode);
+                    if (rootRightNodeLeftNode != TElement.Zero && GetSize(rootRightNodeLeftNode) > rootLeftNodeSize)
                     {
+                        RightRotate(ref GetRightReference(root));
                         LeftRotate(ref root);
                     }
                     else
                     {
-                        var rootRightNodeLeftNode = GetLeft(rootRightNode);
-                        if (rootRightNodeLeftNode != TElement.Zero && GetSize(rootRightNodeLeftNode) > rootLeftNodeSize)
-                        {
-                            RightRotate(ref GetRightReference(root));
-                            LeftRotate(ref root);
-                        }
-                        else
-                        {
-                            return;
-                        }
+                        return;
                     }
-                    LeftMaintain(ref GetLeftReference(root));
-                    RightMaintain(ref GetRightReference(root));
-                    RightMaintain(ref root);
-                    LeftMaintain(ref root);
                 }
+                LeftMaintain(ref GetLeftReference(root));
+                RightMaintain(ref GetRightReference(root));
+                RightMaintain(ref root);
+                LeftMaintain(ref root);
             }
         }
     }

@@ -119,71 +119,69 @@
             return 1;
         }
 
+        // Maintain(t, false) in the paper: the left side of the subtree may have become too heavy.
+        // The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.
         private: void LeftMaintain(TElement* root)
         {
-            if (*root != 0)
+            auto rootLeftNode = this->object().GetLeft(*root);
+            if (rootLeftNode != 0)
             {
-                auto rootLeftNode = this->object().GetLeft(*root);
-                if (rootLeftNode != 0)
+                auto rootRightNodeSize = this->object().GetSizeOrZero(this->object().GetRight(*root));
+                auto rootLeftNodeLeftNode = this->object().GetLeft(rootLeftNode);
+                if (rootLeftNodeLeftNode != 0 && this->object().GetSize(rootLeftNodeLeftNode) > rootRightNodeSize)
                 {
-                    auto rootRightNodeSize = this->object().GetSizeOrZero(this->object().GetRight(*root));
-                    auto rootLeftNodeLeftNode = this->object().GetLeft(rootLeftNode);
-                    if (rootLeftNodeLeftNode != 0 && this->object().GetSize(rootLeftNodeLeftNode) > rootRightNodeSize)
+                    this->object().RightRotate(root);
+                }
+                else
+                {
+                    auto rootLeftNodeRightNode = this->object().GetRight(rootLeftNode);
+                    if (rootLeftNodeRightNode != 0 && this->object().GetSize(rootLeftNodeRightNode) > rootRightNodeSize)
                     {
+                        this->object().LeftRotate(this->object().GetLeftReference(*root));
                         this->object().RightRotate(root);
                     }
                     else
                     {
-                        auto rootLeftNodeRightNode = this->object().GetRight(rootLeftNode);
-                        if (rootLeftNodeRightNode != 0 && this->object().GetSize(rootLeftNodeRightNode) > rootRightNodeSize)
-                        {
-                            this->object().LeftRotate(this->object().GetLeftReference(*root));
-                            this->object().RightRotate(root);
-                        }
-                        else
-                        {
-                            return;
-                        }
+                        return;
                     }
-                    this->LeftMaintain(this->object().GetLeftReference(*root));
-                    this->RightMaintain(this->object().GetRightReference(*root));
-                    this->RightMaintain(root);
-                    this->LeftMaintain(root);
                 }
+                this->LeftMaintain(this->object().GetLeftReference(*root));
+                this->RightMaintain(this->object().GetRightReference(*root));
+                this->RightMaintain(root);
+                this->LeftMaintain(root);
             }
         }
 
+        // Maintain(t, true) in the paper: the right side of the subtree may have become too heavy.
+        // The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.
         private: void RightMaintain(TElement* root)
         {
-            if (*root != 0)
+            auto rootRightNode = this->object().GetRight(*root);
+            if (rootRightNode != 0)
             {
-                auto rootRightNode = this->object().GetRight(*root);
-                if (rootRightNode != 0)
+                auto rootLeftNodeSize = this->object().GetSizeOrZero(this->object().GetLeft(*root));
+                auto rootRightNodeRightNode = this->object().GetRight(rootRightNode);
+                if (rootRightNodeRightNode != 0 && this->object().GetSize(rootRightNodeRightNode) > rootLeftNodeSize)
                 {
-                    auto rootLeftNodeSize = this->object().GetSizeOrZero(this->object().GetLeft(*root));
-                    auto rootRightNodeRightNode = this->object().GetRight(rootRightNode);
-                    if (rootRightNodeRightNode != 0 && this->object().GetSize(rootRightNodeRightNode) > rootLeftNodeSize)
+                    this->object().LeftRotate(root);
+                }
+                else
+                {
+                    auto rootRightNodeLeftNode = this->object().GetLeft(rootRightNode);
+                    if (rootRightNodeLeftNode != 0 && this->object().GetSize(rootRightNodeLeftNode) > rootLeftNodeSize)
                     {
+                        this->object().RightRotate(this->object().GetRightReference(*root));
                         this->object().LeftRotate(root);
                     }
                     else
                     {
-                        auto rootRightNodeLeftNode = this->object().GetLeft(rootRightNode);
-                        if (rootRightNodeLeftNode != 0 && this->object().GetSize(rootRightNodeLeftNode) > rootLeftNodeSize)
-                        {
-                            this->object().RightRotate(this->object().GetRightReference(*root));
-                            this->object().LeftRotate(root);
-                        }
-                        else
-                        {
-                            return;
-                        }
+                        return;
                     }
-                    this->LeftMaintain(this->object().GetLeftReference(*root));
-                    this->RightMaintain(this->object().GetRightReference(*root));
-                    this->RightMaintain(root);
-                    this->LeftMaintain(root);
                 }
+                this->LeftMaintain(this->object().GetLeftReference(*root));
+                this->RightMaintain(this->object().GetRightReference(*root));
+                this->RightMaintain(root);
+                this->LeftMaintain(root);
             }
         }
     };

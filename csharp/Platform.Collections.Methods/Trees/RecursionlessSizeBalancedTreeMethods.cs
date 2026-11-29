@@ -56,7 +56,8 @@ namespace Platform.Collections.Methods.Trees
 
         private Step[] _path = new Step[64];
         private int _pathLength;
-        private Step[] _maintenance = new Step[64];
+        // Usually only a few Maintain steps are pending at once (at most 11 in the tests), so this stack starts small and grows when needed.
+        private Step[] _maintenance = new Step[8];
 
         /// <summary>
         /// <para>
