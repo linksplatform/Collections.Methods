@@ -29,6 +29,57 @@ namespace Platform.Collections.Methods.Tests
 
         public TElement SizeOf(TElement node) => GetSizeOrZero(node);
 
+        /// <summary>
+        /// <para>The number of rotations made since the counter was last reset.</para>
+        /// <para>Число поворотов, сделанных с момента последнего сброса счётчика.</para>
+        /// </summary>
+        public long Rotations;
+
+        /// <summary>
+        /// <para>The number of node sizes read since the counter was last reset.</para>
+        /// <para>Число прочитанных размеров узлов с момента последнего сброса счётчика.</para>
+        /// </summary>
+        public long SizeReads;
+
+        /// <summary>
+        /// <para>When set, every rotation is recorded as "L" or "R" followed by the node that moved down.</para>
+        /// <para>Если задан, каждый поворот записывается как "L" или "R" и узел, который опустился вниз.</para>
+        /// </summary>
+        public List<string>? RotationLog;
+
+        public TElement NextOf(TElement node) => GetNext(node);
+
+        public TElement PreviousOf(TElement node) => GetPrevious(node);
+
+        public TElement LeftestOf(TElement node) => GetLeftest(node);
+
+        public TElement RightestOf(TElement node) => GetRightest(node);
+
+        public void PrintNodeTo(TElement node, StringBuilder sb) => PrintNode(node, sb);
+
+        public TElement Rebuild(TElement root) => RebuildComplete(root);
+
+        public void SetNode(TElement node, TElement left, TElement right, TElement size)
+        {
+            SetLeft(node, left);
+            SetRight(node, right);
+            SetSize(node, size);
+        }
+
+        protected override TElement LeftRotate(TElement root)
+        {
+            Rotations++;
+            RotationLog?.Add("L" + root);
+            return base.LeftRotate(root);
+        }
+
+        protected override TElement RightRotate(TElement root)
+        {
+            Rotations++;
+            RotationLog?.Add("R" + root);
+            return base.RightRotate(root);
+        }
+
         public SizeBalancedTree(int capacity) => (_elements, _allocated) = (new TreeElement[capacity], TElement.One);
 
         public TElement Allocate()
@@ -76,7 +127,11 @@ namespace Platform.Collections.Methods.Tests
 
         protected override TElement GetRight(TElement node) => GetElement(node).Right;
 
-        protected override TElement GetSize(TElement node) => GetElement(node).Size;
+        protected override TElement GetSize(TElement node)
+        {
+            SizeReads++;
+            return GetElement(node).Size;
+        }
 
         protected override void PrintNodeValue(TElement node, StringBuilder sb) => sb.Append(node);
 

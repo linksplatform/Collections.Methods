@@ -32,6 +32,66 @@ namespace Platform.Collections.Methods.Tests
 
         public TElement SizeOf(TElement node) => GetSizeOrZero(node);
 
+        /// <summary>
+        /// <para>The number of rotations made since the counter was last reset.</para>
+        /// <para>Число поворотов, сделанных с момента последнего сброса счётчика.</para>
+        /// </summary>
+        public long Rotations;
+
+        /// <summary>
+        /// <para>The number of node sizes read since the counter was last reset.</para>
+        /// <para>Число прочитанных размеров узлов с момента последнего сброса счётчика.</para>
+        /// </summary>
+        public long SizeReads;
+
+        /// <summary>
+        /// <para>When set, every rotation is recorded as "L" or "R" followed by the node that moved down.</para>
+        /// <para>Если задан, каждый поворот записывается как "L" или "R" и узел, который опустился вниз.</para>
+        /// </summary>
+        public List<string>? RotationLog;
+
+        public TElement NextOf(TElement node) => GetNext(node);
+
+        public TElement PreviousOf(TElement node) => GetPrevious(node);
+
+        public TElement LeftestOf(TElement node) => GetLeftest(node);
+
+        public TElement RightestOf(TElement node) => GetRightest(node);
+
+        public void PrintNodeTo(TElement node, StringBuilder sb) => PrintNode(node, sb);
+
+        public sbyte BalanceOf(TElement node) => GetBalance(node);
+
+        public bool LeftIsChildOf(TElement node) => GetLeftIsChild(node);
+
+        public bool RightIsChildOf(TElement node) => GetRightIsChild(node);
+
+        /// <summary>
+        /// <para>The left link of the node: the left child or, when there is no left child, the thread to the previous node.</para>
+        /// <para>Левая ссылка узла: левый потомок или, если его нет, нить к предыдущему узлу.</para>
+        /// </summary>
+        public TElement LeftLinkOf(TElement node) => GetLeft(node);
+
+        /// <summary>
+        /// <para>The right link of the node: the right child or, when there is no right child, the thread to the next node.</para>
+        /// <para>Правая ссылка узла: правый потомок или, если его нет, нить к следующему узлу.</para>
+        /// </summary>
+        public TElement RightLinkOf(TElement node) => GetRight(node);
+
+        public TElement RotateLeftWithBalance(TElement node)
+        {
+            Rotations++;
+            RotationLog?.Add("L" + node);
+            return LeftRotateWithBalance(node);
+        }
+
+        public TElement RotateRightWithBalance(TElement node)
+        {
+            Rotations++;
+            RotationLog?.Add("R" + node);
+            return RightRotateWithBalance(node);
+        }
+
         public SizedAndThreadedAVLBalancedTree(int capacity) => (_elements, _allocated) = (new TreeElement[capacity], TElement.One);
 
         public TElement Allocate()
@@ -85,7 +145,11 @@ namespace Platform.Collections.Methods.Tests
 
         protected override TElement GetRight(TElement node) => GetElement(node).Right;
 
-        protected override TElement GetSize(TElement node) => GetElement(node).Size;
+        protected override TElement GetSize(TElement node)
+        {
+            SizeReads++;
+            return GetElement(node).Size;
+        }
 
         protected override void PrintNodeValue(TElement node, StringBuilder sb) => sb.Append(node);
 
