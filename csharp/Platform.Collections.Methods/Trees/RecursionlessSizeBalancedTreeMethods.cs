@@ -52,12 +52,12 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Whether the left side of the subtree at the position may have become too heavy; otherwise the right side.</para>
         /// <para>Могла ли левая сторона поддерева в этой позиции стать слишком тяжёлой; иначе правая сторона.</para>
         /// </param>
-        protected readonly record struct Step(TElement Parent, bool IsLeft, bool LeftMayBeHeavy);
+        private readonly record struct Step(TElement Parent, bool IsLeft, bool LeftMayBeHeavy);
 
-        protected Step[] _path = new Step[64];
-        protected int _pathLength;
+        private Step[] _path = new Step[64];
+        private int _pathLength;
         // Usually only a few Maintain steps are pending at once (at most 11 in the tests), so this stack starts small and grows when needed.
-        protected Step[] _maintenance = new Step[8];
+        private Step[] _maintenance = new Step[8];
 
         /// <summary>
         /// <para>
@@ -213,7 +213,7 @@ namespace Platform.Collections.Methods.Trees
         /// Такие пути есть только у деревьев, построенных другим кодом, например старыми версиями этого класса.
         /// </para>
         /// </summary>
-        protected void RebuildIfDeeperThanBalanced(ref TElement root, int passed, TElement size)
+        private void RebuildIfDeeperThanBalanced(ref TElement root, int passed, TElement size)
         {
             if (passed > GetMaximumBalancedHeight(size))
             {
@@ -225,7 +225,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Returns the reference to the specified position: the root reference or the child reference of the parent.</para>
         /// <para>Возвращает ссылку на указанную позицию: ссылку на корень или ссылку на потомка родителя.</para>
         /// </summary>
-        protected ref TElement Position(ref TElement root, TElement parent, bool isLeft)
+        private ref TElement Position(ref TElement root, TElement parent, bool isLeft)
         {
             if (parent == TElement.Zero)
             {
@@ -234,7 +234,7 @@ namespace Platform.Collections.Methods.Trees
             return ref isLeft ? ref GetLeftReference(parent) : ref GetRightReference(parent);
         }
 
-        protected void PushPath(Step step)
+        private void PushPath(Step step)
         {
             if (_pathLength == _path.Length)
             {
@@ -247,7 +247,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Maintains the positions of the path from the deepest one up to (but not including) the specified path length.</para>
         /// <para>Поддерживает позиции пути, начиная с самой глубокой и до указанной длины пути (не включая её).</para>
         /// </summary>
-        protected void MaintainPath(ref TElement root, int length)
+        private void MaintainPath(ref TElement root, int length)
         {
             while (_pathLength > length)
             {
@@ -279,7 +279,7 @@ namespace Platform.Collections.Methods.Trees
         /// Родитель присоединённого узла пропускается: у присоединённого узла нет потомков, поэтому он не может быть там слишком тяжёлым.
         /// </para>
         /// </remarks>
-        protected void MaintainAttachPath(ref TElement root)
+        private void MaintainAttachPath(ref TElement root)
         {
             var childRotated = false;
             for (var i = _pathLength - 2; i >= 0; i--)
@@ -304,7 +304,7 @@ namespace Platform.Collections.Methods.Trees
         /// Восстанавливает свойства дерева, сбалансированного по размеру, в позиции (<c>Maintain</c> в статье).
         /// </para>
         /// </summary>
-        protected void Maintain(ref TElement root, Step step)
+        private void Maintain(ref TElement root, Step step)
         {
             if (Rotate(ref Position(ref root, step.Parent, step.IsLeft), step.LeftMayBeHeavy))
             {
@@ -322,7 +322,7 @@ namespace Platform.Collections.Methods.Trees
         /// Отложенные шаги выполняются в том же порядке, что и рекурсивные вызовы в <see cref="SizeBalancedTreeMethods{TElement}"/>.
         /// </para>
         /// </summary>
-        protected void MaintainRotated(ref TElement root, Step step)
+        private void MaintainRotated(ref TElement root, Step step)
         {
             var count = 0;
             while (true)
@@ -369,7 +369,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Whether the subtree was rotated.</para>
         /// <para>Было ли поддерево повёрнуто.</para>
         /// </returns>
-        protected bool RotateIfGrandchildIsHeavy(ref TElement root, bool leftMayBeHeavy, bool grandchildIsLeft)
+        private bool RotateIfGrandchildIsHeavy(ref TElement root, bool leftMayBeHeavy, bool grandchildIsLeft)
         {
             if (leftMayBeHeavy)
             {
@@ -426,7 +426,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Whether the subtree was rotated.</para>
         /// <para>Было ли поддерево повёрнуто.</para>
         /// </returns>
-        protected bool Rotate(ref TElement root, bool leftMayBeHeavy)
+        private bool Rotate(ref TElement root, bool leftMayBeHeavy)
         {
             if (leftMayBeHeavy)
             {

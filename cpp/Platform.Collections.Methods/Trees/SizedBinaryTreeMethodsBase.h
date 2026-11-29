@@ -122,7 +122,7 @@
             }
         }
 
-        protected: void Fold(TElement* root, std::uint64_t rotations)
+        private: void Fold(TElement* root, std::uint64_t rotations)
         {
             auto* position = root;
             for (std::uint64_t i = 0; i < rotations; i++)

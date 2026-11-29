@@ -22,7 +22,7 @@
             }
         }
 
-        protected: int AttachCounting(TElement* root, TElement node)
+        private: int AttachCounting(TElement* root, TElement node)
         {
             if (*root == 0)
             {
@@ -55,7 +55,7 @@
             }
         }
 
-        protected: int DetachCounting(TElement* root, TElement node)
+        private: int DetachCounting(TElement* root, TElement node)
         {
             if (*root == 0)
             {
@@ -121,7 +121,7 @@
 
         // Maintain(t, false) in the paper: the left side of the subtree may have become too heavy.
         // The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.
-        protected: void LeftMaintain(TElement* root)
+        private: void LeftMaintain(TElement* root)
         {
             auto rootLeftNode = this->object().GetLeft(*root);
             if (rootLeftNode != 0)
@@ -154,7 +154,7 @@
 
         // Maintain(t, true) in the paper: the right side of the subtree may have become too heavy.
         // The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.
-        protected: void RightMaintain(TElement* root)
+        private: void RightMaintain(TElement* root)
         {
             auto rootRightNode = this->object().GetRight(*root);
             if (rootRightNode != 0)

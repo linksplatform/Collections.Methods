@@ -18,13 +18,13 @@ namespace Platform.Collections.Methods.Trees
     /// </remarks>
     public abstract class SizedAndThreadedAVLBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
-        protected static readonly int _maxPath = 11 * NumericType<TElement>.BytesSize + 4;
+        private static readonly int _maxPath = 11 * NumericType<TElement>.BytesSize + 4;
 
         /// <summary>
         /// <para>The path from the root that an attach or a detach walks; it is reused, so the operations allocate nothing. Its first element always stays zero.</para>
         /// <para>Путь от корня, который проходит присоединение или отсоединение; он используется повторно, поэтому операции ничего не выделяют. Его первый элемент всегда остаётся нулём.</para>
         /// </summary>
-        protected readonly TElement[] _path = new TElement[_maxPath];
+        private readonly TElement[] _path = new TElement[_maxPath];
 
         /// <summary>
         /// <para>
@@ -424,7 +424,7 @@ namespace Platform.Collections.Methods.Trees
                 }
             }
         }
-        protected TElement Balance(TElement node)
+        private TElement Balance(TElement node)
         {
             unchecked
             {
@@ -637,7 +637,7 @@ namespace Platform.Collections.Methods.Trees
         /// Отменяет изменения размеров, сделанные поиском на пути, чтобы неудачное присоединение или отсоединение оставляло дерево нетронутым.
         /// </para>
         /// </summary>
-        protected void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
+        private void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
         {
             while (--pathPosition > 0)
             {
