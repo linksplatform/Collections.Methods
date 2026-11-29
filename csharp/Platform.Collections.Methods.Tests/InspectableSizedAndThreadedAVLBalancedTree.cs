@@ -44,7 +44,7 @@ namespace Platform.Collections.Methods.Tests
 
         public TElement RightestOf(TElement node) => GetRightest(node);
 
-        public void PrintNodeTo(TElement node, StringBuilder sb) => PrintNode(node, sb);
+        public void PrintNodeTo(TElement node, StringBuilder stringBuilder) => PrintNode(node, stringBuilder);
 
         public sbyte BalanceOf(TElement node) => GetBalance(node);
 

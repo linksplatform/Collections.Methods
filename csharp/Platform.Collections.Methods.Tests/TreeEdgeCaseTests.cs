@@ -252,9 +252,9 @@ namespace Platform.Collections.Methods.Tests
             }
             Assert.Equal("22 s3", tree.PrintNode(2));
             Assert.Equal($"\t11 s1{Environment.NewLine}22 s3{Environment.NewLine}\t33 s1{Environment.NewLine}", tree.PrintNodes(tree.Root));
-            var sb = new StringBuilder();
-            tree.PrintNodeTo(3, sb);
-            Assert.Equal("33 s1", sb.ToString());
+            var stringBuilder = new StringBuilder();
+            tree.PrintNodeTo(3, stringBuilder);
+            Assert.Equal("33 s1", stringBuilder.ToString());
             Assert.Equal(string.Empty, tree.PrintNodes(0));
         }
 
@@ -437,7 +437,7 @@ namespace Platform.Collections.Methods.Tests
 
             string PrintNode(uint node);
 
-            void PrintNodeTo(uint node, StringBuilder sb);
+            void PrintNodeTo(uint node, StringBuilder stringBuilder);
         }
 
         private sealed class RecursiveTestTree : InspectableSizeBalancedTree<uint>, ISizeBalancedTestTree

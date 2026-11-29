@@ -75,7 +75,7 @@ namespace Platform.Collections.Methods.Tests
 
         protected override TElement GetSize(TElement node) => GetElement(node).Size;
 
-        protected override void PrintNodeValue(TElement node, StringBuilder sb) => sb.Append(node);
+        protected override void PrintNodeValue(TElement node, StringBuilder stringBuilder) => stringBuilder.Append(node);
 
         protected override void SetLeft(TElement node, TElement left) => GetElement(node).Left = left;
 
