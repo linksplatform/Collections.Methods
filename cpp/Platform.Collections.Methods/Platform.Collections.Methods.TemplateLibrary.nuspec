@@ -17,7 +17,10 @@
     <license type="expression">LGPL-3.0-only</license>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <dependencies>
-      <group targetFramework="native"></group>
+      <group targetFramework="native">
+        <!-- The headers include Polymorph.h of the same Platform.Interfaces release that CMake and conan use. -->
+        <dependency id="Platform.Interfaces.TemplateLibrary" version="0.3.41" />
+      </group>
     </dependencies>
   </metadata>
 </package>
