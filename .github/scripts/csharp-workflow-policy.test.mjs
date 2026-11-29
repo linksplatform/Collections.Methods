@@ -251,3 +251,17 @@ test("links the README only to absolute URLs and anchors", () => {
     .filter((target) => !/^(?:https?:|mailto:|#)/.test(target));
   assert.deepEqual(relative, []);
 });
+
+// The documentation home page is the README, and validate-csharp-docs.sh
+// requires it to link the PDF that DocFX writes; the namespace links must
+// name pages DocFX writes, which it does only for namespaces with types.
+test("links the README to the DocFX PDF and to the namespace pages", () => {
+  const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+  const docfx = JSON.parse(readFileSync(new URL("../../csharp/docfx.json", import.meta.url), "utf8"));
+  assert.ok(readme.includes(`/csharp/${docfx.build.globalMetadata.pdfFileName})`));
+  const validator = readFileSync(new URL("./validate-csharp-docs.sh", import.meta.url), "utf8");
+  const pages = new Set([...validator.matchAll(/^\s+(api\/\S+\.html)/gm)].map(([, page]) => page));
+  const linked = [...readme.matchAll(/linksplatform\.github\.io\/Collections\.Methods\/csharp\/(api\/[^)]+\.html)\)/g)].map(([, page]) => page);
+  assert.ok(linked.length > 0);
+  assert.deepEqual(linked.filter((page) => !pages.has(page)), []);
+});

@@ -10,7 +10,7 @@
 
 LinksPlatform's Platform.Collections.Methods Class Library.
 
-Namespace: [Platform.Collections.Methods](https://linksplatform.github.io/Collections.Methods/csharp/api/Platform.Collections.Methods.html)
+Namespaces: [Platform.Collections.Methods.Lists](https://linksplatform.github.io/Collections.Methods/csharp/api/Platform.Collections.Methods.Lists.html), [Platform.Collections.Methods.Trees](https://linksplatform.github.io/Collections.Methods/csharp/api/Platform.Collections.Methods.Trees.html)
 
 Forked from: [Konard/LinksPlatform/Platform/Platform.Data.Core/Collections](https://github.com/Konard/LinksPlatform/tree/b6866f278712c317b4c895e27e49f2d0b3fe561f/Platform/Platform.Data.Core/Collections)
 
@@ -18,6 +18,8 @@ NuGet package: [Platform.Collections.Methods](https://www.nuget.org/packages/Pla
 
 ## [Documentation](https://linksplatform.github.io/Collections.Methods)
 [PDF file](https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.pdf) with code for e-readers.
+
+The [C# workflow](https://github.com/linksplatform/Collections.Methods/actions/workflows/csharp.yml) builds the DocFX site on every pull request and publishes it from `main`, including the [API documentation PDF](https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.Documentation.pdf).
 
 ## Depend on
 *   [Platform.Numbers](https://github.com/linksplatform/Numbers)
