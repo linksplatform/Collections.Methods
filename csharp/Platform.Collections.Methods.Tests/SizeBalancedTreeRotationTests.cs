@@ -155,6 +155,21 @@ namespace Platform.Collections.Methods.Tests
         /// <para>Every order of attaches and detaches of up to 8 nodes keeps the properties and gives the same tree in both implementations.</para>
         /// <para>Любой порядок присоединений и отсоединений до 8 узлов сохраняет свойства и даёт одинаковое дерево в обеих реализациях.</para>
         /// </summary>
+        /// <summary>
+        /// <para>The trees do not pay for being inspected: rotations are direct calls, and the test trees count them in the node accessors instead.</para>
+        /// <para>Деревья не платят за возможность их проверки: повороты вызываются напрямую, а тестовые деревья считают их в методах доступа к узлам.</para>
+        /// </summary>
+        [Fact]
+        public void RotationsAreNotVirtual()
+        {
+            foreach (var name in new[] { "LeftRotate", "RightRotate" })
+            {
+                var rotation = typeof(Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase<uint>).GetMethod(name, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, new[] { typeof(uint) });
+                Assert.NotNull(rotation);
+                Assert.False(rotation!.IsVirtual, name);
+            }
+        }
+
         [Fact]
         public void EveryOrderOfUpToEightNodesKeepsTheProperties()
         {

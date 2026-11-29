@@ -55,6 +55,13 @@ cd csharp && dotnet test -c Release -p:TreeValidation=true
 TREE_VALIDATION=1 BUILD_TYPE=Debug SANITIZERS='address;undefined' cpp/build-and-test.sh
 ```
 
+The trees pay nothing for being inspected. The library has no counters,
+logs or hooks for tests: the test trees inherit from the library trees and count
+rotations and size reads in the node accessors (`GetSize`, `SetLeft`, `SetRight`)
+that every tree implements anyway. `LeftRotate` and `RightRotate` stay non-virtual in C#, and in C++
+the test trees shadow them through CRTP, which compiles to direct calls. The
+validation mode is a compile-time switch, so it costs nothing when it is off.
+
 ## Benchmarks
 
 Benchmarks are noisy on shared runners, so they run only on request:
@@ -69,7 +76,7 @@ BENCHMARKS=1 cpp/build-and-test.sh && cpp/build/bin/Platform.Collections.Methods
 ## Releasing
 
 A version bump in `csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj`
-or `cpp/Platform.Collections.Methods.TemplateLibrary.nuspec` merged to `main` publishes the package to
+or `cpp/Platform.Collections.Methods/Platform.Collections.Methods.TemplateLibrary.nuspec` merged to `main` publishes the package to
 nuget.org and creates a GitHub release, after the tests passed. Publishing uses
 [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) first:
 

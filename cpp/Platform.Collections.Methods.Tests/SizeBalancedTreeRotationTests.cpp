@@ -9,6 +9,17 @@ namespace Platform::Collections::Methods::Tests
         using TreeBalance::Capacity;
         using TreeBalance::N;
 
+        // The trees pay nothing for being inspected: the library trees have no virtual functions, so no table
+        // pointer and only direct calls. The test trees count rotations and size reads by shadowing LeftRotate,
+        // RightRotate and GetSize, which the library calls through CRTP and the compiler resolves statically.
+        using Platform::Collections::Methods::Trees::RecursionlessSizeBalancedTreeMethods;
+        using Platform::Collections::Methods::Trees::SizeBalancedTreeMethods;
+        static_assert(!std::is_polymorphic_v<SizeBalancedTreeMethods<SizeBalancedTree<Capacity, std::uint32_t>, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<RecursionlessSizeBalancedTreeMethods<RecursionlessSizeBalancedTree<Capacity, std::uint32_t>, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<SizeBalancedTree<Capacity, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<RecursionlessSizeBalancedTree<Capacity, std::uint32_t>>);
+        static_assert(!std::is_polymorphic_v<Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<SizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>, std::uint32_t>>);
+
         /// <summary>
         /// <para>Whether inserting the key with a plain binary search tree insertion would break a size balanced tree property.</para>
         /// <para>Нарушила бы вставка ключа простой вставкой в двоичное дерево поиска свойство дерева, сбалансированного по размеру.</para>

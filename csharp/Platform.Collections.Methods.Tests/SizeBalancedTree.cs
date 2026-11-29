@@ -66,18 +66,37 @@ namespace Platform.Collections.Methods.Tests
             SetSize(node, size);
         }
 
-        protected override TElement LeftRotate(TElement root)
+        // The library does not pay for inspection: LeftRotate and RightRotate are not virtual, so the
+        // rotations are recognized in the setters this tree implements anyway. LeftRotate(root) sets the
+        // right link of root, which held its right child, and right after it makes root the left child of
+        // that child; RightRotate is the mirror image. No other change of links moves a node below its
+        // former child, so every rotation is counted once.
+        private TElement _lastLinkParent = TElement.Zero;
+        private TElement _lastLinkChild = TElement.Zero;
+        private bool _lastLinkIsRight;
+
+        private void SetLink(TElement node, TElement child, bool isRight)
         {
-            Rotations++;
-            RotationLog?.Add("L" + root);
-            return base.LeftRotate(root);
+            ref var element = ref GetElement(node);
+            if (_lastLinkParent == child && _lastLinkChild == node && _lastLinkIsRight != isRight && child != TElement.Zero)
+            {
+                CountRotation(isRight ? "R" : "L", child);
+            }
+            (_lastLinkParent, _lastLinkChild, _lastLinkIsRight) = (node, isRight ? element.Right : element.Left, isRight);
+            if (isRight)
+            {
+                element.Right = child;
+            }
+            else
+            {
+                element.Left = child;
+            }
         }
 
-        protected override TElement RightRotate(TElement root)
+        private void CountRotation(string direction, TElement node)
         {
             Rotations++;
-            RotationLog?.Add("R" + root);
-            return base.RightRotate(root);
+            RotationLog?.Add(direction + node);
         }
 
         public SizeBalancedTree(int capacity) => (_elements, _allocated) = (new TreeElement[capacity], TElement.One);
@@ -135,11 +154,16 @@ namespace Platform.Collections.Methods.Tests
 
         protected override void PrintNodeValue(TElement node, StringBuilder sb) => sb.Append(node);
 
-        protected override void SetLeft(TElement node, TElement left) => GetElement(node).Left = left;
+        protected override void SetLeft(TElement node, TElement left) => SetLink(node, left, isRight: false);
 
-        protected override void SetRight(TElement node, TElement right) => GetElement(node).Right = right;
+        protected override void SetRight(TElement node, TElement right) => SetLink(node, right, isRight: true);
 
-        protected override void SetSize(TElement node, TElement size) => GetElement(node).Size = size;
+        protected override void SetSize(TElement node, TElement size)
+        {
+            _lastLinkParent = TElement.Zero;
+            GetElement(node).Size = size;
+        }
+
         private ref TreeElement GetElement(TElement node) => ref _elements[UncheckedConverter<TElement, long>.Default.Convert(node)];
     }
 }

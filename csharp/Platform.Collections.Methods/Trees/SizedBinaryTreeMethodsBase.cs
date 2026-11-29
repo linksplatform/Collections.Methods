@@ -349,7 +349,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement LeftRotate(TElement root)
+        protected TElement LeftRotate(TElement root)
         {
             var right = GetRight(root);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -393,7 +393,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement RightRotate(TElement root)
+        protected TElement RightRotate(TElement root)
         {
             var left = GetLeft(root);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
