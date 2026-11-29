@@ -1,33 +1,17 @@
-#include <benchmark/benchmark.h>
-#include <algorithm>
-#include <cstdint>
-#include <memory>
-#include <numeric>
-#include <random>
-#include <vector>
-
-#include <Platform.Collections.Methods.h>
-#include "../Platform.Collections.Methods.Tests/Trees.h"
-
-using namespace Platform::Collections::Methods::Tests;
-
-namespace
+namespace Platform::Collections::Methods::Benchmarks
 {
-    // The trees hold this many nodes; the largest benchmark uses all of them but the zero node.
-    constexpr std::size_t Capacity = 100001;
-
-    enum Order : std::int64_t { Ascending, Descending, Random };
+    using namespace Platform::Collections::Methods::Tests;
 
     // The attach and the detach orders of the nodes 1..n.
-    std::pair<std::vector<std::uint32_t>, std::vector<std::uint32_t>> Orders(std::size_t n, std::int64_t order)
+    inline std::pair<std::vector<std::uint32_t>, std::vector<std::uint32_t>> TreeOrders(std::size_t n, Order order)
     {
         std::vector<std::uint32_t> nodes(n);
         std::iota(nodes.begin(), nodes.end(), 1u);
-        if (order == Descending)
+        if (order == Order::Descending)
         {
             std::reverse(nodes.begin(), nodes.end());
         }
-        if (order != Random)
+        if (order != Order::Random)
         {
             return { nodes, nodes };
         }
@@ -38,17 +22,23 @@ namespace
         return { nodes, detach };
     }
 
-    // Attaches the nodes 1..n to a tree and then detaches all of them.
-    template <typename TTree> void AttachAndDetach(benchmark::State& state)
+    // A tree with nodes 1..n allocated; the trees are too large for the stack.
+    template <typename TTree> std::unique_ptr<TTree> CreateTree(std::size_t n)
     {
-        auto n = static_cast<std::size_t>(state.range(0));
-        auto [attach, detach] = Orders(n, state.range(1));
         auto tree = std::make_unique<TTree>();
         for (std::size_t i = 0; i < n; i++)
         {
             tree->Allocate();
         }
-        for (auto _ : state)
+        return tree;
+    }
+
+    // Attaches the nodes 1..n to a tree and then detaches all of them.
+    template <typename TTree> void AttachAndDetach(benchmark::State& state, std::size_t n, Order order)
+    {
+        auto [attach, detach] = TreeOrders(n, order);
+        auto tree = CreateTree<TTree>(n);
+        Measure(state, [&]
         {
             for (auto node : attach)
             {
@@ -59,31 +49,58 @@ namespace
             {
                 tree->Detach(&tree->Root, node);
             }
-        }
-        state.SetItemsProcessed(state.iterations() * static_cast<std::int64_t>(n) * 2);
+        });
     }
 
-    void Arguments(benchmark::internal::Benchmark* benchmark)
+    // Looks every one of the nodes 1..n up in a tree built in the given order.
+    template <typename TTree> void Search(benchmark::State& state, std::size_t n, Order order)
     {
-        benchmark->ArgNames({ "N", "Order" });
-        for (auto n : { 1000, 100000 })
+        auto [attach, lookup] = TreeOrders(n, order);
+        auto tree = CreateTree<TTree>(n);
+        for (auto node : attach)
         {
-            for (auto order : { Ascending, Descending, Random })
+            tree->Attach(&tree->Root, node);
+        }
+        Measure(state, [&]
+        {
+            std::size_t found = 0;
+            for (auto node : lookup)
             {
-                benchmark->Args({ n, order });
+                found += tree->Contains(node, tree->Root) ? 1 : 0;
+            }
+            benchmark::DoNotOptimize(found);
+        });
+    }
+
+    // Creates an empty tree that can hold n nodes besides the zero node, so the allocated bytes are the storage of the tree.
+    template <typename TTree> void Create(benchmark::State& state)
+    {
+        Measure(state, [&]
+        {
+            auto tree = std::make_unique<TTree>();
+            benchmark::DoNotOptimize(tree.get());
+        });
+    }
+
+    template <template <std::size_t, typename> typename TTree> void RegisterTree(const std::string& name)
+    {
+        for (auto order : { Order::Ascending, Order::Descending, Order::Random })
+        {
+            for (auto n : { SmallN, LargeN })
+            {
+                auto parameters = "N:" + std::to_string(n) + "/Order:" + NameOf(order);
+                Register("TreeBenchmarks", name, parameters, [n, order](benchmark::State& state) { AttachAndDetach<TTree<LargeN + 1, std::uint32_t>>(state, n, order); });
+                Register("TreeSearchBenchmarks", name, parameters, [n, order](benchmark::State& state) { Search<TTree<LargeN + 1, std::uint32_t>>(state, n, order); });
             }
         }
+        Register("StorageBenchmarks", name, "N:" + std::to_string(SmallN), Create<TTree<SmallN + 1, std::uint32_t>>);
+        Register("StorageBenchmarks", name, "N:" + std::to_string(LargeN), Create<TTree<LargeN + 1, std::uint32_t>>);
+    }
+
+    inline void RegisterTrees()
+    {
+        RegisterTree<SizeBalancedTree>("SizeBalancedTree");
+        RegisterTree<RecursionlessSizeBalancedTree>("RecursionlessSizeBalancedTree");
+        RegisterTree<SizedAndThreadedAVLBalancedTree>("SizedAndThreadedAVLBalancedTree");
     }
 }
-
-static void BM_SizeBalancedTree(benchmark::State& state) { AttachAndDetach<SizeBalancedTree<Capacity, std::uint32_t>>(state); }
-
-static void BM_RecursionlessSizeBalancedTree(benchmark::State& state) { AttachAndDetach<RecursionlessSizeBalancedTree<Capacity, std::uint32_t>>(state); }
-
-static void BM_SizedAndThreadedAVLBalancedTree(benchmark::State& state) { AttachAndDetach<SizedAndThreadedAVLBalancedTree<Capacity, std::uint32_t>>(state); }
-
-BENCHMARK(BM_SizeBalancedTree)->Apply(Arguments);
-BENCHMARK(BM_RecursionlessSizeBalancedTree)->Apply(Arguments);
-BENCHMARK(BM_SizedAndThreadedAVLBalancedTree)->Apply(Arguments);
-
-BENCHMARK_MAIN();

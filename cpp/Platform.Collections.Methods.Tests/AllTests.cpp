@@ -1,8 +1,14 @@
 #include <gtest/gtest.h>
+#include <atomic>
+#include <cstdint>
+#include <cstdlib>
+#include <new>
 #include <Platform.Collections.Methods.h>
 #include "Trees.h"
+#include "AllocationCounter.cpp"
 #include "TreesTests.cpp"
 #include "TreeBalanceTests.cpp"
 #include "SizeBalancedTreeRotationTests.cpp"
 #include "TreeEdgeCaseTests.cpp"
 #include "DoublyLinkedListTests.cpp"
+#include "TreeAllocationTests.cpp"
