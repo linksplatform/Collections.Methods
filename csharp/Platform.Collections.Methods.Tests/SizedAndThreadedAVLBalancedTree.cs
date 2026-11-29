@@ -22,7 +22,7 @@ namespace Platform.Collections.Methods.Tests
         private readonly TreeElement[] _elements;
         private TElement _allocated;
 
-        public TElement Root;
+        public TElement Root = TElement.Zero;
 
         public TElement Count => GetSizeOrZero(Root);
 

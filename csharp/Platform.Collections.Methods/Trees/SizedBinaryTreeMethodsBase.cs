@@ -17,7 +17,6 @@ namespace Platform.Collections.Methods.Trees
     /// </para>
     /// <para></para>
     /// </summary>
-    /// <seealso cref="GenericCollectionMethodsBase{TElement}"/>
     public abstract class SizedBinaryTreeMethodsBase<TElement>   where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
@@ -213,7 +212,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetLeftOrDefault(TElement node) => node == default ? default : GetLeft(node);
+        protected virtual TElement GetLeftOrDefault(TElement node) => node == TElement.Zero ? TElement.Zero : GetLeft(node);
 
         /// <summary>
         /// <para>
@@ -230,7 +229,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetRightOrDefault(TElement node) => node == default ? default : GetRight(node);
+        protected virtual TElement GetRightOrDefault(TElement node) => node == TElement.Zero ? TElement.Zero : GetRight(node);
 
         /// <summary>
         /// <para>
@@ -647,11 +646,9 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine("--BeforeDetach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
-            if (root == TElement.Zero)
-            {
-                throw new InvalidOperationException($"The node {node} is not in the tree.");
-            }
-            var sizeBefore = GetSize(root);
+            // DetachCore reports a missing node (also in an empty tree) with the
+            // same exception as without validation.
+            var sizeBefore = GetSizeOrZero(root);
 #endif
             DetachCore(ref root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -757,7 +754,7 @@ namespace Platform.Collections.Methods.Trees
                 return root;
             }
             // Turn the tree into a vine: a path of right children in key order.
-            ref var position = ref root;
+            ref TElement position = ref root;
             while (position != TElement.Zero)
             {
                 if (GetLeft(position) != TElement.Zero)
@@ -784,7 +781,7 @@ namespace Platform.Collections.Methods.Trees
 
         private void Fold(ref TElement root, ulong rotations)
         {
-            ref var position = ref root;
+            ref TElement position = ref root;
             for (ulong i = 0; i < rotations; i++)
             {
                 LeftRotate(ref position);

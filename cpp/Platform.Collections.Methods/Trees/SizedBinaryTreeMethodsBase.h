@@ -214,11 +214,9 @@
         {
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             this->object().ValidateSizes(*root);
-            if (*root == 0)
-            {
-                throw std::runtime_error(std::string("The node ").append(std::to_string(node)).append(" is not in the tree."));
-            }
-            auto sizeBefore = this->object().GetSize(*root);
+            // DetachCore reports a missing node (also in an empty tree) with the
+            // same exception as without validation.
+            auto sizeBefore = this->object().GetSizeOrZero(*root);
 #endif
             this->object().DetachCore(root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
