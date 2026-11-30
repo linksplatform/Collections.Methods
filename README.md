@@ -324,7 +324,7 @@ first:
 
 1. On nuget.org, sign in as an individual who can publish the packages. Create
    policies for `linksplatform/Collections.Methods`. Select the package owner
-   and grant **Push only new versions** for `Platform.Collections.Methods`
+   and grant __Push only new versions__ for `Platform.Collections.Methods`
    in `csharp.yml` and `Platform.Collections.Methods.TemplateLibrary` in
    `deploy-cpp.yml`. Leave the optional environment field blank.
 2. Set the GitHub repository variable `NUGET_USER` to the NuGet username that

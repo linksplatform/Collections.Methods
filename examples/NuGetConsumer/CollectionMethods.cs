@@ -4,15 +4,16 @@ using Platform.Collections.Methods.Trees;
 
 public static class CollectionMethods
 {
-    public static void MoveNode(
+    public static (uint SourceRoot, uint DestinationRoot) MoveNode(
         SizedAndThreadedAVLBalancedTreeMethods<uint> source,
-        ref uint sourceRoot,
+        uint sourceRoot,
         RecursionlessSizeBalancedTreeMethods<uint> destination,
-        ref uint destinationRoot,
+        uint destinationRoot,
         uint node)
     {
         source.Detach(ref sourceRoot, node);
         destination.Attach(ref destinationRoot, node);
+        return (sourceRoot, destinationRoot);
     }
 
     public static string FormatTree(SizedBinaryTreeMethodsBase<uint> tree, uint root)
