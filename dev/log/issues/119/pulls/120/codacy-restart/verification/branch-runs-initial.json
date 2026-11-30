@@ -1,0 +1,72 @@
+[
+  {
+    "conclusion": "",
+    "createdAt": "2026-11-30T07:20:00Z",
+    "databaseId": 46372898897,
+    "event": "pull_request",
+    "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+    "name": "Test cpp",
+    "status": "in_progress",
+    "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-11-30T07:20:00Z",
+    "databaseId": 46372898844,
+    "event": "pull_request",
+    "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+    "name": "Secrets",
+    "status": "completed",
+    "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898844"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-11-30T07:20:00Z",
+    "databaseId": 46372898847,
+    "event": "pull_request",
+    "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+    "name": "Workflows",
+    "status": "completed",
+    "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898847"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-11-30T07:20:00Z",
+    "databaseId": 46372898933,
+    "event": "pull_request",
+    "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+    "name": "Check README badges",
+    "status": "completed",
+    "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898933"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-11-30T07:20:00Z",
+    "databaseId": 46372898942,
+    "event": "pull_request",
+    "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+    "name": "CodeQL",
+    "status": "completed",
+    "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898942"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-11-30T07:20:00Z",
+    "databaseId": 46372898846,
+    "event": "pull_request",
+    "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+    "name": "csharp",
+    "status": "completed",
+    "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846"
+  },
+  {
+    "conclusion": "skipped",
+    "createdAt": "2026-11-30T07:19:59Z",
+    "databaseId": 46372896892,
+    "event": "pull_request_target",
+    "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+    "name": "auto-merge",
+    "status": "completed",
+    "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372896892"
+  }
+]

@@ -3,22 +3,19 @@ name: Deploy new cpp version
 on:
   push:
     branches: [main]
-    paths:
-      - 'cpp/**/*.nuspec'
-      - '.github/scripts/pack-cpp-nuget.mjs'
-      - '.github/scripts/check-cpp-nuget-package.sh'
-      - '.github/scripts/preflight-nuget-release.mjs'
-      - '.github/scripts/push-nuget-package.sh'
-      - '.github/workflows/cpp-test.yml'
-      - '.github/workflows/deploy-cpp.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Retry publication from main
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
   group: deploy-cpp-${{ github.ref }}
-  cancel-in-progress: false
+  queue: max
 
 env:
   GIT_CONFIG_COUNT: '1'
@@ -26,13 +23,28 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cpp: ${{ steps.select.outputs.cpp }}
+      release: ${{ steps.select.outputs.cpp == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+
   test:
-    needs: releasePreflight
-    if: ${{ !cancelled() && (needs.releasePreflight.result == 'success' || github.ref != 'refs/heads/main') }}
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
     uses: ./.github/workflows/cpp-test.yml
 
   releasePreflight:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    needs: plan
+    if: ${{ needs.plan.outputs.release == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -42,8 +54,9 @@ jobs:
       NUSPEC: cpp/Platform.Collections.Methods/Platform.Collections.Methods.TemplateLibrary.nuspec
     outputs:
       publishRequired: ${{ steps.preflight.outputs.publish_required }}
+      auth: ${{ steps.preflight.outputs.auth }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -78,24 +91,24 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           dotnet-version: '8.0.x'
 
       - name: Download NuGet package
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: cpp-nuget-package
           path: ${{ runner.temp }}/cpp-nuget
 
       - name: Log in to NuGet with trusted publishing
         id: nuget-login
-        if: ${{ needs.releasePreflight.outputs.publishRequired == 'true' && vars.NUGET_USER != '' }}
+        if: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && needs.releasePreflight.outputs.publishRequired == 'true' }}
         continue-on-error: true
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
@@ -103,7 +116,7 @@ jobs:
 
       - name: Push NuGet package to NuGet.org
         env:
-          NUGET_USER: ${{ vars.NUGET_USER }}
+          NUGET_USER: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && vars.NUGET_USER || '' }}
           PUBLISH_REQUIRED: ${{ needs.releasePreflight.outputs.publishRequired }}
           NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
           NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
@@ -123,12 +136,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Download NuGet package
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: cpp-nuget-package
           path: ${{ runner.temp }}/cpp-nuget

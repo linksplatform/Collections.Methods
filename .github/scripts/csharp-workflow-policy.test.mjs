@@ -21,8 +21,9 @@ test("configures Git's initial branch before checkout runs", () => {
 
 test("validates every maintained C# workflow input on pull requests", () => {
   assert.match(workflow, /pull_request:/);
-  assert.match(workflow, /- '\.github\/scripts\/\*csharp\*'/);
-  assert.match(workflow, /- 'csharp\/\*\*'/);
+  assert.match(workflow, /merge_group:/);
+  assert.doesNotMatch(workflow, /paths:/);
+  assert.match(jobs.get("findChangedCsFiles"), /uses: \.\/\.github\/actions\/ci-plan/);
 });
 
 test("uses repository-owned build scripts instead of mutable downloads", () => {
@@ -63,57 +64,37 @@ test("pins the runner image so latest-image migrations do not create warnings", 
   }
 });
 
-test("gates both package publishers on a release preflight", () => {
+test("gates nuget.org publication on preflight and validates both mirrors", () => {
   const preflight = jobs.get("releasePreflight");
   assert.ok(preflight, "releasePreflight job should exist");
   assert.match(preflight, /NUGET_TOKEN: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
   assert.match(preflight, /GITHUB_TOKEN: \$\{\{ secrets\.GITHUB_TOKEN \}\}/);
   assert.match(preflight, /NUGET_USER: \$\{\{ vars\.NUGET_USER \}\}/);
   assert.match(preflight, /preflight-nuget-release\.mjs check-version/);
-  assert.match(preflight, /github\.event_name == 'push'/);
-  assert.match(preflight, /continue-on-error: true\n +uses: NuGet\/login@/);
+  assert.match(preflight, /NUGET_OIDC_KEY: .*steps\.nuget-login\.outputs\.NUGET_API_KEY/);
 
-  for (const name of [
-    "pushNuGetPackageToGitHubPackageRegistry",
-    "pushToNuget",
-  ]) {
-    assert.match(
-      jobs.get(name),
-      /needs: \[test, coverage, treeValidation, releasePreflight\]/,
-      `${name} must wait for the tests, coverage, tree validation and preflight`,
-    );
-  }
+  assert.match(jobs.get("pushToNuget"), /needs: \[findChangedCsFiles, test, coverage, treeValidation, releasePreflight\]/);
+  assert.match(jobs.get("pushNuGetPackageToGitHubPackageRegistry"), /needs: \[findChangedCsFiles, test, coverage, treeValidation\]/);
+  assert.match(jobs.get("publishRelease"), /needs: \[findChangedCsFiles, pushToNuget\]/);
 });
 
-test("packs and publishes each NuGet package in separate ordered steps", () => {
+test("pushes the same NuGet artifact that validation packaged", () => {
+  assert.match(jobs.get("test"), /validate-csharp-package\.sh .*csharp-package/);
+  assert.match(jobs.get("test"), /name: csharp-nuget-package/);
   for (const [jobName, outputDirectory] of [
     ["pushNuGetPackageToGitHubPackageRegistry", "github-packages"],
     ["pushToNuget", "nuget-packages"],
   ]) {
     const job = jobs.get(jobName);
-    const output = `"$RUNNER_TEMP/${outputDirectory}"`;
-    const pack = job.indexOf("- name: Pack NuGet package");
+    const download = job.indexOf("- name: Download the validated NuGet package");
     const push = job.indexOf("- name: Push NuGet package");
-
-    assert.ok(pack >= 0, `${jobName} has no pack step`);
-    assert.ok(push > pack, `${jobName} must push after packing`);
-    assert.match(job.slice(pack, push), /run: dotnet pack /);
-    assert.ok(job.slice(pack, push).includes(`--output ${output}`));
-    assert.match(job.slice(push), /run: (?:dotnet nuget push|\.\.\/\.github\/scripts\/push-nuget-package\.sh) /);
-    assert.ok(job.slice(push).includes(`${output}/*.nupkg`));
-    assert.equal(
-      job.slice(pack, push).includes("dotnet nuget push"),
-      false,
-      `${jobName} pushes inside the pack step`,
-    );
+    assert.ok(download >= 0 && push > download);
+    assert.match(job.slice(download, push), /name: csharp-nuget-package/);
+    assert.ok(job.slice(push).includes(`"$RUNNER_TEMP/${outputDirectory}"/*.nupkg`));
+    assert.doesNotMatch(job, /dotnet pack/);
   }
-
-  const github = jobs.get("pushNuGetPackageToGitHubPackageRegistry");
-  const addSource = github.indexOf("- name: Add GitHub NuGet source");
-  assert.ok(addSource > github.indexOf("- name: Pack NuGet package"));
-  assert.ok(addSource < github.indexOf("- name: Push NuGet package"));
-  assert.match(github.slice(addSource), /run: dotnet nuget add source /);
-  assert.match(github, /--source GitHub --api-key "\$GITHUB_TOKEN"/);
+  assert.match(jobs.get("pushNuGetPackageToGitHubPackageRegistry"), /--source GitHub --api-key "\$GITHUB_TOKEN"/);
+  assert.match(jobs.get("publishRelease"), /--target "\$GITHUB_SHA"/);
 });
 
 test("publishes to nuget.org only when the preflight found the version missing", () => {
@@ -122,12 +103,10 @@ test("publishes to nuget.org only when the preflight found the version missing",
   assert.match(job, /uses: NuGet\/login@[0-9a-f]{40} # v\d/);
   assert.match(
     job,
-    /if: \$\{\{ needs\.releasePreflight\.outputs\.publishRequired == 'true' && vars\.NUGET_USER != '' \}\}/,
+    /if: \$\{\{ needs\.releasePreflight\.outputs\.auth == 'trusted-publishing' && needs\.releasePreflight\.outputs\.publishRequired == 'true' \}\}/,
   );
   assert.match(job, /PUBLISH_REQUIRED: \$\{\{ needs\.releasePreflight\.outputs\.publishRequired \}\}/);
-  assert.match(job, /NUGET_OIDC_KEY: .*steps\.nuget-login\.outputs\.NUGET_API_KEY/);
   assert.match(job, /NUGET_TOKEN: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
-  assert.match(job, /continue-on-error: true\n +uses: NuGet\/login@/);
   assert.match(job, /wait-for-package/);
   assert.match(job, /check-csharp-nuget-consumer\.sh/);
   assert.doesNotMatch(job, /run: dotnet nuget push/);
@@ -137,8 +116,7 @@ test("detects changed documentation inputs without third-party actions", () => {
   const job = jobs.get("findChangedCsFiles");
   assert.doesNotMatch(workflow, /uses: tj-actions\//);
   assert.match(job, /fetch-depth: 0/);
-  assert.match(job, /git diff --name-only "\$BASE_SHA" "\$GITHUB_SHA"/);
-  assert.match(job, /git cat-file -e/);
+  assert.match(job, /uses: \.\/\.github\/actions\/ci-plan/);
 });
 
 test("builds PDF and API documentation in parallel before publishing both", () => {
@@ -156,7 +134,7 @@ test("builds PDF and API documentation in parallel before publishing both", () =
   assert.doesNotMatch(documentation, /github\.event_name == 'push'/);
   assert.match(pdf, /name: csharp-pdf/);
   assert.match(documentation, /name: csharp-documentation/);
-  assert.doesNotMatch(workflow, /actions\/download-artifact@/);
+  assert.doesNotMatch(publisher, /actions\/download-artifact@/);
   assert.match(
     publisher,
     /needs: \[findChangedCsFiles, generatePdfWithCode, buildDocumentation\]/,
@@ -167,10 +145,14 @@ test("builds PDF and API documentation in parallel before publishing both", () =
     publisher,
     /if: \$\{\{ needs\.findChangedCsFiles\.outputs\.documentationChanged == 'true' \}\}/,
   );
-  assert.match(
-    publisher,
-    /- name: Publish documentation to gh-pages\n        if: \$\{\{ github\.event_name == 'push' \}\}/,
-  );
+  assert.doesNotMatch(publisher, /contents: write/);
+  const deploy = jobs.get("deployDocumentation");
+  assert.match(deploy, /needs: \[findChangedCsFiles, publishDocumentation\]/);
+  assert.match(deploy, /github\.event_name == 'push'/);
+  assert.match(deploy, /publish-csharp-docs\.sh/);
+  assert.match(deploy, /fetch-depth: 0/);
+  assert.match(deploy, /GITHUB_SHA=refs\/remotes\/origin\/main node .*plan-ci\.mjs/);
+  assert.match(deploy, /name: Publish documentation to gh-pages\n *if: .*steps\.publication\.outputs\.documentation == 'false'/);
 });
 
 test("validates generated API pages before upload and after download", () => {
@@ -198,7 +180,7 @@ test("requires full line coverage of the library", () => {
   assert.ok(job, "coverage job should exist");
   assert.match(job, /--collect "XPlat Code Coverage"/);
   assert.match(job, /check-csharp-coverage\.mjs "\$RUNNER_TEMP"\/coverage\/\*\*\/coverage\.cobertura\.xml/);
-  assert.match(workflow, /- '\.github\/scripts\/\*csharp\*'/);
+  assert.match(job, /outputs\.csharpChanged == 'true'/);
 });
 
 test("runs the tests with trees that validate themselves after every change", () => {

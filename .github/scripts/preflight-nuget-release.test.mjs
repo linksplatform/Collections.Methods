@@ -119,7 +119,6 @@ const gallery = (routes) => {
   };
   return { calls, fetchImpl };
 };
-const createUrl = "POST https://www.nuget.org/api/v2/package/create-verification-key/Platform.Collections.Methods";
 const verifyUrl = "GET https://www.nuget.org/api/v2/verifykey/Platform.Collections.Methods/0.5.0";
 
 test("verifies the original key and its package glob without publishing", async () => {
@@ -166,11 +165,11 @@ test("rejects an API key that is not scoped to the package", async () => {
 });
 
 test("does not claim a package scope it cannot check for a package that was never published", async () => {
-  const { calls, fetchImpl } = gallery({ [createUrl]: [200, { Key: "one-time" }] });
+  const { calls, fetchImpl } = gallery({});
   const result = await verifyApiKey({ packageId: "Platform.Collections.Methods", apiKey: "k", fetchImpl });
   assert.equal(result.valid, undefined);
   assert.match(result.detail, /no published version/);
-  assert.equal(calls.length, 1);
+  assert.deepEqual(calls, []);
 });
 
 test("reports an unknown key state when nuget.org cannot answer", async () => {
@@ -178,7 +177,7 @@ test("reports an unknown key state when nuget.org cannot answer", async () => {
     verifyApiKey({ packageId: "Platform.Collections.Methods", publishedVersion: "0.5.0", apiKey: "k", fetchImpl });
   assert.equal((await verify(gallery({ [verifyUrl]: [503] }).fetchImpl)).valid, undefined);
   assert.equal(
-    (await verify(gallery({ [createUrl]: [200, { Key: "one-time" }], [verifyUrl]: [500] }).fetchImpl)).valid,
+    (await verify(gallery({ [verifyUrl]: [500] }).fetchImpl)).valid,
     undefined,
   );
   assert.equal((await verify(gallery({}).fetchImpl)).valid, undefined);

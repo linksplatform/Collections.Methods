@@ -21,9 +21,9 @@ test("does not duplicate the repositories' language build pipelines", () => {
 });
 
 test("uses action versions backed by the current Node runtime", () => {
-  assert.match(workflow, /actions\/checkout@v7/);
-  assert.match(workflow, /github\/codeql-action\/init@v4/);
-  assert.match(workflow, /github\/codeql-action\/analyze@v4/);
+  assert.match(workflow, /actions\/checkout@[0-9a-f]{40} # v7/);
+  assert.match(workflow, /github\/codeql-action\/init@[0-9a-f]{40} # v4/);
+  assert.match(workflow, /github\/codeql-action\/analyze@[0-9a-f]{40} # v4/);
   assert.doesNotMatch(workflow, /actions\/setup-dotnet@/);
 });
 
@@ -40,7 +40,7 @@ test("prevents checkout's default-branch warning", () => {
 });
 
 test("reviews dependency changes on pull requests", () => {
-  assert.match(workflow, /actions\/dependency-review-action@v5/);
+  assert.match(workflow, /actions\/dependency-review-action@[0-9a-f]{40} # v5/);
   assert.match(workflow, /fail-on-severity: high/);
 });
 

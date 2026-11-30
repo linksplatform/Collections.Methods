@@ -83,14 +83,13 @@ test("uses no actions that run on the deprecated Node 20 runtime", () => {
   );
 });
 
-test("pins third-party actions to a full commit hash", () => {
-  const trusted = /^(?:actions|github)\//;
+test("pins all actions to a full commit hash", () => {
   const failures = findLines(/^\s*(?:-\s*)?uses:\s*[^.\s]/).filter((entry) => {
     const reference = /uses:\s*(\S+)/.exec(entry)[1];
     if (reference.startsWith("docker://")) {
       return !/@sha256:[0-9a-f]{64}$/.test(reference);
     }
-    return !trusted.test(reference) && !/@[0-9a-f]{40}$/.test(reference);
+    return !/@[0-9a-f]{40}$/.test(reference);
   });
   assert.deepEqual(failures, []);
 });
@@ -130,6 +129,16 @@ test("lets every workflow supersede stale runs without cancelling a writer", () 
     .filter(({ source }) => /cancel-in-progress:\s*true/.test(source))
     .map(({ name }) => name);
   assert.deepEqual(writers, []);
+});
+
+test("keeps pending release and documentation writers queued", () => {
+  const csharp = getJobs(workflows.find(({ name }) => name === "csharp.yml").source);
+  for (const job of ["pushNuGetPackageToGitHubPackageRegistry", "pushToNuget", "publishRelease", "deployDocumentation"]) {
+    assert.match(csharp.get(job), /\n    concurrency:\n      group: csharp-[a-z-]+\n      queue: max\n/);
+  }
+  const cpp = workflows.find(({ name }) => name === "deploy-cpp.yml").source;
+  assert.match(cpp, /\nconcurrency:\n  group: deploy-cpp-.*\n  queue: max\n/);
+  assert.deepEqual(findLines(/^\s+queue:(?!\s+max\s*$)/), []);
 });
 
 test("scans the repository for committed secrets with a pinned scanner", () => {

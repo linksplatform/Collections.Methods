@@ -1,0 +1,12 @@
+Same-commit docs comparison
+::notice title=CI selection::Compared 0 changed paths. csharp=false, cpp=false, documentation=false, workflows=false, badges=false
+Older docs comparison
+::notice title=CI selection::Compared 18 changed paths. csharp=true, cpp=true, documentation=true, workflows=true, badges=true
+C# registry version preflight
+Version index: https://api.nuget.org/v3-flatcontainer/platform.collections.methods/index.json lists 23 versions
+published_state=false
+published_version=1.0.0
+C++ registry version preflight
+Version index: https://api.nuget.org/v3-flatcontainer/platform.collections.methods.templatelibrary/index.json lists 11 versions
+published_state=false
+published_version=0.3.0

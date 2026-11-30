@@ -86,9 +86,8 @@ const checkListing = async ({ packageId, version, registrationUrl, fetchImpl }) 
 
 /**
  * @returns {Promise<{ valid: boolean | undefined, detail: string }>}
- * `valid` is undefined when nuget.org could not answer, and also when no
- * version is published yet: then only the key itself can be checked, not
- * whether it may push this package.
+ * `valid` is undefined when nuget.org could not answer or when the package
+ * has no existing version against which to check the push scope.
  */
 export const verifyApiKey = async ({
   packageId,
@@ -97,34 +96,23 @@ export const verifyApiKey = async ({
   galleryUrl = defaultGalleryUrl,
   fetchImpl = fetch,
 }) => {
-  const id = encodeURIComponent(packageId);
-  const url = publishedVersion
-    ? `${galleryUrl}/api/v2/verifykey/${id}/${encodeURIComponent(publishedVersion)}`
-    : `${galleryUrl}/api/v2/package/create-verification-key/${id}`;
+  if (!publishedVersion) {
+    return { valid: undefined, detail: "no published version exists to check its package scope" };
+  }
+  const url = `${galleryUrl}/api/v2/verifykey/${encodeURIComponent(packageId)}/${encodeURIComponent(publishedVersion)}`;
   try {
     const response = await fetchImpl(url, {
-      method: publishedVersion ? "GET" : "POST",
       headers: { "X-NuGet-ApiKey": apiKey },
-      body: publishedVersion ? undefined : "",
       redirect: "error",
       signal: AbortSignal.timeout(30_000),
     });
-    if (response.status === 401 || response.status === 403) {
-      return { valid: false, detail: `${url} returned ${response.status}` };
-    }
-    if (!response.ok) {
-      return { valid: undefined, detail: `${url} returned ${response.status}` };
-    }
-    if (!publishedVersion) {
-      const { Key: verificationKey } = await response.json();
-      const detail = verificationKey
-        ? `${url} accepted the key, but no published version is available to check its package scope`
-        : `${url} returned no verification key`;
-      return { valid: undefined, detail };
-    }
-    return { valid: true, detail: `${url} returned ${response.status}` };
-  } catch (error) {
-    return { valid: undefined, detail: `${url} failed: ${error.message}` };
+    await response.body?.cancel();
+    return {
+      valid: response.ok ? true : [401, 403].includes(response.status) ? false : undefined,
+      detail: `NuGet verifykey returned HTTP ${response.status}`,
+    };
+  } catch {
+    return { valid: undefined, detail: "NuGet verifykey could not be reached" };
   }
 };
 
@@ -157,7 +145,7 @@ export const evaluateRelease = ({ published, githubToken, nugetToken, trustedAva
   if (publishRequired && auth === "api-key") {
     if (keyValid === false) {
       failures.push(
-        "nuget.org rejected the NUGET_TOKEN secret: it is invalid, expired, or not scoped to push this package. Create a new key at https://www.nuget.org/account/apikeys with push scope for the package and store it as the NUGET_TOKEN repository secret, or configure trusted publishing (https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) and set the NUGET_USER repository variable",
+        `nuget.org rejected the NUGET_TOKEN secret (${keyDetail ?? "verification denied"}): it is invalid, expired, or not scoped to push this package. Create a new key at https://www.nuget.org/account/apikeys with push scope for the package and store it as the NUGET_TOKEN repository secret, or configure trusted publishing (https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) and set the NUGET_USER repository variable`,
       );
     } else if (keyValid === undefined) {
       const reason = keyDetail ? ` (${keyDetail})` : "";

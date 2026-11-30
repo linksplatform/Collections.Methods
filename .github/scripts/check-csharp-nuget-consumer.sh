@@ -39,5 +39,5 @@ fi
 
 properties=(-p:CollectionsMethodsVersion="$version" -p:TargetFramework="${CONSUMER_FRAMEWORK:-net8.0}")
 dotnet restore NuGetConsumer.csproj --nologo --packages "$work/packages" \
-  -p:RestoreNoCache=true -p:RestoreNoHttpCache=true "${sources[@]}" "${properties[@]}"
-dotnet build NuGetConsumer.csproj --nologo --no-restore --configuration Release "${properties[@]}"
+  -warnaserror -p:NuGetAuditMode=all -p:RestoreNoCache=true -p:RestoreNoHttpCache=true "${sources[@]}" "${properties[@]}"
+dotnet build NuGetConsumer.csproj --nologo --no-restore --configuration Release -warnaserror "${properties[@]}"

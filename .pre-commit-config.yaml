@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-source-file-sizes
+        name: Check source and documentation file sizes
+        entry: node .github/scripts/check-file-sizes.mjs
+        language: system
+        pass_filenames: false
+      - id: check-staged-whitespace
+        name: Check staging area for whitespace errors
+        entry: git diff --cached --check -- .github benchmarks cpp csharp experiments README.md
+        language: system
+        pass_filenames: false

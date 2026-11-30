@@ -10,6 +10,7 @@
 #   NUGET_TOKEN        legacy API key, used only for an authentication fallback
 #   NUGET_USER         username configured for trusted publishing, when set
 #   PUBLISH_REQUIRED   output of preflight-nuget-release.mjs (default: true)
+#   VERBOSE=1 or RUNNER_DEBUG=1 prints diagnostics without credentials
 set -euo pipefail
 
 package="${1:?Usage: push-nuget-package.sh <package.nupkg>}"
@@ -25,6 +26,9 @@ log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 
 push_package() {
+  if [ "${VERBOSE:-}" = 1 ] || [ "${RUNNER_DEBUG:-}" = 1 ]; then
+    echo "Pushing $(basename "$package") to nuget.org with duplicate handling enabled."
+  fi
   DOTNET_CLI_UI_LANGUAGE=en-US dotnet nuget push "$package" \
     --source https://api.nuget.org/v3/index.json \
     --api-key "$1" \

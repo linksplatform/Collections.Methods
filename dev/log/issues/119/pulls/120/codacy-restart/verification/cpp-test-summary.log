@@ -1,0 +1,5 @@
+220:plan	Explain why release jobs are skipped	2026-11-30T07:20:06.9831266Z ##[notice]C++ packages are validated here. Publishing and its credential checks run only on main.
+438:coverage	Build and run the tests with gcov	2026-11-30T07:21:10.4987550Z 100% tests passed, 0 tests failed out of 1
+1394:test (linux-gcc)	Build and run the tests	2026-11-30T07:21:02.1904322Z 100% tests passed, 0 tests failed out of 1
+1859:test (linux-gcc-sanitizers-validation)	Build and run the tests	2026-11-30T07:23:53.3498432Z 100% tests passed, 0 tests failed out of 1
+2291:test (linux-clang)	Build and run the tests	2026-11-30T07:21:01.4410687Z 100% tests passed, 0 tests failed out of 1

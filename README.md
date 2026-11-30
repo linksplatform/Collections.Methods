@@ -336,7 +336,8 @@ packages. The workflows use it when trusted publishing is unconfigured or NuGet
 cannot issue or authorize its key. Pull requests verify the packed package with
 an isolated consumer. The release verifies the public listing, and the C# release
 also builds that consumer from nuget.org. If both credentials fail on `main`,
-correct the policy or replace the key in the repository settings, then rerun
-the failed jobs. Dependabot pull requests are merged
+correct the policy or replace the key in the repository settings. Then rerun
+the failed jobs or dispatch the workflow with __Retry publication from main__
+selected. Dependabot pull requests are merged
 automatically with the `DEPENDABOT_AUTO_MERGE_TOKEN` secret once "Allow
 auto-merge" is enabled.

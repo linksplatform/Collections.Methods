@@ -1,0 +1,370 @@
+{
+  "baseRefName": "main",
+  "headRefOid": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+  "isDraft": false,
+  "mergeStateStatus": "CLEAN",
+  "mergeable": "MERGEABLE",
+  "reviewDecision": "",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:00Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372896892/job/141693679429",
+      "name": "auto-merge",
+      "startedAt": "2026-11-30T07:20:06Z",
+      "status": "COMPLETED",
+      "workflowName": "auto-merge"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:12Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898933/job/141693640077",
+      "name": "plan",
+      "startedAt": "2026-11-30T07:20:04Z",
+      "status": "COMPLETED",
+      "workflowName": "Check README badges"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:56Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898942/job/141693640797",
+      "name": "Analyze (actions)",
+      "startedAt": "2026-11-30T07:20:04Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:14Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898844/job/141693639440",
+      "name": "Scan for committed secrets",
+      "startedAt": "2026-11-30T07:20:03Z",
+      "status": "COMPLETED",
+      "workflowName": "Secrets"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693639697",
+      "name": "plan",
+      "startedAt": "2026-11-30T07:20:03Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:10Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898847/job/141693643458",
+      "name": "plan",
+      "startedAt": "2026-11-30T07:20:03Z",
+      "status": "COMPLETED",
+      "workflowName": "Workflows"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:11Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141693639459",
+      "name": "findChangedCsFiles",
+      "startedAt": "2026-11-30T07:20:03Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:17Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898942/job/141693640662",
+      "name": "Analyze (c-cpp)",
+      "startedAt": "2026-11-30T07:20:03Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:55Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898942/job/141693640799",
+      "name": "Analyze (csharp)",
+      "startedAt": "2026-11-30T07:20:04Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:30Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898933/job/141693722324",
+      "name": "check",
+      "startedAt": "2026-11-30T07:20:14Z",
+      "status": "COMPLETED",
+      "workflowName": "Check README badges"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:11Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898942/job/141693640446",
+      "name": "Dependency review",
+      "startedAt": "2026-11-30T07:20:03Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:04Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702367",
+      "name": "test (linux-gcc)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:21Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898847/job/141693706873",
+      "name": "Lint workflows",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Workflows"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:42Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141693715272",
+      "name": "test",
+      "startedAt": "2026-11-30T07:20:14Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:02Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702838",
+      "name": "test (linux-clang)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:23:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702444",
+      "name": "test (linux-gcc-sanitizers-validation)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:45Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702460",
+      "name": "test (macos-appleclang)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:41Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702430",
+      "name": "test (windows-msvc)",
+      "startedAt": "2026-11-30T07:20:13Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:18Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702256",
+      "name": "coverage",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:27Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898847/job/141693706843",
+      "name": "zizmor",
+      "startedAt": "2026-11-30T07:20:13Z",
+      "status": "COMPLETED",
+      "workflowName": "Workflows"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:41Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141693715399",
+      "name": "coverage",
+      "startedAt": "2026-11-30T07:20:14Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:39Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702264",
+      "name": "pack",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:19Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898847/job/141693706728",
+      "name": "Workflow policy",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Workflows"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:30Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141693715314",
+      "name": "treeValidation",
+      "startedAt": "2026-11-30T07:20:14Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:11Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141693718361",
+      "name": "releasePreflight",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:24:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141695233243",
+      "name": "C++ pipeline status",
+      "startedAt": "2026-11-30T07:23:57Z",
+      "status": "COMPLETED",
+      "workflowName": "Test cpp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:58Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141693715316",
+      "name": "generatePdfWithCode",
+      "startedAt": "2026-11-30T07:20:13Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:58Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141693715291",
+      "name": "buildDocumentation",
+      "startedAt": "2026-11-30T07:20:14Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:43Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141694345030",
+      "name": "pushNuGetPackageToGitHubPackageRegistry",
+      "startedAt": "2026-11-30T07:21:43Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:43Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141694345173",
+      "name": "pushToNuget",
+      "startedAt": "2026-11-30T07:21:43Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:22:14Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141694449245",
+      "name": "publishDocumentation",
+      "startedAt": "2026-11-30T07:22:01Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:43Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141694345987",
+      "name": "publishRelease",
+      "startedAt": "2026-11-30T07:21:43Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:22:14Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141694557496",
+      "name": "deployDocumentation",
+      "startedAt": "2026-11-30T07:22:14Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:22:24Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898846/job/141694556037",
+      "name": "C# pipeline status",
+      "startedAt": "2026-11-30T07:22:17Z",
+      "status": "COMPLETED",
+      "workflowName": "csharp"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:21:34Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://app.codacy.com/gh/linksplatform/Collections.Methods/pull-requests/120",
+      "name": "Codacy Static Code Analysis",
+      "startedAt": "2026-11-30T07:21:34Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-30T07:20:48Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/linksplatform/Collections.Methods/runs/141693950519",
+      "name": "CodeQL",
+      "startedAt": "2026-11-30T07:20:45Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ]
+}
