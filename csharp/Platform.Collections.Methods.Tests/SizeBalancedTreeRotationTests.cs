@@ -19,6 +19,29 @@ namespace Platform.Collections.Methods.Tests
 
         public static IEnumerable<object[]> Workloads => new[] { "Ascending", "Descending", "Random", "InterleavedHotAndCold", "AlternatingEnds" }.Select(w => new object[] { w });
 
+        [Fact]
+        public void AttachCounterRemainsAvailableToDerivedTrees()
+        {
+            var tree = new TreeWithAttachCounter();
+            Assert.Equal(0, tree.AttachCount);
+
+            tree.Attach(ref tree.Root, 1);
+            Assert.Equal(1, tree.AttachCount);
+
+            tree.Attach(ref tree.Root, 2);
+            Assert.Equal(0, tree.AttachCount);
+
+            tree.Attach(ref tree.Root, 3);
+            Assert.Equal(1, tree.AttachCount);
+        }
+
+        private sealed class TreeWithAttachCounter : SizeBalancedTree<uint>
+        {
+            public TreeWithAttachCounter() : base(4) { }
+
+            public int AttachCount => attachCount;
+        }
+
         /// <summary>
         /// <para>An attach rotates if and only if the plain binary search tree insertion would break a size balanced tree property.</para>
         /// <para>Присоединение делает поворот тогда и только тогда, когда простая вставка в двоичное дерево поиска нарушила бы свойство дерева, сбалансированного по размеру.</para>

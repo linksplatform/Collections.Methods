@@ -31,6 +31,24 @@ namespace Platform.Collections.Methods.Trees
     public abstract class SizeBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
+        /// Counts attachments for compatibility with derived trees. The counter resets after every second attachment.
+        /// </summary>
+        protected int attachCount;
+
+        protected override void BeforeAttach()
+        {
+            attachCount++;
+        }
+
+        protected override void AfterAttach()
+        {
+            if (attachCount > 1)
+            {
+                attachCount = 0;
+            }
+        }
+
+        /// <summary>
         /// <para>
         /// Attaches the node to the subtree with the specified root and restores the size balanced tree properties on the way back up.
         /// </para>

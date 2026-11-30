@@ -36,3 +36,8 @@ public static class CollectionMethods
         relativeOpen.AttachAsLast(list, node);
     }
 }
+
+internal abstract class SizeBalancedTreeConsumer : SizeBalancedTreeMethods<uint>
+{
+    protected int AttachCount => attachCount;
+}
