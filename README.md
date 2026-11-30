@@ -326,8 +326,8 @@ first:
 If trusted publishing is unavailable or authentication fails, the workflows
 can use the `NUGET_TOKEN` secret with push scope for both packages. A release
 preflight names the configuration to fix when neither works. After restoring
-credentials, run the C# or C++ workflow on `main` with **Retry publication from
-main** selected. Both workflows confirm the version on the anonymous NuGet
+credentials, run the C# or C++ workflow on `main` with __Retry publication from
+main__ selected. Both workflows confirm the version on the anonymous NuGet
 index before creating a GitHub release. Dependabot pull requests are merged
 automatically with the `DEPENDABOT_AUTO_MERGE_TOKEN` secret once "Allow
 auto-merge" is enabled.
