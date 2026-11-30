@@ -24,6 +24,8 @@
   two findings for the first implementation revision. Its successful .NET
   solution build used the patched transitive dependency set.
 - `github/*-report.url` links the two upstream reports.
+- [Codacy restart](codacy-restart/) contains the failing check, its findings,
+  the corresponding Actions logs and the Markdown lint reproduction.
 
 The latest check and review state is available from [PR #120](https://github.com/linksplatform/Collections.Methods/pull/120)
 and its [Actions list](https://github.com/linksplatform/Collections.Methods/actions?query=branch%3Aissue-119-5753d3bf192f).
