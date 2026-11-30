@@ -1,0 +1,229 @@
+name: Benchmarks
+
+# Benchmarks take long and are noisy on shared runners, so they only run on
+# request (Actions > Benchmarks > Run workflow). Pull requests and main run the
+# unit tests in csharp.yml and cpp-test.yml instead, which also keep the
+# benchmarks compiling. The report job renders the results into the tables of
+# README.md, which both NuGet packages ship; commit-results commits them to the
+# branch the workflow runs on.
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Which benchmarks to run
+        type: choice
+        options: [both, csharp, cpp]
+        default: both
+      csharp-filter:
+        description: BenchmarkDotNet --filter pattern
+        type: string
+        default: '*'
+      cpp-filter:
+        description: Google Benchmark --benchmark_filter regular expression
+        type: string
+        default: '.*'
+      cpp-repetitions:
+        description: Google Benchmark --benchmark_repetitions
+        type: number
+        default: 5
+      commit-results:
+        description: Commit benchmarks/results.json and the README tables to the branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # A run takes up to two hours and may commit its results, so a new run waits
+  # for it instead of cancelling it.
+  cancel-in-progress: false
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  csharp:
+    if: ${{ inputs.language != 'cpp' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: csharp
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      # Attach and detach and search of every node of the recursive and
+      # recursionless size balanced trees (the baseline) and of the AVL tree in
+      # ascending, descending and random order, attach and detach of the four
+      # doubly linked lists, and the storage of all of them.
+      - name: Run C# benchmarks
+        env:
+          FILTER: ${{ inputs.csharp-filter || '*' }}
+        run: >-
+          dotnet run --project Platform.Collections.Methods.Benchmarks
+          --configuration Release --framework net8
+          -- --filter "$FILTER" --exporters github json
+          --artifacts "$RUNNER_TEMP/csharp-benchmarks"
+
+      - name: Summarize C# benchmarks
+        run: cat "$RUNNER_TEMP"/csharp-benchmarks/results/*-report-github.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload C# benchmark results
+        uses: actions/upload-artifact@v7
+        with:
+          name: csharp-benchmarks
+          path: ${{ runner.temp }}/csharp-benchmarks/results
+          if-no-files-found: error
+          retention-days: 30
+
+  cpp:
+    if: ${{ inputs.language != 'csharp' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the benchmarks and run the tests
+        env:
+          CC: gcc
+          CXX: g++
+          BENCHMARKS: '1'
+        run: cpp/build-and-test.sh
+
+      - name: Run C++ benchmarks
+        env:
+          FILTER: ${{ inputs.cpp-filter || '.*' }}
+          REPETITIONS: ${{ inputs.cpp-repetitions || 5 }}
+        run: >-
+          cpp/build/bin/Platform.Collections.Methods.Benchmarks
+          --benchmark_filter="$FILTER"
+          --benchmark_repetitions="$REPETITIONS"
+          --benchmark_report_aggregates_only=true
+          --benchmark_out="$RUNNER_TEMP/cpp-benchmarks.json"
+          --benchmark_out_format=json
+          | tee "$RUNNER_TEMP/cpp-benchmarks.txt"
+
+      - name: Record the compiler
+        run: g++ --version | head -n 1 > "$RUNNER_TEMP/cpp-compiler.txt"
+
+      - name: Summarize C++ benchmarks
+        run: |
+          {
+            echo '### C++ benchmarks'
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/cpp-benchmarks.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload C++ benchmark results
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpp-benchmarks
+          path: |
+            ${{ runner.temp }}/cpp-benchmarks.json
+            ${{ runner.temp }}/cpp-benchmarks.txt
+            ${{ runner.temp }}/cpp-compiler.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  # Merges the results of the languages that ran into benchmarks/results.json
+  # and renders it into README.md.
+  report:
+    needs: [csharp, cpp]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Download the benchmark results
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*-benchmarks'
+          path: ${{ runner.temp }}/results
+
+      - name: Render the results into README.md
+        env:
+          RESULTS: ${{ runner.temp }}/results
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          arguments=()
+          if [[ -d "$RESULTS/csharp-benchmarks" ]]; then
+            arguments+=(--csharp "$RESULTS/csharp-benchmarks")
+          fi
+          if [[ -d "$RESULTS/cpp-benchmarks" ]]; then
+            arguments+=(--cpp "$RESULTS/cpp-benchmarks/cpp-benchmarks.json")
+            arguments+=(--cpp-compiler "$(cat "$RESULTS/cpp-benchmarks/cpp-compiler.txt")")
+          fi
+          node .github/scripts/render-benchmarks.mjs normalize "${arguments[@]}" --commit "$GITHUB_SHA" --run-url "$RUN_URL"
+          node .github/scripts/render-benchmarks.mjs readme
+          sed -n '/<!-- benchmarks:start -->/,/<!-- benchmarks:end -->/p' README.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the report
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-report
+          path: |
+            README.md
+            benchmarks/results.json
+          if-no-files-found: error
+          retention-days: 30
+
+  # The only job that can write: it commits the report to the branch the
+  # workflow runs on. Protected branches reject the push; run the workflow on
+  # another branch and open a pull request from it instead.
+  publish:
+    needs: report
+    if: ${{ inputs.commit-results }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # The commit the report was rendered from: if the branch moved on since,
+      # the push is rejected instead of overwriting newer README changes.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download the report
+        uses: actions/download-artifact@v8
+        with:
+          name: benchmark-report
+
+      - name: Commit the report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add README.md benchmarks/results.json
+          if git diff --cached --quiet; then
+            echo "The benchmark results are already current."
+            exit 0
+          fi
+          git commit -m "Update the benchmark results from run $GITHUB_RUN_ID"
+          authorization=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $authorization" push origin "HEAD:refs/heads/$BRANCH"

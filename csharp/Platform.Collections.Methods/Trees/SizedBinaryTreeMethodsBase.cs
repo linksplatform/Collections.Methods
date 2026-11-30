@@ -17,7 +17,6 @@ namespace Platform.Collections.Methods.Trees
     /// </para>
     /// <para></para>
     /// </summary>
-    /// <seealso cref="GenericCollectionMethodsBase{TElement}"/>
     public abstract class SizedBinaryTreeMethodsBase<TElement>   where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
@@ -213,7 +212,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetLeftOrDefault(TElement node) => node == default ? default : GetLeft(node);
+        protected virtual TElement GetLeftOrDefault(TElement node) => node == TElement.Zero ? TElement.Zero : GetLeft(node);
 
         /// <summary>
         /// <para>
@@ -230,7 +229,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetRightOrDefault(TElement node) => node == default ? default : GetRight(node);
+        protected virtual TElement GetRightOrDefault(TElement node) => node == TElement.Zero ? TElement.Zero : GetRight(node);
 
         /// <summary>
         /// <para>
@@ -576,22 +575,24 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine("--BeforeAttach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
-            var sizeBefore = GetSize(root);
+            var sizeBefore = GetSizeOrZero(root);
 #endif
             if (root == TElement.Zero)
             {
                 SetSize(node, TElement.One);
                 root = node;
-                return;
             }
-            AttachCore(ref root, node);
+            else
+            {
+                AttachCore(ref root, node);
+            }
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             Debug.WriteLine("--AfterAttach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
             ValidateSizes(root);
             var sizeAfter = GetSize(root);
-            if (!(sizeBefore + TElement.One != sizeAfter))
+            if (sizeBefore + TElement.One != sizeAfter)
             {
                 throw new InvalidOperationException("Tree was broken after attach.");
             }
@@ -645,11 +646,9 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine("--BeforeDetach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
-            var sizeBefore = GetSize(root);
-            if (root == TElement.Zero)
-            {
-                throw new InvalidOperationException($"Элемент с {node} не содержится в дереве.");
-            }
+            // DetachCore reports a missing node (also in an empty tree) with the
+            // same exception as without validation.
+            var sizeBefore = GetSizeOrZero(root);
 #endif
             DetachCore(ref root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -657,8 +656,8 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
             ValidateSizes(root);
-            var sizeAfter = GetSize(root);
-            if (!(Arithmetic.sizeBefore - TElement.One != sizeAfter))
+            var sizeAfter = GetSizeOrZero(root);
+            if (sizeBefore - TElement.One != sizeAfter)
             {
                 throw new InvalidOperationException("Tree was broken after detach.");
             }
@@ -683,6 +682,115 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>
+        /// Returns the largest number of levels that a size balanced tree or an AVL tree with the specified number of nodes can have.
+        /// </para>
+        /// <para>
+        /// Возвращает наибольшее число уровней, которое может иметь дерево, сбалансированное по размеру, или АВЛ-дерево с указанным числом узлов.
+        /// </para>
+        /// </summary>
+        /// <param name="size">
+        /// <para>The number of nodes.</para>
+        /// <para>Число узлов.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The largest height, about <c>1.44 · log2(size)</c>.</para>
+        /// <para>Наибольшая высота, примерно <c>1.44 · log2(size)</c>.</para>
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// The sparsest tree of either kind with <c>h</c> levels has <c>m(h) = m(h - 1) + m(h - 2) + 1</c> nodes, where <c>m(0) = 0</c> and <c>m(1) = 1</c>.
+        /// </para>
+        /// <para>
+        /// Самое разреженное дерево любого из этих видов с <c>h</c> уровнями имеет <c>m(h) = m(h - 1) + m(h - 2) + 1</c> узлов, где <c>m(0) = 0</c> и <c>m(1) = 1</c>.
+        /// </para>
+        /// </remarks>
+        public static int GetMaximumBalancedHeight(TElement size)
+        {
+            var count = ulong.CreateSaturating(size);
+            var height = 0;
+            ulong previous = 0, current = 1;
+            while (current <= count)
+            {
+                height++;
+                if (current > ulong.MaxValue - previous - 1)
+                {
+                    break;
+                }
+                (previous, current) = (current, current + previous + 1);
+            }
+            return height;
+        }
+
+        /// <summary>
+        /// <para>
+        /// Rebuilds the subtree into a complete binary tree with rotations only (Day–Stout–Warren), in linear time and without extra memory.
+        /// </para>
+        /// <para>
+        /// Перестраивает поддерево в полное двоичное дерево только поворотами (Дэй–Стаут–Уоррен) за линейное время и без дополнительной памяти.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The root of the subtree.</para>
+        /// <para>Корень поддерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The new root of the subtree.</para>
+        /// <para>Новый корень поддерева.</para>
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// The last level is filled from the left, so the result is also a size balanced tree.
+        /// Only for trees whose nodes keep just the left child, the right child and the size (not for threaded trees).
+        /// </para>
+        /// <para>
+        /// Последний уровень заполняется слева, поэтому результат также является деревом, сбалансированным по размеру.
+        /// Только для деревьев, узлы которых хранят лишь левого потомка, правого потомка и размер (не для прошитых деревьев).
+        /// </para>
+        /// </remarks>
+        protected TElement RebuildComplete(TElement root)
+        {
+            if (root == TElement.Zero)
+            {
+                return root;
+            }
+            // Turn the tree into a vine: a path of right children in key order.
+            ref TElement position = ref root;
+            while (position != TElement.Zero)
+            {
+                if (GetLeft(position) != TElement.Zero)
+                {
+                    RightRotate(ref position);
+                }
+                else
+                {
+                    position = ref GetRightReference(position);
+                }
+            }
+            // Fold the vine: first the nodes of the incomplete last level, then halve the rest until one node is left.
+            var size = ulong.CreateTruncating(GetSize(root));
+            var lastLevel = size + 1 - (1UL << BitOperations.Log2(size + 1));
+            Fold(ref root, lastLevel);
+            var vine = size - lastLevel;
+            while (vine > 1)
+            {
+                vine /= 2;
+                Fold(ref root, vine);
+            }
+            return root;
+        }
+
+        private void Fold(ref TElement root, ulong rotations)
+        {
+            ref TElement position = ref root;
+            for (ulong i = 0; i < rotations; i++)
+            {
+                LeftRotate(ref position);
+                position = ref GetRightReference(position);
+            }
+        }
+
+        /// <summary>
+        /// <para>
         /// Fixes the sizes using the specified node.
         /// </para>
         /// <para></para>
@@ -697,8 +805,8 @@ namespace Platform.Collections.Methods.Trees
             {
                 return;
             }
-            FixSizes(GetLeft(node));
-            FixSizes(GetRight(node));
+            FixSizes(GetLeftOrDefault(node));
+            FixSizes(GetRightOrDefault(node));
             FixSize(node);
         }
 
@@ -730,8 +838,8 @@ namespace Platform.Collections.Methods.Trees
             {
                 throw new InvalidOperationException($"Size of {node} is not valid. Expected size: {expectedSize}, actual size: {size}.");
             }
-            ValidateSizes(GetLeft(node));
-            ValidateSizes(GetRight(node));
+            ValidateSizes(GetLeftOrDefault(node));
+            ValidateSizes(GetRightOrDefault(node));
         }
 
         /// <summary>
@@ -776,9 +884,9 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public string PrintNodes(TElement node)
         {
-            var sb = new StringBuilder();
-            PrintNodes(node, sb);
-            return sb.ToString();
+            var stringBuilder = new StringBuilder();
+            PrintNodes(node, stringBuilder);
+            return stringBuilder.ToString();
         }
 
         /// <summary>
@@ -791,12 +899,12 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="sb">
-        /// <para>The sb.</para>
+        /// <param name="stringBuilder">
+        /// <para>The stringBuilder.</para>
         /// <para></para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void PrintNodes(TElement node, StringBuilder sb) => PrintNodes(node, sb, 0);
+        public void PrintNodes(TElement node, StringBuilder stringBuilder) => PrintNodes(node, stringBuilder, 0);
 
         /// <summary>
         /// <para>
@@ -808,24 +916,24 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="sb">
-        /// <para>The sb.</para>
+        /// <param name="stringBuilder">
+        /// <para>The stringBuilder.</para>
         /// <para></para>
         /// </param>
         /// <param name="level">
         /// <para>The level.</para>
         /// <para></para>
         /// </param>
-        public void PrintNodes(TElement node, StringBuilder sb, int level)
+        public void PrintNodes(TElement node, StringBuilder stringBuilder, int level)
         {
             if (node == default)
             {
                 return;
             }
-            PrintNodes(GetLeft(node), sb, level + 1);
-            PrintNode(node, sb, level);
-            sb.AppendLine();
-            PrintNodes(GetRight(node), sb, level + 1);
+            PrintNodes(GetLeftOrDefault(node), stringBuilder, level + 1);
+            PrintNode(node, stringBuilder, level);
+            stringBuilder.AppendLine();
+            PrintNodes(GetRightOrDefault(node), stringBuilder, level + 1);
         }
 
         /// <summary>
@@ -844,9 +952,9 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public string PrintNode(TElement node)
         {
-            var sb = new StringBuilder();
-            PrintNode(node, sb);
-            return sb.ToString();
+            var stringBuilder = new StringBuilder();
+            PrintNode(node, stringBuilder);
+            return stringBuilder.ToString();
         }
 
         /// <summary>
@@ -859,12 +967,12 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="sb">
-        /// <para>The sb.</para>
+        /// <param name="stringBuilder">
+        /// <para>The stringBuilder.</para>
         /// <para></para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void PrintNode(TElement node, StringBuilder sb) => PrintNode(node, sb, 0);
+        protected void PrintNode(TElement node, StringBuilder stringBuilder) => PrintNode(node, stringBuilder, 0);
 
         /// <summary>
         /// <para>
@@ -876,22 +984,22 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="sb">
-        /// <para>The sb.</para>
+        /// <param name="stringBuilder">
+        /// <para>The stringBuilder.</para>
         /// <para></para>
         /// </param>
         /// <param name="level">
         /// <para>The level.</para>
         /// <para></para>
         /// </param>
-        protected virtual void PrintNode(TElement node, StringBuilder sb, int level)
+        protected virtual void PrintNode(TElement node, StringBuilder stringBuilder, int level)
         {
-            sb.Append('\t', level);
-            sb.Append(node);
-            PrintNodeValue(node, sb);
-            sb.Append(' ');
-            sb.Append('s');
-            sb.Append(GetSize(node));
+            stringBuilder.Append('\t', level);
+            stringBuilder.Append(node);
+            PrintNodeValue(node, stringBuilder);
+            stringBuilder.Append(' ');
+            stringBuilder.Append('s');
+            stringBuilder.Append(GetSize(node));
         }
 
         /// <summary>
@@ -904,10 +1012,10 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="sb">
-        /// <para>The sb.</para>
+        /// <param name="stringBuilder">
+        /// <para>The stringBuilder.</para>
         /// <para></para>
         /// </param>
-        protected abstract void PrintNodeValue(TElement node, StringBuilder sb);
+        protected abstract void PrintNodeValue(TElement node, StringBuilder stringBuilder);
     }
 }

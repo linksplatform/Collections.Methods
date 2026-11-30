@@ -2,134 +2,383 @@ name: csharp
 
 on:
   push:
-    branches: main 
+    branches: main
     paths:
       - 'csharp/**'
+      - 'README.md'
+      - '.github/scripts/*csharp*'
+      - '.github/scripts/*nuget-*'
       - '.github/workflows/csharp.yml'
+  pull_request:
+    branches: main
+    paths:
+      - 'csharp/**'
+      - 'README.md'
+      - '.github/scripts/*csharp*'
+      - '.github/scripts/*nuget-*'
+      - '.github/workflows/csharp.yml'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Superseded pull request runs are cancelled; runs on main finish so a
+  # release or documentation push that already started is never interrupted.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 env:
-  NUGETTOKEN: ${{ secrets.NUGET_TOKEN }}
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  SCRIPTS_BASE_URL: https://raw.githubusercontent.com/linksplatform/Scripts/main/MultiProjectRepository
-  
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
 defaults:
   run:
     working-directory: csharp
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
         with:
-          submodules: true
-      - name: Test
-        run: |
-          dotnet test -c Release -f net8
-  pushNuGetPackageToGitHubPackageRegistry:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v1
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
         with:
-          submodules: true
-      - uses: nuget/setup-nuget@v1
-      - name: Publish NuGet package to GitHub Package Registry
-        run: |
-          dotnet build -c Release
-          dotnet pack -c Release
-          nuget source Add -Name "GitHub" -Source "https://nuget.pkg.github.com/linksplatform/index.json" -UserName linksplatform -Password ${{ secrets.GITHUB_TOKEN }}
-          nuget push **/*.nupkg -Source "GitHub" -SkipDuplicate
-  pusnToNuget:
-    runs-on: ubuntu-latest
-    needs: test
+          dotnet-version: '8.0.x'
+
+      - name: Validate tests and NuGet package
+        run: ../.github/scripts/validate-csharp-package.sh
+
+      - name: Test C# workflow safeguards
+        run: node --test ../.github/scripts/*csharp*.test.mjs ../.github/scripts/*nuget-*.test.mjs
+
+  # Every line of the library has to be executed by the tests, so a change
+  # cannot leave a rotation, a rebuild or an error path untested.
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-    - uses: actions/checkout@v1
-      with:
-        submodules: true
-    - name: Read project information
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/read_csharp_package_info.sh"
-        bash ./read_csharp_package_info.sh
-    - name: Publish NuGet package
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/push-csharp-nuget.sh"
-        bash ./push-csharp-nuget.sh
-  publiseRelease:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
         with:
-          submodules: true
-      - name: Read project information
-        if: ${{ github.event_name == 'push' }}
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run the tests with coverage
+        run: >-
+          dotnet test Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj
+          --configuration Release --framework net8 --nologo
+          --collect "XPlat Code Coverage"
+          --results-directory "$RUNNER_TEMP/coverage"
+
+      - name: Require full line coverage of the library
         run: |
-          export REPOSITORY_NAME=$(basename ${{ github.repository }})
-          wget "$SCRIPTS_BASE_URL/read_csharp_package_info.sh"
-          bash ./read_csharp_package_info.sh
-      - name: Publish release
-        run: |
-          export REPOSITORY_NAME=$(basename ${{ github.repository }})
-          wget "$SCRIPTS_BASE_URL/publish-release.sh"
-          chmod +x ./publish-release.sh
-          wget "$SCRIPTS_BASE_URL/publish-csharp-release.sh"
-          bash ./publish-csharp-release.sh
-  findChangedCsFiles:
-    runs-on: ubuntu-latest
-    needs: test
+          shopt -s globstar
+          node ../.github/scripts/check-csharp-coverage.mjs "$RUNNER_TEMP"/coverage/**/coverage.cobertura.xml
+
+  # ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION makes every attach and detach check
+  # the sizes of the whole tree, so the tests also prove that no operation
+  # leaves a broken tree behind, even for a moment the tests do not inspect.
+  # Release keeps the Debug.WriteLine tree dumps compiled out.
+  treeValidation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run the tests with self-validating trees
+        run: >-
+          dotnet test Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj
+          --configuration Release --framework net8 --nologo -warnaserror
+          -p:TreeValidation=true
+
+  releasePreflight:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
-      isCsFilesChanged: ${{ steps.setIsCsFilesChangedOutput.outputs.isCsFilesChanged }}
+      publishRequired: ${{ steps.preflight.outputs.publish_required }}
+      auth: ${{ steps.preflight.outputs.auth }}
     steps:
-    - uses: actions/checkout@v3
-      with:
-       fetch-depth: 0
-    - name: Get changed files using defaults
-      id: changed-files
-      uses: tj-actions/changed-files@v21
-    - name: Set output isCsFilesChanged
-      id: setIsCsFilesChangedOutput
-      run: |
-        isCsFilesChanged='false'
-        echo "Changed files: ${{ steps.changed-files.outputs.all_changed_files }}"
-        for changedFile in ${{ steps.changed-files.outputs.all_changed_files }}; do
-          if [[ $changedFile == *.cs ]]
-          then
-            echo "isCsFilesChanged='true'"
-            isCsFilesChanged='true'
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check release state and credentials
+        id: preflight
+        env:
+          CSPROJ: Platform.Collections.Methods/Platform.Collections.Methods.csproj
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: node ../.github/scripts/preflight-nuget-release.mjs
+
+  pushNuGetPackageToGitHubPackageRegistry:
+    needs: [test, coverage, treeValidation, releasePreflight]
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Pack NuGet package
+        run: dotnet pack Platform.Collections.Methods/Platform.Collections.Methods.csproj --configuration Release --output "$RUNNER_TEMP/github-packages" --nologo -warnaserror
+
+      - name: Add GitHub NuGet source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dotnet nuget add source https://nuget.pkg.github.com/linksplatform/index.json --name GitHub --username linksplatform --password "$GITHUB_TOKEN" --store-password-in-clear-text
+
+      # GitHub Packages authenticates with GITHUB_TOKEN; trusted publishing is
+      # a nuget.org feature, so zizmor's suggestion does not apply here.
+      - name: Push NuGet package to GitHub Package Registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dotnet nuget push "$RUNNER_TEMP/github-packages"/*.nupkg --source GitHub --api-key "$GITHUB_TOKEN" --skip-duplicate # zizmor: ignore[use-trusted-publishing]
+
+  pushToNuget:
+    needs: [test, coverage, treeValidation, releasePreflight]
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Pack NuGet package
+        run: dotnet pack Platform.Collections.Methods/Platform.Collections.Methods.csproj --configuration Release --output "$RUNNER_TEMP/nuget-packages" --nologo -warnaserror
+
+      - name: Log in to NuGet with trusted publishing
+        id: nuget-login
+        if: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && needs.releasePreflight.outputs.publishRequired == 'true' }}
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push NuGet package to NuGet.org
+        env:
+          AUTH: ${{ needs.releasePreflight.outputs.auth }}
+          PUBLISH_REQUIRED: ${{ needs.releasePreflight.outputs.publishRequired }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY || secrets.NUGET_TOKEN }}
+        run: ../.github/scripts/push-nuget-package.sh "$RUNNER_TEMP/nuget-packages"/*.nupkg
+
+  publishRelease:
+    needs: [pushNuGetPackageToGitHubPackageRegistry, pushToNuget]
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          project=Platform.Collections.Methods/Platform.Collections.Methods.csproj
+          version=$(dotnet msbuild "$project" -nologo -getProperty:VersionPrefix)
+          release_notes=$(dotnet msbuild "$project" -nologo -getProperty:PackageReleaseNotes)
+          tag="csharp_${version}"
+          title="[C#] ${version}"
+          package_url="https://www.nuget.org/packages/Platform.Collections.Methods/${version}"
+          notes="${package_url}"$'\n\n'"${release_notes}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release ${tag} already exists."
+          else
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "$notes"
           fi
-        done
-        echo "::set-output name=isCsFilesChanged::${isCsFilesChanged}"
-        echo "isCsFilesChanged: ${isCsFilesChanged}"
+
+  findChangedCsFiles:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      documentationChanged: ${{ steps.detect.outputs.documentationChanged }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # git diff replaces tj-actions/changed-files, which was compromised in
+      # March 2025 (CVE-2025-30066) and was referenced by a mutable tag.
+      - name: Detect documentation inputs
+        id: detect
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            changed_files=$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA")
+          else
+            echo "No base commit to compare with; treating documentation inputs as changed."
+            changed_files=README.md
+          fi
+          if [ "${RUNNER_DEBUG:-}" = 1 ]; then
+            printf 'Changed files:\n%s\n' "$changed_files"
+          fi
+          documentation_changed=false
+          for changed_file in $changed_files; do
+            case "$changed_file" in
+              *.cs|README.md|.github/workflows/csharp.yml|.github/scripts/*csharp*|csharp/docfx.json|csharp/filter.yml|csharp/toc.yml)
+                documentation_changed=true
+                ;;
+            esac
+          done
+          echo "documentationChanged=${documentation_changed}" >> "$GITHUB_OUTPUT"
+          echo "Documentation inputs changed: ${documentation_changed}"
+
   generatePdfWithCode:
-    runs-on: ubuntu-latest
     needs: [findChangedCsFiles]
-    if: ${{ needs.findChangedCsFiles.outputs.isCsFilesChanged == 'true' }}
+    if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-    - uses: actions/checkout@v1
-      with:
-        submodules: true
-    - name: Generate PDF with code
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/format-csharp-files.py"
-        wget "$SCRIPTS_BASE_URL/format-csharp-document.sh"
-        wget "$SCRIPTS_BASE_URL/generate-csharp-pdf.sh"
-        bash ./generate-csharp-pdf.sh
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Generate PDF with code
+        run: ../.github/scripts/generate-csharp-pdf.sh
+
+      - name: Upload generated PDF
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v7
+        with:
+          name: csharp-pdf
+          path: csharp/_site/Platform.Collections.Methods.pdf
+          if-no-files-found: error
+          retention-days: 1
+
+  buildDocumentation:
+    needs: [findChangedCsFiles]
+    if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build API documentation
+        run: |
+          dotnet tool install docfx --tool-path "$RUNNER_TEMP/docfx" --version 2.80.1
+          "$RUNNER_TEMP/docfx/docfx" docfx.json --warningsAsErrors
+          cp _site/README.html _site/index.html
+
+      - name: Validate documentation output
+        run: ../.github/scripts/validate-csharp-docs.sh _site
+
+      - name: Upload documentation site
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v7
+        with:
+          name: csharp-documentation
+          path: csharp/_site
+          if-no-files-found: error
+          retention-days: 1
+
   publishDocumentation:
-    runs-on: ubuntu-latest
-    needs: [findChangedCsFiles]
-    if: ${{ needs.findChangedCsFiles.outputs.isCsFilesChanged == 'true' }}
+    needs: [findChangedCsFiles, generatePdfWithCode, buildDocumentation]
+    if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
     steps:
-    - uses: actions/checkout@v1
-      with:
-        submodules: true
-    - name: Publish documentation to gh-pages branch
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/docfx.json"
-        wget "$SCRIPTS_BASE_URL/filter.yml"
-        wget "$SCRIPTS_BASE_URL/toc.yml"
-        wget "$SCRIPTS_BASE_URL/publish-csharp-docs.sh"
-        bash ./publish-csharp-docs.sh
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download documentation artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name csharp-documentation --dir _site
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name csharp-pdf --dir _site
+
+      - name: Validate documentation site
+        run: |
+          ../.github/scripts/validate-csharp-docs.sh _site
+          test -s _site/Platform.Collections.Methods.pdf
+
+      - name: Publish documentation to gh-pages
+        if: ${{ github.event_name == 'push' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ../.github/scripts/publish-csharp-docs.sh _site
+
+  pipelineStatus:
+    needs:
+      - test
+      - coverage
+      - treeValidation
+      - releasePreflight
+      - pushNuGetPackageToGitHubPackageRegistry
+      - pushToNuget
+      - publishRelease
+      - findChangedCsFiles
+      - generatePdfWithCode
+      - buildDocumentation
+      - publishDocumentation
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check aggregate pipeline status
+        env:
+          DOCUMENTATION_CHANGED: ${{ needs.findChangedCsFiles.outputs.documentationChanged }}
+          EVENT_NAME: ${{ github.event_name }}
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node ../.github/scripts/check-csharp-pipeline-status.mjs
