@@ -38,25 +38,25 @@ Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be s
 publish_required=false
 auth=none
 publish_required=true
-auth=api-key
+auth=[REDACTED]
 ::error title=NuGet release preflight failed::nuget.org rejected the NUGET_TOKEN secret (NuGet verifykey returned HTTP 403): it is invalid, expired, or not scoped to push this package. Create a new key at https://www.nuget.org/account/apikeys with push scope for the package and store it as the NUGET_TOKEN repository secret, or configure trusted publishing (https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) and set the NUGET_USER repository variable
 Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
 publish_required=true
-auth=api-key
+auth=[REDACTED]
 Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be skipped.
 publish_required=false
 auth=none
-Publishing Platform.Collections.Methods 0.6.1 has an available credential: trusted-publishing.
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: tru…ng.
 publish_required=true
-auth=trusted-publishing
+auth=tru…ing
 ::warning title=NuGet release preflight::Trusted publishing login did not return a key. Check the policy's repository and workflow file and set NUGET_USER to the policy creator's username.
 Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
 publish_required=true
-auth=api-key
+auth=[REDACTED]
 ::warning title=NuGet release preflight::NuGet rejected the trusted publishing key (NuGet verifykey returned HTTP 403). Check the policy's package owner and push scope.
 Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
 publish_required=true
-auth=api-key
+auth=[REDACTED]
 ::warning title=NuGet release preflight::Trusted publishing login did not return a key. Check the policy's repository and workflow file and set NUGET_USER to the policy creator's username.
 publish_required=true
 auth=none

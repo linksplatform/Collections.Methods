@@ -83,13 +83,13 @@
 ✔ runs all checks when the comparison is missing or fails (0.612422ms)
 Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be skipped.
 publish_required=false
-auth=api-key
+auth=[REDACTED]
 publish_required=true
-auth=api-key
+auth=[REDACTED]
 Platform.Collections.Methods 0.6.1 is not on nuget.org yet; selected api-key for publication.
 nuget.org accepted NUGET_TOKEN for the existing package.
 publish_required=true
-auth=api-key
+auth=[REDACTED]
 ::error title=NuGet release preflight failed::nuget.org rejected the NUGET_TOKEN secret (NuGet verifykey returned HTTP 403): it is invalid, expired, or not scoped to push this package. Create a new key at https://www.nuget.org/account/apikeys with push scope for the package and store it as the NUGET_TOKEN repository secret, or configure trusted publishing (https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) and set the NUGET_USER repository variable
 Publication of Platform.Collections.Methods 0.6.1 is blocked by release preflight.
 Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be skipped.
