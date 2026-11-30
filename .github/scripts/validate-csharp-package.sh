@@ -13,7 +13,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-dotnet restore "$solution" --nologo
+dotnet restore "$solution" --nologo -warnaserror -p:NuGetAuditMode=all
 dotnet build "$solution" --configuration Release --no-restore --no-incremental --nologo -warnaserror
 dotnet test "$test_project" --configuration Release --framework net8 --no-build --no-restore --nologo
 dotnet pack "$package_project" --configuration Release --no-build --no-restore \
@@ -47,3 +47,8 @@ if ! unzip -p "${packages[0]}" README.md | grep -q '<!-- benchmarks:start -->'; 
 fi
 
 echo "Validated ${packages[0]} with embedded symbols."
+
+if [ -n "${1:-}" ]; then
+  mkdir -p -- "$1"
+  cp -- "${packages[0]}" "$1/"
+fi

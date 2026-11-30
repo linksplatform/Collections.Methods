@@ -2,19 +2,11 @@ name: Check README badges
 
 on:
   push:
-    branches:
-      - 'main'
-    paths:
-      - 'README.md'
-      - 'benchmarks/**'
-      - '.github/workflows/**'
-      - '.github/scripts/**'
+    branches: [main]
   pull_request:
-    paths:
-      - 'README.md'
-      - 'benchmarks/**'
-      - '.github/workflows/**'
-      - '.github/scripts/**'
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch:
 
 permissions:
@@ -32,16 +24,34 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      badges: ${{ steps.select.outputs.badges }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+
   check:
+    needs: plan
+    if: ${{ needs.plan.outputs.badges == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '24'
+      - name: Lint README Markdown
+        run: npx --yes markdownlint-cli2@0.22.0 README.md
+
       - name: Test the badge check
         run: node --test .github/scripts/check-readme-badges.test.mjs
       - name: Check that README badges reference existing workflows

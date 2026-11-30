@@ -1,22 +1,10 @@
 name: Test cpp
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'cpp/**'
-      - '.github/scripts/cpp-*'
-      - '.github/scripts/*cpp-nuget*'
-      - '.github/scripts/*nuget-*'
-      - '.github/workflows/cpp-test.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'cpp/**'
-      - '.github/scripts/cpp-*'
-      - '.github/scripts/*cpp-nuget*'
-      - '.github/scripts/*nuget-*'
-      - '.github/workflows/cpp-test.yml'
+  merge_group:
+    types: [checks_requested]
   workflow_call:
     outputs:
       package_id:
@@ -36,7 +24,25 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
+  plan:
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-plan
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cpp: ${{ steps.select.outputs.cpp }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+
   test:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
     name: test (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -80,7 +86,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -102,13 +108,15 @@ jobs:
           cpp/build-and-test.sh
 
   coverage:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-coverage
       cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -126,12 +134,14 @@ jobs:
         run: |
           pipx run gcovr==8.8 --root cpp --object-directory cpp/build \
             --filter '.*/Platform\.Collections\.Methods/.*' \
-            --merge-lines --gcov-ignore-parse-errors=all \
+            --merge-lines \
             --txt --txt-summary --fail-under-line 100 \
             --markdown "$RUNNER_TEMP/coverage.md"
           cat "$RUNNER_TEMP/coverage.md" >> "$GITHUB_STEP_SUMMARY"
 
   pack:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -141,12 +151,12 @@ jobs:
       package_id: ${{ steps.pack.outputs.package_id }}
       version: ${{ steps.pack.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           dotnet-version: '8.0.x'
 
@@ -171,9 +181,39 @@ jobs:
         run: .github/scripts/check-cpp-nuget-package.sh "$PACKAGE_PATH"
 
       - name: Upload NuGet package
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: cpp-nuget-package
           path: ${{ runner.temp }}/cpp-nuget
           if-no-files-found: error
           retention-days: 7
+
+  pipelineStatus:
+    name: C++ pipeline status
+    needs: [plan, test, coverage, pack]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-status
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    steps:
+      - name: Require each selected C++ check
+        env:
+          PLAN: ${{ needs.plan.result }}
+          SELECTED: ${{ needs.plan.outputs.cpp }}
+          TEST: ${{ needs.test.result }}
+          COVERAGE: ${{ needs.coverage.result }}
+          PACK: ${{ needs.pack.result }}
+        run: |
+          if [ "$PLAN" != success ] || [[ "$SELECTED" != true && "$SELECTED" != false ]]; then
+            echo "::error::C++ change detection failed."
+            exit 1
+          fi
+          expected=skipped
+          if [ "$SELECTED" = true ]; then expected=success; fi
+          if [[ "$TEST" != "$expected" || "$COVERAGE" != "$expected" || "$PACK" != "$expected" ]]; then
+            echo "::error::Expected C++ checks to be $expected. Tests: $TEST; coverage: $COVERAGE; package: $PACK."
+            exit 1
+          fi
+          echo "C++ tests, coverage and package checks: $expected."

@@ -54,7 +54,7 @@ cat > "$work/project/nuget.config" <<XML
   </packageSourceMapping>
 </configuration>
 XML
-dotnet restore "$work/project/check.csproj" --packages "$work/packages"
+dotnet restore "$work/project/check.csproj" --packages "$work/packages" -warnaserror -p:NuGetAuditMode=all
 
 lowercase() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 extracted="$work/packages/$(lowercase "$id")/$version"

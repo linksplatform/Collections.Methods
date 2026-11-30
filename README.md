@@ -4,7 +4,7 @@
 
 | [![Actions Status](https://github.com/linksplatform/Collections.Methods/workflows/csharp/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions?workflow=csharp) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods) | C# |
 | --- | --- | --- |
-| [![Actions Status](https://github.com/linksplatform/Collections.Methods/workflows/Test%20cpp/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions?workflow=Test%20cpp) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods.TemplateLibrary?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods.TemplateLibrary) | __C++__ |
+| [![Actions Status](https://github.com/linksplatform/Collections.Methods/actions/workflows/deploy-cpp.yml/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions/workflows/deploy-cpp.yml) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods.TemplateLibrary?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods.TemplateLibrary) | __C++__ |
 
 # [Collections.Methods](https://github.com/linksplatform/Collections.Methods)
 
@@ -319,11 +319,15 @@ first:
 1. On nuget.org, add trusted publishing policies for the repository
    `linksplatform/Collections.Methods` with the workflows `csharp.yml` and
    `deploy-cpp.yml`.
-2. Set the repository variable `NUGET_USER` to the nuget.org user that owns
-   the policies.
+2. Set the repository variable `NUGET_USER` to the nuget.org username of the
+   person who created the policies. For an organization-owned package, use
+   the person's username.
 
-Without `NUGET_USER` the workflows fall back to the `NUGET_TOKEN` secret (a
-nuget.org API key with push scope). A release preflight fails early with an
-explanation when neither works. Dependabot pull requests are merged
+If trusted publishing is unavailable or authentication fails, the workflows
+can use the `NUGET_TOKEN` secret with push scope for both packages. A release
+preflight names the configuration to fix when neither works. After restoring
+credentials, run the C# or C++ workflow on `main` with **Retry publication from
+main** selected. Both workflows confirm the version on the anonymous NuGet
+index before creating a GitHub release. Dependabot pull requests are merged
 automatically with the `DEPENDABOT_AUTO_MERGE_TOKEN` secret once "Allow
 auto-merge" is enabled.

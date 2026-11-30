@@ -3,22 +3,19 @@ name: Deploy new cpp version
 on:
   push:
     branches: [main]
-    paths:
-      - 'cpp/**/*.nuspec'
-      - '.github/scripts/pack-cpp-nuget.mjs'
-      - '.github/scripts/check-cpp-nuget-package.sh'
-      - '.github/scripts/preflight-nuget-release.mjs'
-      - '.github/scripts/push-nuget-package.sh'
-      - '.github/workflows/cpp-test.yml'
-      - '.github/workflows/deploy-cpp.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Retry publication from main
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
   group: deploy-cpp-${{ github.ref }}
-  cancel-in-progress: false
+  queue: max
 
 env:
   GIT_CONFIG_COUNT: '1'
@@ -26,30 +23,68 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
-  test:
-    uses: ./.github/workflows/cpp-test.yml
-
-  releasePreflight:
-    needs: test
+  plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      publishRequired: ${{ steps.preflight.outputs.publish_required }}
-      auth: ${{ steps.preflight.outputs.auth }}
+      cpp: ${{ steps.select.outputs.cpp }}
+      release: ${{ steps.select.outputs.cpp == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+
+  test:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
+    uses: ./.github/workflows/cpp-test.yml
+
+  releasePreflight:
+    needs: plan
+    if: ${{ needs.plan.outputs.release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      publishRequired: ${{ steps.fallback.outputs.publish_required || steps.preflight.outputs.publish_required }}
+      auth: ${{ steps.fallback.outputs.auth || steps.preflight.outputs.auth }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Check release state and credentials
         id: preflight
         env:
-          PACKAGE_ID: ${{ needs.test.outputs.package_id }}
-          PACKAGE_VERSION: ${{ needs.test.outputs.version }}
+          CPP_NUSPEC: '1'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
           NUGET_USER: ${{ vars.NUGET_USER }}
         run: node .github/scripts/preflight-nuget-release.mjs
+
+      - name: Verify the trusted publishing exchange
+        id: preflight-login
+        if: ${{ steps.preflight.outputs.auth == 'trusted-publishing' && steps.preflight.outputs.publish_required == 'true' }}
+        continue-on-error: true
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Check fallback credentials when the exchange fails
+        id: fallback
+        if: ${{ steps.preflight-login.outcome == 'failure' }}
+        env:
+          CPP_NUSPEC: '1'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+        run: |
+          echo "::notice title=NuGet authentication::Trusted publishing exchange failed. Check the policy or configure NUGET_TOKEN."
+          node .github/scripts/preflight-nuget-release.mjs
 
   pushToNuget:
     needs: [test, releasePreflight]
@@ -59,23 +94,24 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           dotnet-version: '8.0.x'
 
       - name: Download NuGet package
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: cpp-nuget-package
           path: ${{ runner.temp }}/cpp-nuget
 
       - name: Log in to NuGet with trusted publishing
         id: nuget-login
+        continue-on-error: true
         if: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && needs.releasePreflight.outputs.publishRequired == 'true' }}
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
@@ -85,8 +121,14 @@ jobs:
         env:
           AUTH: ${{ needs.releasePreflight.outputs.auth }}
           PUBLISH_REQUIRED: ${{ needs.releasePreflight.outputs.publishRequired }}
-          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY || secrets.NUGET_TOKEN }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY || (needs.releasePreflight.outputs.auth == 'api-key' && secrets.NUGET_TOKEN) || '' }}
+          NUGET_FALLBACK_KEY: ${{ secrets.NUGET_TOKEN }}
         run: .github/scripts/push-nuget-package.sh "$RUNNER_TEMP/cpp-nuget"/*.nupkg
+
+      - name: Verify public NuGet publication
+        env:
+          CPP_NUSPEC: '1'
+        run: node .github/scripts/preflight-nuget-release.mjs --wait-for-publication
 
   # Waits for the push, so a release always has its package on nuget.org.
   publishRelease:
@@ -96,12 +138,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Download NuGet package
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: cpp-nuget-package
           path: ${{ runner.temp }}/cpp-nuget

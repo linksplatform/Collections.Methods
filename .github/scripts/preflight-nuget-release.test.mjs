@@ -11,6 +11,7 @@ import {
   readCsproj,
   run,
   verifyApiKey,
+  waitForPublication,
   versionIndexUrl,
 } from "./preflight-nuget-release.mjs";
 
@@ -44,6 +45,7 @@ test("detects published, unpublished, unknown and unreachable packages", async (
   assert.equal((await query(respond(200, { versions: ["0.9.0"] }))).published, false);
   assert.equal((await query(respond(404))).published, false);
   assert.equal((await query(respond(503))).published, undefined);
+  assert.equal((await query(respond(200, { versions: "1.0.0" }))).published, undefined);
   assert.equal(
     (await query(async () => {
       throw new Error("offline");
@@ -109,73 +111,67 @@ const gallery = (routes) => {
   };
   return { calls, fetchImpl };
 };
-const createUrl = "POST https://www.nuget.org/api/v2/package/create-verification-key/Platform.Collections.Methods";
 const verifyUrl = "GET https://www.nuget.org/api/v2/verifykey/Platform.Collections.Methods/0.5.0";
 
-test("verifies an API key in two steps without publishing", async () => {
-  const { calls, fetchImpl } = gallery({
-    [createUrl]: [200, { Key: "one-time", Expires: "2026-10-07T00:00:00Z" }],
-    [verifyUrl]: [200],
-  });
+test("verifies the original API key without replacing its package glob or publishing", async () => {
+  const { calls, fetchImpl } = gallery({ [verifyUrl]: [200] });
   const result = await verifyApiKey({
     packageId: "Platform.Collections.Methods",
     publishedVersion: "0.5.0",
-    apiKey: "secret",
+    apiKey: "original-secret",
     fetchImpl,
   });
   assert.equal(result.valid, true);
-  assert.deepEqual(calls, [
-    { request: createUrl, key: "secret" },
-    { request: verifyUrl, key: "one-time" },
-  ]);
+  assert.deepEqual(calls, [{ request: verifyUrl, key: "original-secret" }]);
 });
 
-test("rejects an invalid or expired API key (linksplatform/Interfaces#150)", async () => {
+test("reports denied HTTP statuses without exposing the credential or response", async () => {
   for (const status of [401, 403]) {
-    const { calls, fetchImpl } = gallery({ [createUrl]: [status] });
+    const { calls, fetchImpl } = gallery({ [verifyUrl]: [status, { secret: "expired" }] });
     const result = await verifyApiKey({
       packageId: "Platform.Collections.Methods",
       publishedVersion: "0.5.0",
       apiKey: "expired",
       fetchImpl,
     });
-    assert.equal(result.valid, false);
+    assert.deepEqual(result, { valid: false, detail: `NuGet verifykey returned HTTP ${status}` });
     assert.equal(calls.length, 1);
   }
 });
 
-test("rejects an API key that is not scoped to the package", async () => {
-  const { fetchImpl } = gallery({
-    [createUrl]: [200, { Key: "one-time" }],
-    [verifyUrl]: [403],
-  });
-  const result = await verifyApiKey({
-    packageId: "Platform.Collections.Methods",
-    publishedVersion: "0.5.0",
-    apiKey: "other-glob",
-    fetchImpl,
-  });
-  assert.equal(result.valid, false);
-});
-
-test("does not claim a package scope it cannot check for a package that was never published", async () => {
-  const { calls, fetchImpl } = gallery({ [createUrl]: [200, { Key: "one-time" }] });
+test("does not claim to verify key scope without an existing package version", async () => {
+  const { calls, fetchImpl } = gallery({});
   const result = await verifyApiKey({ packageId: "Platform.Collections.Methods", apiKey: "k", fetchImpl });
   assert.equal(result.valid, undefined);
   assert.match(result.detail, /no published version/);
-  assert.equal(calls.length, 1);
+  assert.deepEqual(calls, []);
 });
 
 test("reports an unknown key state when nuget.org cannot answer", async () => {
   const verify = (fetchImpl) =>
     verifyApiKey({ packageId: "Platform.Collections.Methods", publishedVersion: "0.5.0", apiKey: "k", fetchImpl });
-  assert.equal((await verify(gallery({ [createUrl]: [503] }).fetchImpl)).valid, undefined);
-  assert.equal((await verify(gallery({ [createUrl]: [200, {}] }).fetchImpl)).valid, undefined);
-  assert.equal(
-    (await verify(gallery({ [createUrl]: [200, { Key: "one-time" }], [verifyUrl]: [500] }).fetchImpl)).valid,
-    undefined,
-  );
+  for (const status of [404, 429, 503]) {
+    assert.equal((await verify(gallery({ [verifyUrl]: [status] }).fetchImpl)).valid, undefined);
+  }
   assert.equal((await verify(gallery({}).fetchImpl)).valid, undefined);
+});
+
+test("waits for public visibility and stops at a bounded number of anonymous reads", async () => {
+  let requests = 0;
+  const options = {
+    packageId: "Platform.Collections.Methods",
+    version: "1.0.0",
+    delay: async () => {},
+    fetchImpl: async (url, request) => {
+      assert.equal(request.headers, undefined);
+      requests += 1;
+      return respond(200, { versions: requests === 3 ? ["1.0.0"] : ["0.5.0"] })();
+    },
+  };
+  assert.equal((await waitForPublication(options)).published, true);
+  assert.equal(requests, 3);
+  assert.equal((await waitForPublication(options)).published, false);
+  assert.equal(requests, 11);
 });
 
 test("fails before pushing when nuget.org rejects NUGET_TOKEN", () => {
@@ -205,7 +201,7 @@ test("does not verify NUGET_TOKEN when nothing has to be published", async () =>
 test("fails the preflight with an expired NUGET_TOKEN for an unpublished version", async () => {
   const { calls, fetchImpl } = gallery({
     "GET https://api.nuget.org/v3-flatcontainer/platform.collections.methods/index.json": [200, { versions: ["0.4.0", "0.5.0"] }],
-    [createUrl]: [403],
+    [verifyUrl]: [403],
   });
   const exitCode = await run(
     { PACKAGE_ID: "Platform.Collections.Methods", PACKAGE_VERSION: "0.6.1", GITHUB_TOKEN: "g", NUGET_TOKEN: "expired" },
@@ -218,7 +214,6 @@ test("fails the preflight with an expired NUGET_TOKEN for an unpublished version
 test("verifies the package scope against the newest published version", async () => {
   const { calls, fetchImpl } = gallery({
     "GET https://api.nuget.org/v3-flatcontainer/platform.collections.methods/index.json": [200, { versions: ["0.4.0", "0.5.0"] }],
-    [createUrl]: [200, { Key: "one-time" }],
     [verifyUrl]: [200],
   });
   const exitCode = await run(
@@ -226,7 +221,7 @@ test("verifies the package scope against the newest published version", async ()
     fetchImpl,
   );
   assert.equal(exitCode, 0);
-  assert.equal(calls.at(-1).request, verifyUrl);
+  assert.deepEqual(calls.at(-1), { request: verifyUrl, key: "valid" });
 });
 
 test("writes the decision to GITHUB_OUTPUT", async () => {

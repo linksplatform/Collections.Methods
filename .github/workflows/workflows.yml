@@ -3,12 +3,10 @@ name: Workflows
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/**'
   pull_request:
     branches: [main]
-    paths:
-      - '.github/**'
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch:
 
 permissions:
@@ -26,12 +24,27 @@ env:
   GIT_CONFIG_VALUE_0: main
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      workflows: ${{ steps.select.outputs.workflows }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+
   actionlint:
+    needs: plan
+    if: ${{ needs.plan.outputs.workflows == 'true' }}
     name: Lint workflows
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -42,13 +55,22 @@ jobs:
       - name: Lint workflow files
         uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # v1.7.12
         with:
-          args: -color
+          # actionlint 1.7.12 predates GitHub's concurrency queuing option.
+          args: -color -ignore 'unexpected key .queue. for .concurrency. section'
+
+      - name: Lint tracked shell scripts
+        run: |
+          git ls-files -z '*.sh' | xargs -0 docker run --rm \
+            -v "$PWD:/repo:ro" -w /repo --entrypoint shellcheck \
+            rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
 
   zizmor:
+    needs: plan
+    if: ${{ needs.plan.outputs.workflows == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -73,13 +95,15 @@ jobs:
             .github
 
   policy:
+    needs: plan
+    if: ${{ needs.plan.outputs.workflows == 'true' }}
     name: Workflow policy
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Test workflow policies
-        run: node --test .github/scripts/*workflow-policy.test.mjs
+        run: node --test .github/scripts/*workflow-policy.test.mjs .github/scripts/plan-ci.test.mjs .github/scripts/check-codeql-results.test.mjs

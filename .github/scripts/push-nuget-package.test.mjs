@@ -53,7 +53,7 @@ test("pushes with --skip-duplicate to nuget.org", () => {
     const result = push(directory, nupkg, { NUGET_API_KEY: "key" });
     assert.equal(result.status, 0);
     const args = spawnSync("cat", [path.join(directory, "args")], { encoding: "utf8" }).stdout;
-    assert.match(args, /^nuget push .*P\.1\.0\.0\.nupkg --source https:\/\/api\.nuget\.org\/v3\/index\.json --api-key key --skip-duplicate/);
+    assert.match(args, /^nuget push .*P\.1\.0\.0\.nupkg --source https:\/\/api\.nuget\.org\/v3\/index\.json --api-key key --force-english-output --skip-duplicate/);
   });
 });
 
@@ -84,5 +84,42 @@ test("keeps other push failures red without misleading guidance", () => {
     const result = push(directory, nupkg, { NUGET_API_KEY: "key" });
     assert.equal(result.status, 1);
     assert.doesNotMatch(result.stdout, /rejected/);
+  });
+});
+
+test("uses the fallback only for authentication failures and never traces credentials", () => {
+  withFakeDotnet(`if [[ "$*" == *"first-secret"* ]]; then echo '${rejectedKey}'; exit 1; fi`, ({ directory, nupkg }) => {
+    const result = push(directory, nupkg, {
+      AUTH: "trusted-publishing",
+      NUGET_API_KEY: "first-secret",
+      NUGET_FALLBACK_KEY: "second-secret",
+      VERBOSE: "1",
+    });
+    assert.equal(result.status, 0);
+    assert.match(result.stdout, /Retrying the validated package once/);
+    assert.doesNotMatch(result.stdout + result.stderr, /first-secret|second-secret/);
+  });
+});
+
+test("falls back when the OIDC exchange fails and a repository key exists", () => {
+  withFakeDotnet('[[ "$*" == *fallback-test-value* ]]', ({ directory, nupkg }) => {
+    const result = push(directory, nupkg, {
+      AUTH: "trusted-publishing",
+      NUGET_FALLBACK_KEY: "fallback-test-value",
+    });
+    assert.equal(result.status, 0);
+    assert.match(result.stdout, /Trusted publishing did not provide a key/);
+  });
+});
+
+test("prints the configuration error when neither credential works", () => {
+  withFakeDotnet(`echo '${rejectedKey}'; exit 1`, ({ directory, nupkg }) => {
+    const result = push(directory, nupkg, {
+      AUTH: "trusted-publishing",
+      NUGET_API_KEY: "first",
+      NUGET_FALLBACK_KEY: "second",
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /rejected NUGET_TOKEN/);
   });
 });

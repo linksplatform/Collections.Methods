@@ -12,19 +12,27 @@ const allJobNames = [
   "generatePdfWithCode",
   "buildDocumentation",
   "publishDocumentation",
+  "deployDocumentation",
 ];
 
-export const evaluatePipeline = ({ eventName, documentationChanged, needs }) => {
-  // The tests, their full coverage and the self-validating trees gate every run.
-  const required = new Set(["test", "coverage", "treeValidation", "findChangedCsFiles"]);
+export const evaluatePipeline = ({ csharpChanged, eventName, documentationChanged, releaseExpected, needs }) => {
+  const required = new Set(["findChangedCsFiles"]);
+  if (csharpChanged) {
+    required.add("test");
+    required.add("coverage");
+    required.add("treeValidation");
+  }
 
   if (documentationChanged) {
     required.add("generatePdfWithCode");
     required.add("buildDocumentation");
     required.add("publishDocumentation");
+    if (eventName === "push") {
+      required.add("deployDocumentation");
+    }
   }
 
-  if (eventName === "push") {
+  if (releaseExpected) {
     required.add("releasePreflight");
     required.add("pushNuGetPackageToGitHubPackageRegistry");
     required.add("pushToNuget");
@@ -38,8 +46,8 @@ export const evaluatePipeline = ({ eventName, documentationChanged, needs }) => 
       failures.push(`${name}: result is missing`);
     } else if (required.has(name) && result !== "success") {
       failures.push(`${name}: required job finished with ${result}`);
-    } else if (!required.has(name) && !["success", "skipped"].includes(result)) {
-      failures.push(`${name}: optional job finished with ${result}`);
+    } else if (!required.has(name) && result !== "skipped") {
+      failures.push(`${name}: expected a skip, job finished with ${result}`);
     }
   }
 
@@ -47,6 +55,11 @@ export const evaluatePipeline = ({ eventName, documentationChanged, needs }) => 
 };
 
 export const run = (environment = process.env) => {
+  if ([environment.CSHARP_CHANGED, environment.DOCUMENTATION_CHANGED, environment.RELEASE_EXPECTED]
+    .some((value) => value !== "true" && value !== "false")) {
+    console.error("::error title=C# pipeline status invalid::The CI plan did not provide every job selection.");
+    return 1;
+  }
   let needs;
   try {
     needs = JSON.parse(environment.NEEDS_JSON ?? "");
@@ -56,8 +69,10 @@ export const run = (environment = process.env) => {
   }
 
   const result = evaluatePipeline({
+    csharpChanged: environment.CSHARP_CHANGED === "true",
     eventName: environment.EVENT_NAME ?? "",
     documentationChanged: environment.DOCUMENTATION_CHANGED === "true",
+    releaseExpected: environment.RELEASE_EXPECTED === "true",
     needs,
   });
 
@@ -65,7 +80,7 @@ export const run = (environment = process.env) => {
     console.error(`::error title=C# pipeline failed::${failure}`);
   }
   if (result.passed) {
-    console.log("Every required C# pipeline job succeeded.");
+    console.log("Every selected C# pipeline job succeeded.");
   }
   return result.passed ? 0 : 1;
 };
