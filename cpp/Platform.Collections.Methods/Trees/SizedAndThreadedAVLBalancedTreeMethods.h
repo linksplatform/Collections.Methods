@@ -319,6 +319,7 @@
                 std::array<TElement, _maxPath> path{};
                 auto pathPosition = 1;
                 auto currentNode = *root;
+                // Track ancestors whose subtree sizes shrink if the search succeeds.
                 while (true)
                 {
                     if (this->object().FirstIsToTheLeftOfSecond(node, currentNode))
@@ -351,6 +352,7 @@
                 auto parent = path[--pathPosition];
                 auto balanceNode = parent;
                 auto isLeftNode = parent != 0 && currentNode == this->object().GetLeft(parent);
+                // With at most one child, reconnect the parent and repair the adjacent thread.
                 if (!this->object().GetLeftIsChild(currentNode))
                 {
                     if (!this->object().GetRightIsChild(currentNode))
@@ -421,6 +423,7 @@
                         auto successor = this->object().GetRight(currentNode);
                         auto successorParent = currentNode;
                         std::int32_t previousPathPosition = ++pathPosition;
+                        // Find the in-order successor and record the path that will need rebalancing.
                         while (this->object().GetLeftIsChild(successor))
                         {
                             path.at(++pathPosition) = successorParent = successor;
@@ -455,6 +458,7 @@
                             predecessor = this->object().GetRight(predecessor);
                         }
                         this->object().SetRight(predecessor, successor);
+                        // Move the successor into the removed node's position, keeping the left subtree.
                         auto left = this->object().GetLeft(currentNode);
                         this->object().SetLeftIsChild(successor, true);
                         this->object().SetLeft(successor, left);
@@ -476,6 +480,7 @@
                 }
                 if (balanceNode != 0)
                 {
+                    // Propagate a height decrease only while the rebalanced subtree has balance zero.
                     while (true)
                     {
                         auto balanceParent = path[--pathPosition];

@@ -12,6 +12,15 @@ set(CONAN_DISABLE_CHECK_COMPILER TRUE)
 project(Platform.Collections.Methods CXX)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
+# The build script also passes this configuration to cmake --build and CTest.
+# Check it against the generator's configurations when MSBuild or Ninja
+# Multi-Config selects the configuration at build time.
+get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if(is_multi_config AND NOT "${CMAKE_BUILD_TYPE}" STREQUAL "" AND
+   NOT "${CMAKE_BUILD_TYPE}" IN_LIST CMAKE_CONFIGURATION_TYPES)
+    message(FATAL_ERROR "Configuration '${CMAKE_BUILD_TYPE}' is unavailable: ${CMAKE_CONFIGURATION_TYPES}")
+endif()
+
 include(FetchContent)
 
 add_library(${PROJECT_NAME}.Library INTERFACE)
@@ -67,7 +76,7 @@ if(${LINKS_PLATFORM_TESTS})
     enable_testing()
     add_executable(${PROJECT_NAME}.Tests ${PROJECT_NAME}.Tests/AllTests.cpp)
     links_platform_configure(${PROJECT_NAME}.Tests)
-    target_link_libraries(${PROJECT_NAME}.Tests PRIVATE GTest::gtest GTest::gtest_main)
+    target_link_libraries(${PROJECT_NAME}.Tests PRIVATE GTest::gtest_main)
     if(LINKS_PLATFORM_SANITIZERS)
         list(JOIN LINKS_PLATFORM_SANITIZERS "," sanitizers)
         target_compile_options(${PROJECT_NAME}.Tests PRIVATE -fsanitize=${sanitizers} -fno-sanitize-recover=all -fno-omit-frame-pointer)
