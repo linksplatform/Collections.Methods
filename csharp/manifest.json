@@ -74,7 +74,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Platform.Collections.Methods.Lists.DoublyLinkedListMethodsBase<TElement>",
-      "Summary": null
+      "Summary": "<p sourcefile=\"obj/api/Platform.Collections.Methods.Lists.DoublyLinkedListMethodsBase-1.yml\" sourcestartlinenumber=\"1\">Provides operations on the links of a doubly linked list stored by a derived class.</p>\n"
     },
     {
       "type": "ManagedReference",
