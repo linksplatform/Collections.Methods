@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
+      
+      <meta name="description" content="Combination of Size, Height (AVL), and threads.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/linksplatform/Collections.Methods/new/main/apiSpec/new?filename=Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1.md&amp;value=---%0Auid%3A%20Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods%601%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1">
+
+
+
+  <h1 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1" class="text-break">
+Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Platform.html">Platform</a>.<a class="xref" href="Platform.Collections.html">Collections</a>.<a class="xref" href="Platform.Collections.Methods.html">Methods</a>.<a class="xref" href="Platform.Collections.Methods.Trees.html">Trees</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Combination of Size, Height (AVL), and threads.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt; : SizedBinaryTreeMethodsBase&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd></dd>
+  </dl>
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html">SizedBinaryTreeMethodsBase</a>&lt;TElement&gt;</div>
+      <div><span class="xref">SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftReference__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeftReference(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightReference__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRightReference(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeft__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeft(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRight__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRight(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetLeft__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.SetLeft(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetRight__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.SetRight(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetSize__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.SetSize(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FirstIsToTheLeftOfSecond__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FirstIsToTheLeftOfSecond(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FirstIsToTheRightOfSecond__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FirstIsToTheRightOfSecond(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_IncrementSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.IncrementSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_DecrementSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.DecrementSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeftSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRightSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSizeOrZero__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetSizeOrZero(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FixSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FixSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_LeftRotate__0__">SizedBinaryTreeMethodsBase&lt;TElement&gt;.LeftRotate(ref TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_LeftRotate__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.LeftRotate(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RightRotate__0__">SizedBinaryTreeMethodsBase&lt;TElement&gt;.RightRotate(ref TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RightRotate__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.RightRotate(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.Attach(ref TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_BeforeAttach">SizedBinaryTreeMethodsBase&lt;TElement&gt;.BeforeAttach()</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AfterAttach">SizedBinaryTreeMethodsBase&lt;TElement&gt;.AfterAttach()</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Detach__0___0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.Detach(ref TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetMaximumBalancedHeight__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetMaximumBalancedHeight(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RebuildComplete__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.RebuildComplete(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FixSizes__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FixSizes(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSizes__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.ValidateSizes(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.ValidateSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodes(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_System_Text_StringBuilder_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodes(TElement, StringBuilder)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_System_Text_StringBuilder_System_Int32_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodes(TElement, StringBuilder, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNode(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_System_Text_StringBuilder_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNode(TElement, StringBuilder)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodeValue__0_System_Text_StringBuilder_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodeValue(TElement, StringBuilder)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>.
+Which itself based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>.
+The path buffer belongs to the instance, so one instance must not be used by several threads at once.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_AttachCore_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.AttachCore*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.AttachCore(`0@,`0)">
+  AttachCore(ref TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L327"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Attaches the core using the specified root.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void AttachCore(ref TElement root, TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root.</p>
+<p></p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Node with the same key already attached to a tree.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_ClearNode_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.ClearNode*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_ClearNode__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.ClearNode(`0)">
+  ClearNode(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L897"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Clears the node using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void ClearNode(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_Contains_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.Contains*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_Contains__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.Contains(`0,`0)">
+  Contains(TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Determines whether this instance contains.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Contains(TElement node, TElement root)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>The bool</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_DecrementBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.DecrementBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_DecrementBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.DecrementBalance(`0)">
+  DecrementBalance(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L170"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Decrements the balance using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void DecrementBalance(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_DetachCore_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.DetachCore*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.DetachCore(`0@,`0)">
+  DetachCore(ref TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L677"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Detaches the core using the specified root.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DetachCore(ref TElement root, TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root.</p>
+<p></p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Cannot find a node.</p>
+<p></p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Cannot find a node.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetBalance(`0)">
+  GetBalance(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L289"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Gets the balance using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract sbyte GetBalance(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a></dt>
+    <dd><p>The sbyte</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftIsChild_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftIsChild*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftIsChild__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftIsChild(`0)">
+  GetLeftIsChild(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L221"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Determines whether this instance get left is child.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract bool GetLeftIsChild(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>The bool</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftOrDefault_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftOrDefault*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftOrDefault__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftOrDefault(`0)">
+  GetLeftOrDefault(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L187"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Gets the left or default using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override TElement GetLeftOrDefault(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The element</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftest_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftest*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftest__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftest(`0)">
+  GetLeftest(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L69"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Gets the leftest using the specified current.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override TElement GetLeftest(TElement current)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>current</code> <span class="xref">TElement</span></dt>
+    <dd><p>The current.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The current.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetNext_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetNext*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetNext__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetNext(`0)">
+  GetNext(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L596"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Gets the next using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override TElement GetNext(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The current.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetPrevious_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetPrevious*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetPrevious__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetPrevious(`0)">
+  GetPrevious(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L621"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Gets the previous using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override TElement GetPrevious(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The current.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightIsChild_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightIsChild*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightIsChild__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightIsChild(`0)">
+  GetRightIsChild(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L255"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Determines whether this instance get right is child.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract bool GetRightIsChild(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>The bool</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightOrDefault_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightOrDefault*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightOrDefault__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightOrDefault(`0)">
+  GetRightOrDefault(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L204"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Gets the right or default using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override TElement GetRightOrDefault(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The element</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightest_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightest*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightest__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightest(`0)">
+  GetRightest(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Gets the rightest using the specified current.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override TElement GetRightest(TElement current)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>current</code> <span class="xref">TElement</span></dt>
+    <dd><p>The current.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The current.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_IncrementBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.IncrementBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_IncrementBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.IncrementBalance(`0)">
+  IncrementBalance(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L157"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Increments the balance using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void IncrementBalance(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_LeftRotateWithBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.LeftRotateWithBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_LeftRotateWithBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.LeftRotateWithBalance(`0)">
+  LeftRotateWithBalance(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L470"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Lefts the rotate with balance using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected TElement LeftRotateWithBalance(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The element</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_PrintNode_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.PrintNode*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_PrintNode__0_System_Text_StringBuilder_System_Int32_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.PrintNode(`0,System.Text.StringBuilder,System.Int32)">
+  PrintNode(TElement, StringBuilder, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Prints the node using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void PrintNode(TElement node, StringBuilder stringBuilder, int level)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+    <dt><code>stringBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The stringBuilder.</p>
+<p></p>
+</dd>
+    <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The level.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_RightRotateWithBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.RightRotateWithBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_RightRotateWithBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.RightRotateWithBalance(`0)">
+  RightRotateWithBalance(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L533"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rights the rotate with balance using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected TElement RightRotateWithBalance(TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The element</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetBalance__0_System_SByte_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetBalance(`0,System.SByte)">
+  SetBalance(TElement, sbyte)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L306"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Sets the balance using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void SetBalance(TElement node, sbyte value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a></dt>
+    <dd><p>The value.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetLeftIsChild_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetLeftIsChild*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetLeftIsChild__0_System_Boolean_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetLeftIsChild(`0,System.Boolean)">
+  SetLeftIsChild(TElement, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L238"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Sets the left is child using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void SetLeftIsChild(TElement node, bool value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>The value.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetRightIsChild_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetRightIsChild*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetRightIsChild__0_System_Boolean_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetRightIsChild(`0,System.Boolean)">
+  SetRightIsChild(TElement, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L272"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Sets the right is child using the specified node.
+</p>
+<p></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void SetRightIsChild(TElement node, bool value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node.</p>
+<p></p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>The value.</p>
+<p></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L19" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

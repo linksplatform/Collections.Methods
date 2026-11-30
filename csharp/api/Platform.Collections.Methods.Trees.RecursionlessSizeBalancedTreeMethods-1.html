@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RecursionlessSizeBalancedTreeMethods&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RecursionlessSizeBalancedTreeMethods&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
+      
+      <meta name="description" content="Represents the size balanced tree methods that do not use recursion.   Представляет методы дерева, сбалансированного по размеру, не использующие рекурсию.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/linksplatform/Collections.Methods/new/main/apiSpec/new?filename=Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1.md&amp;value=---%0Auid%3A%20Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods%601%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1">
+
+
+
+  <h1 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1" class="text-break">
+Class RecursionlessSizeBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Platform.html">Platform</a>.<a class="xref" href="Platform.Collections.html">Collections</a>.<a class="xref" href="Platform.Collections.Methods.html">Methods</a>.<a class="xref" href="Platform.Collections.Methods.Trees.html">Trees</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>
+Represents the size balanced tree methods that do not use recursion.
+</p>
+<p>
+Представляет методы дерева, сбалансированного по размеру, не использующие рекурсию.
+</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class RecursionlessSizeBalancedTreeMethods&lt;TElement&gt; : SizedBinaryTreeMethodsBase&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd></dd>
+  </dl>
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html">SizedBinaryTreeMethodsBase</a>&lt;TElement&gt;</div>
+      <div><span class="xref">RecursionlessSizeBalancedTreeMethods&lt;TElement&gt;</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftReference__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeftReference(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightReference__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRightReference(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeft__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeft(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRight__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRight(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetLeft__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.SetLeft(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetRight__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.SetRight(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetSize__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.SetSize(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FirstIsToTheLeftOfSecond__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FirstIsToTheLeftOfSecond(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FirstIsToTheRightOfSecond__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FirstIsToTheRightOfSecond(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftOrDefault__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeftOrDefault(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightOrDefault__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRightOrDefault(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_IncrementSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.IncrementSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_DecrementSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.DecrementSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeftSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRightSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSizeOrZero__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetSizeOrZero(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FixSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FixSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_LeftRotate__0__">SizedBinaryTreeMethodsBase&lt;TElement&gt;.LeftRotate(ref TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_LeftRotate__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.LeftRotate(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RightRotate__0__">SizedBinaryTreeMethodsBase&lt;TElement&gt;.RightRotate(ref TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RightRotate__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.RightRotate(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightest__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetRightest(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftest__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetLeftest(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetNext__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetNext(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetPrevious__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetPrevious(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Contains__0__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.Contains(TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ClearNode__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.ClearNode(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.Attach(ref TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_BeforeAttach">SizedBinaryTreeMethodsBase&lt;TElement&gt;.BeforeAttach()</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AfterAttach">SizedBinaryTreeMethodsBase&lt;TElement&gt;.AfterAttach()</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Detach__0___0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.Detach(ref TElement, TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetMaximumBalancedHeight__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.GetMaximumBalancedHeight(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RebuildComplete__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.RebuildComplete(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FixSizes__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.FixSizes(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSizes__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.ValidateSizes(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.ValidateSize(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodes(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_System_Text_StringBuilder_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodes(TElement, StringBuilder)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_System_Text_StringBuilder_System_Int32_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodes(TElement, StringBuilder, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNode(TElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_System_Text_StringBuilder_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNode(TElement, StringBuilder)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_System_Text_StringBuilder_System_Int32_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNode(TElement, StringBuilder, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodeValue__0_System_Text_StringBuilder_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodeValue(TElement, StringBuilder)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+The algorithm is the same as in <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html">SizeBalancedTreeMethods&lt;TElement&gt;</a> and builds the same trees.
+The path from the root and the pending <code>Maintain</code> steps are kept in explicit stacks instead of the call stack.
+An attach also remembers the direction it took at every node of the path, so on the way back up it compares only the size of the grandchild that grew,
+until a rotation changes the children (see <code>MaintainAttachPath</code>).
+</p>
+<p>
+A position in the tree is stored as its parent and the side of the parent, because a rotation replaces the node at a position but not the position itself.
+The root position has no parent.
+</p>
+<p>
+A tree built by other code, for example by older versions of this class, is rebuilt once when an operation finds a path
+longer than <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetMaximumBalancedHeight__0_">GetMaximumBalancedHeight(TElement)</a> allows.
+</p>
+<p>
+The stacks belong to the instance, so one instance must not be used by several threads at once.
+</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_AttachCore_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.AttachCore*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.AttachCore(`0@,`0)">
+  AttachCore(ref TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L78"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Attaches the node to the subtree with the specified root and restores the size balanced tree properties on the way back up.
+</p>
+<p>
+Присоединяет узел к поддереву с указанным корнем и восстанавливает свойства дерева, сбалансированного по размеру, на обратном пути.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void AttachCore(ref TElement root, TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The reference to the root of the subtree.</p>
+<p>Ссылка на корень поддерева.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node to attach.</p>
+<p>Присоединяемый узел.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_DetachCore_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.DetachCore*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.DetachCore(`0@,`0)">
+  DetachCore(ref TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Detaches the node from the subtree with the specified root and restores the size balanced tree properties on the way back up.
+</p>
+<p>
+Отсоединяет узел от поддерева с указанным корнем и восстанавливает свойства дерева, сбалансированного по размеру, на обратном пути.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DetachCore(ref TElement root, TElement node)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The reference to the root of the subtree.</p>
+<p>Ссылка на корень поддерева.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node to detach.</p>
+<p>Отсоединяемый узел.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The node is not in the tree, or another node has the same key.</p>
+<p>Узла нет в дереве, или другой узел имеет такой же ключ.</p>
+</dd>
+  </dl>
+
+
+
+  <h2 id="seealso">See Also</h2>
+  <div class="seealso">
+      <div><a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html">SizedBinaryTreeMethodsBase</a>&lt;TElement&gt;</div>
+      <div><a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html">SizeBalancedTreeMethods</a>&lt;TElement&gt;</div>
+  </div>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L37" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
