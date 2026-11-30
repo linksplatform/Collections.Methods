@@ -5,6 +5,7 @@ on:
     branches: main
     paths:
       - 'csharp/**'
+      - 'examples/NuGetConsumer/**'
       - 'README.md'
       - '.github/scripts/*csharp*'
       - '.github/scripts/*nuget-*'
@@ -13,6 +14,7 @@ on:
     branches: main
     paths:
       - 'csharp/**'
+      - 'examples/NuGetConsumer/**'
       - 'README.md'
       - '.github/scripts/*csharp*'
       - '.github/scripts/*nuget-*'
@@ -111,18 +113,37 @@ jobs:
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
     outputs:
       publishRequired: ${{ steps.preflight.outputs.publish_required }}
-      auth: ${{ steps.preflight.outputs.auth }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Check release state and credentials
+      - name: Check public package version
+        id: version
+        env:
+          CSPROJ: Platform.Collections.Methods/Platform.Collections.Methods.csproj
+        run: node ../.github/scripts/preflight-nuget-release.mjs check-version
+
+      - name: Log in to NuGet for release preflight
+        id: nuget-login
+        if: ${{ steps.version.outputs.published_state != 'true' && vars.NUGET_USER != '' }}
+        continue-on-error: true
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Check release credentials
         id: preflight
         env:
           CSPROJ: Platform.Collections.Methods/Platform.Collections.Methods.csproj
+          PUBLISHED_STATE: ${{ steps.version.outputs.published_state }}
+          PUBLISHED_VERSION: ${{ steps.version.outputs.published_version }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
           NUGET_USER: ${{ vars.NUGET_USER }}
@@ -165,7 +186,7 @@ jobs:
     needs: [test, coverage, treeValidation, releasePreflight]
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
@@ -184,17 +205,29 @@ jobs:
 
       - name: Log in to NuGet with trusted publishing
         id: nuget-login
-        if: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && needs.releasePreflight.outputs.publishRequired == 'true' }}
+        if: ${{ needs.releasePreflight.outputs.publishRequired == 'true' && vars.NUGET_USER != '' }}
+        continue-on-error: true
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
           user: ${{ vars.NUGET_USER }}
 
       - name: Push NuGet package to NuGet.org
         env:
-          AUTH: ${{ needs.releasePreflight.outputs.auth }}
+          NUGET_USER: ${{ vars.NUGET_USER }}
           PUBLISH_REQUIRED: ${{ needs.releasePreflight.outputs.publishRequired }}
-          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY || secrets.NUGET_TOKEN }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
         run: ../.github/scripts/push-nuget-package.sh "$RUNNER_TEMP/nuget-packages"/*.nupkg
+
+      - name: Verify the public NuGet package
+        env:
+          CSPROJ: Platform.Collections.Methods/Platform.Collections.Methods.csproj
+        run: node ../.github/scripts/preflight-nuget-release.mjs wait-for-package
+
+      - name: Build a consumer of the public NuGet package
+        run: |
+          version=$(dotnet msbuild Platform.Collections.Methods/Platform.Collections.Methods.csproj -nologo -getProperty:PackageVersion)
+          ../.github/scripts/check-csharp-nuget-consumer.sh "$version"
 
   publishRelease:
     needs: [pushNuGetPackageToGitHubPackageRegistry, pushToNuget]

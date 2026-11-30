@@ -126,22 +126,22 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="stringBuilder">
-        /// <para>The stringBuilder.</para>
+        /// <param name="sb">
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
         /// <param name="level">
         /// <para>The level.</para>
         /// <para></para>
         /// </param>
-        protected override void PrintNode(TElement node, StringBuilder stringBuilder, int level)
+        protected override void PrintNode(TElement node, StringBuilder sb, int level)
         {
-            base.PrintNode(node, stringBuilder, level);
-            stringBuilder.Append(' ');
-            stringBuilder.Append(GetLeftIsChild(node) ? 'l' : 'L');
-            stringBuilder.Append(GetRightIsChild(node) ? 'r' : 'R');
-            stringBuilder.Append(' ');
-            stringBuilder.Append(GetBalance(node));
+            base.PrintNode(node, sb, level);
+            sb.Append(' ');
+            sb.Append(GetLeftIsChild(node) ? 'l' : 'L');
+            sb.Append(GetRightIsChild(node) ? 'r' : 'R');
+            sb.Append(' ');
+            sb.Append(GetBalance(node));
         }
 
         /// <summary>

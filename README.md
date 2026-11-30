@@ -18,6 +18,12 @@ Forked from: [Konard/LinksPlatform/Platform/Platform.Data.Core/Collections](http
 
 NuGet package: [Platform.Collections.Methods](https://www.nuget.org/packages/Platform.Collections.Methods)
 
+Use version `1.0.1` or later on .NET 8 and later. It supports the
+`Platform.Collections.Methods.Trees` and `Platform.Collections.Methods.Lists`
+namespaces used in `0.7.3`. The old `1.0.0` package is unlisted. Exact version
+references can still restore it, so update those references explicitly. Pin
+`0.7.3` while waiting for `1.0.1` to appear on NuGet or if you target .NET 7.
+
 ## [Documentation](https://linksplatform.github.io/Collections.Methods)
 
 [PDF file](https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.pdf)
@@ -316,14 +322,21 @@ release, after the tests passed. Publishing uses
 [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing)
 first:
 
-1. On nuget.org, add trusted publishing policies for the repository
-   `linksplatform/Collections.Methods` with the workflows `csharp.yml` and
-   `deploy-cpp.yml`.
-2. Set the repository variable `NUGET_USER` to the nuget.org user that owns
-   the policies.
+1. On nuget.org, sign in as an individual who can publish the packages. Create
+   policies for `linksplatform/Collections.Methods`. Select the package owner
+   and grant __Push only new versions__ for `Platform.Collections.Methods`
+   in `csharp.yml` and `Platform.Collections.Methods.TemplateLibrary` in
+   `deploy-cpp.yml`. Leave the optional environment field blank.
+2. Set the GitHub repository variable `NUGET_USER` to the NuGet username that
+   created both policies. For organization-owned packages, use the individual
+   policy creator's username.
 
-Without `NUGET_USER` the workflows fall back to the `NUGET_TOKEN` secret (a
-nuget.org API key with push scope). A release preflight fails early with an
-explanation when neither works. Dependabot pull requests are merged
+To enable fallback, set `NUGET_TOKEN` to a NuGet API key with push scope for the
+packages. The workflows use it when trusted publishing is unconfigured or NuGet
+cannot issue or authorize its key. Pull requests verify the packed package with
+an isolated consumer. The release verifies the public listing, and the C# release
+also builds that consumer from nuget.org. If both credentials fail on `main`,
+correct the policy or replace the key in the repository settings, then rerun
+the failed jobs. Dependabot pull requests are merged
 automatically with the `DEPENDABOT_AUTO_MERGE_TOKEN` secret once "Allow
 auto-merge" is enabled.

@@ -899,12 +899,12 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="stringBuilder">
-        /// <para>The stringBuilder.</para>
+        /// <param name="sb">
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void PrintNodes(TElement node, StringBuilder stringBuilder) => PrintNodes(node, stringBuilder, 0);
+        public void PrintNodes(TElement node, StringBuilder sb) => PrintNodes(node, sb, 0);
 
         /// <summary>
         /// <para>
@@ -916,24 +916,24 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="stringBuilder">
-        /// <para>The stringBuilder.</para>
+        /// <param name="sb">
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
         /// <param name="level">
         /// <para>The level.</para>
         /// <para></para>
         /// </param>
-        public void PrintNodes(TElement node, StringBuilder stringBuilder, int level)
+        public void PrintNodes(TElement node, StringBuilder sb, int level)
         {
             if (node == default)
             {
                 return;
             }
-            PrintNodes(GetLeftOrDefault(node), stringBuilder, level + 1);
-            PrintNode(node, stringBuilder, level);
-            stringBuilder.AppendLine();
-            PrintNodes(GetRightOrDefault(node), stringBuilder, level + 1);
+            PrintNodes(GetLeftOrDefault(node), sb, level + 1);
+            PrintNode(node, sb, level);
+            sb.AppendLine();
+            PrintNodes(GetRightOrDefault(node), sb, level + 1);
         }
 
         /// <summary>
@@ -967,12 +967,12 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="stringBuilder">
-        /// <para>The stringBuilder.</para>
+        /// <param name="sb">
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void PrintNode(TElement node, StringBuilder stringBuilder) => PrintNode(node, stringBuilder, 0);
+        protected void PrintNode(TElement node, StringBuilder sb) => PrintNode(node, sb, 0);
 
         /// <summary>
         /// <para>
@@ -984,22 +984,22 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="stringBuilder">
-        /// <para>The stringBuilder.</para>
+        /// <param name="sb">
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
         /// <param name="level">
         /// <para>The level.</para>
         /// <para></para>
         /// </param>
-        protected virtual void PrintNode(TElement node, StringBuilder stringBuilder, int level)
+        protected virtual void PrintNode(TElement node, StringBuilder sb, int level)
         {
-            stringBuilder.Append('\t', level);
-            stringBuilder.Append(node);
-            PrintNodeValue(node, stringBuilder);
-            stringBuilder.Append(' ');
-            stringBuilder.Append('s');
-            stringBuilder.Append(GetSize(node));
+            sb.Append('\t', level);
+            sb.Append(node);
+            PrintNodeValue(node, sb);
+            sb.Append(' ');
+            sb.Append('s');
+            sb.Append(GetSize(node));
         }
 
         /// <summary>
@@ -1012,10 +1012,10 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node.</para>
         /// <para></para>
         /// </param>
-        /// <param name="stringBuilder">
-        /// <para>The stringBuilder.</para>
+        /// <param name="sb">
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
-        protected abstract void PrintNodeValue(TElement node, StringBuilder stringBuilder);
+        protected abstract void PrintNodeValue(TElement node, StringBuilder sb);
     }
 }

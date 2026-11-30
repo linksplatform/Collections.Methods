@@ -11,25 +11,26 @@
  *     reported as such, and the C++ release was created anyway.
  *
  * The version check uses the public flat-container index, which needs no key.
- * An API key is checked without publishing anything, through the same two
- * calls that `nuget push` makes for symbol packages (NuGetGallery
- * ApiController): POST /api/v2/package/create-verification-key/<id> rejects an
- * invalid, expired or non-push key with 401/403, and GET
- * /api/v2/verifykey/<id>/<published version> with the returned one-time key
- * rejects a key whose glob or owner does not cover the package. The gallery
- * deletes the one-time key after that call. Trusted publishing (NUGET_USER)
- * avoids long-lived keys altogether.
+ * GET /api/v2/verifykey/<id>/<published version> with the original key checks
+ * the push scope for an existing package. The verification key returned by
+ * the symbol-package endpoint does not retain the original package glob.
  *
- * Environment: PACKAGE_ID, PACKAGE_VERSION (or CSPROJ to read both),
- * GITHUB_TOKEN, NUGET_TOKEN, NUGET_USER, NUGET_INDEX_URL and NUGET_GALLERY_URL
- * (tests), VERBOSE=1 or RUNNER_DEBUG=1 for diagnostic output.
- * Outputs: publish_required=true|false, auth=trusted-publishing|api-key|none.
+ * Environment: PACKAGE_ID, PACKAGE_VERSION (or CSPROJ or NUSPEC to read both),
+ * GITHUB_TOKEN, NUGET_TOKEN, NUGET_USER, NUGET_OIDC_KEY, NUGET_INDEX_URL and
+ * NUGET_GALLERY_URL and NUGET_REGISTRATION_URL (tests), VERBOSE=1 or
+ * RUNNER_DEBUG=1 for diagnostic output.
+ * Run check-version before requesting credentials, and wait-for-package after
+ * publishing to verify public availability and listing without credentials.
  */
 
 import { appendFileSync, readFileSync } from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
+import { readPackageInfo } from "./pack-cpp-nuget.mjs";
 
 const defaultIndexUrl = "https://api.nuget.org/v3-flatcontainer";
 const defaultGalleryUrl = "https://www.nuget.org";
+const defaultRegistrationUrl = "https://api.nuget.org/v3/registration5-gz-semver2";
+const registryRequest = () => ({ cache: "no-store", signal: AbortSignal.timeout(10_000) });
 
 export const readCsproj = (source) => {
   const read = (name) => new RegExp(`<${name}>([^<]+)</${name}>`).exec(source)?.[1]?.trim();
@@ -50,14 +51,17 @@ export const versionIndexUrl = (packageId, indexUrl = defaultIndexUrl) =>
 export const fetchPublished = async ({ packageId, version, indexUrl, fetchImpl = fetch }) => {
   const url = versionIndexUrl(packageId, indexUrl);
   try {
-    const response = await fetchImpl(url, { signal: AbortSignal.timeout(30_000) });
+    const response = await fetchImpl(url, registryRequest());
     if (response.status === 404) {
       return { published: false, detail: `${url} returned 404` };
     }
     if (!response.ok) {
       return { published: undefined, detail: `${url} returned ${response.status}` };
     }
-    const { versions = [] } = await response.json();
+    const { versions } = await response.json();
+    if (!Array.isArray(versions) || !versions.every((entry) => typeof entry === "string")) {
+      return { published: undefined, detail: `${url} returned an invalid version list` };
+    }
     return {
       published: versions.includes(version.toLowerCase()),
       latest: versions.at(-1),
@@ -65,6 +69,18 @@ export const fetchPublished = async ({ packageId, version, indexUrl, fetchImpl =
     };
   } catch (error) {
     return { published: undefined, detail: `${url} failed: ${error.message}` };
+  }
+};
+
+const checkListing = async ({ packageId, version, registrationUrl, fetchImpl }) => {
+  const url = `${registrationUrl}/${packageId.toLowerCase()}/${version.toLowerCase()}.json`;
+  try {
+    const response = await fetchImpl(url, registryRequest());
+    if (!response.ok) return `${url} returned ${response.status}`;
+    if ((await response.json()).listed === true) return undefined;
+    return `${url} did not report a listed package`;
+  } catch (error) {
+    return `${url} failed: ${error.message}`;
   }
 };
 
@@ -82,54 +98,37 @@ export const verifyApiKey = async ({
   fetchImpl = fetch,
 }) => {
   const id = encodeURIComponent(packageId);
-  const createUrl = `${galleryUrl}/api/v2/package/create-verification-key/${id}`;
-  let key;
+  const url = publishedVersion
+    ? `${galleryUrl}/api/v2/verifykey/${id}/${encodeURIComponent(publishedVersion)}`
+    : `${galleryUrl}/api/v2/package/create-verification-key/${id}`;
   try {
-    const response = await fetchImpl(createUrl, {
-      method: "POST",
+    const response = await fetchImpl(url, {
+      method: publishedVersion ? "GET" : "POST",
       headers: { "X-NuGet-ApiKey": apiKey },
-      body: "",
+      body: publishedVersion ? undefined : "",
+      redirect: "error",
       signal: AbortSignal.timeout(30_000),
     });
     if (response.status === 401 || response.status === 403) {
-      return { valid: false, detail: `${createUrl} returned ${response.status}` };
+      return { valid: false, detail: `${url} returned ${response.status}` };
     }
     if (!response.ok) {
-      return { valid: undefined, detail: `${createUrl} returned ${response.status}` };
+      return { valid: undefined, detail: `${url} returned ${response.status}` };
     }
-    key = (await response.json()).Key;
-  } catch (error) {
-    return { valid: undefined, detail: `${createUrl} failed: ${error.message}` };
-  }
-  if (!key) {
-    return { valid: undefined, detail: `${createUrl} returned no verification key` };
-  }
-  if (!publishedVersion) {
-    return {
-      valid: undefined,
-      detail: `${createUrl} accepted the key, but no published version exists to check its package scope`,
-    };
-  }
-
-  const verifyUrl = `${galleryUrl}/api/v2/verifykey/${id}/${encodeURIComponent(publishedVersion)}`;
-  try {
-    const response = await fetchImpl(verifyUrl, {
-      headers: { "X-NuGet-ApiKey": key },
-      signal: AbortSignal.timeout(30_000),
-    });
-    if (response.status === 401 || response.status === 403) {
-      return { valid: false, detail: `${verifyUrl} returned ${response.status}` };
+    if (!publishedVersion) {
+      const { Key: verificationKey } = await response.json();
+      const detail = verificationKey
+        ? `${url} accepted the key, but no published version is available to check its package scope`
+        : `${url} returned no verification key`;
+      return { valid: undefined, detail };
     }
-    return {
-      valid: response.ok ? true : undefined,
-      detail: `${verifyUrl} returned ${response.status}`,
-    };
+    return { valid: true, detail: `${url} returned ${response.status}` };
   } catch (error) {
-    return { valid: undefined, detail: `${verifyUrl} failed: ${error.message}` };
+    return { valid: undefined, detail: `${url} failed: ${error.message}` };
   }
 };
 
-export const evaluateRelease = ({ published, githubToken, nugetToken, nugetUser, keyValid, keyDetail }) => {
+export const evaluateRelease = ({ published, githubToken, nugetToken, trustedAvailable, keyValid, keyDetail }) => {
   const failures = [];
   const warnings = [];
 
@@ -138,21 +137,21 @@ export const evaluateRelease = ({ published, githubToken, nugetToken, nugetUser,
   }
   if (published === undefined) {
     warnings.push(
-      "nuget.org could not be queried; the push will run with --skip-duplicate",
+      "nuget.org could not be queried. If credentials are available, the push will use --skip-duplicate",
     );
   }
 
   const publishRequired = published !== true;
   let auth = "none";
-  if (nugetUser) {
+  if (publishRequired && trustedAvailable) {
     auth = "trusted-publishing";
-  } else if (nugetToken) {
+  } else if (publishRequired && nugetToken) {
     auth = "api-key";
   }
 
   if (publishRequired && auth === "none") {
     failures.push(
-      "The version is not on nuget.org but neither the NUGET_USER variable (trusted publishing) nor the NUGET_TOKEN secret is configured",
+      "No NuGet publishing credential is available. Configure the nuget.org trusted publishing policy and set NUGET_USER to its creator's username, or configure the NUGET_TOKEN secret with push scope for this package",
     );
   }
   if (publishRequired && auth === "api-key") {
@@ -176,8 +175,7 @@ const setOutput = (environment, name, value) => {
   }
 };
 
-export const run = async (environment = process.env, fetchImpl = fetch) => {
-  const verbose = environment.VERBOSE === "1" || environment.RUNNER_DEBUG === "1";
+const readPackage = (environment) => {
   let packageId = environment.PACKAGE_ID;
   let version = environment.PACKAGE_VERSION;
   if (environment.CSPROJ) {
@@ -185,33 +183,85 @@ export const run = async (environment = process.env, fetchImpl = fetch) => {
     packageId ||= project.packageId;
     version ||= project.version;
   }
+  if (environment.NUSPEC) {
+    const project = readPackageInfo(readFileSync(environment.NUSPEC, "utf8"));
+    packageId ||= project.id;
+    version ||= project.version;
+  }
+  return { packageId, version };
+};
+
+export const run = async (environment = process.env, fetchImpl = fetch, command, wait = delay) => {
+  const verbose = environment.VERBOSE === "1" || environment.RUNNER_DEBUG === "1";
+  const { packageId, version } = readPackage(environment);
   if (!packageId || !version) {
     console.error("::error title=NuGet release preflight failed::Package id or version is unknown");
     return 1;
   }
 
-  const { published, latest, detail } = await fetchPublished({
+  const query = () => fetchPublished({
     packageId,
     version,
     indexUrl: environment.NUGET_INDEX_URL || defaultIndexUrl,
     fetchImpl,
   });
-  if (verbose) {
+  if (command === "wait-for-package") {
+    const registrationUrl = environment.NUGET_REGISTRATION_URL || defaultRegistrationUrl;
+    for (let attempt = 0; attempt <= 30; attempt += 1) {
+      const { published, detail } = await query();
+      if (published) {
+        const listingProblem = await checkListing({ packageId, version, registrationUrl, fetchImpl });
+        if (!listingProblem) {
+          console.log(`${packageId} ${version} is listed and available anonymously from nuget.org.`);
+          return 0;
+        }
+        if (verbose) console.log(`Registration: ${listingProblem}`);
+      }
+      if (verbose) console.log(`Version index: ${detail}`);
+      if (attempt < 30) await wait(30_000);
+    }
+    console.error(`::error title=NuGet indexing failed::${packageId} ${version} was not verified as available and listed on nuget.org. Check its listing and rerun the failed job.`);
+    return 1;
+  }
+
+  const { published, latest, detail } = environment.PUBLISHED_STATE && command !== "check-version"
+    ? { published: { true: true, false: false }[environment.PUBLISHED_STATE], latest: environment.PUBLISHED_VERSION }
+    : await query();
+  if (verbose && detail) {
     console.log(`Version index: ${detail}`);
+  }
+  if (command === "check-version") {
+    setOutput(environment, "published_state", published === undefined ? "unknown" : String(published));
+    setOutput(environment, "published_version", latest ?? "");
+    return 0;
   }
 
   const nugetToken = environment.NUGET_TOKEN ?? "";
-  const nugetUser = environment.NUGET_USER ?? "";
+  const verify = (apiKey) => verifyApiKey({
+    packageId,
+    publishedVersion: latest,
+    apiKey,
+    galleryUrl: environment.NUGET_GALLERY_URL || defaultGalleryUrl,
+    fetchImpl,
+  });
+  let trustedAvailable = false;
+  if (published !== true && environment.NUGET_USER) {
+    if (environment.NUGET_OIDC_KEY) {
+      const verification = await verify(environment.NUGET_OIDC_KEY);
+      trustedAvailable = verification.valid !== false;
+      if (verification.valid === undefined) {
+        console.log(`::warning title=NuGet release preflight::Trusted publishing exchanged an OIDC token, but package push scope is unverified (${verification.detail})`);
+      } else if (verification.valid === false) {
+        console.log(`::warning title=NuGet release preflight::NuGet rejected the trusted publishing key (${verification.detail}). Check the policy's package owner and push scope.`);
+      }
+    } else {
+      console.log("::warning title=NuGet release preflight::Trusted publishing login did not return a key. Check the policy's repository and workflow file and set NUGET_USER to the policy creator's username.");
+    }
+  }
   let keyValid;
   let keyDetail;
-  if (published !== true && nugetToken && !nugetUser) {
-    const verification = await verifyApiKey({
-      packageId,
-      publishedVersion: latest,
-      apiKey: nugetToken,
-      galleryUrl: environment.NUGET_GALLERY_URL || defaultGalleryUrl,
-      fetchImpl,
-    });
+  if (published !== true && nugetToken && !trustedAvailable) {
+    const verification = await verify(nugetToken);
     keyValid = verification.valid;
     keyDetail = verification.detail;
     if (verbose) {
@@ -223,7 +273,7 @@ export const run = async (environment = process.env, fetchImpl = fetch) => {
     published,
     githubToken: environment.GITHUB_TOKEN ?? "",
     nugetToken,
-    nugetUser,
+    trustedAvailable,
     keyValid,
     keyDetail,
   });
@@ -235,13 +285,10 @@ export const run = async (environment = process.env, fetchImpl = fetch) => {
     console.error(`::error title=NuGet release preflight failed::${failure}`);
   }
 
-  if (result.publishRequired) {
-    console.log(`${packageId} ${version} is not on nuget.org yet; it will be published using ${result.auth}.`);
-    if (result.auth === "api-key" && keyValid) {
-      console.log("nuget.org accepted NUGET_TOKEN for pushing this package.");
-    }
-  } else {
+  if (!result.publishRequired) {
     console.log(`${packageId} ${version} is already on nuget.org; publishing will be skipped.`);
+  } else if (result.passed) {
+    console.log(`Publishing ${packageId} ${version} has an available credential: ${result.auth}.`);
   }
 
   setOutput(environment, "publish_required", String(result.publishRequired));
@@ -250,5 +297,5 @@ export const run = async (environment = process.env, fetchImpl = fetch) => {
 };
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
-  process.exitCode = await run();
+  process.exitCode = await run(process.env, fetch, process.argv[2]);
 }

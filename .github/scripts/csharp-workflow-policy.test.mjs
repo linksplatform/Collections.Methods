@@ -69,7 +69,9 @@ test("gates both package publishers on a release preflight", () => {
   assert.match(preflight, /NUGET_TOKEN: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
   assert.match(preflight, /GITHUB_TOKEN: \$\{\{ secrets\.GITHUB_TOKEN \}\}/);
   assert.match(preflight, /NUGET_USER: \$\{\{ vars\.NUGET_USER \}\}/);
-  assert.match(preflight, /preflight-nuget-release\.mjs/);
+  assert.match(preflight, /preflight-nuget-release\.mjs check-version/);
+  assert.match(preflight, /github\.event_name == 'push'/);
+  assert.match(preflight, /continue-on-error: true\n +uses: NuGet\/login@/);
 
   for (const name of [
     "pushNuGetPackageToGitHubPackageRegistry",
@@ -120,10 +122,14 @@ test("publishes to nuget.org only when the preflight found the version missing",
   assert.match(job, /uses: NuGet\/login@[0-9a-f]{40} # v\d/);
   assert.match(
     job,
-    /if: \$\{\{ needs\.releasePreflight\.outputs\.auth == 'trusted-publishing' && needs\.releasePreflight\.outputs\.publishRequired == 'true' \}\}/,
+    /if: \$\{\{ needs\.releasePreflight\.outputs\.publishRequired == 'true' && vars\.NUGET_USER != '' \}\}/,
   );
   assert.match(job, /PUBLISH_REQUIRED: \$\{\{ needs\.releasePreflight\.outputs\.publishRequired \}\}/);
-  assert.match(job, /NUGET_API_KEY: \$\{\{ steps\.nuget-login\.outputs\.NUGET_API_KEY \|\| secrets\.NUGET_TOKEN \}\}/);
+  assert.match(job, /NUGET_OIDC_KEY: .*steps\.nuget-login\.outputs\.NUGET_API_KEY/);
+  assert.match(job, /NUGET_TOKEN: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
+  assert.match(job, /continue-on-error: true\n +uses: NuGet\/login@/);
+  assert.match(job, /wait-for-package/);
+  assert.match(job, /check-csharp-nuget-consumer\.sh/);
   assert.doesNotMatch(job, /run: dotnet nuget push/);
 });
 
