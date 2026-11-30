@@ -5,6 +5,7 @@ on:
     branches: main
     paths:
       - 'csharp/**'
+      - 'examples/NuGetConsumer/**'
       - 'README.md'
       - '.github/scripts/*csharp*'
       - '.github/scripts/*nuget-*'
@@ -13,6 +14,7 @@ on:
     branches: main
     paths:
       - 'csharp/**'
+      - 'examples/NuGetConsumer/**'
       - 'README.md'
       - '.github/scripts/*csharp*'
       - '.github/scripts/*nuget-*'

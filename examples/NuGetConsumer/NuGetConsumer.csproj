@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <CollectionsMethodsVersion Condition="'$(CollectionsMethodsVersion)' == ''">1.0.1</CollectionsMethodsVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Platform.Collections.Methods" Version="[$(CollectionsMethodsVersion)]" />
+  </ItemGroup>
+</Project>

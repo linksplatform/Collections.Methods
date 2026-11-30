@@ -1,0 +1,38 @@
+using System.Text;
+using Platform.Collections.Methods.Lists;
+using Platform.Collections.Methods.Trees;
+
+public static class CollectionMethods
+{
+    public static void MoveNode(
+        SizedAndThreadedAVLBalancedTreeMethods<uint> source,
+        ref uint sourceRoot,
+        RecursionlessSizeBalancedTreeMethods<uint> destination,
+        ref uint destinationRoot,
+        uint node)
+    {
+        source.Detach(ref sourceRoot, node);
+        destination.Attach(ref destinationRoot, node);
+    }
+
+    public static string FormatTree(SizedBinaryTreeMethodsBase<uint> tree, uint root)
+    {
+        var output = new StringBuilder();
+        tree.PrintNodes(node: root, sb: output);
+        return output.ToString();
+    }
+
+    public static void AppendToLists(
+        AbsoluteCircularDoublyLinkedListMethods<uint> absoluteCircular,
+        AbsoluteOpenDoublyLinkedListMethods<uint> absoluteOpen,
+        RelativeCircularDoublyLinkedListMethods<uint> relativeCircular,
+        RelativeOpenDoublyLinkedListMethods<uint> relativeOpen,
+        uint list,
+        uint node)
+    {
+        absoluteCircular.AttachAsLast(node);
+        absoluteOpen.AttachAsLast(node);
+        relativeCircular.AttachAsLast(list, node);
+        relativeOpen.AttachAsLast(list, node);
+    }
+}
