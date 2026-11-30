@@ -47,6 +47,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/ci-plan
         id: select
+      - name: Explain why release jobs are skipped
+        if: ${{ steps.select.outputs.csharp == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
+        run: echo "::notice::C# packages are validated here. Publishing and its credential checks run only on main."
 
   test:
     needs: findChangedCsFiles
