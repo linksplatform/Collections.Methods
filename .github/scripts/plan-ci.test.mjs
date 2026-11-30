@@ -12,9 +12,11 @@ const none = Object.fromEntries(Object.keys(all).map((name) => [name, false]));
 test("selects only workloads that consume the changed files", () => {
   assert.deepEqual(selectChecks([".gitkeep", "dev/log/issues/119/README.md"]), none);
   assert.deepEqual(selectChecks(["csharp/a project.csproj"]), { ...none, csharp: true, documentation: true });
+  assert.deepEqual(selectChecks(["examples/NuGetConsumer/CollectionMethods.cs"]), { ...none, csharp: true });
   assert.deepEqual(selectChecks(["cpp/install-local-conan-dependencies.sh"]), { ...none, cpp: true, workflows: true });
   assert.deepEqual(selectChecks(["README.md"]), { ...all, workflows: false });
   assert.deepEqual(selectChecks([".github/scripts/push-nuget-package.sh"]), { ...all, documentation: false });
+  assert.deepEqual(selectChecks([".github/scripts/pack-cpp-nuget.mjs"]), { ...all, documentation: false });
   assert.deepEqual(selectChecks([".github/workflows/deploy-cpp.yml"]), { ...none, cpp: true, workflows: true, badges: true });
 });
 

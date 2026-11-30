@@ -78,7 +78,9 @@ test("packs with dotnet and verifies the package on every run", () => {
 test("deploys only what the local test workflow built and tested", () => {
   assert.match(deployJobs.get("test"), /uses: \.\/\.github\/workflows\/cpp-test\.yml/);
   assert.match(deployJobs.get("releasePreflight"), /needs: plan/);
-  assert.match(deployJobs.get("releasePreflight"), /preflight-nuget-release\.mjs/);
+  assert.match(deployJobs.get("releasePreflight"), /preflight-nuget-release\.mjs check-version/);
+  assert.match(deployJobs.get("releasePreflight"), /NUSPEC: .*TemplateLibrary\.nuspec/);
+  assert.match(deployJobs.get("releasePreflight"), /NUGET_OIDC_KEY: .*steps\.nuget-login\.outputs\.NUGET_API_KEY/);
   assert.match(deployJobs.get("pushToNuget"), /needs: \[test, releasePreflight\]/);
   assert.match(deployJobs.get("pushToNuget"), /push-nuget-package\.sh "\$RUNNER_TEMP\/cpp-nuget"\/\*\.nupkg/);
 });
@@ -87,8 +89,8 @@ test("supports trusted publishing with the API key as a fallback", () => {
   const job = deployJobs.get("pushToNuget");
   assert.match(job, /\n      id-token: write/);
   assert.match(job, /uses: NuGet\/login@[0-9a-f]{40} # v\d/);
-  assert.match(job, /NUGET_FALLBACK_KEY: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
-  assert.match(job, /--wait-for-publication/);
+  assert.match(job, /NUGET_TOKEN: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
+  assert.match(job, /wait-for-package/);
 });
 
 test("creates the GitHub release only after the NuGet push succeeded", () => {

@@ -70,7 +70,8 @@ test("gates nuget.org publication on preflight and validates both mirrors", () =
   assert.match(preflight, /NUGET_TOKEN: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
   assert.match(preflight, /GITHUB_TOKEN: \$\{\{ secrets\.GITHUB_TOKEN \}\}/);
   assert.match(preflight, /NUGET_USER: \$\{\{ vars\.NUGET_USER \}\}/);
-  assert.match(preflight, /preflight-nuget-release\.mjs/);
+  assert.match(preflight, /preflight-nuget-release\.mjs check-version/);
+  assert.match(preflight, /NUGET_OIDC_KEY: .*steps\.nuget-login\.outputs\.NUGET_API_KEY/);
 
   assert.match(jobs.get("pushToNuget"), /needs: \[findChangedCsFiles, test, coverage, treeValidation, releasePreflight\]/);
   assert.match(jobs.get("pushNuGetPackageToGitHubPackageRegistry"), /needs: \[findChangedCsFiles, test, coverage, treeValidation\]/);
@@ -105,8 +106,9 @@ test("publishes to nuget.org only when the preflight found the version missing",
     /if: \$\{\{ needs\.releasePreflight\.outputs\.auth == 'trusted-publishing' && needs\.releasePreflight\.outputs\.publishRequired == 'true' \}\}/,
   );
   assert.match(job, /PUBLISH_REQUIRED: \$\{\{ needs\.releasePreflight\.outputs\.publishRequired \}\}/);
-  assert.match(job, /NUGET_FALLBACK_KEY: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
-  assert.match(job, /--wait-for-publication/);
+  assert.match(job, /NUGET_TOKEN: \$\{\{ secrets\.NUGET_TOKEN \}\}/);
+  assert.match(job, /wait-for-package/);
+  assert.match(job, /check-csharp-nuget-consumer\.sh/);
   assert.doesNotMatch(job, /run: dotnet nuget push/);
 });
 
@@ -148,6 +150,9 @@ test("builds PDF and API documentation in parallel before publishing both", () =
   assert.match(deploy, /needs: \[findChangedCsFiles, publishDocumentation\]/);
   assert.match(deploy, /github\.event_name == 'push'/);
   assert.match(deploy, /publish-csharp-docs\.sh/);
+  assert.match(deploy, /fetch-depth: 0/);
+  assert.match(deploy, /GITHUB_SHA=refs\/remotes\/origin\/main node .*plan-ci\.mjs/);
+  assert.match(deploy, /name: Publish documentation to gh-pages\n *if: .*steps\.publication\.outputs\.documentation == 'false'/);
 });
 
 test("validates generated API pages before upload and after download", () => {

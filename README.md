@@ -4,7 +4,7 @@
 
 | [![Actions Status](https://github.com/linksplatform/Collections.Methods/workflows/csharp/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions?workflow=csharp) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods) | C# |
 | --- | --- | --- |
-| [![Actions Status](https://github.com/linksplatform/Collections.Methods/actions/workflows/deploy-cpp.yml/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions/workflows/deploy-cpp.yml) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods.TemplateLibrary?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods.TemplateLibrary) | __C++__ |
+| [![Actions Status](https://github.com/linksplatform/Collections.Methods/workflows/Test%20cpp/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions?workflow=Test%20cpp) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods.TemplateLibrary?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods.TemplateLibrary) | __C++__ |
 
 # [Collections.Methods](https://github.com/linksplatform/Collections.Methods)
 
@@ -17,6 +17,12 @@ Namespaces:
 Forked from: [Konard/LinksPlatform/Platform/Platform.Data.Core/Collections](https://github.com/Konard/LinksPlatform/tree/b6866f278712c317b4c895e27e49f2d0b3fe561f/Platform/Platform.Data.Core/Collections)
 
 NuGet package: [Platform.Collections.Methods](https://www.nuget.org/packages/Platform.Collections.Methods)
+
+Use version `1.0.1` or later on .NET 8 and later. It supports the
+`Platform.Collections.Methods.Trees` and `Platform.Collections.Methods.Lists`
+namespaces used in `0.7.3`. The old `1.0.0` package is unlisted. Exact version
+references can still restore it, so update those references explicitly. Pin
+`0.7.3` while waiting for `1.0.1` to appear on NuGet or if you target .NET 7.
 
 ## [Documentation](https://linksplatform.github.io/Collections.Methods)
 
@@ -316,18 +322,22 @@ release, after the tests passed. Publishing uses
 [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing)
 first:
 
-1. On nuget.org, add trusted publishing policies for the repository
-   `linksplatform/Collections.Methods` with the workflows `csharp.yml` and
-   `deploy-cpp.yml`.
-2. Set the repository variable `NUGET_USER` to the nuget.org username of the
-   person who created the policies. For an organization-owned package, use
-   the person's username.
+1. On nuget.org, sign in as an individual who can publish the packages. Create
+   policies for `linksplatform/Collections.Methods`. Select the package owner
+   and grant __Push only new versions__ for `Platform.Collections.Methods`
+   in `csharp.yml` and `Platform.Collections.Methods.TemplateLibrary` in
+   `deploy-cpp.yml`. Leave the optional environment field blank.
+2. Set the GitHub repository variable `NUGET_USER` to the NuGet username that
+   created both policies. For organization-owned packages, use the individual
+   policy creator's username.
 
-If trusted publishing is unavailable or authentication fails, the workflows
-can use the `NUGET_TOKEN` secret with push scope for both packages. A release
-preflight names the configuration to fix when neither works. After restoring
-credentials, run the C# or C++ workflow on `main` with __Retry publication from
-main__ selected. Both workflows confirm the version on the anonymous NuGet
-index before creating a GitHub release. Dependabot pull requests are merged
+To enable fallback, set `NUGET_TOKEN` to a NuGet API key with push scope for the
+packages. The workflows use it when trusted publishing is unconfigured or NuGet
+cannot issue or authorize its key. Pull requests verify the packed package with
+an isolated consumer. The release verifies the public listing, and the C# release
+also builds that consumer from nuget.org. If both credentials fail on `main`,
+correct the policy or replace the key in the repository settings. Then rerun
+the failed jobs or dispatch the workflow with __Retry publication from main__
+selected. Dependabot pull requests are merged
 automatically with the `DEPENDABOT_AUTO_MERGE_TOKEN` secret once "Allow
 auto-merge" is enabled.

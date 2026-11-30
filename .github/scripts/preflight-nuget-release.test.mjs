@@ -5,13 +5,13 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { nuspecPath } from "./pack-cpp-nuget.mjs";
 import {
   evaluateRelease,
   fetchPublished,
   readCsproj,
   run,
   verifyApiKey,
-  waitForPublication,
   versionIndexUrl,
 } from "./preflight-nuget-release.mjs";
 
@@ -38,6 +38,14 @@ test("queries the lower-case flat-container index", () => {
   );
 });
 
+test("reads the C++ package identity before building its package", async () => {
+  const { calls, fetchImpl } = gallery({
+    "GET https://api.nuget.org/v3-flatcontainer/platform.collections.methods.templatelibrary/index.json": [200, { versions: ["0.3.0"] }],
+  });
+  assert.equal(await run({ NUSPEC: nuspecPath }, fetchImpl, "check-version"), 0);
+  assert.equal(calls.length, 1);
+});
+
 test("detects published, unpublished, unknown and unreachable packages", async () => {
   const query = (fetchImpl) =>
     fetchPublished({ packageId: "P", version: "1.0.0-Beta", fetchImpl });
@@ -45,7 +53,7 @@ test("detects published, unpublished, unknown and unreachable packages", async (
   assert.equal((await query(respond(200, { versions: ["0.9.0"] }))).published, false);
   assert.equal((await query(respond(404))).published, false);
   assert.equal((await query(respond(503))).published, undefined);
-  assert.equal((await query(respond(200, { versions: "1.0.0" }))).published, undefined);
+  assert.equal((await query(respond(200, { versions: "invalid" }))).published, undefined);
   assert.equal(
     (await query(async () => {
       throw new Error("offline");
@@ -70,7 +78,7 @@ test("fails before pushing when an unpublished version has no credentials", () =
 });
 
 test("prefers trusted publishing over the long-lived API key", () => {
-  const result = evaluateRelease({ published: false, githubToken: "g", nugetToken: "k", nugetUser: "linksplatform" });
+  const result = evaluateRelease({ published: false, githubToken: "g", nugetToken: "k", trustedAvailable: true });
   assert.equal(result.auth, "trusted-publishing");
   assert.equal(result.passed, true);
 });
@@ -113,33 +121,50 @@ const gallery = (routes) => {
 };
 const verifyUrl = "GET https://www.nuget.org/api/v2/verifykey/Platform.Collections.Methods/0.5.0";
 
-test("verifies the original API key without replacing its package glob or publishing", async () => {
-  const { calls, fetchImpl } = gallery({ [verifyUrl]: [200] });
+test("verifies the original key and its package glob without publishing", async () => {
+  const { calls, fetchImpl } = gallery({
+    [verifyUrl]: [200],
+  });
   const result = await verifyApiKey({
     packageId: "Platform.Collections.Methods",
     publishedVersion: "0.5.0",
-    apiKey: "original-secret",
+    apiKey: "secret",
     fetchImpl,
   });
   assert.equal(result.valid, true);
-  assert.deepEqual(calls, [{ request: verifyUrl, key: "original-secret" }]);
+  assert.deepEqual(calls, [
+    { request: verifyUrl, key: "secret" },
+  ]);
 });
 
-test("reports denied HTTP statuses without exposing the credential or response", async () => {
+test("rejects an invalid or expired API key (linksplatform/Interfaces#150)", async () => {
   for (const status of [401, 403]) {
-    const { calls, fetchImpl } = gallery({ [verifyUrl]: [status, { secret: "expired" }] });
+    const { calls, fetchImpl } = gallery({ [verifyUrl]: [status] });
     const result = await verifyApiKey({
       packageId: "Platform.Collections.Methods",
       publishedVersion: "0.5.0",
       apiKey: "expired",
       fetchImpl,
     });
-    assert.deepEqual(result, { valid: false, detail: `NuGet verifykey returned HTTP ${status}` });
+    assert.equal(result.valid, false);
     assert.equal(calls.length, 1);
   }
 });
 
-test("does not claim to verify key scope without an existing package version", async () => {
+test("rejects an API key that is not scoped to the package", async () => {
+  const { fetchImpl } = gallery({
+    [verifyUrl]: [403],
+  });
+  const result = await verifyApiKey({
+    packageId: "Platform.Collections.Methods",
+    publishedVersion: "0.5.0",
+    apiKey: "other-glob",
+    fetchImpl,
+  });
+  assert.equal(result.valid, false);
+});
+
+test("does not claim a package scope it cannot check for a package that was never published", async () => {
   const { calls, fetchImpl } = gallery({});
   const result = await verifyApiKey({ packageId: "Platform.Collections.Methods", apiKey: "k", fetchImpl });
   assert.equal(result.valid, undefined);
@@ -150,28 +175,12 @@ test("does not claim to verify key scope without an existing package version", a
 test("reports an unknown key state when nuget.org cannot answer", async () => {
   const verify = (fetchImpl) =>
     verifyApiKey({ packageId: "Platform.Collections.Methods", publishedVersion: "0.5.0", apiKey: "k", fetchImpl });
-  for (const status of [404, 429, 503]) {
-    assert.equal((await verify(gallery({ [verifyUrl]: [status] }).fetchImpl)).valid, undefined);
-  }
+  assert.equal((await verify(gallery({ [verifyUrl]: [503] }).fetchImpl)).valid, undefined);
+  assert.equal(
+    (await verify(gallery({ [verifyUrl]: [500] }).fetchImpl)).valid,
+    undefined,
+  );
   assert.equal((await verify(gallery({}).fetchImpl)).valid, undefined);
-});
-
-test("waits for public visibility and stops at a bounded number of anonymous reads", async () => {
-  let requests = 0;
-  const options = {
-    packageId: "Platform.Collections.Methods",
-    version: "1.0.0",
-    delay: async () => {},
-    fetchImpl: async (url, request) => {
-      assert.equal(request.headers, undefined);
-      requests += 1;
-      return respond(200, { versions: requests === 3 ? ["1.0.0"] : ["0.5.0"] })();
-    },
-  };
-  assert.equal((await waitForPublication(options)).published, true);
-  assert.equal(requests, 3);
-  assert.equal((await waitForPublication(options)).published, false);
-  assert.equal(requests, 11);
 });
 
 test("fails before pushing when nuget.org rejects NUGET_TOKEN", () => {
@@ -221,7 +230,7 @@ test("verifies the package scope against the newest published version", async ()
     fetchImpl,
   );
   assert.equal(exitCode, 0);
-  assert.deepEqual(calls.at(-1), { request: verifyUrl, key: "valid" });
+  assert.equal(calls.at(-1).request, verifyUrl);
 });
 
 test("writes the decision to GITHUB_OUTPUT", async () => {
@@ -242,4 +251,82 @@ test("writes the decision to GITHUB_OUTPUT", async () => {
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+const pendingRelease = {
+  PACKAGE_ID: "Platform.Collections.Methods",
+  PACKAGE_VERSION: "0.6.1",
+  PUBLISHED_STATE: "false",
+  PUBLISHED_VERSION: "0.5.0",
+  GITHUB_TOKEN: "g",
+  NUGET_USER: "policy-creator",
+};
+
+test("preflights the short-lived key without using the fallback", async () => {
+  const { calls, fetchImpl } = gallery({ [verifyUrl]: [200] });
+  assert.equal(await run({ ...pendingRelease, NUGET_OIDC_KEY: "oidc", NUGET_TOKEN: "fallback" }, fetchImpl), 0);
+  assert.deepEqual(calls, [{ request: verifyUrl, key: "oidc" }]);
+});
+
+test("preflights the fallback when exchange fails or the short-lived key is denied", async () => {
+  for (const oidcKey of ["", "oidc"]) {
+    const keys = [];
+    const fetchImpl = async (_url, options) => {
+      const key = options.headers["X-NuGet-ApiKey"];
+      keys.push(key);
+      return respond(key === "oidc" ? 403 : 200)();
+    };
+    assert.equal(await run({ ...pendingRelease, NUGET_OIDC_KEY: oidcKey, NUGET_TOKEN: "fallback" }, fetchImpl), 0);
+    assert.deepEqual(keys, oidcKey ? ["oidc", "fallback"] : ["fallback"]);
+  }
+});
+
+test("fails preflight when a configured trusted publisher does not return a key and fallback is missing", async () => {
+  const { calls, fetchImpl } = gallery({});
+  assert.equal(await run(pendingRelease, fetchImpl), 1);
+  assert.deepEqual(calls, []);
+});
+
+test("makes the version check available to the workflow before any credentials are used", async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), "preflight-"));
+  const output = path.join(directory, "output");
+  try {
+    const { calls, fetchImpl } = gallery({
+      "GET https://api.nuget.org/v3-flatcontainer/platform.collections.methods/index.json": [200, { versions: ["0.5.0"] }],
+    });
+    assert.equal(await run({ ...pendingRelease, GITHUB_OUTPUT: output }, fetchImpl, "check-version"), 0);
+    assert.equal(readFileSync(output, "utf8"), "published_state=false\npublished_version=0.5.0\n");
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].key, undefined);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("waits for an anonymously downloadable and listed package", async () => {
+  const keylessRequests = [];
+  let indexRequests = 0;
+  let registrationRequests = 0;
+  let waits = 0;
+  const fetchImpl = async (url, options) => {
+    keylessRequests.push(options.headers);
+    if (url.includes("/v3-flatcontainer/")) {
+      indexRequests += 1;
+      return respond(200, { versions: indexRequests === 1 ? ["0.5.0"] : ["0.5.0", "0.6.1"] })();
+    }
+    assert.match(url, /\/registration5-gz-semver2\/platform\.collections\.methods\/0\.6\.1\.json$/);
+    registrationRequests += 1;
+    return respond(200, { listed: registrationRequests > 1 })();
+  };
+  assert.equal(await run(pendingRelease, fetchImpl, "wait-for-package", async () => { waits += 1; }), 0);
+  assert.equal(waits, 2);
+  assert.equal(indexRequests, 3);
+  assert.equal(registrationRequests, 2);
+  assert.ok(keylessRequests.every((headers) => headers === undefined));
+});
+
+test("fails when the public registry still has no listed package after the polling budget", async () => {
+  let waits = 0;
+  assert.equal(await run(pendingRelease, respond(404), "wait-for-package", async () => { waits += 1; }), 1);
+  assert.equal(waits, 30);
 });

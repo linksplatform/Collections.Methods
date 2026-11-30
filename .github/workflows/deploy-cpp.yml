@@ -50,46 +50,43 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    env:
+      NUSPEC: cpp/Platform.Collections.Methods/Platform.Collections.Methods.TemplateLibrary.nuspec
     outputs:
-      publishRequired: ${{ steps.fallback.outputs.publish_required || steps.preflight.outputs.publish_required }}
-      auth: ${{ steps.fallback.outputs.auth || steps.preflight.outputs.auth }}
+      publishRequired: ${{ steps.preflight.outputs.publish_required }}
+      auth: ${{ steps.preflight.outputs.auth }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - name: Check release state and credentials
-        id: preflight
-        env:
-          CPP_NUSPEC: '1'
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
-          NUGET_USER: ${{ vars.NUGET_USER }}
-        run: node .github/scripts/preflight-nuget-release.mjs
+      - name: Check public package version
+        id: version
+        run: node .github/scripts/preflight-nuget-release.mjs check-version
 
-      - name: Verify the trusted publishing exchange
-        id: preflight-login
-        if: ${{ steps.preflight.outputs.auth == 'trusted-publishing' && steps.preflight.outputs.publish_required == 'true' }}
+      - name: Log in to NuGet for release preflight
+        id: nuget-login
+        if: ${{ steps.version.outputs.published_state != 'true' && vars.NUGET_USER != '' }}
         continue-on-error: true
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
           user: ${{ vars.NUGET_USER }}
 
-      - name: Check fallback credentials when the exchange fails
-        id: fallback
-        if: ${{ steps.preflight-login.outcome == 'failure' }}
+      - name: Check release credentials
+        id: preflight
         env:
-          CPP_NUSPEC: '1'
+          PUBLISHED_STATE: ${{ steps.version.outputs.published_state }}
+          PUBLISHED_VERSION: ${{ steps.version.outputs.published_version }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
-        run: |
-          echo "::notice title=NuGet authentication::Trusted publishing exchange failed. Check the policy or configure NUGET_TOKEN."
-          node .github/scripts/preflight-nuget-release.mjs
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: node .github/scripts/preflight-nuget-release.mjs
 
   pushToNuget:
     needs: [test, releasePreflight]
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
@@ -111,24 +108,25 @@ jobs:
 
       - name: Log in to NuGet with trusted publishing
         id: nuget-login
-        continue-on-error: true
         if: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && needs.releasePreflight.outputs.publishRequired == 'true' }}
+        continue-on-error: true
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
           user: ${{ vars.NUGET_USER }}
 
       - name: Push NuGet package to NuGet.org
         env:
-          AUTH: ${{ needs.releasePreflight.outputs.auth }}
+          NUGET_USER: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && vars.NUGET_USER || '' }}
           PUBLISH_REQUIRED: ${{ needs.releasePreflight.outputs.publishRequired }}
-          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY || (needs.releasePreflight.outputs.auth == 'api-key' && secrets.NUGET_TOKEN) || '' }}
-          NUGET_FALLBACK_KEY: ${{ secrets.NUGET_TOKEN }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
         run: .github/scripts/push-nuget-package.sh "$RUNNER_TEMP/cpp-nuget"/*.nupkg
 
-      - name: Verify public NuGet publication
+      - name: Verify the public NuGet package
         env:
-          CPP_NUSPEC: '1'
-        run: node .github/scripts/preflight-nuget-release.mjs --wait-for-publication
+          PACKAGE_ID: ${{ needs.test.outputs.package_id }}
+          PACKAGE_VERSION: ${{ needs.test.outputs.version }}
+        run: node .github/scripts/preflight-nuget-release.mjs wait-for-package
 
   # Waits for the push, so a release always has its package on nuget.org.
   publishRelease:

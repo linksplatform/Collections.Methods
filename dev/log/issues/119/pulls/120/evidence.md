@@ -9,6 +9,8 @@
 - `github/main-runs.json` lists baseline runs at the merge SHA.
   `github/pr-runs-initial.json` and `github/pr-runs-first-revision.json` retain
   the original draft and first implementation snapshots.
+- `github/main-runs-after-pr-118.json` and the matching run IDs record the
+  second occurrence of the release failures after the C# API repair merged.
 - `github/code-scanning.json`, `github/dependabot-alerts.json` and
   `github/GHSA-*.json` retain GitHub's alert and advisory records.
 - `runs/` contains raw compressed logs and separate job metadata. A skipped

@@ -46,6 +46,9 @@ if ! unzip -p "${packages[0]}" README.md | grep -q '<!-- benchmarks:start -->'; 
   exit 1
 fi
 
+version=$(dotnet msbuild "$package_project" -nologo -getProperty:PackageVersion)
+"$repository_root/.github/scripts/check-csharp-nuget-consumer.sh" "$version" "${packages[0]}"
+
 echo "Validated ${packages[0]} with embedded symbols."
 
 if [ -n "${1:-}" ]; then

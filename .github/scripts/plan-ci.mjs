@@ -9,11 +9,13 @@ export const selectChecks = (paths) => {
   const shared = (path) =>
     path === "README.md" ||
     path.startsWith(".github/actions/ci-plan/") ||
+    path === ".github/scripts/pack-cpp-nuget.mjs" ||
     /^\.github\/scripts\/plan-ci(?:\.test)?\.mjs$/.test(path) ||
     /^\.github\/scripts\/[^/]*nuget-(?:release|package)/.test(path);
   return {
     csharp: paths.some((path) =>
       shared(path) || path.startsWith("csharp/") ||
+      path.startsWith("examples/NuGetConsumer/") ||
       path === ".github/workflows/csharp.yml" ||
       /^\.github\/scripts\/[^/]*csharp/.test(path)),
     cpp: paths.some((path) =>

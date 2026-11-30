@@ -1,0 +1,110 @@
+✔ keeps the workflow names that README badges reference (5.410882ms)
+✔ tests pull requests and merge groups and shares one C++ suite for main (0.612883ms)
+✔ runs the tests instead of only compiling them (0.582517ms)
+✔ tests every compiler that consumes the headers, with sanitizers and tree validation (3.145988ms)
+✔ lets the build script decide what is built (1.011206ms)
+✔ requires every line of the headers to be covered by the tests (0.363207ms)
+✔ packs with dotnet and verifies the package on every run (1.123656ms)
+✔ deploys only what the local test workflow built and tested (2.73996ms)
+✔ supports trusted publishing with the API key as a fallback (0.533566ms)
+✔ creates the GitHub release only after the NuGet push succeeded (0.448096ms)
+✔ runs the benchmarks only on request, but keeps them compiling on every change (0.699544ms)
+✔ configures Git's initial branch before checkout runs (4.446793ms)
+✔ validates every maintained C# workflow input on pull requests (0.607652ms)
+✔ uses repository-owned build scripts instead of mutable downloads (0.633352ms)
+✔ declares least-privilege checkout credentials (2.29524ms)
+✔ caps every job so hangs cannot run indefinitely (0.878769ms)
+✔ pins the runner image so latest-image migrations do not create warnings (0.674998ms)
+✔ gates nuget.org publication on preflight and validates both mirrors (0.403042ms)
+✔ pushes the same NuGet artifact that validation packaged (0.396609ms)
+✔ publishes to nuget.org only when the preflight found the version missing (1.057342ms)
+✔ detects changed documentation inputs without third-party actions (0.418419ms)
+✔ builds PDF and API documentation in parallel before publishing both (0.669238ms)
+✔ validates generated API pages before upload and after download (3.149325ms)
+✔ aggregates every job result so skipped dependents cannot hide failures (1.004863ms)
+✔ requires full line coverage of the library (0.200444ms)
+✔ runs the tests with trees that validate themselves after every change (1.320712ms)
+✔ runs the C# benchmarks only on request (2.137027ms)
+✔ maps every character of the C# sources in the PDF preamble (55.142148ms)
+✔ links the README only to absolute URLs and anchors (0.904336ms)
+✔ links the README to the DocFX PDF and to the namespace pages (1.271652ms)
+✔ selects only workloads that consume the changed files (11.167659ms)
+✔ reads changes past GitHub's 300-file filter and preserves spaces and newlines (4.270264ms)
+✔ selects both sides of a rename in a real Git diff after 350 earlier paths (255.316894ms)
+✔ runs all checks when the comparison is missing or fails (0.449628ms)
+published_state=false
+published_version=0.3.0
+Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be skipped.
+publish_required=false
+auth=none
+publish_required=true
+auth=api-key
+::error title=NuGet release preflight failed::nuget.org rejected the NUGET_TOKEN secret (NuGet verifykey returned HTTP 403): it is invalid, expired, or not scoped to push this package. Create a new key at https://www.nuget.org/account/apikeys with push scope for the package and store it as the NUGET_TOKEN repository secret, or configure trusted publishing (https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) and set the NUGET_USER repository variable
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
+publish_required=true
+auth=api-key
+Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be skipped.
+publish_required=false
+auth=none
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: trusted-publishing.
+publish_required=true
+auth=trusted-publishing
+::warning title=NuGet release preflight::Trusted publishing login did not return a key. Check the policy's repository and workflow file and set NUGET_USER to the policy creator's username.
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
+publish_required=true
+auth=api-key
+::warning title=NuGet release preflight::NuGet rejected the trusted publishing key (NuGet verifykey returned HTTP 403). Check the policy's package owner and push scope.
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
+publish_required=true
+auth=api-key
+::warning title=NuGet release preflight::Trusted publishing login did not return a key. Check the policy's repository and workflow file and set NUGET_USER to the policy creator's username.
+publish_required=true
+auth=none
+::error title=NuGet release preflight failed::No NuGet publishing credential is available. Configure the nuget.org trusted publishing policy and set NUGET_USER to its creator's username, or configure the NUGET_TOKEN secret with push scope for this package
+published_state=false
+published_version=0.5.0
+Platform.Collections.Methods 0.6.1 is listed and available anonymously from nuget.org.
+::error title=NuGet indexing failed::Platform.Collections.Methods 0.6.1 was not verified as available and listed on nuget.org. Check its listing and rerun the failed job.
+✔ reads the C# package identity from the project file (3.877523ms)
+✔ queries the lower-case flat-container index (0.401639ms)
+✔ reads the C++ package identity before building its package (4.142115ms)
+✔ detects published, unpublished, unknown and unreachable packages (2.054903ms)
+✔ skips publishing an existing version without NuGet credentials (1.507702ms)
+✔ fails before pushing when an unpublished version has no credentials (0.460249ms)
+✔ prefers trusted publishing over the long-lived API key (1.39954ms)
+✔ still publishes with --skip-duplicate when nuget.org is unreachable (0.422177ms)
+✔ says why the API key could not be verified (1.338727ms)
+✔ verifies the original key and its package glob without publishing (4.572689ms)
+✔ rejects an invalid or expired API key (linksplatform/Interfaces#150) (0.694375ms)
+✔ rejects an API key that is not scoped to the package (0.499501ms)
+✔ does not claim a package scope it cannot check for a package that was never published (0.262369ms)
+✔ reports an unknown key state when nuget.org cannot answer (0.478342ms)
+✔ fails before pushing when nuget.org rejects NUGET_TOKEN (0.630916ms)
+✔ does not verify NUGET_TOKEN when nothing has to be published (1.076999ms)
+✔ fails the preflight with an expired NUGET_TOKEN for an unpublished version (0.62178ms)
+✔ verifies the package scope against the newest published version (1.557846ms)
+✔ writes the decision to GITHUB_OUTPUT (4.648911ms)
+✔ preflights the short-lived key without using the fallback (1.060077ms)
+✔ preflights the fallback when exchange fails or the short-lived key is denied (3.828821ms)
+✔ fails preflight when a configured trusted publisher does not return a key and fallback is missing (0.576505ms)
+✔ makes the version check available to the workflow before any credentials are used (3.657712ms)
+✔ waits for an anonymously downloadable and listed package (2.355323ms)
+✔ fails when the public registry still has no listed package after the polling budget (1.46899ms)
+✔ skips the push when the version is already published (56.021238ms)
+✔ fails without a key instead of silently skipping (32.776423ms)
+✔ pushes with --skip-duplicate to nuget.org (43.903647ms)
+✔ explains how to renew an expired NUGET_TOKEN (41.18763ms)
+✔ explains how to fix a rejected trusted publishing policy (42.426261ms)
+✔ keeps other push failures red without misleading guidance (37.489373ms)
+✔ uses the short-lived key first without printing it even in debug mode (49.730035ms)
+✔ pushes with the fallback if OIDC login returned no key (53.143741ms)
+✔ retries with the fallback only when the trusted key is denied (71.401074ms)
+✔ does not use the fallback after a non-authentication error (64.419062ms)
+ℹ tests 69
+ℹ suites 0
+ℹ pass 69
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 812.493081

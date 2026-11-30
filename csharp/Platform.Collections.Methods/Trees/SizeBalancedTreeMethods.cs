@@ -31,6 +31,24 @@ namespace Platform.Collections.Methods.Trees
     public abstract class SizeBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
+        /// Counts attachments for compatibility with derived trees. The counter resets after every second attachment.
+        /// </summary>
+        protected int attachCount;
+
+        protected override void BeforeAttach()
+        {
+            attachCount++;
+        }
+
+        protected override void AfterAttach()
+        {
+            if (attachCount > 1)
+            {
+                attachCount = 0;
+            }
+        }
+
+        /// <summary>
         /// <para>
         /// Attaches the node to the subtree with the specified root and restores the size balanced tree properties on the way back up.
         /// </para>
@@ -92,7 +110,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The reference to the root of the subtree.</para>
         /// <para>Ссылка на корень поддерева.</para>
         /// </param>
-        /// <param name="node">
+        /// <param name="nodeToDetach">
         /// <para>The node to detach.</para>
         /// <para>Отсоединяемый узел.</para>
         /// </param>
@@ -100,10 +118,10 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node is not in the tree, or another node has the same key.</para>
         /// <para>Узла нет в дереве, или другой узел имеет такой же ключ.</para>
         /// </exception>
-        protected override void DetachCore(ref TElement root, TElement node)
+        protected override void DetachCore(ref TElement root, TElement nodeToDetach)
         {
             var size = GetSizeOrZero(root);
-            if (DetachCounting(ref root, node) > GetMaximumBalancedHeight(size))
+            if (DetachCounting(ref root, nodeToDetach) > GetMaximumBalancedHeight(size))
             {
                 // The path was longer than in any size balanced tree, so the tree was built by other code.
                 root = RebuildComplete(root);
