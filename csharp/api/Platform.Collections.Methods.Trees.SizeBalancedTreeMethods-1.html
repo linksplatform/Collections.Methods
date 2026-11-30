@@ -206,12 +206,6 @@ Represents the size balanced tree methods (Chen Qifeng, "Size Balanced Tree", 20
       <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.Attach(ref TElement, TElement)</a>
     </div>
     <div>
-      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_BeforeAttach">SizedBinaryTreeMethodsBase&lt;TElement&gt;.BeforeAttach()</a>
-    </div>
-    <div>
-      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AfterAttach">SizedBinaryTreeMethodsBase&lt;TElement&gt;.AfterAttach()</a>
-    </div>
-    <div>
       <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Detach__0___0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.Detach(ref TElement, TElement)</a>
     </div>
     <div>
@@ -291,15 +285,76 @@ The amortized number of rotations per operation is constant.
 </div>
 
 
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.attachCount">
+  attachCount
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Counts attachments for compatibility with derived trees. The counter resets after every second attachment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int attachCount</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AfterAttach_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AfterAttach*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AfterAttach" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AfterAttach">
+  AfterAttach()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void AfterAttach()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
 
 
   <a id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AttachCore_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AttachCore*"></a>
 
   <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AttachCore(`0@,`0)">
   AttachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L67"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -338,11 +393,37 @@ Attaches the node to the subtree with the specified root and restores the size b
 
 
 
+  <a id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_BeforeAttach_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.BeforeAttach*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_BeforeAttach" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.BeforeAttach">
+  BeforeAttach()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void BeforeAttach()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_DetachCore_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.DetachCore*"></a>
 
   <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.DetachCore(`0@,`0)">
   DetachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L121"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -355,7 +436,7 @@ Detaches the node from the subtree with the specified root and restores the size
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override void DetachCore(ref TElement root, TElement node)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override void DetachCore(ref TElement root, TElement nodeToDetach)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -364,7 +445,7 @@ Detaches the node from the subtree with the specified root and restores the size
     <dd><p>The reference to the root of the subtree.</p>
 <p>Ссылка на корень поддерева.</p>
 </dd>
-    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dt><code>nodeToDetach</code> <span class="xref">TElement</span></dt>
     <dd><p>The node to detach.</p>
 <p>Отсоединяемый узел.</p>
 </dd>

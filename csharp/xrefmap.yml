@@ -810,6 +810,23 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement)
   nameWithType: SizeBalancedTreeMethods<TElement>
   nameWithType.vb: SizeBalancedTreeMethods(Of TElement)
+- uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AfterAttach
+  name: AfterAttach()
+  href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AfterAttach
+  commentId: M:Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AfterAttach
+  fullName: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods<TElement>.AfterAttach()
+  fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).AfterAttach()
+  nameWithType: SizeBalancedTreeMethods<TElement>.AfterAttach()
+  nameWithType.vb: SizeBalancedTreeMethods(Of TElement).AfterAttach()
+- uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AfterAttach*
+  name: AfterAttach
+  href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AfterAttach_
+  commentId: Overload:Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AfterAttach
+  isSpec: "True"
+  fullName: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods<TElement>.AfterAttach
+  fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).AfterAttach
+  nameWithType: SizeBalancedTreeMethods<TElement>.AfterAttach
+  nameWithType.vb: SizeBalancedTreeMethods(Of TElement).AfterAttach
 - uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AttachCore(`0@,`0)
   name: AttachCore(ref TElement, TElement)
   href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AttachCore__0___0_
@@ -828,6 +845,23 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).AttachCore
   nameWithType: SizeBalancedTreeMethods<TElement>.AttachCore
   nameWithType.vb: SizeBalancedTreeMethods(Of TElement).AttachCore
+- uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.BeforeAttach
+  name: BeforeAttach()
+  href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_BeforeAttach
+  commentId: M:Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.BeforeAttach
+  fullName: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods<TElement>.BeforeAttach()
+  fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).BeforeAttach()
+  nameWithType: SizeBalancedTreeMethods<TElement>.BeforeAttach()
+  nameWithType.vb: SizeBalancedTreeMethods(Of TElement).BeforeAttach()
+- uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.BeforeAttach*
+  name: BeforeAttach
+  href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_BeforeAttach_
+  commentId: Overload:Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.BeforeAttach
+  isSpec: "True"
+  fullName: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods<TElement>.BeforeAttach
+  fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).BeforeAttach
+  nameWithType: SizeBalancedTreeMethods<TElement>.BeforeAttach
+  nameWithType.vb: SizeBalancedTreeMethods(Of TElement).BeforeAttach
 - uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.DetachCore(`0@,`0)
   name: DetachCore(ref TElement, TElement)
   href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_DetachCore__0___0_
@@ -846,6 +880,14 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).DetachCore
   nameWithType: SizeBalancedTreeMethods<TElement>.DetachCore
   nameWithType.vb: SizeBalancedTreeMethods(Of TElement).DetachCore
+- uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.attachCount
+  name: attachCount
+  href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount
+  commentId: F:Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.attachCount
+  fullName: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods<TElement>.attachCount
+  fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).attachCount
+  nameWithType: SizeBalancedTreeMethods<TElement>.attachCount
+  nameWithType.vb: SizeBalancedTreeMethods(Of TElement).attachCount
 - uid: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1
   name: SizedAndThreadedAVLBalancedTreeMethods<TElement>
   href: api/Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.html

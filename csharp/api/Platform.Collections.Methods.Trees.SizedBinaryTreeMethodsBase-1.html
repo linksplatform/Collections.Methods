@@ -1510,7 +1510,7 @@ Prints the node using the specified node.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected void PrintNode(TElement node, StringBuilder stringBuilder)</code></pre>
+    <pre><code class="lang-csharp hljs">protected void PrintNode(TElement node, StringBuilder sb)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1519,8 +1519,8 @@ Prints the node using the specified node.
     <dd><p>The node.</p>
 <p></p>
 </dd>
-    <dt><code>stringBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The stringBuilder.</p>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder.</p>
 <p></p>
 </dd>
   </dl>
@@ -1551,7 +1551,7 @@ Prints the node using the specified node.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected virtual void PrintNode(TElement node, StringBuilder stringBuilder, int level)</code></pre>
+    <pre><code class="lang-csharp hljs">protected virtual void PrintNode(TElement node, StringBuilder sb, int level)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1560,8 +1560,8 @@ Prints the node using the specified node.
     <dd><p>The node.</p>
 <p></p>
 </dd>
-    <dt><code>stringBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The stringBuilder.</p>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder.</p>
 <p></p>
 </dd>
     <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
@@ -1596,7 +1596,7 @@ Prints the node value using the specified node.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected abstract void PrintNodeValue(TElement node, StringBuilder stringBuilder)</code></pre>
+    <pre><code class="lang-csharp hljs">protected abstract void PrintNodeValue(TElement node, StringBuilder sb)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1605,8 +1605,8 @@ Prints the node value using the specified node.
     <dd><p>The node.</p>
 <p></p>
 </dd>
-    <dt><code>stringBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The stringBuilder.</p>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder.</p>
 <p></p>
 </dd>
   </dl>
@@ -1681,7 +1681,7 @@ Prints the nodes using the specified node.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void PrintNodes(TElement node, StringBuilder stringBuilder)</code></pre>
+    <pre><code class="lang-csharp hljs">public void PrintNodes(TElement node, StringBuilder sb)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1690,8 +1690,8 @@ Prints the nodes using the specified node.
     <dd><p>The node.</p>
 <p></p>
 </dd>
-    <dt><code>stringBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The stringBuilder.</p>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder.</p>
 <p></p>
 </dd>
   </dl>
@@ -1722,7 +1722,7 @@ Prints the nodes using the specified node.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void PrintNodes(TElement node, StringBuilder stringBuilder, int level)</code></pre>
+    <pre><code class="lang-csharp hljs">public void PrintNodes(TElement node, StringBuilder sb, int level)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1731,8 +1731,8 @@ Prints the nodes using the specified node.
     <dd><p>The node.</p>
 <p></p>
 </dd>
-    <dt><code>stringBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The stringBuilder.</p>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder.</p>
 <p></p>
 </dd>
     <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>

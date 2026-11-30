@@ -98,6 +98,11 @@
 <a href="https://linksplatform.github.io/Collections.Methods/csharp/api/Platform.Collections.Methods.Trees.html">Platform.Collections.Methods.Trees</a></p>
 <p>Forked from: <a href="https://github.com/Konard/LinksPlatform/tree/b6866f278712c317b4c895e27e49f2d0b3fe561f/Platform/Platform.Data.Core/Collections">Konard/LinksPlatform/Platform/Platform.Data.Core/Collections</a></p>
 <p>NuGet package: <a href="https://www.nuget.org/packages/Platform.Collections.Methods">Platform.Collections.Methods</a></p>
+<p>Use version <code>1.0.1</code> or later on .NET 8 and later. It supports the
+<code>Platform.Collections.Methods.Trees</code> and <code>Platform.Collections.Methods.Lists</code>
+namespaces used in <code>0.7.3</code>. The old <code>1.0.0</code> package is unlisted. Exact version
+references can still restore it, so update those references explicitly. Pin
+<code>0.7.3</code> while waiting for <code>1.0.1</code> to appear on NuGet or if you target .NET 7.</p>
 <h2 id="documentation"><a href="https://linksplatform.github.io/Collections.Methods">Documentation</a></h2>
 <p><a href="https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.pdf">PDF file</a>
 with code for e-readers.</p>
@@ -975,15 +980,22 @@ release, after the tests passed. Publishing uses
 <a href="https://learn.microsoft.com/nuget/nuget-org/trusted-publishing">trusted publishing</a>
 first:</p>
 <ol>
-<li>On nuget.org, add trusted publishing policies for the repository
-<code>linksplatform/Collections.Methods</code> with the workflows <code>csharp.yml</code> and
-<code>deploy-cpp.yml</code>.</li>
-<li>Set the repository variable <code>NUGET_USER</code> to the nuget.org user that owns
-the policies.</li>
+<li>On nuget.org, sign in as an individual who can publish the packages. Create
+policies for <code>linksplatform/Collections.Methods</code>. Select the package owner
+and grant <strong>Push only new versions</strong> for <code>Platform.Collections.Methods</code>
+in <code>csharp.yml</code> and <code>Platform.Collections.Methods.TemplateLibrary</code> in
+<code>deploy-cpp.yml</code>. Leave the optional environment field blank.</li>
+<li>Set the GitHub repository variable <code>NUGET_USER</code> to the NuGet username that
+created both policies. For organization-owned packages, use the individual
+policy creator's username.</li>
 </ol>
-<p>Without <code>NUGET_USER</code> the workflows fall back to the <code>NUGET_TOKEN</code> secret (a
-nuget.org API key with push scope). A release preflight fails early with an
-explanation when neither works. Dependabot pull requests are merged
+<p>To enable fallback, set <code>NUGET_TOKEN</code> to a NuGet API key with push scope for the
+packages. The workflows use it when trusted publishing is unconfigured or NuGet
+cannot issue or authorize its key. Pull requests verify the packed package with
+an isolated consumer. The release verifies the public listing, and the C# release
+also builds that consumer from nuget.org. If both credentials fail on <code>main</code>,
+correct the policy or replace the key in the repository settings, then rerun
+the failed jobs. Dependabot pull requests are merged
 automatically with the <code>DEPENDABOT_AUTO_MERGE_TOKEN</code> secret once &quot;Allow
 auto-merge&quot; is enabled.</p>
 
