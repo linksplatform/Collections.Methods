@@ -27,16 +27,19 @@ env:
 
 jobs:
   test:
+    needs: releasePreflight
+    if: ${{ !cancelled() && (needs.releasePreflight.result == 'success' || github.ref != 'refs/heads/main') }}
     uses: ./.github/workflows/cpp-test.yml
 
   releasePreflight:
-    needs: test
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
       id-token: write
+    env:
+      NUSPEC: cpp/Platform.Collections.Methods/Platform.Collections.Methods.TemplateLibrary.nuspec
     outputs:
       publishRequired: ${{ steps.preflight.outputs.publish_required }}
     steps:
@@ -46,9 +49,6 @@ jobs:
 
       - name: Check public package version
         id: version
-        env:
-          PACKAGE_ID: ${{ needs.test.outputs.package_id }}
-          PACKAGE_VERSION: ${{ needs.test.outputs.version }}
         run: node .github/scripts/preflight-nuget-release.mjs check-version
 
       - name: Log in to NuGet for release preflight
@@ -62,8 +62,6 @@ jobs:
       - name: Check release credentials
         id: preflight
         env:
-          PACKAGE_ID: ${{ needs.test.outputs.package_id }}
-          PACKAGE_VERSION: ${{ needs.test.outputs.version }}
           PUBLISHED_STATE: ${{ steps.version.outputs.published_state }}
           PUBLISHED_VERSION: ${{ steps.version.outputs.published_version }}
           NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}

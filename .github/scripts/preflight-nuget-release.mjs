@@ -15,7 +15,7 @@
  * the push scope for an existing package. The verification key returned by
  * the symbol-package endpoint does not retain the original package glob.
  *
- * Environment: PACKAGE_ID, PACKAGE_VERSION (or CSPROJ to read both),
+ * Environment: PACKAGE_ID, PACKAGE_VERSION (or CSPROJ or NUSPEC to read both),
  * GITHUB_TOKEN, NUGET_TOKEN, NUGET_USER, NUGET_OIDC_KEY, NUGET_INDEX_URL and
  * NUGET_GALLERY_URL and NUGET_REGISTRATION_URL (tests), VERBOSE=1 or
  * RUNNER_DEBUG=1 for diagnostic output.
@@ -25,6 +25,7 @@
 
 import { appendFileSync, readFileSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
+import { readPackageInfo } from "./pack-cpp-nuget.mjs";
 
 const defaultIndexUrl = "https://api.nuget.org/v3-flatcontainer";
 const defaultGalleryUrl = "https://www.nuget.org";
@@ -180,6 +181,11 @@ const readPackage = (environment) => {
   if (environment.CSPROJ) {
     const project = readCsproj(readFileSync(environment.CSPROJ, "utf8"));
     packageId ||= project.packageId;
+    version ||= project.version;
+  }
+  if (environment.NUSPEC) {
+    const project = readPackageInfo(readFileSync(environment.NUSPEC, "utf8"));
+    packageId ||= project.id;
     version ||= project.version;
   }
   return { packageId, version };

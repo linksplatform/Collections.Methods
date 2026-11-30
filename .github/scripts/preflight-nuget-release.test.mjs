@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { nuspecPath } from "./pack-cpp-nuget.mjs";
 import {
   evaluateRelease,
   fetchPublished,
@@ -35,6 +36,14 @@ test("queries the lower-case flat-container index", () => {
     versionIndexUrl("Platform.Collections.Methods.TemplateLibrary"),
     "https://api.nuget.org/v3-flatcontainer/platform.collections.methods.templatelibrary/index.json",
   );
+});
+
+test("reads the C++ package identity before building its package", async () => {
+  const { calls, fetchImpl } = gallery({
+    "GET https://api.nuget.org/v3-flatcontainer/platform.collections.methods.templatelibrary/index.json": [200, { versions: ["0.3.0"] }],
+  });
+  assert.equal(await run({ NUSPEC: nuspecPath }, fetchImpl, "check-version"), 0);
+  assert.equal(calls.length, 1);
 });
 
 test("detects published, unpublished, unknown and unreachable packages", async () => {

@@ -78,7 +78,9 @@ test("packs with dotnet and verifies the package on every run", () => {
 
 test("deploys only what the local test workflow built and tested", () => {
   assert.match(deployJobs.get("test"), /uses: \.\/\.github\/workflows\/cpp-test\.yml/);
-  assert.match(deployJobs.get("releasePreflight"), /needs: test/);
+  assert.match(deployJobs.get("test"), /needs: releasePreflight/);
+  assert.doesNotMatch(deployJobs.get("releasePreflight"), /needs: test/);
+  assert.match(deployJobs.get("releasePreflight"), /NUSPEC: .*TemplateLibrary\.nuspec/);
   assert.match(deployJobs.get("releasePreflight"), /preflight-nuget-release\.mjs check-version/);
   assert.match(deployJobs.get("releasePreflight"), /github\.ref == 'refs\/heads\/main'/);
   assert.match(deployJobs.get("releasePreflight"), /continue-on-error: true\n +uses: NuGet\/login@/);
