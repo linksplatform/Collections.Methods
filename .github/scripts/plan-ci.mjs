@@ -29,7 +29,9 @@ export const selectChecks = (paths) => {
     workflows: paths.some((path) => workflow(path) || path.endsWith(".sh") ||
       path === ".secretlintrc.json" || path === ".markdownlint.json" || path === ".pre-commit-config.yaml"),
     badges: paths.some((path) =>
-      path === "README.md" || path.startsWith("benchmarks/") || workflow(path)),
+      path === "README.md" || path === ".markdownlint.json" ||
+      (path.startsWith("dev/log/") && path.endsWith(".md")) ||
+      path.startsWith("benchmarks/") || workflow(path)),
   };
 };
 

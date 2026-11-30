@@ -10,7 +10,7 @@ const all = { csharp: true, cpp: true, documentation: true, workflows: true, bad
 const none = Object.fromEntries(Object.keys(all).map((name) => [name, false]));
 
 test("selects only workloads that consume the changed files", () => {
-  assert.deepEqual(selectChecks([".gitkeep", "dev/log/issues/119/README.md"]), none);
+  assert.deepEqual(selectChecks([".gitkeep", "dev/log/issues/119/analysis.log.gz"]), none);
   assert.deepEqual(selectChecks(["csharp/a project.csproj"]), { ...none, csharp: true, documentation: true });
   assert.deepEqual(selectChecks(["examples/NuGetConsumer/CollectionMethods.cs"]), { ...none, csharp: true });
   assert.deepEqual(selectChecks(["cpp/install-local-conan-dependencies.sh"]), { ...none, cpp: true, workflows: true });
@@ -18,6 +18,11 @@ test("selects only workloads that consume the changed files", () => {
   assert.deepEqual(selectChecks([".github/scripts/push-nuget-package.sh"]), { ...all, documentation: false });
   assert.deepEqual(selectChecks([".github/scripts/pack-cpp-nuget.mjs"]), { ...all, documentation: false });
   assert.deepEqual(selectChecks([".github/workflows/deploy-cpp.yml"]), { ...none, cpp: true, workflows: true, badges: true });
+});
+
+test("runs Markdown lint for evidence notes and changes to its configuration", () => {
+  assert.deepEqual(selectChecks(["dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md"]), { ...none, badges: true });
+  assert.deepEqual(selectChecks([".markdownlint.json"]), { ...none, badges: true, workflows: true });
 });
 
 test("reads changes past GitHub's 300-file filter and preserves spaces and newlines", () => {
