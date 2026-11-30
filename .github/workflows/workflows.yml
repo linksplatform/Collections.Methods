@@ -36,6 +36,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/ci-plan
         id: select
+      - name: Check source and documentation file sizes
+        run: node .github/scripts/check-file-sizes.mjs
 
   actionlint:
     needs: plan

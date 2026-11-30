@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { plan, selectChecks } from "./plan-ci.mjs";
 
@@ -28,6 +32,34 @@ test("reads changes past GitHub's 300-file filter and preserves spaces and newli
   });
   assert.deepEqual(result.paths, paths);
   assert.deepEqual(result.checks, { ...none, csharp: true, documentation: true });
+});
+
+test("selects both sides of a rename in a real Git diff after 350 earlier paths", (context) => {
+  const directory = mkdtempSync(join(tmpdir(), "ci-plan-"));
+  context.after(() => rmSync(directory, { recursive: true, force: true }));
+  const git = (command, args, options = {}) =>
+    execFileSync(command, args, { ...options, cwd: directory, encoding: "utf8" });
+  git("git", ["init", "-qb", "main"]);
+  git("git", ["config", "user.name", "CI test"]);
+  git("git", ["config", "user.email", "ci-test@example.com"]);
+  mkdirSync(join(directory, "csharp"));
+  const oldPath = "csharp/a source.cs";
+  writeFileSync(join(directory, oldPath), "source\n");
+  git("git", ["add", "."]);
+  git("git", ["commit", "-qm", "Initial inputs"]);
+  const base = git("git", ["rev-parse", "HEAD"]).trim();
+  mkdirSync(join(directory, "aaa"));
+  for (let index = 0; index < 350; index++) {
+    writeFileSync(join(directory, "aaa", String(index)), "");
+  }
+  mkdirSync(join(directory, "cpp"));
+  const newPath = "cpp/renamed-\u03bb.h";
+  renameSync(join(directory, oldPath), join(directory, newPath));
+  git("git", ["add", "."]);
+  git("git", ["commit", "-qm", "Rename source and add unrelated files"]);
+  const result = plan({ base, head: "HEAD", git });
+  assert.deepEqual(result.paths.slice(-2), [newPath, oldPath]);
+  assert.deepEqual(result.checks, { ...none, csharp: true, cpp: true, documentation: true });
 });
 
 test("runs all checks when the comparison is missing or fails", () => {
