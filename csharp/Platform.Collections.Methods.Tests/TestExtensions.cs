@@ -19,7 +19,7 @@ namespace Platform.Collections.Methods.Tests
                     var node = allocate();
                     tree.Attach(ref root, node);
                     currentCount++;
-                    Assert.Equal(currentCount, (int)UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
+                    Assert.Equal(currentCount, UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
                 }
                 for (var i = 1; i <= N; i++)
                 {
@@ -29,7 +29,7 @@ namespace Platform.Collections.Methods.Tests
                         tree.Detach(ref root, node);
                         free(node);
                         currentCount--;
-                        Assert.Equal(currentCount, (int)UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
+                        Assert.Equal(currentCount, UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
                     }
                 }
             }
@@ -49,7 +49,7 @@ namespace Platform.Collections.Methods.Tests
                     {
                         tree.Attach(ref root, node);
                         currentCount++;
-                        Assert.Equal(currentCount, (int)UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
+                        Assert.Equal(currentCount, UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
                     }
                 }
                 for (var i = 1; i <= N; i++)
@@ -59,7 +59,7 @@ namespace Platform.Collections.Methods.Tests
                     {
                         tree.Detach(ref root, node);
                         currentCount--;
-                        Assert.Equal(currentCount, (int)UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
+                        Assert.Equal(currentCount, UncheckedConverter<TElement, int>.Default.Convert(treeCount()));
                         added.Remove(node);
                     }
                 }

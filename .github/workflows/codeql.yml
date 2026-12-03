@@ -1,0 +1,87 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  merge_group:
+    types: [checks_requested]
+  schedule:
+    - cron: '43 3 * * 0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Superseded pull request runs are cancelled; runs on main finish so a
+  # release or documentation push that already started is never interrupted.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ 'actions', 'c-cpp', 'csharp' ]
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
+
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+      with:
+        languages: ${{ matrix.language }}
+        build-mode: none
+        queries: security-extended,security-and-quality
+        config-file: ./.github/codeql/codeql-config.yml
+
+    # The C# buildless restore warns "No NuGet feeds are reachable" whenever
+    # one of its feed sets is empty, although nuget.org, the only feed here,
+    # is reachable (github/codeql#22766). With the check off it restores from
+    # nuget.org directly. The variable is read only by the C# extractor.
+    - name: Perform CodeQL Analysis
+      id: analyze
+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+      env:
+        CODEQL_EXTRACTOR_CSHARP_BUILDLESS_NUGET_FEEDS_CHECK: 'false'
+      with:
+        category: "/language:${{ matrix.language }}"
+
+    - name: Require zero CodeQL findings
+      env:
+        SARIF_DIRECTORY: ${{ steps.analyze.outputs.sarif-output }}
+      run: node .github/scripts/check-codeql-results.mjs "$SARIF_DIRECTORY"
+
+  dependency-review:
+    name: Dependency review
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
+
+    - name: Review dependency changes
+      uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5
+      with:
+        fail-on-severity: high

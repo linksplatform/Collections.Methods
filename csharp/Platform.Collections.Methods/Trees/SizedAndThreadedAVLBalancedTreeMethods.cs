@@ -2,9 +2,6 @@ using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
-#if USEARRAYPOOL
-using Platform.Collections;
-#endif
 using Platform.Reflection;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
@@ -17,10 +14,17 @@ namespace Platform.Collections.Methods.Trees
     /// <remarks>
     /// Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>.
     /// Which itself based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>.
+    /// The path buffer belongs to the instance, so one instance must not be used by several threads at once.
     /// </remarks>
     public abstract class SizedAndThreadedAVLBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         private static readonly int _maxPath = 11 * NumericType<TElement>.BytesSize + 4;
+
+        /// <summary>
+        /// <para>The path from the root that an attach or a detach walks; it is reused, so the operations allocate nothing. Its first element always stays zero.</para>
+        /// <para>Путь от корня, который проходит присоединение или отсоединение; он используется повторно, поэтому операции ничего не выделяют. Его первый элемент всегда остаётся нулём.</para>
+        /// </summary>
+        private readonly TElement[] _path = new TElement[_maxPath];
 
         /// <summary>
         /// <para>
@@ -123,7 +127,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </param>
         /// <param name="sb">
-        /// <para>The sb.</para>
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
         /// <param name="level">
@@ -181,7 +185,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override TElement GetLeftOrDefault(TElement node) => GetLeftIsChild(node) ? GetLeft(node) : default;
+        protected override TElement GetLeftOrDefault(TElement node) => GetLeftIsChild(node) ? GetLeft(node) : TElement.Zero;
 
         /// <summary>
         /// <para>
@@ -198,7 +202,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override TElement GetRightOrDefault(TElement node) => GetRightIsChild(node) ? GetRight(node) : default;
+        protected override TElement GetRightOrDefault(TElement node) => GetRightIsChild(node) ? GetRight(node) : TElement.Zero;
 
         /// <summary>
         /// <para>
@@ -324,16 +328,8 @@ namespace Platform.Collections.Methods.Trees
         {
             unchecked
             {
-                // TODO: Check what is faster to use simple array or array from array pool
-                // TODO: Try to use stackalloc as an optimization (requires code generation, because of generics)
-#if USEARRAYPOOL
-                var path = ArrayPool.Allocate<TElement>(MaxPath);
-                var pathPosition = 0;
-                path[pathPosition++] = default;
-#else
-                var path = new TElement[_maxPath];
+                var path = _path;
                 var pathPosition = 1;
-#endif
                 var currentNode = root;
                 while (true)
                 {
@@ -381,6 +377,7 @@ namespace Platform.Collections.Methods.Trees
                     }
                     else
                     {
+                        UndoSizeChanges(path, pathPosition, true);
                         throw new InvalidOperationException("Node with the same key already attached to a tree.");
                     }
                 }
@@ -425,9 +422,6 @@ namespace Platform.Collections.Methods.Trees
                     }
                     currentNode = parent;
                 }
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
         private TElement Balance(TElement node)
@@ -637,6 +631,29 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>
+        /// Undoes the size changes that the search made on the path, so that a failed attach or detach leaves the tree intact.
+        /// </para>
+        /// <para>
+        /// Отменяет изменения размеров, сделанные поиском на пути, чтобы неудачное присоединение или отсоединение оставляло дерево нетронутым.
+        /// </para>
+        /// </summary>
+        private void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
+        {
+            while (--pathPosition > 0)
+            {
+                if (sizesWereIncremented)
+                {
+                    DecrementSize(path[pathPosition]);
+                }
+                else
+                {
+                    IncrementSize(path[pathPosition]);
+                }
+            }
+        }
+
+        /// <summary>
+        /// <para>
         /// Detaches the core using the specified root.
         /// </para>
         /// <para></para>
@@ -661,14 +678,8 @@ namespace Platform.Collections.Methods.Trees
         {
             unchecked
             {
-#if USEARRAYPOOL
-                var path = ArrayPool.Allocate<TElement>(MaxPath);
-                var pathPosition = 0;
-                path[pathPosition++] = default;
-#else
-                var path = new TElement[_maxPath];
+                var path = _path;
                 var pathPosition = 1;
-#endif
                 var currentNode = root;
                 while (true)
                 {
@@ -676,6 +687,7 @@ namespace Platform.Collections.Methods.Trees
                     {
                         if (!GetLeftIsChild(currentNode))
                         {
+                            UndoSizeChanges(path, pathPosition, false);
                             throw new InvalidOperationException("Cannot find a node.");
                         }
                         DecrementSize(currentNode);
@@ -686,6 +698,7 @@ namespace Platform.Collections.Methods.Trees
                     {
                         if (!GetRightIsChild(currentNode))
                         {
+                            UndoSizeChanges(path, pathPosition, false);
                             throw new InvalidOperationException("Cannot find a node.");
                         }
                         DecrementSize(currentNode);
@@ -868,9 +881,6 @@ namespace Platform.Collections.Methods.Trees
                     }
                 }
                 ClearNode(node);
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
 

@@ -1,0 +1,539 @@
+[
+  {
+    "check_runs": [
+      {
+        "id": 141641985253,
+        "name": "pushToNuget",
+        "conclusion": "skipped",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141641985253",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641985253/annotations"
+        }
+      },
+      {
+        "id": 141641985017,
+        "name": "publishRelease",
+        "conclusion": "skipped",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141641985017",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641985017/annotations"
+        }
+      },
+      {
+        "id": 141641881292,
+        "name": "releasePreflight",
+        "conclusion": "failure",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141641881292",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 2,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641881292/annotations"
+        }
+      },
+      {
+        "id": 141641560451,
+        "name": "pipelineStatus",
+        "conclusion": "failure",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641560451",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 5,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641560451/annotations"
+        }
+      },
+      {
+        "id": 141641472952,
+        "name": "publishDocumentation",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641472952",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641472952/annotations"
+        }
+      },
+      {
+        "id": 141641175451,
+        "name": "publishRelease",
+        "conclusion": "skipped",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641175451",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641175451/annotations"
+        }
+      },
+      {
+        "id": 141641175298,
+        "name": "pushToNuget",
+        "conclusion": "skipped",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641175298",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641175298/annotations"
+        }
+      },
+      {
+        "id": 141641175189,
+        "name": "pushNuGetPackageToGitHubPackageRegistry",
+        "conclusion": "skipped",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641175189",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641175189/annotations"
+        }
+      },
+      {
+        "id": 141641059248,
+        "name": "buildDocumentation",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641059248",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641059248/annotations"
+        }
+      },
+      {
+        "id": 141641058962,
+        "name": "generatePdfWithCode",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641058962",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641058962/annotations"
+        }
+      },
+      {
+        "id": 141641021344,
+        "name": "findChangedCsFiles",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141641021344",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141641021344/annotations"
+        }
+      },
+      {
+        "id": 141640653940,
+        "name": "Dependabot",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356167176/job/141640653940",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640653940/annotations"
+        }
+      },
+      {
+        "id": 141640652299,
+        "name": "Dependabot",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356167171/job/141640652299",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640652299/annotations"
+        }
+      },
+      {
+        "id": 141640639555,
+        "name": "Dependency review",
+        "conclusion": "skipped",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163821/job/141640639555",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640639555/annotations"
+        }
+      },
+      {
+        "id": 141640638660,
+        "name": "test / test (linux-gcc)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141640638660",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638660/annotations"
+        }
+      },
+      {
+        "id": 141640638631,
+        "name": "test / test (linux-gcc-sanitizers-validation)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141640638631",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638631/annotations"
+        }
+      },
+      {
+        "id": 141640638559,
+        "name": "test / test (macos-appleclang)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141640638559",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 1,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638559/annotations"
+        }
+      },
+      {
+        "id": 141640638519,
+        "name": "test / test (linux-clang)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141640638519",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638519/annotations"
+        }
+      },
+      {
+        "id": 141640638506,
+        "name": "test / coverage",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141640638506",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638506/annotations"
+        }
+      },
+      {
+        "id": 141640638447,
+        "name": "test / test (windows-msvc)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141640638447",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638447/annotations"
+        }
+      },
+      {
+        "id": 141640638402,
+        "name": "test (linux-gcc)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163893/job/141640638402",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638402/annotations"
+        }
+      },
+      {
+        "id": 141640638387,
+        "name": "test (windows-msvc)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163893/job/141640638387",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638387/annotations"
+        }
+      },
+      {
+        "id": 141640638324,
+        "name": "test (linux-clang)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163893/job/141640638324",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638324/annotations"
+        }
+      },
+      {
+        "id": 141640638317,
+        "name": "test (macos-appleclang)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163893/job/141640638317",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 1,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638317/annotations"
+        }
+      },
+      {
+        "id": 141640638310,
+        "name": "pack",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163893/job/141640638310",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638310/annotations"
+        }
+      },
+      {
+        "id": 141640638297,
+        "name": "test / pack",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163976/job/141640638297",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638297/annotations"
+        }
+      },
+      {
+        "id": 141640638237,
+        "name": "test (linux-gcc-sanitizers-validation)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163893/job/141640638237",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638237/annotations"
+        }
+      },
+      {
+        "id": 141640638177,
+        "name": "coverage",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163893/job/141640638177",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638177/annotations"
+        }
+      },
+      {
+        "id": 141640638047,
+        "name": "treeValidation",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141640638047",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638047/annotations"
+        }
+      },
+      {
+        "id": 141640638012,
+        "name": "test",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141640638012",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640638012/annotations"
+        }
+      },
+      {
+        "id": 141640637917,
+        "name": "releasePreflight",
+        "conclusion": "failure",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141640637917",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 2,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637917/annotations"
+        }
+      },
+      {
+        "id": 141640637903,
+        "name": "Analyze (actions)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163821/job/141640637903",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637903/annotations"
+        }
+      },
+      {
+        "id": 141640637865,
+        "name": "Analyze (csharp)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163821/job/141640637865",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637865/annotations"
+        }
+      },
+      {
+        "id": 141640637856,
+        "name": "Workflow policy",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163881/job/141640637856",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637856/annotations"
+        }
+      },
+      {
+        "id": 141640637799,
+        "name": "zizmor",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163881/job/141640637799",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637799/annotations"
+        }
+      },
+      {
+        "id": 141640637700,
+        "name": "Scan for committed secrets",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163895/job/141640637700",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637700/annotations"
+        }
+      },
+      {
+        "id": 141640637680,
+        "name": "coverage",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163864/job/141640637680",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637680/annotations"
+        }
+      },
+      {
+        "id": 141640637659,
+        "name": "Lint workflows",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163881/job/141640637659",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637659/annotations"
+        }
+      },
+      {
+        "id": 141640637645,
+        "name": "check",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163841/job/141640637645",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637645/annotations"
+        }
+      },
+      {
+        "id": 141640637624,
+        "name": "Analyze (c-cpp)",
+        "conclusion": "success",
+        "details_url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46356163821/job/141640637624",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640637624/annotations"
+        }
+      },
+      {
+        "id": 141640631583,
+        "name": ".github/dependabot.yml",
+        "conclusion": "success",
+        "details_url": "https://dependabot-api.githubapp.com",
+        "output": {
+          "title": "Dependabot config file validation",
+          "summary": "All changes look good",
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141640631583/annotations"
+        }
+      }
+    ]
+  }
+]

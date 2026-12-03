@@ -1,0 +1,6 @@
+# Require immutable refs for every action. Dependabot maintains the pins.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        '*': hash-pin
