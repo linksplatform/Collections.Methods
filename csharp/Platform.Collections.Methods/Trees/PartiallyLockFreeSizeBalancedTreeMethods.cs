@@ -7,8 +7,6 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Threading;
 
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-
 namespace Platform.Collections.Methods.Trees
 {
     /// <summary>
@@ -38,6 +36,32 @@ namespace Platform.Collections.Methods.Trees
     /// Other members of <see cref="SizedBinaryTreeMethodsBase{TElement}"/> (like <see cref="SizedBinaryTreeMethodsBase{TElement}.FixSizes(TElement)"/>) are not synchronized.
     /// Lock-free behaviour requires 32-bit or 64-bit <typeparamref name="TElement"/> (see <see cref="IsLockFree"/>).
     /// </para>
+    /// <para>
+    /// Представляет методы частично неблокирующего (lock-free) дерева, сбалансированного по размеру, с отложенной (ослабленной) балансировкой.
+    /// </para>
+    /// <para>
+    /// Дерево блокируется только для балансировки. Каждые <see cref="BalancingThreshold"/> присоединений выполняются
+    /// без блокировок и балансировки: одновременные вызовы <see cref="Attach"/> связывают новые узлы с деревом
+    /// как листья одним сравнением с обменом (compare-and-swap) пустой ячейки потомка, поэтому присоединяющие потоки никогда не блокируют друг друга.
+    /// Узлы, присоединённые с последней балансировки, запоминаются, и когда их число достигает порога,
+    /// один из присоединяющих потоков берёт исключительную блокировку (балансировки), пересчитывает размеры поддеревьев и восстанавливает
+    /// свойство дерева, сбалансированного по размеру, только вдоль путей от корня к этим узлам.
+    /// </para>
+    /// <para>
+    /// Гарантии при одновременном доступе:
+    /// <list type="bullet">
+    /// <item><description><see cref="Attach"/> можно вызывать одновременно с другими вызовами <see cref="Attach"/> и <see cref="Contains(TElement, ref TElement)"/>; такие вызовы не ждут друг друга (они ждут только выполняющуюся балансировку или отсоединение, а также случая, когда балансировки уже ожидают <see cref="PendingBalancingCapacity"/> присоединений).</description></item>
+    /// <item><description><see cref="Contains(TElement, ref TElement)"/> можно вызывать одновременно с любой другой операцией; он никогда не видит частично повёрнутое дерево.</description></item>
+    /// <item><description><see cref="Detach"/> и <see cref="Balance"/> берут исключительную блокировку: они ждут завершения выполняющихся присоединений и чтений и блокируют новые на время своей работы.</description></item>
+    /// <item><description>Размеры поддеревьев (а значит, и размер корня, то есть число узлов) обновляет балансировка: они не включают <see cref="PendingBalancingCount"/> узлов, присоединённых с последней балансировки. Вызовите <see cref="Balance"/>, чтобы получить точные размеры.</description></item>
+    /// <item><description>После <see cref="Balance"/> (или после любого <see cref="Detach"/>) всё дерево удовлетворяет свойству дерева, сбалансированного по размеру.</description></item>
+    /// </list>
+    /// </para>
+    /// <para>
+    /// Один экземпляр должен использоваться с одним корнем дерева, потому что узлы, ожидающие балансировки, учитываются в экземпляре.
+    /// Другие члены <see cref="SizedBinaryTreeMethodsBase{TElement}"/> (например, <see cref="SizedBinaryTreeMethodsBase{TElement}.FixSizes(TElement)"/>) не синхронизированы.
+    /// Неблокирующая работа требует 32- или 64-битного <typeparamref name="TElement"/> (см. <see cref="IsLockFree"/>).
+    /// </para>
     /// </summary>
     /// <remarks>
     /// <para>
@@ -47,21 +71,29 @@ namespace Platform.Collections.Methods.Trees
     /// and <a href="https://doi.org/10.1007/BF03036462">Otto Nurmi and Eljas Soisalon-Soininen, "Chromatic binary search trees: a structure for concurrent rebalancing", Acta Informatica 33(6), 547–557 (1996)</a>.
     /// </para>
     /// <para>
+    /// The surveyed alternatives, the failed attempts and the benchmarks are described in
+    /// <a href="https://github.com/linksplatform/Collections.Methods/blob/main/docs/concurrent-trees.md">docs/concurrent-trees.md</a>.
+    /// </para>
+    /// <para>
     /// Основано на: статье Чэнь Цифэна «Size Balanced Tree» (29 декабря 2006) и на ослабленной балансировке, которая отделяет изменения от балансировки
     /// (Кунг и Леман, 1980; Нурми и Сойсалон-Сойнинен, 1996).
     /// </para>
     /// <para>
-    /// The surveyed alternatives, the failed attempts and the benchmarks are described in
+    /// Рассмотренные альтернативы, неудачные попытки и замеры производительности описаны в
     /// <a href="https://github.com/linksplatform/Collections.Methods/blob/main/docs/concurrent-trees.md">docs/concurrent-trees.md</a>.
     /// </para>
     /// </remarks>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the nodes; 32- and 64-bit types make attaches and reads lock-free.</para>
+    /// <para>Беззнаковый целочисленный тип узлов; 32- и 64-битные типы делают присоединения и чтения неблокирующими.</para>
+    /// </typeparam>
     /// <seealso cref="SizedBinaryTreeMethodsBase{TElement}"/>
     public abstract class PartiallyLockFreeSizeBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement>
         where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
         /// <para>The default number of attaches performed without balancing.</para>
-        /// <para></para>
+        /// <para>Число присоединений по умолчанию, которые выполняются без балансировки.</para>
         /// </summary>
         public static int DefaultBalancingThreshold => 64;
 
@@ -70,7 +102,7 @@ namespace Platform.Collections.Methods.Trees
         /// The maximum number of attaches performed without balancing.
         /// Unbalanced attaches can form a chain of this length and the balancing is recursive, so the limit keeps the stack depth bounded.
         /// </para>
-        /// <para></para>
+        /// <para>Наибольшее число присоединений, которые выполняются без балансировки. Несбалансированные присоединения могут образовать цепочку такой длины, а балансировка рекурсивна, поэтому ограничение удерживает глубину стека в пределах.</para>
         /// </summary>
         public static int MaximumBalancingThreshold => 4096;
 
@@ -81,14 +113,14 @@ namespace Platform.Collections.Methods.Trees
         /// The numbers of threads inside shared (attach or read) operations, striped over separate cache lines
         /// to avoid contention on a single counter. A thread uses the counter selected by its managed thread id.
         /// </para>
-        /// <para></para>
+        /// <para>Число потоков внутри разделяемых операций (присоединения или чтения), распределённое по отдельным кэш-линиям, чтобы потоки не конкурировали за один счётчик. Поток использует счётчик, выбранный по его управляемому идентификатору потока.</para>
         /// </summary>
         private readonly PaddedCounter[] _readers;
         private readonly int _readersMask;
 
         /// <summary>
         /// <para>Set to 1 while balancing or detaching is requested or running.</para>
-        /// <para></para>
+        /// <para>Равно 1, пока балансировка или отсоединение запрошены или выполняются.</para>
         /// </summary>
         private int _exclusive;
         private readonly object _exclusiveLock = new();
@@ -98,7 +130,7 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>The number of reserved slots in <see cref="_pendingNodes"/>.</para>
-        /// <para></para>
+        /// <para>Число зарезервированных ячеек в <see cref="_pendingNodes"/>.</para>
         /// </summary>
         private int _pendingNodesCount;
 
@@ -107,7 +139,7 @@ namespace Platform.Collections.Methods.Trees
         /// Initializes a new instance of the <see cref="PartiallyLockFreeSizeBalancedTreeMethods{TElement}"/> class
         /// with the <see cref="DefaultBalancingThreshold"/>.
         /// </para>
-        /// <para></para>
+        /// <para>Инициализирует новый экземпляр класса <see cref="PartiallyLockFreeSizeBalancedTreeMethods{TElement}"/> с порогом <see cref="DefaultBalancingThreshold"/>.</para>
         /// </summary>
         protected PartiallyLockFreeSizeBalancedTreeMethods() : this(DefaultBalancingThreshold)
         {
@@ -117,11 +149,15 @@ namespace Platform.Collections.Methods.Trees
         /// <para>
         /// Initializes a new instance of the <see cref="PartiallyLockFreeSizeBalancedTreeMethods{TElement}"/> class.
         /// </para>
-        /// <para></para>
+        /// <para>Инициализирует новый экземпляр класса <see cref="PartiallyLockFreeSizeBalancedTreeMethods{TElement}"/>.</para>
         /// </summary>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <para>The <paramref name="balancingThreshold"/> is less than 1 or greater than <see cref="MaximumBalancingThreshold"/>.</para>
+        /// <para><paramref name="balancingThreshold"/> меньше 1 или больше <see cref="MaximumBalancingThreshold"/>.</para>
+        /// </exception>
         /// <param name="balancingThreshold">
         /// <para>The number of attaches that are performed without balancing before balancing is triggered, from 1 to <see cref="MaximumBalancingThreshold"/>.</para>
-        /// <para></para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска, от 1 до <see cref="MaximumBalancingThreshold"/>.</para>
         /// </param>
         protected PartiallyLockFreeSizeBalancedTreeMethods(int balancingThreshold)
         {
@@ -140,25 +176,25 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>Gets the number of attaches that are performed without balancing before balancing is triggered.</para>
-        /// <para></para>
+        /// <para>Возвращает число присоединений, которые выполняются без балансировки до её запуска.</para>
         /// </summary>
         public int BalancingThreshold => _balancingThreshold;
 
         /// <summary>
         /// <para>Gets the maximum number of attached nodes that can wait for balancing, further attaches wait for the balancing.</para>
-        /// <para></para>
+        /// <para>Возвращает наибольшее число присоединённых узлов, которые могут ожидать балансировки; следующие присоединения ждут балансировку.</para>
         /// </summary>
         public int PendingBalancingCapacity => _pendingNodes.Length;
 
         /// <summary>
         /// <para>Gets the number of attaches since the last balancing (including the ones that are in progress).</para>
-        /// <para></para>
+        /// <para>Возвращает число присоединений с последней балансировки (включая выполняющиеся).</para>
         /// </summary>
         public int PendingBalancingCount => Volatile.Read(ref _pendingNodesCount);
 
         /// <summary>
         /// <para>Gets a value indicating whether attaches and reads do not take any locks for the <typeparamref name="TElement"/> type (true for 32-bit and 64-bit elements).</para>
-        /// <para></para>
+        /// <para>Возвращает значение, указывающее, что присоединения и чтения не берут блокировок для типа <typeparamref name="TElement"/> (true для 32- и 64-битных элементов).</para>
         /// </summary>
         public bool IsLockFree => AtomicElement<TElement>.IsLockFree;
 
@@ -168,19 +204,19 @@ namespace Platform.Collections.Methods.Trees
         /// Triggers balancing when the number of nodes waiting for balancing reaches <see cref="BalancingThreshold"/>.
         /// Safe to call concurrently with other <see cref="Attach"/> and <see cref="Contains(TElement, ref TElement)"/> calls.
         /// </para>
-        /// <para></para>
+        /// <para>Присоединяет узел к дереву без блокировок и балансировки. Запускает балансировку, когда число узлов, ожидающих балансировки, достигает <see cref="BalancingThreshold"/>. Можно вызывать одновременно с другими вызовами <see cref="Attach"/> и <see cref="Contains(TElement, ref TElement)"/>.</para>
         /// </summary>
         /// <param name="root">
         /// <para>The reference to the root of the tree.</para>
-        /// <para></para>
+        /// <para>Ссылка на корень дерева.</para>
         /// </param>
         /// <param name="node">
         /// <para>The node to attach.</para>
-        /// <para></para>
+        /// <para>Присоединяемый узел.</para>
         /// </param>
         /// <exception cref="InvalidOperationException">
         /// <para>The node is already attached to the tree.</para>
-        /// <para></para>
+        /// <para>Узел уже присоединён к дереву.</para>
         /// </exception>
         public override void Attach(ref TElement root, TElement node)
         {
@@ -208,15 +244,15 @@ namespace Platform.Collections.Methods.Trees
         /// The node is published with a compare-and-swap on an empty child slot.
         /// Must be called only while no rotations can happen (inside the shared mode).
         /// </para>
-        /// <para></para>
+        /// <para>Связывает узел с деревом как новый лист без балансировки и без обновления размеров его предков. Узел публикуется сравнением с обменом (compare-and-swap) пустой ячейки потомка. Вызывается только тогда, когда повороты невозможны (в разделяемом режиме).</para>
         /// </summary>
         /// <param name="root">
         /// <para>The reference to the root of the tree.</para>
-        /// <para></para>
+        /// <para>Ссылка на корень дерева.</para>
         /// </param>
         /// <param name="node">
         /// <para>The node to attach.</para>
-        /// <para></para>
+        /// <para>Присоединяемый узел.</para>
         /// </param>
         protected override void AttachCore(ref TElement root, TElement node)
         {
@@ -253,11 +289,11 @@ namespace Platform.Collections.Methods.Trees
         /// Balances the tree: recomputes the subtree sizes and restores the size balanced tree property
         /// along the paths of all nodes attached since the last balancing. Takes the exclusive lock.
         /// </para>
-        /// <para></para>
+        /// <para>Балансирует дерево: пересчитывает размеры поддеревьев и восстанавливает свойство дерева, сбалансированного по размеру, вдоль путей всех узлов, присоединённых с последней балансировки. Берёт исключительную блокировку.</para>
         /// </summary>
         /// <param name="root">
         /// <para>The reference to the root of the tree.</para>
-        /// <para></para>
+        /// <para>Ссылка на корень дерева.</para>
         /// </param>
         [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The root is stored by the inheritor and the balancing replaces it in place, while no other operation can read it.")]
         public void Balance(ref TElement root)
@@ -277,15 +313,15 @@ namespace Platform.Collections.Methods.Trees
         /// <para>
         /// Detaches the node from the tree and keeps the tree size balanced. Takes the exclusive lock.
         /// </para>
-        /// <para></para>
+        /// <para>Отсоединяет узел от дерева и сохраняет дерево сбалансированным по размеру. Берёт исключительную блокировку.</para>
         /// </summary>
         /// <param name="root">
         /// <para>The reference to the root of the tree.</para>
-        /// <para></para>
+        /// <para>Ссылка на корень дерева.</para>
         /// </param>
         /// <param name="node">
         /// <para>The node to detach.</para>
-        /// <para></para>
+        /// <para>Отсоединяемый узел.</para>
         /// </param>
         public override void Detach(ref TElement root, TElement node)
         {
@@ -309,19 +345,19 @@ namespace Platform.Collections.Methods.Trees
         /// Detaches the node from the subtree and restores the size balanced tree property on the way back up.
         /// Must be called only inside the exclusive mode on a balanced tree.
         /// </para>
-        /// <para></para>
+        /// <para>Отсоединяет узел от поддерева и восстанавливает свойство дерева, сбалансированного по размеру, на обратном пути вверх. Вызывается только в исключительном режиме на сбалансированном дереве.</para>
         /// </summary>
         /// <param name="root">
         /// <para>The reference to the root of the subtree.</para>
-        /// <para></para>
+        /// <para>Ссылка на корень поддерева.</para>
         /// </param>
         /// <param name="node">
         /// <para>The node to detach.</para>
-        /// <para></para>
+        /// <para>Отсоединяемый узел.</para>
         /// </param>
         /// <exception cref="InvalidOperationException">
         /// <para>The node is not found or a duplicate is found in the tree.</para>
-        /// <para></para>
+        /// <para>Узел не найден, или в дереве найден дубликат.</para>
         /// </exception>
         protected override void DetachCore(ref TElement root, TElement node)
         {
@@ -375,19 +411,19 @@ namespace Platform.Collections.Methods.Trees
         /// Checks whether the tree contains a node with the same key as the specified node.
         /// Safe to call concurrently with <see cref="Attach"/> calls.
         /// </para>
-        /// <para></para>
+        /// <para>Проверяет, содержит ли дерево узел с тем же ключом, что и указанный узел. Можно вызывать одновременно с вызовами <see cref="Attach"/>.</para>
         /// </summary>
         /// <param name="node">
-        /// <para>The node.</para>
-        /// <para></para>
+        /// <para>The node whose key is searched for.</para>
+        /// <para>Узел, ключ которого ищется.</para>
         /// </param>
         /// <param name="root">
         /// <para>The current root of the tree. To read the root safely while the tree is balanced by other threads use <see cref="Contains(TElement, ref TElement)"/>.</para>
-        /// <para></para>
+        /// <para>Текущий корень дерева. Чтобы безопасно читать корень, пока дерево балансируют другие потоки, используйте <see cref="Contains(TElement, ref TElement)"/>.</para>
         /// </param>
         /// <returns>
-        /// <para>The bool.</para>
-        /// <para></para>
+        /// <para>True if the tree has a node with the same key; otherwise false.</para>
+        /// <para>True, если в дереве есть узел с тем же ключом; иначе false.</para>
         /// </returns>
         public override bool Contains(TElement node, TElement root)
         {
@@ -407,19 +443,19 @@ namespace Platform.Collections.Methods.Trees
         /// Checks whether the tree contains a node with the same key as the specified node.
         /// The root is read after other operations are excluded, so the method is safe to call concurrently with any other operation.
         /// </para>
-        /// <para></para>
+        /// <para>Проверяет, содержит ли дерево узел с тем же ключом, что и указанный узел. Корень читается после исключения других операций, поэтому метод можно вызывать одновременно с любой другой операцией.</para>
         /// </summary>
         /// <param name="node">
-        /// <para>The node.</para>
-        /// <para></para>
+        /// <para>The node whose key is searched for.</para>
+        /// <para>Узел, ключ которого ищется.</para>
         /// </param>
         /// <param name="root">
         /// <para>The reference to the root of the tree.</para>
-        /// <para></para>
+        /// <para>Ссылка на корень дерева.</para>
         /// </param>
         /// <returns>
-        /// <para>The bool.</para>
-        /// <para></para>
+        /// <para>True if the tree has a node with the same key; otherwise false.</para>
+        /// <para>True, если в дереве есть узел с тем же ключом; иначе false.</para>
         /// </returns>
         [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The root is read only after other operations are excluded, so a root replaced by a concurrent balancing is never used.")]
         public bool Contains(TElement node, ref TElement root)
@@ -493,6 +529,18 @@ namespace Platform.Collections.Methods.Trees
         /// The recursion is as deep as the longest pending path, up to <see cref="PendingBalancingCapacity"/> nodes after sorted attaches.
         /// The method is compiled optimized right away: the first balancing would otherwise run this whole recursion in
         /// unoptimized tier 0 code, whose frames are several times larger, and overflow the 1.5 MB stack of a secondary thread.
+        /// </para>
+        /// <para>
+        /// Пересчитывает размер и восстанавливает свойство дерева, сбалансированного по размеру, в обратном порядке обхода на каждом узле,
+        /// который является предком одного из ожидающих узлов (или им самим) из диапазона [start, end) отсортированного массива ожидающих узлов.
+        /// Все остальные поддеревья не менялись с последней балансировки, поэтому их размеры точны и они уже сбалансированы.
+        /// <paramref name="exact"/> указывает, содержит ли диапазон ровно ожидающие узлы поддерева
+        /// (он равен false ниже узла с повторяющимся ключом, где размеры пересчитываются по потомкам).
+        /// </para>
+        /// <para>
+        /// Глубина рекурсии равна длине самого длинного ожидающего пути, до <see cref="PendingBalancingCapacity"/> узлов после присоединений по порядку.
+        /// Метод сразу компилируется с оптимизацией: иначе первая балансировка выполнила бы всю рекурсию в неоптимизированном
+        /// коде уровня 0, кадры которого в несколько раз больше, и переполнила бы стек вторичного потока размером 1,5 МБ.
         /// </para>
         /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
@@ -574,7 +622,7 @@ namespace Platform.Collections.Methods.Trees
         /// so only the grandchildren on the grown sides are checked (like the flag of the classic maintain operation).
         /// The size of a child that has not grown is computed from the size of the node instead of being read.
         /// </para>
-        /// <para></para>
+        /// <para>Восстанавливает свойство дерева, сбалансированного по размеру, в корне поддерева после присоединений к поддеревьям, отмеченным как выросшие. Узел удовлетворял свойству до этих присоединений, а поддерево, которое не выросло, не может стать слишком большим, поэтому проверяются только внуки на выросших сторонах (как флаг классической операции Maintain). Размер невыросшего потомка вычисляется из размера узла, а не читается.</para>
         /// </summary>
         private void MaintainAfterAttaches(ref TElement root, TElement size, bool leftGrown, bool rightGrown)
         {
@@ -608,7 +656,7 @@ namespace Platform.Collections.Methods.Trees
         /// Unlike the classic maintain operation (that assumes a single attach since the last maintain), it handles imbalance of any degree.
         /// Each rotation strictly decreases the sum of depths of all nodes, so the loop always terminates.
         /// </para>
-        /// <para></para>
+        /// <para>Восстанавливает свойство дерева, сбалансированного по размеру, в корне поддерева, если оба его дочерних поддерева уже ему удовлетворяют. В отличие от классической операции Maintain (которая предполагает одно присоединение после прошлого Maintain), она исправляет дисбаланс любой степени. Каждый поворот строго уменьшает сумму глубин всех узлов, поэтому цикл всегда завершается.</para>
         /// </summary>
         private void Maintain(ref TElement root)
         {
@@ -659,11 +707,11 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>Detaches the leftmost node of the non-empty subtree, keeping the rest of the subtree size balanced.</para>
-        /// <para></para>
+        /// <para>Отсоединяет самый левый узел непустого поддерева, сохраняя остальную часть поддерева сбалансированной по размеру.</para>
         /// </summary>
         /// <returns>
         /// <para>The detached leftmost node (its links and size are not cleared).</para>
-        /// <para></para>
+        /// <para>Отсоединённый самый левый узел (его связи и размер не очищаются).</para>
         /// </returns>
         private TElement DetachLeftest(ref TElement root)
         {
@@ -685,11 +733,11 @@ namespace Platform.Collections.Methods.Trees
         /// Enters the shared mode, in which links can only change from zero to a node (no rotations).
         /// Spins while the exclusive mode is requested or running, or while all the pending slots are reserved.
         /// </para>
-        /// <para></para>
+        /// <para>Входит в разделяемый режим, в котором связи могут меняться только с нуля на узел (без поворотов). Ожидает в цикле, пока исключительный режим запрошен или выполняется, или пока все ячейки ожидающих узлов зарезервированы.</para>
         /// </summary>
         /// <returns>
         /// <para>The index of the readers counter to pass to <see cref="ExitShared"/>.</para>
-        /// <para></para>
+        /// <para>Индекс счётчика читателей, который нужно передать в <see cref="ExitShared"/>.</para>
         /// </returns>
         private int EnterShared(bool reservePendingSlot, out int pendingSlot)
         {

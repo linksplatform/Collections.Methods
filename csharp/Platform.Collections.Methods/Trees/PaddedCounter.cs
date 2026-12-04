@@ -8,7 +8,11 @@ namespace Platform.Collections.Methods.Trees
     /// so threads that update different counters of an array do not contend (no false sharing).
     /// It is a record struct, so its equality compares the values without reflection.
     /// </para>
-    /// <para></para>
+    /// <para>
+    /// Счётчик, который занимает собственную кэш-линию (с кэш-линией выравнивания с каждой стороны),
+    /// поэтому потоки, изменяющие разные счётчики массива, не конкурируют (нет ложного разделения).
+    /// Это record struct, поэтому его равенство сравнивает значения без отражения.
+    /// </para>
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 2 * CacheLineSize)]
     internal record struct PaddedCounter
@@ -17,7 +21,7 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>The value of the counter.</para>
-        /// <para></para>
+        /// <para>Значение счётчика.</para>
         /// </summary>
         [FieldOffset(CacheLineSize)]
         public int Value;
