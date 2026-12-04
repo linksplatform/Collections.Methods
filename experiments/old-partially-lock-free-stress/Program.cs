@@ -67,7 +67,8 @@ static class Program
                     tree.ValidateSizes(tree.Root);
                 }
             }
-            catch (Exception ex)
+            // A broken tree shows up as a failed attach (inside AggregateException), a failed validation or a link out of range.
+            catch (Exception ex) when (ex is AggregateException or InvalidOperationException or IndexOutOfRangeException)
             {
                 error = ex.GetType().Name + ": " + ex.Message.Split('\n')[0];
             }

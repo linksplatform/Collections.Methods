@@ -442,7 +442,7 @@ namespace Platform.Collections.Methods.Trees
                 }
             }
             Array.Sort(_pendingNodes, 0, count, _pendingNodesComparer);
-            MaintainPaths(ref root, 0, count);
+            MaintainPaths(ref root, 0, count, exact: true);
             Array.Clear(_pendingNodes, 0, reserved);
             Volatile.Write(ref _pendingNodesCount, 0);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -455,10 +455,12 @@ namespace Platform.Collections.Methods.Trees
         /// Recomputes the size and restores the size balanced tree property in post-order on every node that is an ancestor of
         /// (or is) one of the pending nodes in the [start, end) range of the sorted pending nodes array.
         /// All other subtrees were not changed since the last balancing, so their sizes are exact and they are already balanced.
+        /// <paramref name="exact"/> tells whether the range contains exactly the pending nodes of the subtree
+        /// (it is false below a node with a duplicate key, where sizes are recomputed from the children).
         /// </para>
         /// <para></para>
         /// </summary>
-        private void MaintainPaths(ref TElement root, int start, int end)
+        private void MaintainPaths(ref TElement root, int start, int end, bool exact)
         {
             var node = root;
             if (start >= end || node == TElement.Zero)
@@ -485,21 +487,78 @@ namespace Platform.Collections.Methods.Trees
             {
                 upper++;
             }
-            if (upper - lower > 1 || (upper > lower && _pendingNodes[lower] != node))
+            var duplicates = upper - lower > 1 || (upper > lower && _pendingNodes[lower] != node);
+            if (duplicates || !exact)
             {
-                // Nodes with keys equal to the key of the node can be in any of its subtrees (rotations move them),
-                // so they are searched for in both subtrees (the search stops at empty subtrees).
-                MaintainPaths(ref GetLeftReference(node), start, upper);
-                MaintainPaths(ref GetRightReference(node), lower, end);
+                if (duplicates)
+                {
+                    // Nodes with keys equal to the key of the node can be in any of its subtrees (rotations move them),
+                    // so they are searched for in both subtrees (the search stops at empty subtrees). The ranges of
+                    // the subtrees may then contain nodes that are not in them, so their sizes are recomputed from children.
+                    MaintainPaths(ref GetLeftReference(node), start, upper, exact: false);
+                    MaintainPaths(ref GetRightReference(node), lower, end, exact: false);
+                }
+                else
+                {
+                    MaintainPaths(ref GetLeftReference(node), start, lower, exact: false);
+                    MaintainPaths(ref GetRightReference(node), upper, end, exact: false);
+                }
+                FixSize(node);
+                Maintain(ref root);
+                return;
+            }
+            var leftAttaches = lower - start;
+            var rightAttaches = end - upper;
+            if (leftAttaches > 0)
+            {
+                MaintainPaths(ref GetLeftReference(node), start, lower, exact: true);
+            }
+            if (rightAttaches > 0)
+            {
+                MaintainPaths(ref GetRightReference(node), upper, end, exact: true);
+            }
+            // The size of the node was exact before these attaches (or was set to 1 when the node itself was attached),
+            // and its subtree has got exactly the pending nodes of its range. Unlike FixSize, this does not read the child
+            // that is not on any of the pending paths (most likely a cache miss).
+            var size = GetSize(node) + TElement.CreateTruncating(leftAttaches + rightAttaches);
+            SetSize(node, size);
+            MaintainAfterAttaches(ref root, size, leftAttaches > 0, rightAttaches > 0);
+        }
+
+        /// <summary>
+        /// <para>
+        /// Restores the size balanced tree property at the root of the subtree after attaches to the subtrees marked as grown.
+        /// The node satisfied the property before these attaches, and a subtree that has not grown cannot become too large,
+        /// so only the grandchildren on the grown sides are checked (like the flag of the classic maintain operation).
+        /// The size of a child that has not grown is computed from the size of the node instead of being read.
+        /// </para>
+        /// <para></para>
+        /// </summary>
+        private void MaintainAfterAttaches(ref TElement root, TElement size, bool leftGrown, bool rightGrown)
+        {
+            var node = root;
+            TElement leftSize;
+            TElement rightSize;
+            if (leftGrown)
+            {
+                leftSize = GetSize(GetLeft(node));
+                rightSize = rightGrown ? GetSize(GetRight(node)) : size - TElement.One - leftSize;
             }
             else
             {
-                MaintainPaths(ref GetLeftReference(node), start, lower);
-                MaintainPaths(ref GetRightReference(node), upper, end);
+                rightSize = GetSize(GetRight(node));
+                leftSize = size - TElement.One - rightSize;
             }
-            FixSize(node);
-            Maintain(ref root);
+            // A grandchild is smaller than its parent, so a grown side can break the property only if it is
+            // larger than the other side by more than one node.
+            if ((leftGrown && leftSize > rightSize + TElement.One && GrandchildIsLargerThan(GetLeft(node), rightSize))
+                || (rightGrown && rightSize > leftSize + TElement.One && GrandchildIsLargerThan(GetRight(node), leftSize)))
+            {
+                Maintain(ref root);
+            }
         }
+
+        private bool GrandchildIsLargerThan(TElement child, TElement size) => GetSizeOrZero(GetLeft(child)) > size || GetSizeOrZero(GetRight(child)) > size;
 
         /// <summary>
         /// <para>
@@ -605,9 +664,15 @@ namespace Platform.Collections.Methods.Trees
                 {
                     return readers;
                 }
-                // Leave the shared mode while waiting, so the balancing can run.
+                // Leave the shared mode while waiting, so the balancing can run, and wait without writing to the
+                // counter (that would delay the balancing thread that waits for the counters to become zero).
                 Interlocked.Decrement(ref counter);
-                spinner.SpinOnce();
+                do
+                {
+                    // Balancing usually takes less than the 1 ms of Thread.Sleep(1), so only yield the processor.
+                    spinner.SpinOnce(sleep1Threshold: -1);
+                }
+                while (Volatile.Read(ref _exclusive) != 0 || (reservePendingSlot && Volatile.Read(ref _pendingNodesCount) >= _pendingNodes.Length));
             }
         }
 
@@ -639,7 +704,7 @@ namespace Platform.Collections.Methods.Trees
             {
                 while (Volatile.Read(ref _readers[i].Value) != 0)
                 {
-                    spinner.SpinOnce();
+                    spinner.SpinOnce(sleep1Threshold: -1);
                 }
             }
         }

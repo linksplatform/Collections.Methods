@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Linq;
 using System.Numerics;
 using System.Threading;
+using System.Threading.Tasks;
 using Platform.Collections.Methods.Trees;
 using Xunit;
 
@@ -183,8 +184,9 @@ namespace Platform.Collections.Methods.Tests
                 {
                     tree.Attach(ref tree.Root, (uint)threshold);
                 }
-                catch (Exception e)
+                catch (InvalidOperationException e)
                 {
+                    // The tree reports broken invariants with this exception; any other one fails the test run.
                     exception = e;
                 }
             }, stackSize) { IsBackground = true };
@@ -450,34 +452,15 @@ namespace Platform.Collections.Methods.Tests
 
         private static void RunConcurrently(int threadsCount, Action<int> action)
         {
-            var exceptions = new ConcurrentQueue<Exception>();
             using var barrier = new Barrier(threadsCount);
-            var threads = Enumerable.Range(0, threadsCount).Select(index => new Thread(() =>
+            // Long running tasks get dedicated threads, so all of them can meet at the barrier. Task.WaitAll rethrows
+            // the exceptions of the threads (in an AggregateException) once all of them have finished.
+            var tasks = Enumerable.Range(0, threadsCount).Select(index => Task.Factory.StartNew(() =>
             {
-                try
-                {
-                    barrier.SignalAndWait();
-                    action(index);
-                }
-                catch (Exception exception)
-                {
-                    exceptions.Enqueue(exception);
-                }
-            }) { IsBackground = true }).ToArray();
-            foreach (var thread in threads)
-            {
-                thread.Start();
-            }
-            var deadline = DateTime.UtcNow + _stressTimeout;
-            foreach (var thread in threads)
-            {
-                var remaining = deadline - DateTime.UtcNow;
-                Assert.True(thread.Join(remaining > TimeSpan.Zero ? remaining : TimeSpan.Zero), "Stress test has timed out (possible deadlock or livelock).");
-            }
-            if (!exceptions.IsEmpty)
-            {
-                throw new AggregateException(exceptions);
-            }
+                barrier.SignalAndWait();
+                action(index);
+            }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default)).ToArray();
+            Assert.True(Task.WaitAll(tasks, _stressTimeout), "Stress test has timed out (possible deadlock or livelock).");
         }
     }
 }

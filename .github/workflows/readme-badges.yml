@@ -49,8 +49,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
-      - name: Lint README and evidence Markdown
-        run: npx --yes markdownlint-cli2@0.22.0 README.md 'dev/log/**/*.md'
+      - name: Lint README, evidence and docs Markdown
+        run: npx --yes markdownlint-cli2@0.22.0 README.md 'dev/log/**/*.md' 'docs/**/*.md'
 
       - name: Test the badge check
         run: node --test .github/scripts/check-readme-badges.test.mjs

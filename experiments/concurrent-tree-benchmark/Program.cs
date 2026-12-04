@@ -1,6 +1,7 @@
 // Throughput benchmark: size balanced tree under a global lock / reader-writer lock
 // versus PartiallyLockFreeSizeBalancedTreeMethods (lock-free attaches with delayed balancing).
 // Usage: DOTNET_ROLL_FORWARD=Major dotnet run -c Release [nodesCount] [maxThreads]
+//        DOTNET_ROLL_FORWARD=Major dotnet run -c Release split [nodesCount]
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -142,13 +143,46 @@ static class Program
         });
         target.Finish();
         sw.Stop();
-        return perThread * threads / sw.Elapsed.TotalSeconds;
+        return (double)perThread * threads / sw.Elapsed.TotalSeconds;
     }
 
     static double Best(Func<double> measure, int repeats = 3) => Enumerable.Range(0, repeats).Max(_ => measure());
 
+    // Splits the single-threaded cost of the partially lock-free tree between the lock-free descents and the balancing:
+    // batches of threshold - 1 attaches (they do not trigger balancing) are followed by an explicit Balance.
+    static void Split(int n, int threshold, uint[] keys)
+    {
+        var tree = new Plf(n + 1, threshold);
+        var attach = new Stopwatch();
+        var balance = new Stopwatch();
+        for (var start = 0; start < keys.Length; start += threshold - 1)
+        {
+            var end = Math.Min(keys.Length, start + threshold - 1);
+            attach.Start();
+            for (var i = start; i < end; i++) tree.Attach(ref tree.Root, keys[i]);
+            attach.Stop();
+            balance.Start();
+            tree.Balance(ref tree.Root);
+            balance.Stop();
+        }
+        if (tree.E[tree.Root].Size != keys.Length) throw new Exception("Lost nodes");
+        Console.WriteLine($"| {threshold} | {attach.Elapsed.TotalMilliseconds * 1000 / n:0.00} | {balance.Elapsed.TotalMilliseconds * 1000 / n:0.00} |");
+    }
+
     static void Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "split")
+        {
+            var count = args.Length > 1 ? int.Parse(args[1]) : 1_000_000;
+            var shuffle = new Random(42);
+            var nodes = Enumerable.Range(1, count).Select(i => (uint)i).OrderBy(_ => shuffle.Next()).ToArray();
+            Console.WriteLine($"{count} nodes, one thread, microseconds per node");
+            Console.WriteLine();
+            Console.WriteLine("| Threshold | Lock-free attaches | Balancing |");
+            Console.WriteLine("|---:|---:|---:|");
+            foreach (var threshold in new[] { 64, 1024, 4096 }) Split(count, threshold, nodes);
+            return;
+        }
         var n = args.Length > 0 ? int.Parse(args[0]) : 1_000_000;
         var maxThreads = args.Length > 1 ? int.Parse(args[1]) : Environment.ProcessorCount;
         var random = new Random(42);

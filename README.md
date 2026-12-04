@@ -54,6 +54,12 @@ including the
   `SizeBalancedTreeMethods`.
 * `SizedAndThreadedAVLBalancedTreeMethods` keeps AVL balance factors and
   threaded leaves. Its height is at most the AVL bound.
+* `PartiallyLockFreeSizeBalancedTreeMethods` lets many threads attach and
+  search at once without locks: a node is published with one compare-and-swap
+  and the tree is balanced only every N attaches (N from 1 to 4096), or on
+  `Balance` and `Detach`, while attaches and searches briefly wait. The
+  [design note](docs/concurrent-trees.md) surveys the published concurrent
+  trees, records the failed attempts and compares it with locked trees.
 
 Every node `t` of a size balanced tree satisfies Chen's property:
 `size(t.left) >= size(t.right.left), size(t.right.right)` and
@@ -141,9 +147,10 @@ languages to prove it.
   recurses along that path once, so prefer the recursionless tree for such
   data); the AVL tree throws `IndexOutOfRangeException` in C# and
   `std::out_of_range` in C++ instead of overflowing its path.
-* An instance is not thread-safe: the recursionless and AVL trees reuse their
-  path buffers, and all structures write the nodes. Use an instance per
-  thread or a lock.
+* An instance is not thread-safe, except for
+  `PartiallyLockFreeSizeBalancedTreeMethods`: the recursionless and AVL trees
+  reuse their path buffers, and all structures write the nodes. Use an
+  instance per thread or a lock.
 
 ## Tests
 

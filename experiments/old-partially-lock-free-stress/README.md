@@ -20,6 +20,7 @@ Such size corruption silently breaks every later balancing (rotations rely on si
 lookup (`GetByIndex`-like operations). Links can in principle be lost as well, because two threads may
 overwrite the same empty child slot with plain writes (not observed in these particular runs, where only sizes were lost).
 
-Conclusion: plain writes are not enough; the attach path must publish nodes with compare-and-swap
-and update sizes with atomic increments, and rotations must never run concurrently with attaches.
-This is what the current implementation does (see `docs/concurrent-trees.md`).
+Conclusion: plain writes are not enough; the attach path must publish nodes with compare-and-swap,
+must not let concurrent attaches race on shared sizes, and rotations must never run concurrently with attaches.
+The current implementation publishes nodes with compare-and-swap, leaves sizes untouched during attaches
+and fixes them while balancing under the exclusive gate (see `docs/concurrent-trees.md`).
