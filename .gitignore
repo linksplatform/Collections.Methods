@@ -362,3 +362,6 @@ org.kde.konsole.desktop
 # Doxygen documentation coverage check output
 doxygen-warnings.log
 doxygen-output/
+# Generated API documentation sites (DocFX and build-cpp-docs.sh)
+_site/
+_site-cpp/
