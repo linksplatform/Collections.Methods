@@ -5,8 +5,8 @@
 # recursion runs in tier 0 code and the test host crashes with a stack overflow, while
 # with DOTNET_TieredCompilation=0 (or with the attribute) the test passes.
 # In the full suite other tests make the JIT optimize MaintainPaths first, which hid this.
-set -u
-cd "$(dirname "$0")/../../csharp"
+set -eu
+cd "$(dirname "$0")/../../csharp" || exit
 filter="FullyQualifiedName~MaximumThresholdSortedAttachesFitIntoSmallStackTest"
 for tiered in 1 0; do
   if DOTNET_TieredCompilation=$tiered dotnet test Platform.Collections.Methods.Tests \
