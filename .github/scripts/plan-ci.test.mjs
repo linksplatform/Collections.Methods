@@ -32,6 +32,13 @@ test("checks the XML documentation of every source and of its own tooling", () =
   assert.deepEqual(selectChecks([".github/scripts/publish-docs.sh"]), { ...none, documentation: true, workflows: true, badges: true, xmlDocs: true });
 });
 
+test("verifies the unchecked comparison when its runner or workload changes", () => {
+  for (const path of ["experiments/UncheckedPerformanceComparison.csproj",
+    "experiments/unchecked/Program.cs", "experiments/unchecked/TreeWorkload.cs"]) {
+    assert.deepEqual(selectChecks([path]), { ...none, csharp: true });
+  }
+});
+
 test("runs Markdown lint for evidence notes and changes to its configuration", () => {
   assert.deepEqual(selectChecks(["dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md"]), { ...none, badges: true });
   assert.deepEqual(selectChecks([".markdownlint.json"]), { ...none, badges: true, workflows: true });
