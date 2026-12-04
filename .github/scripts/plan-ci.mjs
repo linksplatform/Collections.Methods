@@ -30,7 +30,7 @@ export const selectChecks = (paths) => {
       path === ".secretlintrc.json" || path === ".markdownlint.json" || path === ".pre-commit-config.yaml"),
     badges: paths.some((path) =>
       path === "README.md" || path === ".markdownlint.json" ||
-      ((path.startsWith("dev/log/") || path.startsWith("docs/")) && path.endsWith(".md")) ||
+      (/^(?:dev\/log|docs|experiments)\//.test(path) && path.endsWith(".md")) ||
       path.startsWith("benchmarks/") || workflow(path)),
   };
 };

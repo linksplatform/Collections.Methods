@@ -1,9 +1,10 @@
-1000000 nodes, 6 logical processors, .NET 10.0.12, best of 3 runs, million operations per second
+1000000 nodes, 6 logical processors, .NET 10.0.12,
+best of 3 runs, million operations per second
 
 ## Insert only
 
 | Tree | 1 thread | 2 threads | 4 threads | 6 threads |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | SBT, no synchronization | 0.45 | - | - | - |
 | SBT + lock | 0.53 | 0.33 | 0.34 | 0.36 |
 | SBT + ReaderWriterLockSlim | 0.48 | 0.28 | 0.30 | 0.32 |
@@ -14,7 +15,7 @@
 ## Read mostly (90% Contains, 10% Attach)
 
 | Tree | 1 thread | 2 threads | 4 threads | 6 threads |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | SBT, no synchronization | 0.85 | - | - | - |
 | SBT + lock | 0.79 | 0.54 | 0.60 | 0.48 |
 | SBT + ReaderWriterLockSlim | 0.81 | 0.52 | 0.44 | 0.37 |
