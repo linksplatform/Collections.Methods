@@ -57,9 +57,10 @@ including the
 * `PartiallyLockFreeSizeBalancedTreeMethods` lets many threads attach and
   search at once without locks: a node is published with one compare-and-swap
   and the tree is balanced only every N attaches (N from 1 to 4096), or on
-  `Balance` and `Detach`, while attaches and searches briefly wait. The
-  [design note](docs/concurrent-trees.md) surveys the published concurrent
-  trees, records the failed attempts and compares it with locked trees.
+  `Balance` and `Detach`, while attaches and searches briefly wait. Its
+  [design note](https://github.com/linksplatform/Collections.Methods/blob/main/docs/concurrent-trees.md)
+  surveys the published concurrent trees, records the failed attempts and
+  compares it with locked trees.
 
 Every node `t` of a size balanced tree satisfies Chen's property:
 `size(t.left) >= size(t.right.left), size(t.right.right)` and
