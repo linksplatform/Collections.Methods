@@ -24,5 +24,7 @@ var classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBa
     [ "RightRotate", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a97a881341c3552e02d6310b99a64b2c4", null ],
     [ "RightRotate", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a4fe31765f3b490dea806c2aa7d84c3f9", null ],
     [ "ValidateSize", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a6f07697f82b8af440311bc4d8bd0b617", null ],
-    [ "ValidateSizes", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a19186baaafb3f7539eae43ed4653c0e2", null ]
+    [ "ValidateSizeBalance", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a06cea3f036c82721b721ac976b2d86ef", null ],
+    [ "ValidateSizes", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a19186baaafb3f7539eae43ed4653c0e2", null ],
+    [ "ValidateTree", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#adcfc1eff0efe10026bd2dd7d0ef59d26", null ]
 ];

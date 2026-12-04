@@ -15,5 +15,6 @@ var classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalan
     [ "IncrementBalance", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#ab9bb80f7509234d6edfcb4710c8c6145", null ],
     [ "LeftRotateWithBalance", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#accb65534b821c9bb59a9299346458227", null ],
     [ "RightRotateWithBalance", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#a5a95ca15beb9bf7b245513d406f70e53", null ],
+    [ "ValidateTree", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#a17b811c1e973259870fc43004fbaf36f", null ],
     [ "base", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#aeb2c904446cad62c8eb53a32dd7cc5d0", null ]
 ];
