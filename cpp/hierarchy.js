@@ -1,8 +1,12 @@
 var hierarchy =
 [
-    [ "Platform::Collections::Methods::Lists::AbsoluteCircularDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods.html", null ],
+    [ "Platform::Collections::Methods::Lists::AbsoluteCircularDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods.html", [
+      [ "Platform::Collections::Methods::Lists::DynamicAbsoluteDoublyLinkedListMethods< AbsoluteCircularDoublyLinkedListMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1DynamicAbsoluteDoublyLinkedListMethods.html", null ]
+    ] ],
     [ "Platform::Collections::Methods::Lists::AbsoluteDoublyLinkedListMethodsBase&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteDoublyLinkedListMethodsBase.html", null ],
-    [ "Platform::Collections::Methods::Lists::AbsoluteOpenDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteOpenDoublyLinkedListMethods.html", null ],
+    [ "Platform::Collections::Methods::Lists::AbsoluteOpenDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteOpenDoublyLinkedListMethods.html", [
+      [ "Platform::Collections::Methods::Lists::DynamicAbsoluteDoublyLinkedListMethods< AbsoluteOpenDoublyLinkedListMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1DynamicAbsoluteDoublyLinkedListMethods.html", null ]
+    ] ],
     [ "Platform::Collections::Methods::Lists::DoublyLinkedListMethodsBase&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1DoublyLinkedListMethodsBase.html", null ],
     [ "Platform::Collections::Methods::GenericCollectionMethodsBase&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1GenericCollectionMethodsBase.html", null ],
     [ "Polymorph", null, [
@@ -24,11 +28,27 @@ var hierarchy =
         ] ]
       ] ]
     ] ],
-    [ "Platform::Collections::Methods::Trees::RecursionlessSizeBalancedTreeMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1RecursionlessSizeBalancedTreeMethods.html", null ],
-    [ "Platform::Collections::Methods::Lists::RelativeCircularDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1RelativeCircularDoublyLinkedListMethods.html", null ],
+    [ "Platform::Collections::Methods::Trees::RecursionlessSizeBalancedTreeMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1RecursionlessSizeBalancedTreeMethods.html", [
+      [ "Platform::Collections::Methods::Trees::DynamicSizedBinaryTreeMethods< RecursionlessSizeBalancedTreeMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1DynamicSizedBinaryTreeMethods.html", null ]
+    ] ],
+    [ "Platform::Collections::Methods::Lists::RelativeCircularDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1RelativeCircularDoublyLinkedListMethods.html", [
+      [ "Platform::Collections::Methods::Lists::DynamicRelativeDoublyLinkedListMethods< RelativeCircularDoublyLinkedListMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1DynamicRelativeDoublyLinkedListMethods.html", null ]
+    ] ],
     [ "Platform::Collections::Methods::Lists::RelativeDoublyLinkedListMethodsBase&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1RelativeDoublyLinkedListMethodsBase.html", null ],
-    [ "Platform::Collections::Methods::Lists::RelativeOpenDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1RelativeOpenDoublyLinkedListMethods.html", null ],
-    [ "Platform::Collections::Methods::Trees::SizeBalancedTreeMethods&lt;... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizeBalancedTreeMethods.html", null ],
+    [ "Platform::Collections::Methods::Lists::RelativeOpenDoublyLinkedListMethods&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1RelativeOpenDoublyLinkedListMethods.html", [
+      [ "Platform::Collections::Methods::Lists::DynamicRelativeDoublyLinkedListMethods< RelativeOpenDoublyLinkedListMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1DynamicRelativeDoublyLinkedListMethods.html", null ]
+    ] ],
+    [ "Platform::Collections::Methods::Trees::SizeBalancedTreeMethods&lt;... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizeBalancedTreeMethods.html", [
+      [ "Platform::Collections::Methods::Trees::DynamicSizedBinaryTreeMethods< SizeBalancedTreeMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1DynamicSizedBinaryTreeMethods.html", null ]
+    ] ],
     [ "Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods&lt;... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods.html", null ],
-    [ "Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html", null ]
+    [ "Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods&lt; DynamicSizedAndThreadedAVLBalancedTreeMethods&lt; TElement &gt;, TElement &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods.html", [
+      [ "Platform::Collections::Methods::Trees::DynamicSizedAndThreadedAVLBalancedTreeMethods< TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1DynamicSizedAndThreadedAVLBalancedTreeMethods.html", null ]
+    ] ],
+    [ "Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase&lt; TSelf,... &gt;", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html", null ],
+    [ "TMethods", null, [
+      [ "Platform::Collections::Methods::Lists::DynamicAbsoluteDoublyLinkedListMethods< TMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1DynamicAbsoluteDoublyLinkedListMethods.html", null ],
+      [ "Platform::Collections::Methods::Lists::DynamicRelativeDoublyLinkedListMethods< TMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1DynamicRelativeDoublyLinkedListMethods.html", null ],
+      [ "Platform::Collections::Methods::Trees::DynamicSizedBinaryTreeMethods< TMethods, TElement >", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1DynamicSizedBinaryTreeMethods.html", null ]
+    ] ]
 ];

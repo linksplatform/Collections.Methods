@@ -135,6 +135,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a19186baaafb3f7539eae43ed4653c0e2" id="r_a19186baaafb3f7539eae43ed4653c0e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a19186baaafb3f7539eae43ed4653c0e2">ValidateSizes</a> (TElement node)</td></tr>
 <tr class="memitem:a6f07697f82b8af440311bc4d8bd0b617" id="r_a6f07697f82b8af440311bc4d8bd0b617"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6f07697f82b8af440311bc4d8bd0b617">ValidateSize</a> (TElement node)</td></tr>
 <tr class="memitem:adcfc1eff0efe10026bd2dd7d0ef59d26" id="r_adcfc1eff0efe10026bd2dd7d0ef59d26"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adcfc1eff0efe10026bd2dd7d0ef59d26">ValidateTree</a> (TElement root)</td></tr>
+<tr class="memitem:a6d6931151f990ab1c303230d570b09c3" id="r_a6d6931151f990ab1c303230d570b09c3"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a6d6931151f990ab1c303230d570b09c3">PrintNodes</a> (TElement node)</td></tr>
+<tr class="memitem:ad5b2e203fc3c457aed674a85853dbfb5" id="r_ad5b2e203fc3c457aed674a85853dbfb5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad5b2e203fc3c457aed674a85853dbfb5">PrintNodes</a> (TElement node, std::string &amp;sb)</td></tr>
+<tr class="memitem:abb23bf7598aa5d78cbf87a16b1d37164" id="r_abb23bf7598aa5d78cbf87a16b1d37164"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abb23bf7598aa5d78cbf87a16b1d37164">PrintNodes</a> (TElement node, std::string &amp;sb, int level)</td></tr>
+<tr class="memitem:a5e8f77c06bda5856ebaffc96916ce68b" id="r_a5e8f77c06bda5856ebaffc96916ce68b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a5e8f77c06bda5856ebaffc96916ce68b">PrintNode</a> (TElement node)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -160,14 +164,18 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:aa95473a5c6f0692f12d71ccaed305dfb" id="r_aa95473a5c6f0692f12d71ccaed305dfb"><td class="memItemLeft">TElement&#160;</td><td class="memItemRight"><a class="el" href="#aa95473a5c6f0692f12d71ccaed305dfb">GetNext</a> (TElement node)</td></tr>
 <tr class="memitem:a3919b342ef75943ee22cb78fd788ff5b" id="r_a3919b342ef75943ee22cb78fd788ff5b"><td class="memItemLeft">TElement&#160;</td><td class="memItemRight"><a class="el" href="#a3919b342ef75943ee22cb78fd788ff5b">GetPrevious</a> (TElement node)</td></tr>
 <tr class="memitem:aeb93613d7c0e3c95ffc9878b8fab5805" id="r_aeb93613d7c0e3c95ffc9878b8fab5805"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aeb93613d7c0e3c95ffc9878b8fab5805">ClearNode</a> (TElement node)</td></tr>
+<tr class="memitem:a35e092b5c069e73ddf2f2dbbf837a767" id="r_a35e092b5c069e73ddf2f2dbbf837a767"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a35e092b5c069e73ddf2f2dbbf837a767">BeforeAttach</a> ()</td></tr>
+<tr class="memitem:a05a663d695641dbafbaf44361980e558" id="r_a05a663d695641dbafbaf44361980e558"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a05a663d695641dbafbaf44361980e558">AfterAttach</a> ()</td></tr>
 <tr class="memitem:a06cea3f036c82721b721ac976b2d86ef" id="r_a06cea3f036c82721b721ac976b2d86ef"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a06cea3f036c82721b721ac976b2d86ef">ValidateSizeBalance</a> (TElement node)</td></tr>
+<tr class="memitem:a85ad8bb8c86e904a7a43ac6aa9024419" id="r_a85ad8bb8c86e904a7a43ac6aa9024419"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a85ad8bb8c86e904a7a43ac6aa9024419">PrintNode</a> (TElement node, std::string &amp;sb)</td></tr>
+<tr class="memitem:a10d88dd9ad0b5e7765839514967ca827" id="r_a10d88dd9ad0b5e7765839514967ca827"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a10d88dd9ad0b5e7765839514967ca827">PrintNode</a> (TElement node, std::string &amp;sb, int level)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename TSelf, typename TElement&gt;<br />
 class Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase&lt; TSelf, TElement &gt;</div><p>Provides the base for the methods of binary search trees whose nodes are identified by unsigned integer indices and keep the size of their subtrees, while the left child, the right child and the size of every node are stored by the derived class.</p>
 <p>Предоставляет основу для методов двоичных деревьев поиска, узлы которых обозначаются беззнаковыми целочисленными индексами и хранят размер своих поддеревьев, а левый потомок, правый потомок и размер каждого узла хранит производный класс.</p>
-<p>The derived class <em>TSelf</em>  implements GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) and FirstIsToTheRightOfSecond(first, second), and the derived tree methods implement AttachCore(root, node) and DetachCore(root, node); the methods call all of them through this-&gt;object(), so a derived class can replace any step. The size of a node is the number of nodes in its subtree, including the node itself. The index zero means no node, so an empty tree has the root zero. The methods do not allocate memory.</p>
-<p>Производный класс <em>TSelf</em>  реализует GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) и FirstIsToTheRightOfSecond(first, second), а производные методы дерева реализуют AttachCore(root, node) и DetachCore(root, node); методы вызывают их все через this-&gt;object(), поэтому производный класс может заменить любой шаг. Размер узла — это число узлов в его поддереве, включая сам узел. Индекс ноль означает отсутствие узла, поэтому у пустого дерева корень равен нулю. Методы не выделяют память.</p>
+<p>The derived class <em>TSelf</em>  implements GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) and FirstIsToTheRightOfSecond(first, second), and the derived tree methods implement AttachCore(root, node) and DetachCore(root, node); the methods call all of them through this-&gt;object(), so a derived class can replace any step. <a class="el" href="#a35e092b5c069e73ddf2f2dbbf837a767">BeforeAttach()</a> and <a class="el" href="#a05a663d695641dbafbaf44361980e558">AfterAttach()</a>, which do nothing unless a derived class replaces them, are called at the start and at the end of every Attach; PrintNodeValue(node, sb), which only a class that prints its nodes implements, appends the value of a node to the text of PrintNodes and PrintNode. The size of a node is the number of nodes in its subtree, including the node itself. The index zero means no node, so an empty tree has the root zero. The methods do not allocate memory, except PrintNodes and PrintNode, which build strings.</p>
+<p>Производный класс <em>TSelf</em>  реализует GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) и FirstIsToTheRightOfSecond(first, second), а производные методы дерева реализуют AttachCore(root, node) и DetachCore(root, node); методы вызывают их все через this-&gt;object(), поэтому производный класс может заменить любой шаг. <a class="el" href="#a35e092b5c069e73ddf2f2dbbf837a767">BeforeAttach()</a> и <a class="el" href="#a05a663d695641dbafbaf44361980e558">AfterAttach()</a>, которые ничего не делают, если производный класс их не заменяет, вызываются в начале и в конце каждого Attach; PrintNodeValue(node, sb), который реализует только класс, печатающий свои узлы, добавляет значение узла к тексту PrintNodes и PrintNode. Размер узла — это число узлов в его поддереве, включая сам узел. Индекс ноль означает отсутствие узла, поэтому у пустого дерева корень равен нулю. Методы не выделяют память, кроме PrintNodes и PrintNode, которые строят строки.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">TSelf</td><td>The most derived class, which stores the nodes and implements their accessors and key comparison. <br  />
@@ -178,6 +186,35 @@ class Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase&lt; TSel
   </dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a05a663d695641dbafbaf44361980e558" name="a05a663d695641dbafbaf44361980e558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05a663d695641dbafbaf44361980e558">&#9670;&#160;</a></span>AfterAttach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::AfterAttach </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Is called at the end of every Attach that succeeds, after the tree is rebalanced (and validated when ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION is enabled). The base implementation does nothing.</p>
+<p>Вызывается в конце каждого успешного Attach, после перебалансировки дерева (и его проверки, когда включён ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION). Базовая реализация ничего не делает.</p>
+
+</div>
+</div>
 <a id="a8bd9bc7f7116bcf66ced9b9870b688ae" name="a8bd9bc7f7116bcf66ced9b9870b688ae"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8bd9bc7f7116bcf66ced9b9870b688ae">&#9670;&#160;</a></span>Attach()</h2>
 
@@ -224,6 +261,35 @@ template&lt;typename TSelf, typename TElement&gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a35e092b5c069e73ddf2f2dbbf837a767" name="a35e092b5c069e73ddf2f2dbbf837a767"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35e092b5c069e73ddf2f2dbbf837a767">&#9670;&#160;</a></span>BeforeAttach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::BeforeAttach </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Is called at the start of every Attach, before the tree changes, also when the tree is empty. The base implementation does nothing.</p>
+<p>Вызывается в начале каждого Attach, до изменения дерева, в том числе когда дерево пусто. Базовая реализация ничего не делает.</p>
 
 </div>
 </div>
@@ -958,6 +1024,264 @@ template&lt;typename TSelf, typename TElement&gt; </div>
   <table class="exception">
     <tr><td class="paramname">std::runtime_error</td><td>When ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION is enabled and the root has no right child. <br  />
 Если включён ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION и у корня нет правого потомка. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5e8f77c06bda5856ebaffc96916ce68b" name="a5e8f77c06bda5856ebaffc96916ce68b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e8f77c06bda5856ebaffc96916ce68b">&#9670;&#160;</a></span>PrintNode() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::PrintNode </td>
+          <td>(</td>
+          <td class="paramtype">TElement</td>          <td class="paramname"><span class="paramname"><em>node</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Returns the text of one node without indentation, as PrintNode(node, sb, level) prints it.</p>
+<p>Возвращает текст одного узла без отступа, как его печатает PrintNode(node, sb, level).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>The node to print; it must not be zero. <br  />
+Печатаемый узел; он не должен быть равен нулю. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The text of the node. <br  />
+Текст узла. </dd></dl>
+
+</div>
+</div>
+<a id="a85ad8bb8c86e904a7a43ac6aa9024419" name="a85ad8bb8c86e904a7a43ac6aa9024419"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85ad8bb8c86e904a7a43ac6aa9024419">&#9670;&#160;</a></span>PrintNode() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::PrintNode </td>
+          <td>(</td>
+          <td class="paramtype">TElement</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sb</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Appends the text of one node to the string without indentation.</p>
+<p>Добавляет текст одного узла к строке без отступа.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>The node to print; it must not be zero. <br  />
+Печатаемый узел; он не должен быть равен нулю. </td></tr>
+    <tr><td class="paramname">sb</td><td>The string that receives the text. <br  />
+Строка, которая получает текст. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a10d88dd9ad0b5e7765839514967ca827" name="a10d88dd9ad0b5e7765839514967ca827"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10d88dd9ad0b5e7765839514967ca827">&#9670;&#160;</a></span>PrintNode() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::PrintNode </td>
+          <td>(</td>
+          <td class="paramtype">TElement</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>level</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Appends the text of one node to the string: the tabs of the level, the index of the node, its value from PrintNodeValue of the derived class, and " s" with the size of the node.</p>
+<p>Добавляет текст одного узла к строке: табуляции уровня, индекс узла, его значение из PrintNodeValue производного класса и " s" с размером узла.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>The node to print; it must not be zero. <br  />
+Печатаемый узел; он не должен быть равен нулю. </td></tr>
+    <tr><td class="paramname">sb</td><td>The string that receives the text. <br  />
+Строка, которая получает текст. </td></tr>
+    <tr><td class="paramname">level</td><td>The depth of the node, which is the number of tabs before it. <br  />
+Глубина узла, равная числу табуляций перед ним. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6d6931151f990ab1c303230d570b09c3" name="a6d6931151f990ab1c303230d570b09c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d6931151f990ab1c303230d570b09c3">&#9670;&#160;</a></span>PrintNodes() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::PrintNodes </td>
+          <td>(</td>
+          <td class="paramtype">TElement</td>          <td class="paramname"><span class="paramname"><em>node</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Returns the text of the subtree: one line per node in the key order, indented by one tab per level, as PrintNode prints the node.</p>
+<p>Возвращает текст поддерева: по одной строке на узел в порядке ключей с отступом в одну табуляцию на уровень, как узел печатает PrintNode.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>The root of the subtree, or zero for an empty subtree. <br  />
+Корень поддерева или ноль для пустого поддерева. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The text of the subtree, or an empty string for an empty subtree. <br  />
+Текст поддерева или пустая строка для пустого поддерева. </dd></dl>
+
+</div>
+</div>
+<a id="ad5b2e203fc3c457aed674a85853dbfb5" name="ad5b2e203fc3c457aed674a85853dbfb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5b2e203fc3c457aed674a85853dbfb5">&#9670;&#160;</a></span>PrintNodes() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::PrintNodes </td>
+          <td>(</td>
+          <td class="paramtype">TElement</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sb</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Appends the text of the subtree to the string, starting at the level zero.</p>
+<p>Добавляет текст поддерева к строке, начиная с уровня ноль.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>The root of the subtree, or zero for an empty subtree. <br  />
+Корень поддерева или ноль для пустого поддерева. </td></tr>
+    <tr><td class="paramname">sb</td><td>The string that receives the text. <br  />
+Строка, которая получает текст. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abb23bf7598aa5d78cbf87a16b1d37164" name="abb23bf7598aa5d78cbf87a16b1d37164"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb23bf7598aa5d78cbf87a16b1d37164">&#9670;&#160;</a></span>PrintNodes() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TSelf, typename TElement&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase.html">Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase</a>&lt; TSelf, TElement &gt;::PrintNodes </td>
+          <td>(</td>
+          <td class="paramtype">TElement</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>level</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Appends the text of the subtree to the string: the left subtree, the node and a line break, then the right subtree, so the nodes come in the key order.</p>
+<p>Добавляет текст поддерева к строке: левое поддерево, узел и перевод строки, затем правое поддерево, так что узлы идут в порядке ключей.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>The root of the subtree, or zero for an empty subtree. <br  />
+Корень поддерева или ноль для пустого поддерева. </td></tr>
+    <tr><td class="paramname">sb</td><td>The string that receives the text. <br  />
+Строка, которая получает текст. </td></tr>
+    <tr><td class="paramname">level</td><td>The depth of the node, which is the number of tabs before it. <br  />
+Глубина узла, равная числу табуляций перед ним. </td></tr>
   </table>
   </dd>
 </dl>

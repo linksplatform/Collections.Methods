@@ -1,6 +1,8 @@
 var classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4 =
 [
+    [ "AfterAttach", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a05a663d695641dbafbaf44361980e558", null ],
     [ "Attach", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a8bd9bc7f7116bcf66ced9b9870b688ae", null ],
+    [ "BeforeAttach", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a35e092b5c069e73ddf2f2dbbf837a767", null ],
     [ "ClearNode", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#aeb93613d7c0e3c95ffc9878b8fab5805", null ],
     [ "Contains", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a441425374a42ffb1cd227197132fd541", null ],
     [ "DecrementSize", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a1df00a589d33ef070e914d520a5eb1fd", null ],
@@ -20,6 +22,12 @@ var classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBa
     [ "IncrementSize", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a28c5a984ce3254d24912350e5b7f2cdc", null ],
     [ "LeftRotate", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a421c17c6158e0d70394788adaf12cf1d", null ],
     [ "LeftRotate", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#ac33e07e3f594cb270d963a91bc7a94e0", null ],
+    [ "PrintNode", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a5e8f77c06bda5856ebaffc96916ce68b", null ],
+    [ "PrintNode", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a85ad8bb8c86e904a7a43ac6aa9024419", null ],
+    [ "PrintNode", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a10d88dd9ad0b5e7765839514967ca827", null ],
+    [ "PrintNodes", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a6d6931151f990ab1c303230d570b09c3", null ],
+    [ "PrintNodes", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#ad5b2e203fc3c457aed674a85853dbfb5", null ],
+    [ "PrintNodes", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#abb23bf7598aa5d78cbf87a16b1d37164", null ],
     [ "RebuildComplete", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#ae7026924e29a0a57933bf0681fe5da57", null ],
     [ "RightRotate", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a97a881341c3552e02d6310b99a64b2c4", null ],
     [ "RightRotate", "classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedBinaryTreeMethodsBase_3_01TSelf_00_01TElement_01_4.html#a4fe31765f3b490dea806c2aa7d84c3f9", null ],
