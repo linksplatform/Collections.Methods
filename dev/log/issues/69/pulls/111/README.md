@@ -67,7 +67,11 @@ All commands ran on the final tree of this pull request.
 * `docfx docfx.json` (2.80.1) in `csharp/`: 0 warnings, 0 errors.
 * `dotnet test` of the C# tests: 86 passed.
 * `node --test .github/scripts/*.test.mjs`: 206 passed.
-* actionlint, shellcheck and `zizmor --offline`: no findings.
+* actionlint, shellcheck and zizmor 1.29.0 with online audits: no findings.
+  The first CI run of this branch found a `ref-version-mismatch` in
+  `xml-docs.yml`, which an offline zizmor run does not check. The
+  `actions/setup-node` pin is commit `949feb2`, which is `v7.1.0`, and the
+  other workflows already said so. Its comment now says `v7.1.0` too.
 * `markdownlint-cli2` on the README and `dev/log`: 0 errors.
 * `experiments/compare-code-without-comments.mjs`: 21 of 64 changed sources
   differ outside `///` comments. These are the `GenerateDocumentationFile`
