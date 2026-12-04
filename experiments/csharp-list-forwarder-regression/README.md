@@ -153,8 +153,10 @@ runtime:
 The relative lists stay within the run-to-run noise of `main`; the absolute
 lists are faster than on `main`.
 
-All kinds after the fix, the median of the per-run medians (21 rounds at N =
-1000 over 5 runs, 21 rounds at N = 100000 over 3 runs):
+All kinds after the fixes, the median of the per-run medians (21 rounds; the
+lists at N = 1000 over 5 runs before the forwarder sites, which did not change
+them; the trees at N = 1000 over 5 runs and at N = 100000 over 3 runs with the
+forwarder sites; the searches after the setup of all three trees):
 
 | Kind | N | `main` | Here | Here / `main` |
 | --- | ---: | ---: | ---: | ---: |
@@ -162,13 +164,17 @@ All kinds after the fix, the median of the per-run medians (21 rounds at N =
 | Absolute open list | 1000 | 11.0 μs | 6.5 μs | 0.59 |
 | Relative circular list | 1000 | 17.9 μs | 17.8 μs | 0.99 |
 | Relative open list | 1000 | 15.7 μs | 13.6 μs | 0.87 |
-| Size balanced tree | 1000 | 957 μs | 1038 μs | 1.08 |
-| Recursionless tree | 1000 | 1332 μs | 1401 μs | 1.05 |
-| AVL tree | 1000 | 688 μs | 735 μs | 1.07 |
-| Size balanced tree | 100000 | 237 ms | 229 ms | 0.97 |
-| Recursionless tree | 100000 | 270 ms | 295 ms | 1.09 |
-| AVL tree | 100000 | 146 ms | 159 ms | 1.09 |
+| Size balanced tree | 1000 | 1068 μs | 1159 μs | 1.09 |
+| Recursionless tree | 1000 | 1320 μs | 1459 μs | 1.10 |
+| AVL tree | 1000 | 699 μs | 759 μs | 1.08 |
+| Size balanced tree | 100000 | 232 ms | 240 ms | 1.03 |
+| Recursionless tree | 100000 | 291 ms | 300 ms | 1.03 |
+| AVL tree | 100000 | 158 ms | 177 ms | 1.12 |
+| Size balanced search | 100000 | 10.1 ms | 10.6 ms | 1.06 |
+| Recursionless search | 100000 | 11.9 ms | 12.0 ms | 1.01 |
+| AVL search | 100000 | 16.6 ms | 16.3 ms | 0.98 |
 
-The abstract tree classes stay up to about 1.1 times slower than on `main`.
+The abstract tree classes stay up to about 1.1 times slower than on `main` in
+attach and detach, and search in 0.98 to 1.06 times their time on `main`.
 The structs have no forwarder and no virtual calls; the C#
 `DispatchBenchmarks` compare them with the classes.

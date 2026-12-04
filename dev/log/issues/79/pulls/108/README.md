@@ -124,11 +124,12 @@ passed by value would lose it).
   measured 1.02 to 1.21 times slower than on `main`. Their algorithms call
   helpers that take the forwarder by reference, so inlining the entry points
   cannot remove it; inlining the attach and detach cores of the AVL and the
-  recursionless trees made the AVL tree slower and was reverted. The
-  experiment measures the tree classes at 0.97 to 1.09 times their time on
-  `main` (the median of 3 to 5 alternating runs at N = 1000 and 100000). This
-  is the cost of sharing one implementation with the structs, which have no
-  forwarder; it stays unresolved.
+  recursionless trees made the AVL tree slower and was reverted. With the
+  forwarder sites below, the experiment measures the attach and detach of the
+  tree classes at 1.03 to 1.12 times their time on `main` (the median of 5
+  alternating runs at N = 1000 and 3 at N = 100000). This is the cost of
+  sharing one implementation with the structs, which have no forwarder; it
+  stays unresolved.
 * The Benchmarks run 47325919529 measured the search of the abstract size
   balanced trees 2.07 to 2.18 times as long as on `main` at N = 100000 in
   sorted order. `DOTNET_JitDisasm` showed that the `AggressiveInlining` loop
