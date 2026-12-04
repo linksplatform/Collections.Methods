@@ -1,0 +1,8 @@
+{
+  "tag_name": "v10.4.2",
+  "html_url": "https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2",
+  "published_at": "2026-12-03T10:31:26Z",
+  "body": "## Changes\r\n\r\nIn v10.3.3 this action defaulted to download from the Astral Mirror and use GitHub as a fallback for both the version manifest and the uv archives. This change introduced a bug where `download-from-astral-mirror: false` was adhered to for the uv archives but ignored for the version manifest.\r\n\r\nThank you @Rudra-G-23 for contributing to this fix.\r\n\r\n## \ud83d\udc1b Bug fixes\r\n\r\n- Respect the mirror setting when selecting the version manifest @eifinger and @Rudra-G-23 (#1164)\r\n\r\n## \ud83e\uddf0 Maintenance\r\n\r\n- chore: update known checksums for 0.13.12 @[github-actions[bot]](https://github.com/apps/github-actions) (#1163)\r\n\r\n## \ud83d\udcda Documentation\r\n\r\n- docs: update version references to v10.4.1 @[github-actions[bot]](https://github.com/apps/github-actions) (#1159)\r\n",
+  "target_commitish": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+  "assets": []
+}

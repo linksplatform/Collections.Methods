@@ -1,0 +1,8 @@
+{
+  "tag_name": "latex/v0.7.0",
+  "html_url": "https://github.com/gpoore/latex2pydata/releases/tag/latex/v0.7.0",
+  "published_at": "2026-02-25T18:27:43Z",
+  "body": "*  Switched to `\\str_mdfive_hash:e` for MD5 hashing.  This replaces\r\n   `\\pdf@mdfivesum` from the `pdftexcmds` package.  Under LuaTeX,\r\n   `\\pdf@mdfivesum` ignores most multi-byte code points (code points >= 256\r\n   for UTF-8), which can cause hash collisions (#3, gpoore/minted#467).\r\n\r\n   `\\pdf@mdfivesumnative` provides the desired functionality, but switching to\r\n   `\\str_mdfive_hash:e` is simpler and allows dropping the `pdftexcmds`\r\n   package as a dependency.\r\n\r\n*  Minimum supported `fvextra` is now v1.14.0 (2026/02/25).",
+  "target_commitish": "main",
+  "assets": []
+}

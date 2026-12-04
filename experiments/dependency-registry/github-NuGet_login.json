@@ -1,0 +1,8 @@
+{
+  "tag_name": "v1.2.0",
+  "html_url": "https://github.com/NuGet/login/releases/tag/v1.2.0",
+  "published_at": "2026-04-24T18:30:23Z",
+  "body": "\ud83d\ude80 v1.2.0 \r\n\r\nThis is the newest stable release of NuGet/login, a GitHub Action for securely authenticating with NuGet using GitHub\u2019s OIDC tokens.\r\n\r\n\u2728 New features\r\n\r\n- Enhanced logging\r\n- Updated Node.js version\r\n\r\n\ud83d\udee0\ufe0f Example Usage\r\n\r\nname: NuGet Login\r\nuses: NuGet/login@v1.2.0\r\nwith:\r\nuser: my-nuget-username",
+  "target_commitish": "releases/v1",
+  "assets": []
+}

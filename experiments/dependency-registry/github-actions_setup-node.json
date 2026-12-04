@@ -1,0 +1,8 @@
+{
+  "tag_name": "v7.2.0",
+  "html_url": "https://github.com/actions/setup-node/releases/tag/v7.2.0",
+  "published_at": "2026-12-02T02:48:31Z",
+  "body": "## What's Changed\r\n\r\n### Enhancements:\r\n* fix: avoid GitHub API rate limits for the Node manifest by @BridgeAR in https://github.com/actions/setup-node/pull/1627\r\n* fix: exclude prereleases when resolving latest/current/node aliases by @v-gowridurgad in https://github.com/actions/setup-node/pull/1668\r\n* feat: add allow-alpha input for Node.js alpha releases by @v-priyagupta108 in https://github.com/actions/setup-node/pull/1674\r\n* fix: send GitHub token instead of mirror-token to GitHub endpoints by @EnesKartal in https://github.com/actions/setup-node/pull/1669\r\n\r\n### Dependency updates:\r\n* Bump handlebars from 4.7.9 to 4.7.10 by @dependabot in https://github.com/actions/setup-node/pull/1648\r\n* Bump undici from 6.29.0 to 6.29.1 and Package version update by @dependabot in https://github.com/actions/setup-node/pull/1658\r\n\r\n## New Contributors\r\n* @BridgeAR made their first contribution in https://github.com/actions/setup-node/pull/1627\r\n* @EnesKartal made their first contribution in https://github.com/actions/setup-node/pull/1669\r\n\r\n**Full Changelog**: https://github.com/actions/setup-node/compare/v7.1.0...v7.2.0",
+  "target_commitish": "main",
+  "assets": []
+}

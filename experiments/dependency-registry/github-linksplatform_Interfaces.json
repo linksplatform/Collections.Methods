@@ -1,0 +1,8 @@
+{
+  "tag_name": "cpp_0.4.1",
+  "html_url": "https://github.com/linksplatform/Interfaces/releases/tag/cpp_0.4.1",
+  "published_at": "2026-09-26T02:55:28Z",
+  "body": "https://www.nuget.org/packages/Platform.Interfaces.TemplateLibrary/0.4.1\n\nAdd bilingual documentation for the complete public C++ API and validate generated API documentation in CI.",
+  "target_commitish": "main",
+  "assets": []
+}

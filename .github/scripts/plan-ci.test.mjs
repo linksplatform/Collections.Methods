@@ -104,3 +104,11 @@ test("selects checks for root dependency manifests and toolchain pins", () => {
     assert.equal(selectChecks([path]).documentation, true, path);
   }
 });
+
+test("validates C# experiment source and dependency updates", () => {
+  for (const project of ["dispatch-benchmarks", "list-forwarder-regression", "static-polymorphism", "static-virtual-design"]) {
+    for (const file of ["Program.cs", "packages.lock.json", `csharp-${project}.csproj`]) {
+      assert.equal(selectChecks([`experiments/csharp-${project}/${file}`]).csharp, true);
+    }
+  }
+});

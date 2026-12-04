@@ -1,0 +1,514 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "Jean-Christophe Fillion-Robin <jchris.fillionr@kitware.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Intended Audience :: Developers",
+      "Operating System :: OS Independent",
+      "Programming Language :: C",
+      "Programming Language :: C++",
+      "Programming Language :: Fortran",
+      "Programming Language :: Python",
+      "Topic :: Software Development :: Build Tools",
+      "Typing :: Typed"
+    ],
+    "description": "==========================\nCMake Python Distributions\n==========================\n\n`CMake <https://cmake.org>`_ is used to control the software compilation\nprocess using simple platform and compiler independent configuration files,\nand generate native makefiles and workspaces that can be used in the\ncompiler environment of your choice.\n\nThe suite of CMake tools were created by Kitware in response to the need\nfor a powerful, cross-platform build environment for open-source projects\nsuch as ITK and VTK.\n\nThe CMake python wheels provide `CMake 4.5.1 <https://cmake.org/cmake/help/v4.5/index.html>`_.\n\nInstallation\n------------\n\n.. code:: console\n\n    pip install cmake\n\nThe ``cmake``, ``ccmake``, ``cpack``, and ``ctest`` executables are then\navailable on ``PATH`` (``ccmake`` is not included on Windows). The package is\nalso commonly used as a build-time dependency, for example in a\n``pyproject.toml`` ``build-system.requires`` list.\n\nLatest Release\n--------------\n\n.. table::\n\n  +----------------------------------------------------------------------+---------------------------------------------------------------------------+\n  | Versions                                                             | Downloads                                                                 |\n  +======================================================================+===========================================================================+\n  | .. image:: https://img.shields.io/pypi/v/cmake.svg                   | .. image:: https://static.pepy.tech/badge/cmake                           |\n  |     :target: https://pypi.python.org/pypi/cmake                      |     :target: https://pypi.python.org/pypi/cmake                           |\n  |                                                                      | .. image:: https://img.shields.io/pypi/dm/cmake                           |\n  |                                                                      |     :target: https://pypi.python.org/pypi/cmake                           |\n  +----------------------------------------------------------------------+---------------------------------------------------------------------------+\n\nBuild Status\n------------\n\n.. table::\n\n  +---------------+--------------------------------------------------------------------------------------------------------------+\n  |               | GitHub Actions (Windows, macOS, Linux)                                                                       |\n  +===============+==============================================================================================================+\n  | PyPI          | .. image:: https://github.com/scikit-build/cmake-python-distributions/actions/workflows/build.yml/badge.svg  |\n  |               |     :target: https://github.com/scikit-build/cmake-python-distributions/actions/workflows/build.yml          |\n  +---------------+--------------------------------------------------------------------------------------------------------------+\n\nPlatforms\n---------\n\nThe following platforms are supported with binary wheels:\n\n.. table::\n\n  +---------------+---------------------------+\n  | OS            | Arch                      |\n  +===============+===========================+\n  | Windows       | | 64-bit                  |\n  |               | | 32-bit                  |\n  |               | | ARM                     |\n  +---------------+---------------------------+\n  | Linux Intel   | | manylinux2014+  x86_64  |\n  |               | | musllinux_1_2+  x86_64  |\n  |               | | manylinux2014+  i686    |\n  |               | | musllinux_1_2+  i686    |\n  +---------------+---------------------------+\n  | Linux ARM     | | manylinux2014+  AArch64 |\n  |               | | musllinux_1_2+  AArch64 |\n  |               | | manylinux_2_31+ armv7l  |\n  |               | | musllinux_1_2+  armv7l  |\n  +---------------+---------------------------+\n  | Linux PowerPC | | manylinux2014+  ppc64le |\n  |               | | musllinux_1_2+  ppc64le |\n  +---------------+---------------------------+\n  | Linux IBM Z   | | manylinux2014+  s390x   |\n  |               | | musllinux_1_2+  s390x   |\n  +---------------+---------------------------+\n  | Linux RISC-V  | | manylinux_2_31+ riscv64 |\n  |               | | musllinux_1_2+  riscv64 |\n  +---------------+---------------------------+\n  | macOS 10.10+  | Intel                     |\n  +---------------+---------------------------+\n  | macOS 11+     | Apple Silicon             |\n  +---------------+---------------------------+\n\nThe last version to provide ``manylinux1`` wheels was ``3.22.x``.\nThe last version to provide Python 3.7 support and ``manylinux2010`` wheels was ``4.0.3``.\nThe last version to provide Python 2 to Python 3.6 support was ``3.28.x``.\n\nMaintainers\n-----------\n\n* `How to update CMake version? <https://cmake-python-distributions.readthedocs.io/en/latest/update_cmake_version.html>`_\n* `How to make a release? <https://cmake-python-distributions.readthedocs.io/en/latest/make_a_release.html>`_\n\nMiscellaneous\n-------------\n\n* Documentation: https://cmake-python-distributions.readthedocs.io/en/latest/\n* Source code: https://github.com/scikit-build/cmake-python-distributions\n* Mailing list: https://groups.google.com/forum/#!forum/scikit-build\n\nLicense\n-------\n\nThis project was created by Jean-Christophe Fillion-Robin from Kitware Inc. and\nis maintained by the `scikit-build <https://github.com/scikit-build>`_ community.\nIt is covered by the `Apache License, Version 2.0 <https://www.apache.org/licenses/LICENSE-2.0>`_.\n\nCMake is distributed under the OSI-approved BSD 3-clause License.\nFor more information about CMake, visit https://cmake.org\n",
+    "description_content_type": "text/x-rst",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": "CMake, build, c++, fortran, cross-platform, cross-compilation",
+    "license": null,
+    "license_expression": "Apache-2.0 AND BSD-3-Clause",
+    "license_files": [
+      "LICENSE_Apache_20",
+      "cmake-licenses/CONTRIBUTORS.rst",
+      "cmake-licenses/LICENSE.rst"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "cmake",
+    "package_url": "https://pypi.org/project/cmake/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/cmake/",
+    "project_urls": {
+      "Bug Tracker": "https://github.com/scikit-build/cmake-python-distributions/issues",
+      "Documentation": "https://cmake-python-distributions.readthedocs.io",
+      "Homepage": "https://cmake.org",
+      "Mailing list": "https://groups.google.com/forum/#!forum/scikit-build",
+      "Source": "https://github.com/scikit-build/cmake-python-distributions"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/cmake/4.5.1/",
+    "requires_dist": null,
+    "requires_python": ">=3.8",
+    "summary": "CMake is an open-source, cross-platform family of tools designed to build, test and package software",
+    "version": "4.5.1",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "f2d5aff5921cd3d6aaedac40498690de967c324445c031084f4f0f3bd7acfc77",
+        "md5": "127cfba9805b15b5a8258fd5c9d99239",
+        "sha256": "0186dbbe478778bf84be5285ae3ed7efdf16cd7956aa10b150b52d3d3846c853"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-macosx_10_10_universal2.whl",
+      "has_sig": false,
+      "md5_digest": "127cfba9805b15b5a8258fd5c9d99239",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 56761098,
+      "upload_time": "2026-12-01T04:06:15",
+      "upload_time_iso_8601": "2026-12-01T04:06:15.531228Z",
+      "url": "https://files.pythonhosted.org/packages/f2/d5/aff5921cd3d6aaedac40498690de967c324445c031084f4f0f3bd7acfc77/cmake-4.5.1-py3-none-macosx_10_10_universal2.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "636d7c9298fa4b74dc9a05103deec32507a14c3435842a3f025b3178440069b3",
+        "md5": "22d41dbcc5e47d2f379203a0be774eb2",
+        "sha256": "6254189b778313382cc47450733602c4d9865e618a643a675277ac94f62fc300"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "22d41dbcc5e47d2f379203a0be774eb2",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 31248584,
+      "upload_time": "2026-12-01T04:06:20",
+      "upload_time_iso_8601": "2026-12-01T04:06:20.462413Z",
+      "url": "https://files.pythonhosted.org/packages/63/6d/7c9298fa4b74dc9a05103deec32507a14c3435842a3f025b3178440069b3/cmake-4.5.1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "31e97ac6c8ac302cc88005b3abb2967c8f95c99787dacf8d0df713c217b0c3a2",
+        "md5": "4b27a8ec6155e96c9b57d2740f4cdd0d",
+        "sha256": "4e7666a44cd06527f104d6c6d2619cb96ba3d78771763d0f10301ccb95a2293e"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl",
+      "has_sig": false,
+      "md5_digest": "4b27a8ec6155e96c9b57d2740f4cdd0d",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 32492048,
+      "upload_time": "2026-12-01T04:06:24",
+      "upload_time_iso_8601": "2026-12-01T04:06:24.212935Z",
+      "url": "https://files.pythonhosted.org/packages/31/e9/7ac6c8ac302cc88005b3abb2967c8f95c99787dacf8d0df713c217b0c3a2/cmake-4.5.1-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "b9a30d2241ab410df92f83cffb4f1b035607aa542dcfa7742999ef160b62cf2e",
+        "md5": "6adf88d407c1f4e4fbf2578c4e5a6899",
+        "sha256": "63c1909b9b4e10e7452c4f245149d4071d2c82777a956e9f79a00f13c09e9986"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "6adf88d407c1f4e4fbf2578c4e5a6899",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 32302541,
+      "upload_time": "2026-12-01T04:06:27",
+      "upload_time_iso_8601": "2026-12-01T04:06:27.540565Z",
+      "url": "https://files.pythonhosted.org/packages/b9/a3/0d2241ab410df92f83cffb4f1b035607aa542dcfa7742999ef160b62cf2e/cmake-4.5.1-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "4147f881a539cc2ee846575b4e0170ee718a392e40af7c606040028b263a8729",
+        "md5": "a386df09f35e854579f6a2f7985481d4",
+        "sha256": "bfff7ae4223c8f26c21de6339f094e82d7174f37d42a4e69ff9d5e6a2e86c929"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "a386df09f35e854579f6a2f7985481d4",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 29997762,
+      "upload_time": "2026-12-01T04:06:31",
+      "upload_time_iso_8601": "2026-12-01T04:06:31.260905Z",
+      "url": "https://files.pythonhosted.org/packages/41/47/f881a539cc2ee846575b4e0170ee718a392e40af7c606040028b263a8729/cmake-4.5.1-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "5cca22ec0453672516eea31f2fc245505b7aef435e5b4b9d76a08b846fafc0c9",
+        "md5": "2e927b2d2f878a64379ad281a4b48596",
+        "sha256": "05f9049726eea26e73392069898c454035e0e27b81a0b17bbaab92250e38fe08"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "2e927b2d2f878a64379ad281a4b48596",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 31224463,
+      "upload_time": "2026-12-01T04:06:34",
+      "upload_time_iso_8601": "2026-12-01T04:06:34.892946Z",
+      "url": "https://files.pythonhosted.org/packages/5c/ca/22ec0453672516eea31f2fc245505b7aef435e5b4b9d76a08b846fafc0c9/cmake-4.5.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "d7ef854fd9a243fa6199bccf6ec58b52609f4b386bb9b12778661bc21b57d495",
+        "md5": "1c64c63dccdf8b46595f140949474eee",
+        "sha256": "35fca0d451c5891ace05fd5dcbf0ddf82192d3ab264fb27339601fb5de6552c6"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-manylinux_2_31_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "1c64c63dccdf8b46595f140949474eee",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 28306519,
+      "upload_time": "2026-12-01T04:06:38",
+      "upload_time_iso_8601": "2026-12-01T04:06:38.183380Z",
+      "url": "https://files.pythonhosted.org/packages/d7/ef/854fd9a243fa6199bccf6ec58b52609f4b386bb9b12778661bc21b57d495/cmake-4.5.1-py3-none-manylinux_2_31_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "e6132e77b2879368f8b36d4b30c5897be180e9a2772b7c34b6a0300e27febf06",
+        "md5": "45ca2ffaf0cc336dfd40029dfbb7ff2c",
+        "sha256": "bc7ce2d6518005ee22f4835c837514c16b4d37843c0d847a4d98c34b3cb0cff7"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "45ca2ffaf0cc336dfd40029dfbb7ff2c",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 28368891,
+      "upload_time": "2026-12-01T04:06:42",
+      "upload_time_iso_8601": "2026-12-01T04:06:42.011035Z",
+      "url": "https://files.pythonhosted.org/packages/e6/13/2e77b2879368f8b36d4b30c5897be180e9a2772b7c34b6a0300e27febf06/cmake-4.5.1-py3-none-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "b67267202f8458c2905c8c3dd0a1b07fa42d350f35f96614b4ef0c2e199eeea5",
+        "md5": "544d1c158335cc4e0fa4e7e16e4e8f64",
+        "sha256": "01854c444de79634a0d7fc98d70fb6a06a9d42bee316efb09623fe35f2b9fa83"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "544d1c158335cc4e0fa4e7e16e4e8f64",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 40691822,
+      "upload_time": "2026-12-01T04:06:45",
+      "upload_time_iso_8601": "2026-12-01T04:06:45.718742Z",
+      "url": "https://files.pythonhosted.org/packages/b6/72/67202f8458c2905c8c3dd0a1b07fa42d350f35f96614b4ef0c2e199eeea5/cmake-4.5.1-py3-none-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "14263cf3fa419e7fbfc8b78d7ed040a0af3f7a03caf05e2797cadb98494d74d0",
+        "md5": "6286a25445ed0429ca29058f202759bf",
+        "sha256": "2fc5127205ba74ca3d2dfac31e9ad55ea51a71654d665bba7f9bda9eb8f17c47"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-musllinux_1_2_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "6286a25445ed0429ca29058f202759bf",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 37291531,
+      "upload_time": "2026-12-01T04:06:50",
+      "upload_time_iso_8601": "2026-12-01T04:06:50.031705Z",
+      "url": "https://files.pythonhosted.org/packages/14/26/3cf3fa419e7fbfc8b78d7ed040a0af3f7a03caf05e2797cadb98494d74d0/cmake-4.5.1-py3-none-musllinux_1_2_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "63d223e816baba48e7cf7bf72548a397e070ce032980e1d9fa7346809ec19873",
+        "md5": "f393012997a9961b4b2a4983505b2adf",
+        "sha256": "b2b5736eb13eb0fc4720cab400a31b03dfe23d2af3270acc3feffac200fa19c2"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-musllinux_1_2_i686.whl",
+      "has_sig": false,
+      "md5_digest": "f393012997a9961b4b2a4983505b2adf",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 43575832,
+      "upload_time": "2026-12-01T04:06:53",
+      "upload_time_iso_8601": "2026-12-01T04:06:53.803643Z",
+      "url": "https://files.pythonhosted.org/packages/63/d2/23e816baba48e7cf7bf72548a397e070ce032980e1d9fa7346809ec19873/cmake-4.5.1-py3-none-musllinux_1_2_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "51fcb0833b44d7e28daa2b14b69ec6fa2e6a161338780dc6a331ff965bd6b2f3",
+        "md5": "46fc532c3bd55f1d86fc894b09d615f5",
+        "sha256": "2d1518d3aac102c96d9c6f7f8fc694f8ce56b9e9820f4da6727a05327ccafc84"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-musllinux_1_2_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "46fc532c3bd55f1d86fc894b09d615f5",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 42788611,
+      "upload_time": "2026-12-01T04:06:57",
+      "upload_time_iso_8601": "2026-12-01T04:06:57.453101Z",
+      "url": "https://files.pythonhosted.org/packages/51/fc/b0833b44d7e28daa2b14b69ec6fa2e6a161338780dc6a331ff965bd6b2f3/cmake-4.5.1-py3-none-musllinux_1_2_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "e05c64e2421386031cc2039c124a7f1bcdc364b46b7d428e417452959cbb4df3",
+        "md5": "0139c00284b75f68711c337b9473da30",
+        "sha256": "575e8fe09baae445af1739971974dc8cb2aa0a9ead3f75422104ae613d4eafd2"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "0139c00284b75f68711c337b9473da30",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 37464826,
+      "upload_time": "2026-12-01T04:07:00",
+      "upload_time_iso_8601": "2026-12-01T04:07:00.960545Z",
+      "url": "https://files.pythonhosted.org/packages/e0/5c/64e2421386031cc2039c124a7f1bcdc364b46b7d428e417452959cbb4df3/cmake-4.5.1-py3-none-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "4a1e5c8811ed26efafcb2be65003f5f70c0c76df359c17f3eff5de4a1f38033b",
+        "md5": "1915f85b4834a16181ba950aacbd684f",
+        "sha256": "c5ea20d2ded16b386afa091342555d52227298a392ff7b5cdef3efefc803ed90"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-musllinux_1_2_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "1915f85b4834a16181ba950aacbd684f",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 39879629,
+      "upload_time": "2026-12-01T04:07:04",
+      "upload_time_iso_8601": "2026-12-01T04:07:04.318007Z",
+      "url": "https://files.pythonhosted.org/packages/4a/1e/5c8811ed26efafcb2be65003f5f70c0c76df359c17f3eff5de4a1f38033b/cmake-4.5.1-py3-none-musllinux_1_2_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa"
+      },
+      "digests": {
+        "blake2b_256": "03a3cdd8e03fc0393e274607f082d542a1f9811be8b880cab4e3df9313e78e55",
+        "md5": "55e800a2c622451f68ebd40d8140ee3e",
+        "sha256": "fd34cff601237196e9354adec94db05db73cecb4a0edd6d0574b58361e3b75c5"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "55e800a2c622451f68ebd40d8140ee3e",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 40713736,
+      "upload_time": "2026-12-01T04:07:09",
+      "upload_time_iso_8601": "2026-12-01T04:07:09.780833Z",
+      "url": "https://files.pythonhosted.org/packages/03/a3/cdd8e03fc0393e274607f082d542a1f9811be8b880cab4e3df9313e78e55/cmake-4.5.1-py3-none-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "f9a3c5e4f2b8bb40f96f5309ae3c8521e940d8af087c04b189ce59a1e46e68e4"
+      },
+      "digests": {
+        "blake2b_256": "5233d402a2da37716c5beaffe4ef3d82abc8019835596bb553e18b14e4396c09",
+        "md5": "77d6abbb3588b585c6ce0ceeb4631433",
+        "sha256": "5eedbef10836b92d982eaee0722211a7044780224c98069adda0c9dc136a86fc"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-win32.whl",
+      "has_sig": false,
+      "md5_digest": "77d6abbb3588b585c6ce0ceeb4631433",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 40457282,
+      "upload_time": "2026-12-01T04:07:13",
+      "upload_time_iso_8601": "2026-12-01T04:07:13.251624Z",
+      "url": "https://files.pythonhosted.org/packages/52/33/d402a2da37716c5beaffe4ef3d82abc8019835596bb553e18b14e4396c09/cmake-4.5.1-py3-none-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "f9a3c5e4f2b8bb40f96f5309ae3c8521e940d8af087c04b189ce59a1e46e68e4"
+      },
+      "digests": {
+        "blake2b_256": "fca1d8c4cfbf1a484915cdc4019597754e69d2a7a7d0d2397a9f1543f279decc",
+        "md5": "6fb46158efc8c11c2d19158ab2922b37",
+        "sha256": "0ed06e4d5cee956328663a33ad6b76f0ec36a8df611dba8b212c282776263fdb"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "6fb46158efc8c11c2d19158ab2922b37",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 43911938,
+      "upload_time": "2026-12-01T04:07:17",
+      "upload_time_iso_8601": "2026-12-01T04:07:17.264310Z",
+      "url": "https://files.pythonhosted.org/packages/fc/a1/d8c4cfbf1a484915cdc4019597754e69d2a7a7d0d2397a9f1543f279decc/cmake-4.5.1-py3-none-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "f9a3c5e4f2b8bb40f96f5309ae3c8521e940d8af087c04b189ce59a1e46e68e4"
+      },
+      "digests": {
+        "blake2b_256": "1047c088aa47a4c1e2521328b1db1a2c66746f7fbe923335459b4feab6e50e8c",
+        "md5": "5504a6ac221b228d10a6684e48f03694",
+        "sha256": "55ab6f654bf2c1f2606ff63c4d8bb2a9dfd1e8a02e584beef3dfb5378b5e1d48"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1-py3-none-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "5504a6ac221b228d10a6684e48f03694",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 41614383,
+      "upload_time": "2026-12-01T04:07:20",
+      "upload_time_iso_8601": "2026-12-01T04:07:20.626033Z",
+      "url": "https://files.pythonhosted.org/packages/10/47/c088aa47a4c1e2521328b1db1a2c66746f7fbe923335459b4feab6e50e8c/cmake-4.5.1-py3-none-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "e578d175998011a21c2b22d3f6954a3d629b50605f8e54417c128c2e8b13da23",
+        "md5": "b5f326c8289c6cba38b829ba3ffcee03",
+        "sha256": "a6183dc25bcdf2a686caf49e81a7ec2edc92ba408070f1549a3e927a6e8fb5c7"
+      },
+      "downloads": -1,
+      "filename": "cmake-4.5.1.tar.gz",
+      "has_sig": false,
+      "md5_digest": "b5f326c8289c6cba38b829ba3ffcee03",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.8",
+      "size": 13896200,
+      "upload_time": "2026-12-01T04:07:23",
+      "upload_time_iso_8601": "2026-12-01T04:07:23.768884Z",
+      "url": "https://files.pythonhosted.org/packages/e5/78/d175998011a21c2b22d3f6954a3d629b50605f8e54417c128c2e8b13da23/cmake-4.5.1.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ]
+}

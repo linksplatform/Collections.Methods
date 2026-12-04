@@ -1,0 +1,29 @@
+{
+  "tag_name": "v4.5.1",
+  "html_url": "https://github.com/Kitware/CMake/releases/tag/v4.5.1",
+  "published_at": "2026-11-19T16:16:22Z",
+  "body": "See also the [release notes](https://cmake.org/cmake/help/latest/release/4.5.html) and [release milestone](https://gitlab.kitware.com/cmake/cmake/-/milestones/218).\n\nPGP sig by [2D2CEF1034921684](http://pool.sks-keyservers.net:11371/pks/lookup?op=get&search=0xCBA23971357C2E6590D9EFD3EC8FEF3A7BFB4EDA)",
+  "target_commitish": "master",
+  "assets": [
+    {
+      "name": "cmake-4.5.1-linux-aarch64.sh",
+      "digest": "sha256:7ade37412cbea1d9dd1abdd2c30abd001e4ac1b68083a2e4c135dcbb4f0b7f90",
+      "browser_download_url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-aarch64.sh"
+    },
+    {
+      "name": "cmake-4.5.1-linux-aarch64.tar.gz",
+      "digest": "sha256:3bec208f11ed96c173032eeaf97937c54dd246acefee22acd7794a6b4e70d536",
+      "browser_download_url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-aarch64.tar.gz"
+    },
+    {
+      "name": "cmake-4.5.1-linux-x86_64.sh",
+      "digest": "sha256:dfda9187d1ee3e95f77742365d9387aa7310c3da6ebdcaa793572cd5383cb043",
+      "browser_download_url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.sh"
+    },
+    {
+      "name": "cmake-4.5.1-linux-x86_64.tar.gz",
+      "digest": "sha256:83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d",
+      "browser_download_url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz"
+    }
+  ]
+}

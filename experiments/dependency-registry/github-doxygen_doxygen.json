@@ -1,0 +1,14 @@
+{
+  "tag_name": "Release_1_18_0",
+  "html_url": "https://github.com/doxygen/doxygen/releases/tag/Release_1_18_0",
+  "published_at": "2026-08-13T13:07:07Z",
+  "body": "See the [changelog](https://www.doxygen.org/manual/changelog.html#log_1_18_0) for release 1.18.0",
+  "target_commitish": "master",
+  "assets": [
+    {
+      "name": "doxygen-1.18.0.linux.bin.tar.gz",
+      "digest": "sha256:14fa81bdc34171edb5f1f02b1d60e74802f0439b77fa44e592565d517d72df90",
+      "browser_download_url": "https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz"
+    }
+  ]
+}
