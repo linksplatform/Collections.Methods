@@ -84,7 +84,7 @@ test("uses no actions that run on the deprecated Node 20 runtime", () => {
 });
 
 test("pins all actions to a full commit hash", () => {
-  const failures = findLines(/^\s*(?:-\s*)?uses:\s*[^.\s]/).filter((entry) => {
+  const failures = findLines(/^\s*(?:-\s*)?uses:\s*[^.$\s]/).filter((entry) => {
     const reference = /uses:\s*(\S+)/.exec(entry)[1];
     if (reference.startsWith("docker://")) {
       return !/@sha256:[0-9a-f]{64}$/.test(reference);
@@ -160,8 +160,12 @@ test("keeps pending release and documentation writers queued", () => {
 test("scans the repository for committed secrets with a pinned scanner", () => {
   const secrets = workflows.find(({ name }) => name === "secrets.yml");
   assert.ok(secrets, "secrets.yml is missing");
-  assert.match(secrets.source, /secretlint@\d+\.\d+\.\d+/);
-  assert.match(secrets.source, /@secretlint\/secretlint-rule-preset-recommend@\d+\.\d+\.\d+/);
+  assert.match(secrets.source, /npm ci --ignore-scripts/);
+  assert.match(secrets.source, /npm run lint:secrets/);
+  const manifest = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
+  for (const name of ["secretlint", "@secretlint/secretlint-rule-preset-recommend"]) {
+    assert.match(manifest.devDependencies[name], /^\d+\.\d+\.\d+$/);
+  }
   assert.doesNotMatch(secrets.source, /\n    paths:/);
 });
 
@@ -170,7 +174,7 @@ test("runs the extra zizmor pass offline on purpose, so it prints no fallback wa
   // Without a token zizmor warns "running in offline mode by default"; the
   // action step before it already runs the online audits.
   assert.match(workflow, /uses: zizmorcore\/zizmor-action@/);
-  assert.match(workflow, /pipx run zizmor==[\d.]+ --offline /);
+  assert.match(workflow, /zizmor --offline /);
 });
 
 test("keeps every shell script executable, since the workflows run them directly", () => {

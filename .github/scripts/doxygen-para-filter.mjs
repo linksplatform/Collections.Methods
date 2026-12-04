@@ -18,7 +18,6 @@
  */
 
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 
 const documentationLine = /^\s*\/\/\/(?!\/)/;
 const descriptions = /<(param|typeparam|returns|value|exception)\b[^>]*>[\s\S]*?<\/\1>/g;
@@ -53,6 +52,6 @@ export const filterSource = (source) => {
   return lines.join("\n");
 };
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   process.stdout.write(filterSource(readFileSync(process.argv[2], "utf8")));
 }

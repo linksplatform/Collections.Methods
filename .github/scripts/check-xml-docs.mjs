@@ -241,7 +241,7 @@ export const checkFiles = (files, root = repositoryRoot) =>
     }),
   );
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   const arguments_ = process.argv.slice(2);
   const paths = arguments_.length > 0
     ? arguments_.map((path) => resolve(path))

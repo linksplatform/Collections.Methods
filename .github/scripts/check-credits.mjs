@@ -55,7 +55,7 @@ export const findMissingCredits = (read) => {
   return problems;
 };
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const problems = findMissingCredits((path) => readFileSync(join(root, path), "utf8"));
   for (const { path, missing } of problems) {

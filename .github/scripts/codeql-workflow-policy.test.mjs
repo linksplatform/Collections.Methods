@@ -28,7 +28,7 @@ test("uses action versions backed by the current Node runtime", () => {
 });
 
 test("pins the runner and disables persisted checkout credentials", () => {
-  assert.match(workflow, /runs-on: ubuntu-24\.04/);
+  assert.match(workflow, /runs-on: ubuntu-26\.04/);
   assert.doesNotMatch(workflow, /runs-on: ubuntu-latest/);
   assert.match(workflow, /persist-credentials: false/);
 });

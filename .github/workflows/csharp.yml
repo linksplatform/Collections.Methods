@@ -34,7 +34,7 @@ defaults:
 
 jobs:
   findChangedCsFiles:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
       csharpChanged: ${{ steps.select.outputs.csharp }}
@@ -45,7 +45,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/ci-plan
+      - uses: $/.github/actions/ci-plan
         id: select
       - name: Explain why release jobs are skipped
         if: ${{ steps.select.outputs.csharp == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
@@ -54,7 +54,7 @@ jobs:
   test:
     needs: findChangedCsFiles
     if: ${{ needs.findChangedCsFiles.outputs.csharpChanged == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -64,7 +64,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Validate tests and NuGet package
         run: ../.github/scripts/validate-csharp-package.sh "$RUNNER_TEMP/csharp-package"
@@ -85,7 +87,7 @@ jobs:
   coverage:
     needs: findChangedCsFiles
     if: ${{ needs.findChangedCsFiles.outputs.csharpChanged == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -95,19 +97,18 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Run the tests with coverage
         run: >-
-          dotnet test Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj
-          --configuration Release --framework net8 --nologo
-          --collect "XPlat Code Coverage"
+          dotnet test --project Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj
+          --configuration Release --framework net11.0
           --results-directory "$RUNNER_TEMP/coverage"
-
-      - name: Require full line coverage of the library
-        run: |
-          shopt -s globstar
-          node ../.github/scripts/check-csharp-coverage.mjs "$RUNNER_TEMP"/coverage/**/coverage.cobertura.xml
+          --coverlet --coverlet-output-format cobertura
+          --coverlet-include '[Platform.Collections.Methods]*'
+          --coverlet-threshold 100 --coverlet-threshold-type line
 
   # ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION makes every attach and detach check
   # the whole tree (sizes, order, balance and, for the AVL tree, threads), so
@@ -117,7 +118,7 @@ jobs:
   treeValidation:
     needs: findChangedCsFiles
     if: ${{ needs.findChangedCsFiles.outputs.csharpChanged == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -127,18 +128,21 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Run the tests with self-validating trees
-        run: >-
-          dotnet test Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj
-          --configuration Release --framework net8 --nologo -warnaserror
-          -p:TreeValidation=true
+        run: |
+          dotnet build Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj \
+            --configuration Release --framework net11.0 --nologo -warnaserror -p:TreeValidation=true
+          dotnet test --project Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj \
+            --configuration Release --framework net11.0 --no-build --timeout 15m
 
   releasePreflight:
     needs: findChangedCsFiles
     if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -180,7 +184,7 @@ jobs:
   pushNuGetPackageToGitHubPackageRegistry:
     needs: [findChangedCsFiles, test, coverage, treeValidation]
     if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: csharp-github-packages
@@ -196,7 +200,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Download the validated NuGet package
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -219,7 +225,7 @@ jobs:
   pushToNuget:
     needs: [findChangedCsFiles, test, coverage, treeValidation, releasePreflight]
     if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     concurrency:
       group: csharp-nuget
@@ -235,7 +241,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Download the validated NuGet package
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -272,7 +280,7 @@ jobs:
   publishRelease:
     needs: [findChangedCsFiles, pushToNuget]
     if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: csharp-github-release
@@ -287,7 +295,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Publish GitHub release
         env:
@@ -309,7 +319,7 @@ jobs:
   generatePdfWithCode:
     needs: [findChangedCsFiles]
     if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -331,7 +341,7 @@ jobs:
   buildDocumentation:
     needs: [findChangedCsFiles]
     if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -341,7 +351,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Build API documentation
         env:
@@ -350,7 +362,7 @@ jobs:
           # time out that wait, which --warningsAsErrors turns into a failure.
           DOCFX_PDF_TIMEOUT: '120000'
         run: |
-          dotnet tool install docfx --tool-path "$RUNNER_TEMP/docfx" --version 2.80.1
+          dotnet tool install docfx --tool-path "$RUNNER_TEMP/docfx" --version 2.82.0
           "$RUNNER_TEMP/docfx/docfx" docfx.json --warningsAsErrors
           cp _site/README.html _site/index.html
 
@@ -369,7 +381,7 @@ jobs:
   publishDocumentation:
     needs: [findChangedCsFiles, generatePdfWithCode, buildDocumentation]
     if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       actions: read
@@ -394,7 +406,7 @@ jobs:
   deployDocumentation:
     needs: [findChangedCsFiles, publishDocumentation]
     if: ${{ github.event_name == 'push' && needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: gh-pages
@@ -441,7 +453,7 @@ jobs:
       - publishDocumentation
       - deployDocumentation
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

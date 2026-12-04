@@ -1,0 +1,15 @@
+[project]
+name = "collections-methods-development"
+version = "0.0.0"
+requires-python = ">=3.15.2"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "cmake==4.5.1",
+    "conan==2.35.0",
+    "gcovr==8.9",
+    "pip-audit==2.10.1",
+    "pre-commit==4.7.0",
+    "zizmor==1.33.1",
+]

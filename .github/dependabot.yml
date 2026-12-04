@@ -1,16 +1,51 @@
 version: 2
 updates:
-- package-ecosystem: nuget
-  directory: "/"
-  schedule:
-    interval: daily
-  cooldown:
-    default-days: 7
-  open-pull-requests-limit: 10
-- package-ecosystem: github-actions
-  directory: "/"
-  schedule:
-    interval: weekly
-  cooldown:
-    default-days: 7
-  open-pull-requests-limit: 10
+  - package-ecosystem: nuget
+    directories:
+      - /
+      - /csharp/Platform.Collections.Methods
+      - /csharp/Platform.Collections.Methods.Benchmarks
+      - /csharp/Platform.Collections.Methods.Tests
+      - /csharp/Platform.Collections.Methods.Tests.Console
+      - /examples/NuGetConsumer
+      - /experiments/sonar
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      nuget:
+        patterns: ['*']
+    open-pull-requests-limit: 10
+  - package-ecosystem: pip
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      node:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+  - package-ecosystem: gitsubmodule
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+  # pre-commit has only local hooks; there are no remote revs to update.

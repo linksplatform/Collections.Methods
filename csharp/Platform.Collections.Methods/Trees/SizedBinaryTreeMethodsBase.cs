@@ -375,7 +375,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Индекс узла; он не должен быть нулём, а размеры его потомков должны быть верными.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void FixSize(TElement node) => SetSize(node, ((GetLeftSize(node) + GetRightSize(node))) + TElement.One);
+        protected void FixSize(TElement node) => SetSize(node, GetLeftSize(node) + GetRightSize(node) + TElement.One);
 
         /// <summary>
         /// <para>

@@ -21,7 +21,7 @@ jobs:
     # The pull request author cannot be spoofed by re-running or commenting,
     # unlike github.actor.
     if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read

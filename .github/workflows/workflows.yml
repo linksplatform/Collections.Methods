@@ -25,7 +25,7 @@ env:
 
 jobs:
   plan:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
       workflows: ${{ steps.select.outputs.workflows }}
@@ -34,7 +34,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/ci-plan
+      - uses: $/.github/actions/ci-plan
         id: select
       - name: Check source and documentation file sizes
         run: node .github/scripts/check-file-sizes.mjs
@@ -45,7 +45,7 @@ jobs:
     needs: plan
     if: ${{ needs.plan.outputs.workflows == 'true' }}
     name: Lint workflows
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -55,21 +55,20 @@ jobs:
       - name: Lint workflow files and tracked shell scripts
         run: |
           lint_image=rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
-          # actionlint 1.7.12 predates GitHub's concurrency queuing option.
-          docker run --rm -v "$PWD:/repo:ro" -w /repo "$lint_image" \
-            -color -ignore 'unexpected key .queue. for .concurrency. section'
+          docker run --rm -v "$PWD:/repo:ro" -w /repo "$lint_image" -color
           git ls-files -z '*.sh' | xargs -0 docker run --rm \
             -v "$PWD:/repo:ro" -w /repo --entrypoint shellcheck "$lint_image"
 
   zizmor:
     needs: plan
     if: ${{ needs.plan.outputs.workflows == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: $/.github/actions/setup-tools
 
       - name: Audit workflow files
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
@@ -79,7 +78,7 @@ jobs:
           config: .github/zizmor.yml
           inputs: .github
           min-confidence: medium
-          version: 1.29.0
+          version: 1.33.1
 
       # Image pinning audits are pedantic-only; this pass keeps them enforced
       # without the stylistic findings of the full pedantic persona. The online
@@ -87,7 +86,7 @@ jobs:
       # zizmor warning that it fell back to offline mode without a token.
       - name: Audit for pedantic-only high-severity findings
         run: |
-          pipx run zizmor==1.29.0 --offline --config .github/zizmor.yml \
+          zizmor --offline --config .github/zizmor.yml \
             --persona pedantic --min-severity high --min-confidence high \
             .github
 
@@ -95,7 +94,7 @@ jobs:
     needs: plan
     if: ${{ needs.plan.outputs.workflows == 'true' }}
     name: Workflow policy
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -106,3 +105,22 @@ jobs:
         run: >-
           node --test .github/scripts/*workflow-policy.test.mjs .github/scripts/plan-ci.test.mjs
           .github/scripts/check-codeql-results.test.mjs .github/scripts/check-dependabot-health.test.mjs .github/scripts/check-credits.test.mjs
+
+  dependencies:
+    needs: plan
+    if: ${{ needs.plan.outputs.workflows == 'true' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup-tools
+      - name: Audit locked Python dependencies
+        run: |
+          uv export --locked --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
+          pip-audit --require-hashes --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+      - name: Check Python experiment syntax
+        run: python -m compileall -q experiments
+      - name: Check local pre-commit hooks
+        run: pre-commit run --all-files

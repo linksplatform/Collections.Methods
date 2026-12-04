@@ -23,7 +23,7 @@ test("validates every maintained C# workflow input on pull requests", () => {
   assert.match(workflow, /pull_request:/);
   assert.match(workflow, /merge_group:/);
   assert.doesNotMatch(workflow, /paths:/);
-  assert.match(jobs.get("findChangedCsFiles"), /uses: \.\/\.github\/actions\/ci-plan/);
+  assert.match(jobs.get("findChangedCsFiles"), /uses: \$\/\.github\/actions\/ci-plan/);
 });
 
 test("uses repository-owned build scripts instead of mutable downloads", () => {
@@ -60,7 +60,7 @@ test("caps every job so hangs cannot run indefinitely", () => {
 test("pins the runner image so latest-image migrations do not create warnings", () => {
   assert.doesNotMatch(workflow, /runs-on: ubuntu-latest/);
   for (const [name, job] of jobs) {
-    assert.match(job, /\n    runs-on: ubuntu-24\.04/, `${name} has an unpinned runner`);
+    assert.match(job, /\n    runs-on: ubuntu-26\.04/, `${name} has an unpinned runner`);
   }
 });
 
@@ -116,7 +116,7 @@ test("detects changed documentation inputs without third-party actions", () => {
   const job = jobs.get("findChangedCsFiles");
   assert.doesNotMatch(workflow, /uses: tj-actions\//);
   assert.match(job, /fetch-depth: 0/);
-  assert.match(job, /uses: \.\/\.github\/actions\/ci-plan/);
+  assert.match(job, /uses: \$\/\.github\/actions\/ci-plan/);
 });
 
 test("builds PDF and API documentation in parallel before publishing both", () => {
@@ -180,8 +180,9 @@ test("aggregates every job result so skipped dependents cannot hide failures", (
 test("requires full line coverage of the library", () => {
   const job = jobs.get("coverage");
   assert.ok(job, "coverage job should exist");
-  assert.match(job, /--collect "XPlat Code Coverage"/);
-  assert.match(job, /check-csharp-coverage\.mjs "\$RUNNER_TEMP"\/coverage\/\*\*\/coverage\.cobertura\.xml/);
+  assert.match(job, /--coverlet --coverlet-output-format cobertura/);
+  assert.match(job, /--coverlet-include '\[Platform\.Collections\.Methods\]\*'/);
+  assert.match(job, /--coverlet-threshold 100 --coverlet-threshold-type line/);
   assert.match(job, /outputs\.csharpChanged == 'true'/);
 });
 

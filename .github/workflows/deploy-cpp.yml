@@ -24,7 +24,7 @@ env:
 
 jobs:
   plan:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
       cpp: ${{ steps.select.outputs.cpp }}
@@ -34,18 +34,18 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/ci-plan
+      - uses: $/.github/actions/ci-plan
         id: select
 
   test:
     needs: plan
     if: ${{ needs.plan.outputs.cpp == 'true' }}
-    uses: ./.github/workflows/cpp-test.yml
+    uses: $/.github/workflows/cpp-test.yml
 
   releasePreflight:
     needs: plan
     if: ${{ needs.plan.outputs.release == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -85,7 +85,7 @@ jobs:
 
   pushToNuget:
     needs: [test, releasePreflight]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -98,7 +98,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Download NuGet package
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -131,7 +133,7 @@ jobs:
   # Waits for the push, so a release always has its package on nuget.org.
   publishRelease:
     needs: [test, pushToNuget]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write

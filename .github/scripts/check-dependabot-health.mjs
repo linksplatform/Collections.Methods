@@ -1,5 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 
 const ageLimitDays = 14;
 const day = 86_400_000;
@@ -24,7 +23,7 @@ export const overdueUpdates = (pages, now) => {
   return overdue;
 };
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   try {
     const repository = process.env.GITHUB_REPOSITORY;
     if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) {

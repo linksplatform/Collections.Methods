@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 export const findings = (reports) => {
   if (reports.length === 0 || reports.some((report) =>
@@ -17,7 +16,7 @@ export const findings = (reports) => {
     })));
 };
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   try {
     const directory = process.argv[2];
     const reports = readdirSync(directory).filter((entry) => entry.endsWith(".sarif"))

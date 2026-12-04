@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 4.5)
 
 set(LINKS_PLATFORM_TESTS ON CACHE BOOL "Whether to compile tests")
 set(LINKS_PLATFORM_BENCHMARKS ON CACHE BOOL "Whether to compile benchmarks")
@@ -6,8 +6,6 @@ set(LINKS_PLATFORM_EXTRA_FLAGS "" CACHE STRING "Extra compiler flags")
 set(LINKS_PLATFORM_SANITIZERS "" CACHE STRING "Sanitizers for the tests, e.g. address;undefined")
 set(LINKS_PLATFORM_COVERAGE OFF CACHE BOOL "Whether to instrument the tests for gcov line coverage")
 set(LINKS_PLATFORM_TREE_VALIDATION OFF CACHE BOOL "Whether the trees validate themselves after every attach and detach (ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION)")
-
-set(CONAN_DISABLE_CHECK_COMPILER TRUE)
 
 project(Platform.Collections.Methods CXX)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
@@ -28,12 +26,13 @@ target_include_directories(${PROJECT_NAME}.Library INTERFACE ${PROJECT_NAME})
 target_compile_features(${PROJECT_NAME}.Library INTERFACE cxx_std_20)
 
 # The headers need Platform.Interfaces (Polymorph.h). Conan provides it when its toolchain is used;
-# otherwise the headers of the same release (cpp_0.3.41) are fetched from GitHub by commit.
-find_package(Platform.Interfaces QUIET)
+# otherwise the headers of the current source release (cpp_0.4.1) are fetched from GitHub by commit.
+find_package(Platform.Interfaces 0.3.41 QUIET)
 if(NOT TARGET Platform.Interfaces::Platform.Interfaces)
     FetchContent_Declare(PlatformInterfaces
         GIT_REPOSITORY https://github.com/linksplatform/Interfaces.git
-        GIT_TAG 6b48e959bf25b5574fe2ee30afcccd8d7261403a # cpp_0.3.41
+        GIT_TAG 3dfbee614c1276425f216d032580c052d94da4e8 # cpp_0.4.1
+        GIT_SUBMODULES ""
         # Only the headers are used, so the Interfaces CMake project (and its tests) is not added.
         SOURCE_SUBDIR headers-only)
     FetchContent_MakeAvailable(PlatformInterfaces)
@@ -62,14 +61,14 @@ function(links_platform_configure target)
 endfunction()
 
 if(${LINKS_PLATFORM_TESTS})
-    find_package(GTest QUIET)
+    find_package(GTest 1.18.0 QUIET)
     if(NOT TARGET GTest::gtest_main)
         # Platforms without a GTest package (Windows, macOS without Homebrew's googletest) build it from source.
         set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
         set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
         FetchContent_Declare(googletest
             GIT_REPOSITORY https://github.com/google/googletest.git
-            GIT_TAG b514bdc898e2951020cbdca1304b75f5950d1f59 # v1.15.2
+            GIT_TAG 063de7e9578f82b369302001269680b4b1553359 # v1.18.0
             GIT_SHALLOW FALSE)
         FetchContent_MakeAvailable(googletest)
     endif()
@@ -87,17 +86,18 @@ if(${LINKS_PLATFORM_TESTS})
         target_link_options(${PROJECT_NAME}.Tests PRIVATE --coverage)
     endif()
     add_test(NAME ${PROJECT_NAME}.Tests COMMAND ${PROJECT_NAME}.Tests)
+    set_tests_properties(${PROJECT_NAME}.Tests PROPERTIES TIMEOUT 900)
 endif()
 
 if(${LINKS_PLATFORM_BENCHMARKS})
-    find_package(benchmark QUIET)
+    find_package(benchmark 1.10.0 QUIET)
     if(NOT TARGET benchmark::benchmark)
         set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
         set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
         set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
         FetchContent_Declare(benchmark
             GIT_REPOSITORY https://github.com/google/benchmark.git
-            GIT_TAG c58e6d0710581e3a08d65c349664128a8d9a2461 # v1.9.1
+            GIT_TAG f2bc56f35f4f2c9921496d19e25f558e69d1eff7 # v1.10.0
             GIT_SHALLOW FALSE)
         FetchContent_MakeAvailable(benchmark)
     endif()

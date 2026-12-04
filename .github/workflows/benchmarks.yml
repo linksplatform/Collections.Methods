@@ -48,7 +48,7 @@ env:
 jobs:
   csharp:
     if: ${{ inputs.language != 'cpp' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 120
     defaults:
       run:
@@ -61,7 +61,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       # Attach and detach and search of every node of the recursive and
       # recursionless size balanced trees (the baseline) and of the AVL tree in
@@ -72,7 +74,7 @@ jobs:
           FILTER: ${{ inputs.csharp-filter || '*' }}
         run: >-
           dotnet run --project Platform.Collections.Methods.Benchmarks
-          --configuration Release --framework net8
+          --configuration Release --framework net10.0
           -- --filter "$FILTER" --exporters github json
           --artifacts "$RUNNER_TEMP/csharp-benchmarks"
 
@@ -89,12 +91,13 @@ jobs:
 
   cpp:
     if: ${{ inputs.language != 'csharp' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: $/.github/actions/setup-tools
 
       - name: Build the benchmarks and run the tests
         env:
@@ -145,16 +148,16 @@ jobs:
   report:
     needs: [csharp, cpp]
     if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version: '26.14.0'
 
       - name: Download the benchmark results
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -195,7 +198,7 @@ jobs:
   publish:
     needs: report
     if: ${{ inputs.commit-results }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write
