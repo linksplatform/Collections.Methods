@@ -75,7 +75,7 @@
 
 
   <h1 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1" class="text-break">
-Class RecursionlessSizeBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L44"><i class="bi bi-code-slash"></i></a>
+Class RecursionlessSizeBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L63"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -101,7 +101,9 @@ Represents the size balanced tree methods that do not use recursion.
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -291,15 +293,32 @@ An attach also remembers the direction it took at every node of the path, so on 
 until a rotation changes the children (see <code>MaintainAttachPath</code>).
 </p>
 <p>
+Алгоритм тот же, что и в <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html">SizeBalancedTreeMethods&lt;TElement&gt;</a>, и строит те же деревья.
+Путь от корня и отложенные шаги <code>Maintain</code> хранятся в явных стеках вместо стека вызовов.
+Присоединение также запоминает направление, которое оно выбрало в каждом узле пути, поэтому на обратном пути сравнивает только размер выросшего внука,
+пока поворот не изменит потомков (см. <code>MaintainAttachPath</code>).
+</p>
+<p>
 A position in the tree is stored as its parent and the side of the parent, because a rotation replaces the node at a position but not the position itself.
 The root position has no parent.
+</p>
+<p>
+Позиция в дереве хранится как её родитель и сторона родителя, потому что поворот заменяет узел в позиции, но не саму позицию.
+У позиции корня нет родителя.
 </p>
 <p>
 A tree built by other code, for example by older versions of this class, is rebuilt once when an operation finds a path
 longer than <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetMaximumBalancedHeight__0_">GetMaximumBalancedHeight(TElement)</a> allows.
 </p>
 <p>
+Дерево, построенное другим кодом, например старыми версиями этого класса, перестраивается один раз, когда операция находит путь
+длиннее, чем допускает <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetMaximumBalancedHeight__0_">GetMaximumBalancedHeight(TElement)</a>.
+</p>
+<p>
 The stacks belong to the instance, so one instance must not be used by several threads at once.
+</p>
+<p>
+Стеки принадлежат экземпляру, поэтому один экземпляр нельзя использовать из нескольких потоков одновременно.
 </p>
 </div>
 
@@ -312,7 +331,7 @@ The stacks belong to the instance, so one instance must not be used by several t
 
   <h3 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.AttachCore(`0@,`0)">
   AttachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L104"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -355,7 +374,7 @@ Attaches the node to the subtree with the specified root and restores the size b
 
   <h3 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.DetachCore(`0@,`0)">
   DetachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L129"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L148"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -410,7 +429,7 @@ Detaches the node from the subtree with the specified root and restores the size
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L44" class="edit-link">Edit this page</a>
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L63" class="edit-link">Edit this page</a>
         </div>
 
 

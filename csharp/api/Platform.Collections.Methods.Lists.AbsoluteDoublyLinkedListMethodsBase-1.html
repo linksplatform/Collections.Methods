@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class AbsoluteDoublyLinkedListMethodsBase&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
       
-      <meta name="description" content="Represents the absolute doubly linked list methods base.">
+      <meta name="description" content="Provides the base for the methods of an absolute doubly linked list: a single list whose first element, last element and size are stored by the derived class itself (for example, in its fields or in a storage header) rather than by any element. Предоставляет основу для методов абсолютного двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит сам производный класс (например, в своих полях или в заголовке хранилища), а не какой-либо элемент.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -83,10 +83,8 @@ Class AbsoluteDoublyLinkedListMethodsBase&lt;TElement&gt;  <a class="header-acti
   <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>
-Represents the absolute doubly linked list methods base.
-</p>
-<p></p>
+  <div class="markdown summary"><p>Provides the base for the methods of an absolute doubly linked list: a single list whose first element, last element and size are stored by the derived class itself (for example, in its fields or in a storage header) rather than by any element.</p>
+<p>Предоставляет основу для методов абсолютного двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит сам производный класс (например, в своих полях или в заголовке хранилища), а не какой-либо элемент.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -99,7 +97,9 @@ Represents the absolute doubly linked list methods base.
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the element indices and of the list size; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка; ноль означает, что элемента нет.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -171,13 +171,11 @@ Represents the absolute doubly linked list methods base.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_DecrementSize" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.DecrementSize">
   DecrementSize()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L110"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L94"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Decrements the size.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Decreases the stored size of the list by one.</p>
+<p>Уменьшает сохранённый размер списка на единицу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -201,13 +199,11 @@ Decrements the size.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_GetFirst" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.GetFirst">
   GetFirst()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L25"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Gets the first.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Gets the first element of the list.</p>
+<p>Возвращает первый элемент списка.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -219,8 +215,8 @@ Gets the first.
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The index of the first element, or zero if the list is empty.</p>
+<p>Индекс первого элемента или ноль, если список пуст.</p>
 </dd>
   </dl>
 
@@ -238,13 +234,11 @@ Gets the first.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_GetLast" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.GetLast">
   GetLast()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Gets the last.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Gets the last element of the list.</p>
+<p>Возвращает последний элемент списка.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -256,8 +250,8 @@ Gets the last.
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The index of the last element, or zero if the list is empty.</p>
+<p>Индекс последнего элемента или ноль, если список пуст.</p>
 </dd>
   </dl>
 
@@ -275,13 +269,11 @@ Gets the last.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_GetSize" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.GetSize">
   GetSize()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L47"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Gets the size.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Gets the number of elements in the list.</p>
+<p>Возвращает количество элементов в списке.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -293,8 +285,8 @@ Gets the size.
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The stored number of elements in the list.</p>
+<p>Сохранённое количество элементов в списке.</p>
 </dd>
   </dl>
 
@@ -312,13 +304,11 @@ Gets the size.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_IncrementSize" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.IncrementSize">
   IncrementSize()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L87"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Increments the size.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Increases the stored size of the list by one.</p>
+<p>Увеличивает сохранённый размер списка на единицу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -342,13 +332,11 @@ Increments the size.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_SetFirst__0_" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.SetFirst(`0)">
   SetFirst(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L58"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Sets the first using the specified element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Stores the first element of the list.</p>
+<p>Сохраняет первый элемент списка.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -359,8 +347,8 @@ Sets the first using the specified element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the new first element, or zero when the list becomes empty.</p>
+<p>Индекс нового первого элемента или ноль, когда список становится пустым.</p>
 </dd>
   </dl>
 
@@ -379,13 +367,11 @@ Sets the first using the specified element.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_SetLast__0_" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.SetLast(`0)">
   SetLast(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L69"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Sets the last using the specified element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Stores the last element of the list.</p>
+<p>Сохраняет последний элемент списка.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -396,8 +382,8 @@ Sets the last using the specified element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the new last element, or zero when the list becomes empty.</p>
+<p>Индекс нового последнего элемента или ноль, когда список становится пустым.</p>
 </dd>
   </dl>
 
@@ -416,13 +402,11 @@ Sets the last using the specified element.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteDoublyLinkedListMethodsBase_1_SetSize__0_" data-uid="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase`1.SetSize(`0)">
   SetSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteDoublyLinkedListMethodsBase.cs/#L80"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Sets the size using the specified size.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Stores the number of elements in the list.</p>
+<p>Сохраняет количество элементов в списке.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -433,8 +417,8 @@ Sets the size using the specified size.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>size</code> <span class="xref">TElement</span></dt>
-    <dd><p>The size.</p>
-<p></p>
+    <dd><p>The new number of elements in the list.</p>
+<p>Новое количество элементов в списке.</p>
 </dd>
   </dl>
 

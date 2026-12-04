@@ -75,7 +75,7 @@
 
 
   <h1 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1" class="text-break">
-Class SizeBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L39"><i class="bi bi-code-slash"></i></a>
+Class SizeBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L52"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -101,7 +101,9 @@ Represents the size balanced tree methods (Chen Qifeng, "Size Balanced Tree", 20
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -286,9 +288,20 @@ Such a tree with <code>n</code> nodes is at most about <code>1.44 · log2(n)</co
 Only subtree sizes are used for balancing.
 </p>
 <p>
+Каждый узел <code>t</code> сохраняет свойства дерева, сбалансированного по размеру: каждое дочернее поддерево <code>t</code> не меньше обоих поддеревьев своего брата,
+<code>size(t.left) ≥ size(t.right.left), size(t.right.right)</code> и <code>size(t.right) ≥ size(t.left.left), size(t.left.right)</code>.
+Высота такого дерева с <code>n</code> узлами не превышает примерно <code>1.44 · log2(n)</code> уровней — та же граница, что и у АВЛ-дерева.
+Для балансировки используются только размеры поддеревьев.
+</p>
+<p>
 Every attach and every detach restores the properties with <code>Maintain</code> on each node of the changed path, from the bottom up.
 <code>Maintain</code> checks one side of a node with two size comparisons and rotates only when that side became too heavy.
 The amortized number of rotations per operation is constant.
+</p>
+<p>
+Каждое присоединение и каждое отсоединение восстанавливает свойства с помощью <code>Maintain</code> на каждом узле изменённого пути, снизу вверх.
+<code>Maintain</code> проверяет одну сторону узла двумя сравнениями размеров и выполняет поворот, только когда эта сторона стала слишком тяжёлой.
+Амортизированное число поворотов на операцию постоянно.
 </p>
 </div>
 
@@ -300,10 +313,19 @@ The amortized number of rotations per operation is constant.
 
   <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.attachCount">
   attachCount
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L66"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Counts attachments for compatibility with derived trees. The counter resets after every second attachment.</p>
+  <div class="markdown level1 summary"><p>
+Counts the attaches; it is kept for derived trees that read it, and the balancing does not use it.
+<a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_BeforeAttach">BeforeAttach()</a> increases it and <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AfterAttach">AfterAttach()</a> resets it to zero when it is greater than one,
+so after the attaches it is 1, 0, 1, 0 and so on.
+</p>
+<p>
+Считает присоединения; он сохранён для производных деревьев, которые его читают, а балансировка его не использует.
+<a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_BeforeAttach">BeforeAttach()</a> увеличивает его, а <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AfterAttach">AfterAttach()</a> сбрасывает его в ноль, когда он больше единицы,
+поэтому после присоединений он равен 1, 0, 1, 0 и так далее.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -336,10 +358,16 @@ The amortized number of rotations per operation is constant.
 
   <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AfterAttach" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AfterAttach">
   AfterAttach()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L89"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>
+Resets <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount">attachCount</a> to zero at the end of an attach when it is greater than one, that is, after every second attach.
+</p>
+<p>
+Сбрасывает <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount">attachCount</a> в ноль в конце присоединения, когда он больше единицы, то есть после каждого второго присоединения.
+</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -362,7 +390,7 @@ The amortized number of rotations per operation is constant.
 
   <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.AttachCore(`0@,`0)">
   AttachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L113"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -405,10 +433,16 @@ Attaches the node to the subtree with the specified root and restores the size b
 
   <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_BeforeAttach" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.BeforeAttach">
   BeforeAttach()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L76"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>
+Increases <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount">attachCount</a> by one at the start of every attach.
+</p>
+<p>
+Увеличивает <a class="xref" href="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount">attachCount</a> на единицу в начале каждого присоединения.
+</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -431,7 +465,7 @@ Attaches the node to the subtree with the specified root and restores the size b
 
   <h3 id="Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.DetachCore(`0@,`0)">
   DetachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L129"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L188"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -486,7 +520,7 @@ Detaches the node from the subtree with the specified root and restores the size
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L39" class="edit-link">Edit this page</a>
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs/#L52" class="edit-link">Edit this page</a>
         </div>
 
 

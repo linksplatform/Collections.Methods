@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class RelativeDoublyLinkedListMethodsBase&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
       
-      <meta name="description" content="Represents the relative doubly linked list methods base.">
+      <meta name="description" content="Provides the base for the methods of relative doubly linked lists: many lists share one storage of elements, and each list keeps its first element, last element and size at its head element (for example, the record that owns the list), so every operation takes the head that identifies the list. Предоставляет основу для методов относительных двусвязных списков: множество списков используют одно хранилище элементов, и каждый список хранит свой первый элемент, последний элемент и размер в своём головном элементе (например, в записи, которой принадлежит список), поэтому каждая операция принимает головной элемент, обозначающий список.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -83,10 +83,8 @@ Class RelativeDoublyLinkedListMethodsBase&lt;TElement&gt;  <a class="header-acti
   <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>
-Represents the relative doubly linked list methods base.
-</p>
-<p></p>
+  <div class="markdown summary"><p>Provides the base for the methods of relative doubly linked lists: many lists share one storage of elements, and each list keeps its first element, last element and size at its head element (for example, the record that owns the list), so every operation takes the head that identifies the list.</p>
+<p>Предоставляет основу для методов относительных двусвязных списков: множество списков используют одно хранилище элементов, и каждый список хранит свой первый элемент, последний элемент и размер в своём головном элементе (например, в записи, которой принадлежит список), поэтому каждая операция принимает головной элемент, обозначающий список.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -99,7 +97,9 @@ Represents the relative doubly linked list methods base.
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the element and head indices and of the list sizes; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и головных элементов, а также размеров списков; ноль означает, что элемента нет.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -171,13 +171,11 @@ Represents the relative doubly linked list methods base.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_DecrementSize__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.DecrementSize(`0)">
   DecrementSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L126"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Decrements the size using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Decreases the stored size of the list that belongs to the specified head element by one.</p>
+<p>Уменьшает на единицу сохранённый размер списка, принадлежащего указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -188,8 +186,8 @@ Decrements the size using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
   </dl>
 
@@ -208,13 +206,11 @@ Decrements the size using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_GetFirst__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.GetFirst(`0)">
   GetFirst(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L29"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Gets the first using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Gets the first element of the list that belongs to the specified head element.</p>
+<p>Возвращает первый элемент списка, принадлежащего указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -225,16 +221,16 @@ Gets the first using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The index of the first element of the list, or zero if the list is empty.</p>
+<p>Индекс первого элемента списка или ноль, если список пуст.</p>
 </dd>
   </dl>
 
@@ -252,13 +248,11 @@ Gets the first using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_GetLast__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.GetLast(`0)">
   GetLast(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L44"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Gets the last using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Gets the last element of the list that belongs to the specified head element.</p>
+<p>Возвращает последний элемент списка, принадлежащего указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -269,16 +263,16 @@ Gets the last using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The index of the last element of the list, or zero if the list is empty.</p>
+<p>Индекс последнего элемента списка или ноль, если список пуст.</p>
 </dd>
   </dl>
 
@@ -296,13 +290,11 @@ Gets the last using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_GetSize__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.GetSize(`0)">
   GetSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L59"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Gets the size using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Gets the number of elements in the list that belongs to the specified head element.</p>
+<p>Возвращает количество элементов в списке, принадлежащем указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -313,16 +305,16 @@ Gets the size using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The number of elements stored for the list of the head element.</p>
+<p>Количество элементов, сохранённое для списка головного элемента.</p>
 </dd>
   </dl>
 
@@ -340,13 +332,11 @@ Gets the size using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_IncrementSize__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.IncrementSize(`0)">
   IncrementSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L129"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L115"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Increments the size using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Increases the stored size of the list that belongs to the specified head element by one.</p>
+<p>Увеличивает на единицу сохранённый размер списка, принадлежащего указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -357,8 +347,8 @@ Increments the size using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
   </dl>
 
@@ -377,13 +367,11 @@ Increments the size using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_SetFirst__0__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.SetFirst(`0,`0)">
   SetFirst(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L74"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Sets the first using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Stores the first element of the list that belongs to the specified head element.</p>
+<p>Сохраняет первый элемент списка, принадлежащего указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -394,12 +382,12 @@ Sets the first using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the new first element, or zero when the list becomes empty.</p>
+<p>Индекс нового первого элемента или ноль, когда список становится пустым.</p>
 </dd>
   </dl>
 
@@ -418,13 +406,11 @@ Sets the first using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_SetLast__0__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.SetLast(`0,`0)">
   SetLast(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L89"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Sets the last using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Stores the last element of the list that belongs to the specified head element.</p>
+<p>Сохраняет последний элемент списка, принадлежащего указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -435,12 +421,12 @@ Sets the last using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the new last element, or zero when the list becomes empty.</p>
+<p>Индекс нового последнего элемента или ноль, когда список становится пустым.</p>
 </dd>
   </dl>
 
@@ -459,13 +445,11 @@ Sets the last using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListMethodsBase_1_SetSize__0__0_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase`1.SetSize(`0,`0)">
   SetSize(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListMethodsBase.cs/#L104"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Sets the size using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Stores the number of elements in the list that belongs to the specified head element.</p>
+<p>Сохраняет количество элементов в списке, принадлежащем указанному головному элементу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -476,12 +460,12 @@ Sets the size using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>size</code> <span class="xref">TElement</span></dt>
-    <dd><p>The size.</p>
-<p></p>
+    <dd><p>The new number of elements in the list.</p>
+<p>Новое количество элементов в списке.</p>
 </dd>
   </dl>
 

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class RelativeOpenDoublyLinkedListMethods&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
       
-      <meta name="description" content="Represents the relative open doubly linked list methods.">
+      <meta name="description" content="Provides the methods that attach and detach elements of relative open doubly linked lists: each list is identified by its head element, which stores the first element, last element and size of that list, and the ends of each list are not linked to each other (the first element has no previous element and the last element has no next element). Предоставляет методы присоединения и отсоединения элементов относительных незамкнутых двусвязных списков: каждый список обозначается своим головным элементом, который хранит первый элемент, последний элемент и размер этого списка, а концы каждого списка не связаны друг с другом (у первого элемента нет предыдущего, а у последнего нет следующего).">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -75,7 +75,7 @@
 
 
   <h1 id="Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1" data-uid="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods`1" class="text-break">
-Class RelativeOpenDoublyLinkedListMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L14"><i class="bi bi-code-slash"></i></a>
+Class RelativeOpenDoublyLinkedListMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L18"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -83,10 +83,8 @@ Class RelativeOpenDoublyLinkedListMethods&lt;TElement&gt;  <a class="header-acti
   <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>
-Represents the relative open doubly linked list methods.
-</p>
-<p></p>
+  <div class="markdown summary"><p>Provides the methods that attach and detach elements of relative open doubly linked lists: each list is identified by its head element, which stores the first element, last element and size of that list, and the ends of each list are not linked to each other (the first element has no previous element and the last element has no next element).</p>
+<p>Предоставляет методы присоединения и отсоединения элементов относительных незамкнутых двусвязных списков: каждый список обозначается своим головным элементом, который хранит первый элемент, последний элемент и размер этого списка, а концы каждого списка не связаны друг с другом (у первого элемента нет предыдущего, а у последнего нет следующего).</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -99,7 +97,9 @@ Represents the relative open doubly linked list methods.
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the element and head indices and of the list sizes; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и головных элементов, а также размеров списков; ноль означает, что элемента нет.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -179,6 +179,10 @@ Represents the relative open doubly linked list methods.
 
 
 
+  <h2 id="Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>An empty list has zero as both its first and last element. The missing neighbours of the end elements are represented by zero links.</p>
+<p>У пустого списка и первый, и последний элемент равны нулю. Отсутствующие соседи крайних элементов представлены нулевыми ссылками.</p>
+</div>
 
 
   <h2 class="section" id="methods">Methods
@@ -192,10 +196,8 @@ Represents the relative open doubly linked list methods.
   <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L69"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the after using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts a new element into the list of the head element immediately after the base element and increases the size of that list by one. If the base element has no next element, the new element becomes the last element of the list.</p>
+<p>Вставляет новый элемент в список головного элемента сразу после базового элемента и увеличивает размер этого списка на единицу. Если у базового элемента нет следующего, новый элемент становится последним элементом списка.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -206,16 +208,16 @@ Attaches the after using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>baseElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The base element.</p>
-<p></p>
+    <dd><p>The index of an element that is already in the list of <code class="paramref">headElement</code>.</p>
+<p>Индекс элемента, который уже находится в списке <code class="paramref">headElement</code>.</p>
 </dd>
     <dt><code>newElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The new element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -234,13 +236,11 @@ Attaches the after using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1_AttachAsFirst__0__0_" data-uid="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods`1.AttachAsFirst(`0,`0)">
   AttachAsFirst(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L98"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the as first using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts the element at the beginning of the list of the head element and increases the size of that list by one. If the list is empty, the element becomes both its first and last element, and its previous and next links are set to zero.</p>
+<p>Вставляет элемент в начало списка головного элемента и увеличивает размер этого списка на единицу. Если список пуст, элемент становится одновременно его первым и последним элементом, а его ссылки на предыдущий и следующий элементы обнуляются.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -251,12 +251,12 @@ Attaches the as first using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -275,13 +275,11 @@ Attaches the as first using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1_AttachAsLast__0__0_" data-uid="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods`1.AttachAsLast(`0,`0)">
   AttachAsLast(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L127"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the as last using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts the element at the end of the list of the head element and increases the size of that list by one. If the list is empty, the element is attached as its only element by <a class="xref" href="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods-1.html#Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1_AttachAsFirst__0__0_">AttachAsFirst(TElement, TElement)</a>.</p>
+<p>Вставляет элемент в конец списка головного элемента и увеличивает размер этого списка на единицу. Если список пуст, элемент присоединяется как единственный с помощью <a class="xref" href="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods-1.html#Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1_AttachAsFirst__0__0_">AttachAsFirst(TElement, TElement)</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -292,12 +290,12 @@ Attaches the as last using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -316,13 +314,11 @@ Attaches the as last using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1_AttachBefore__0__0__0_" data-uid="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods`1.AttachBefore(`0,`0,`0)">
   AttachBefore(TElement, TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the before using the specified head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts a new element into the list of the head element immediately before the base element and increases the size of that list by one. If the base element has no previous element, the new element becomes the first element of the list.</p>
+<p>Вставляет новый элемент в список головного элемента непосредственно перед базовым элементом и увеличивает размер этого списка на единицу. Если у базового элемента нет предыдущего, новый элемент становится первым элементом списка.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -333,16 +329,16 @@ Attaches the before using the specified head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>baseElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The base element.</p>
-<p></p>
+    <dd><p>The index of an element that is already in the list of <code class="paramref">headElement</code>.</p>
+<p>Индекс элемента, который уже находится в списке <code class="paramref">headElement</code>.</p>
 </dd>
     <dt><code>newElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The new element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -361,13 +357,11 @@ Attaches the before using the specified head element.
 
   <h3 id="Platform_Collections_Methods_Lists_RelativeOpenDoublyLinkedListMethods_1_Detach__0__0_" data-uid="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods`1.Detach(`0,`0)">
   Detach(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L158"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L152"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Detaches the head element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Removes the element from the list of the head element: links its previous and next elements to each other, makes the next element the first one if the removed element had no previous element, makes the previous element the last one if it had no next element, resets the links of the removed element to zero and decreases the size of the list by one.</p>
+<p>Удаляет элемент из списка головного элемента: связывает друг с другом его предыдущий и следующий элементы, делает следующий элемент первым, если у удаляемого элемента не было предыдущего, делает предыдущий элемент последним, если у него не было следующего, обнуляет ссылки удалённого элемента и уменьшает размер списка на единицу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -378,12 +372,12 @@ Detaches the head element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>headElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The head element.</p>
-<p></p>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
 </dd>
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of an element that is in the list of <code class="paramref">headElement</code>.</p>
+<p>Индекс элемента, который находится в списке <code class="paramref">headElement</code>.</p>
 </dd>
   </dl>
 
@@ -406,7 +400,7 @@ Detaches the head element.
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L14" class="edit-link">Edit this page</a>
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeOpenDoublyLinkedListMethods.cs/#L18" class="edit-link">Edit this page</a>
         </div>
 
 

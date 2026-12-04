@@ -74,7 +74,8 @@
 
 <p><a href="https://app.codacy.com/gh/linksplatform/Collections.Methods?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=linksplatform/Collections.Methods&amp;utm_campaign=Badge_Grade_Settings"><img src="https://api.codacy.com/project/badge/Grade/93884a3e5b184aafbf9e900369766972" alt="Codacy Badge"></a>
 <a href="https://www.codefactor.io/repository/github/linksplatform/collections.methods"><img src="https://www.codefactor.io/repository/github/linksplatform/collections.methods/badge" alt="CodeFactor"></a>
-<a href="https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml"><img src="https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a></p>
+<a href="https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml"><img src="https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+<a href="https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml"><img src="https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml/badge.svg" alt="XML documentation"></a></p>
 <table>
 <thead>
 <tr>
@@ -111,6 +112,34 @@ with code for e-readers.</p>
 builds the DocFX site on every pull request and publishes it from <code>main</code>,
 including the
 <a href="https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.Documentation.pdf">API documentation PDF</a>.</p>
+<p>The
+<a href="https://linksplatform.github.io/Collections.Methods/cpp/">C++ API documentation</a>
+is generated from the same comments by Doxygen. The
+<a href="https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml">XML documentation workflow</a>
+builds and validates it on every pull request and publishes it from <code>main</code>.</p>
+<p>Every public and protected C# and C++ type and member, in the libraries, tests,
+benchmarks and examples, has XML documentation comments with an English and a
+Russian <code>&lt;para&gt;</code>. The
+<a href="https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml">XML documentation workflow</a>
+keeps it so:</p>
+<ul>
+<li><code>node .github/scripts/check-xml-docs.mjs</code> checks that every <code>///</code> comment is
+well-formed XML with a <code>&lt;summary&gt;</code>, that every <code>&lt;summary&gt;</code>, <code>&lt;param&gt;</code>,
+<code>&lt;typeparam&gt;</code>, <code>&lt;returns&gt;</code> and <code>&lt;remarks&gt;</code> has an English and then a Russian
+paragraph, and that every generic type parameter has a <code>&lt;typeparam&gt;</code>;</li>
+<li><code>.github/scripts/check-doxygen-coverage.sh</code> runs the pinned Doxygen release
+with the repository
+<a href="https://github.com/linksplatform/Collections.Methods/blob/main/Doxyfile"><code>Doxyfile</code></a>
+and fails on any undocumented element, parameter or return value;</li>
+<li><code>.github/scripts/build-cpp-docs.sh</code> builds the C++ API documentation, failing
+on any Doxygen warning, with <code>.github/scripts/doxygen-para-filter.mjs</code> keeping
+the English and the Russian descriptions of parameters and return values on
+separate lines, and <code>.github/scripts/validate-cpp-docs.sh</code> checks its pages,
+including those descriptions, before they are uploaded and again before they
+are published.</li>
+</ul>
+<p>Every C# project also sets <code>GenerateDocumentationFile</code>, so
+<code>dotnet build -warnaserror</code> fails on a missing comment (CS1591).</p>
 <h2 id="depend-on">Depend on</h2>
 <ul>
 <li><a href="https://github.com/linksplatform/Numbers">Platform.Numbers</a></li>

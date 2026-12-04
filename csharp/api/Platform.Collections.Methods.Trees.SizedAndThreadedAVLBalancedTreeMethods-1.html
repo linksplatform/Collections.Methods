@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
       
-      <meta name="description" content="Combination of Size, Height (AVL), and threads.">
+      <meta name="description" content="Represents the methods of a threaded binary search tree that is balanced by the heights of its subtrees (AVL) and keeps the sizes of its subtrees.   Представляет методы прошитого двоичного дерева поиска, которое сбалансировано по высотам своих поддеревьев (АВЛ) и хранит размеры своих поддеревьев.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -75,7 +75,7 @@
 
 
   <h1 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1" class="text-break">
-Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L30"><i class="bi bi-code-slash"></i></a>
+Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L53"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -83,7 +83,12 @@ Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;  <a class="header-a
   <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Combination of Size, Height (AVL), and threads.</p>
+  <div class="markdown summary"><p>
+Represents the methods of a threaded binary search tree that is balanced by the heights of its subtrees (AVL) and keeps the sizes of its subtrees.
+</p>
+<p>
+Представляет методы прошитого двоичного дерева поиска, которое сбалансировано по высотам своих поддеревьев (АВЛ) и хранит размеры своих поддеревьев.
+</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -96,7 +101,9 @@ Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;  <a class="header-a
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -246,18 +253,34 @@ Class SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;  <a class="header-a
 
   <h2 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>
-Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a> by Thomas R. Lawrence (2016).
-Which itself based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a> by Peter Mattis, Spencer Kimball, Josh MacDonald and the GLib Team; TreeLib attributes its threaded AVL tree to Maurizio Monge.
+Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a> by Thomas R. Lawrence (2016), which itself is based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a> by Peter Mattis, Spencer Kimball, Josh MacDonald and the GLib Team; TreeLib attributes its threaded AVL tree to Maurizio Monge.
 </p>
 <p>
-The AVL tree was invented by Georgy Adelson-Velsky and Evgenii Landis: <a href="https://en.wikipedia.org/wiki/AVL_tree">"An algorithm for the organization of information"</a>, Doklady Akademii Nauk SSSR 146, 263–266 (1962).
-Threads in place of empty child links were introduced by Alan J. Perlis and Charles Thornton: <a href="https://doi.org/10.1145/367177.367202">"Symbol manipulation by threaded lists"</a>, Communications of the ACM 3(4), 195–204 (1960).
+Основано на: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a> Томаса Р. Лоуренса (2016), который, в свою очередь, основан на: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a> Питера Маттиса, Спенсера Кимбалла, Джоша Макдональда и команды GLib; TreeLib называет автором своего прошитого АВЛ-дерева Маурицио Монге.
 </p>
 <p>
-АВЛ-дерево придумали Георгий Адельсон-Вельский и Евгений Ландис (1962); прошивку вместо пустых ссылок на потомков предложили Алан Перлис и Чарльз Торнтон (1960).
+The AVL tree was invented by Georgy Adelson-Velsky and Evgenii Landis: <a href="https://en.wikipedia.org/wiki/AVL_tree">"An algorithm for the organization of information"</a>, Doklady Akademii Nauk SSSR 146, 263–266 (1962). Threads in place of empty child links were introduced by Alan J. Perlis and Charles Thornton: <a href="https://doi.org/10.1145/367177.367202">"Symbol manipulation by threaded lists"</a>, Communications of the ACM 3(4), 195–204 (1960).
+</p>
+<p>
+АВЛ-дерево придумали Георгий Адельсон-Вельский и Евгений Ландис: <a href="https://en.wikipedia.org/wiki/AVL_tree">«Один алгоритм организации информации»</a>, Доклады Академии наук СССР 146, 263–266 (1962). Прошивку вместо пустых ссылок на потомков предложили Алан Перлис и Чарльз Торнтон: <a href="https://doi.org/10.1145/367177.367202">«Symbol manipulation by threaded lists»</a>, Communications of the ACM 3(4), 195–204 (1960).
+</p>
+<p>
+Besides the left link, the right link and the size, every node keeps its balance (the height of its right subtree minus the height of its left subtree,
+from -1 to 1 between operations) and two flags that tell whether its links point to children.
+A link that does not point to a child is a thread: the left one points to the previous node in key order and the right one to the next node,
+or the link is zero at the ends of the tree. So the next and the previous nodes are found without parent links, and attach and detach need no recursion.
+</p>
+<p>
+Кроме левой ссылки, правой ссылки и размера, каждый узел хранит свой баланс (высоту своего правого поддерева минус высоту своего левого поддерева,
+от -1 до 1 между операциями) и два флага, которые показывают, указывают ли его ссылки на потомков.
+Ссылка, которая не указывает на потомка, является нитью: левая указывает на предыдущий в порядке ключей узел, а правая — на следующий,
+либо ссылка равна нулю на концах дерева. Поэтому следующий и предыдущий узлы находятся без ссылок на родителей, а присоединению и отсоединению не нужна рекурсия.
 </p>
 <p>
 The path buffer belongs to the instance, so one instance must not be used by several threads at once.
+</p>
+<p>
+Буфер пути принадлежит экземпляру, поэтому один экземпляр нельзя использовать из нескольких потоков одновременно.
 </p>
 </div>
 
@@ -270,13 +293,19 @@ The path buffer belongs to the instance, so one instance must not be used by sev
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.AttachCore(`0@,`0)">
   AttachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L338"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L397"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Attaches the core using the specified root.
+Inserts the node into the non-empty tree as a leaf: walks down from the root by the keys, increases the sizes on the path,
+puts the node in place of the thread where it belongs and gives it threads to its previous and next nodes.
+Then updates the balances back up the path until a subtree keeps its height, rotating the subtree that became unbalanced.
 </p>
-<p></p>
+<p>
+Вставляет узел в непустое дерево как лист: спускается от корня по ключам, увеличивает размеры на пути,
+ставит узел на место нити, где он должен находиться, и даёт ему нити к предыдущему и следующему узлам.
+Затем обновляет балансы обратно вверх по пути, пока поддерево не сохранит свою высоту, поворачивая поддерево, которое стало несбалансированным.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -287,12 +316,12 @@ Attaches the core using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the tree, which is not zero; it changes when the root changes.</p>
+<p>Ссылка на корень дерева, который не равен нулю; она меняется, когда меняется корень.</p>
 </dd>
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The node to attach; its links, size, flags and balance must be zero, as <a class="xref" href="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_ClearNode__0_">ClearNode(TElement)</a> leaves them.</p>
+<p>Присоединяемый узел; его ссылки, размер, флаги и баланс должны быть нулевыми, как их оставляет <a class="xref" href="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_ClearNode__0_">ClearNode(TElement)</a>.</p>
 </dd>
   </dl>
 
@@ -307,8 +336,8 @@ Attaches the core using the specified root.
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>Node with the same key already attached to a tree.</p>
-<p></p>
+    <dd><p>A node with the same key is already in the tree; the sizes changed by the search are restored before the exception is thrown.</p>
+<p>Узел с таким же ключом уже находится в дереве; размеры, изменённые поиском, восстанавливаются до выбрасывания исключения.</p>
 </dd>
   </dl>
 
@@ -318,13 +347,15 @@ Attaches the core using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_ClearNode__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.ClearNode(`0)">
   ClearNode(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L908"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L987"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Clears the node using the specified node.
+Resets the links, the size, the child flags and the balance of the node to zero, so that the node no longer refers to the tree and can be attached again.
 </p>
-<p></p>
+<p>
+Сбрасывает ссылки, размер, флаги потомков и баланс узла в ноль, чтобы узел больше не ссылался на дерево и мог быть присоединён снова.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -335,8 +366,8 @@ Clears the node using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
@@ -355,13 +386,15 @@ Clears the node using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_Contains__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.Contains(`0,`0)">
   Contains(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L110"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L139"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Determines whether this instance contains.
+Determines whether the tree contains a node with the same key as the specified node, by a binary search from the root that follows only the links to children.
 </p>
-<p></p>
+<p>
+Определяет, содержит ли дерево узел с тем же ключом, что и указанный узел, с помощью двоичного поиска от корня, который переходит только по ссылкам на потомков.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -372,20 +405,20 @@ Determines whether this instance contains.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node whose key is searched for; the node itself does not have to be in the tree.</p>
+<p>Индекс узла, ключ которого ищется; сам узел не обязан находиться в дереве.</p>
 </dd>
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The root of the tree, or zero for an empty tree.</p>
+<p>Корень дерева или ноль для пустого дерева.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The bool</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if a node with an equal key is in the tree; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если в дереве есть узел с равным ключом; иначе <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
 </dd>
   </dl>
 
@@ -403,13 +436,15 @@ Determines whether this instance contains.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_DecrementBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.DecrementBalance(`0)">
   DecrementBalance(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L181"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L218"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Decrements the balance using the specified node.
+Decreases the balance of the node by one, because its left subtree became higher or its right subtree became lower.
 </p>
-<p></p>
+<p>
+Уменьшает баланс узла на единицу, потому что его левое поддерево стало выше или его правое поддерево стало ниже.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -420,8 +455,8 @@ Decrements the balance using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
@@ -440,13 +475,19 @@ Decrements the balance using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.DetachCore(`0@,`0)">
   DetachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L688"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L765"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Detaches the core using the specified root.
+Removes the node from the tree: walks down from the root by the keys, decreases the sizes on the path, unlinks the node and fixes the threads of its neighbours;
+a node with two children is replaced with the next node in key order.
+Then updates the balances back up the path until a subtree keeps its height, rotating the subtrees that became unbalanced, and clears the node.
 </p>
-<p></p>
+<p>
+Удаляет узел из дерева: спускается от корня по ключам, уменьшает размеры на пути, отцепляет узел и исправляет нити его соседей;
+узел с двумя потомками заменяется следующим в порядке ключей узлом.
+Затем обновляет балансы обратно вверх по пути, пока поддерево не сохранит свою высоту, поворачивая поддеревья, которые стали несбалансированными, и очищает узел.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -457,12 +498,12 @@ Detaches the core using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the tree; it changes when the root changes and becomes zero when the last node is detached.</p>
+<p>Ссылка на корень дерева; она меняется, когда меняется корень, и становится нулём, когда отсоединяется последний узел.</p>
 </dd>
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The node to detach; it must be in the tree.</p>
+<p>Отсоединяемый узел; он должен находиться в дереве.</p>
 </dd>
   </dl>
 
@@ -477,12 +518,8 @@ Detaches the core using the specified root.
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>Cannot find a node.</p>
-<p></p>
-</dd>
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>Cannot find a node.</p>
-<p></p>
+    <dd><p>No node with the key of the node is in the tree; the sizes changed by the search are restored before the exception is thrown.</p>
+<p>В дереве нет узла с ключом этого узла; размеры, изменённые поиском, восстанавливаются до выбрасывания исключения.</p>
 </dd>
   </dl>
 
@@ -492,13 +529,15 @@ Detaches the core using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetBalance(`0)">
   GetBalance(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L300"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L351"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the balance using the specified node.
+Returns the balance of the node: the height of its right subtree minus the height of its left subtree.
 </p>
-<p></p>
+<p>
+Возвращает баланс узла: высоту его правого поддерева минус высоту его левого поддерева.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -509,16 +548,16 @@ Gets the balance using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a></dt>
-    <dd><p>The sbyte</p>
-<p></p>
+    <dd><p>The balance, from -1 to 1 between operations; -2 or 2 only for a short time while the tree is rebalanced.</p>
+<p>Баланс, от -1 до 1 между операциями; -2 или 2 лишь ненадолго, пока дерево перебалансируется.</p>
 </dd>
   </dl>
 
@@ -536,13 +575,15 @@ Gets the balance using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftIsChild__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftIsChild(`0)">
   GetLeftIsChild(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L232"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L275"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Determines whether this instance get left is child.
+Determines whether the left link of the node points to its left child rather than being a thread to the previous node in key order (or zero).
 </p>
-<p></p>
+<p>
+Определяет, указывает ли левая ссылка узла на его левого потомка, а не является нитью к предыдущему в порядке ключей узлу (или нулём).
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -553,16 +594,16 @@ Determines whether this instance get left is child.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The bool</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the left link is a child; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> if it is a thread.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если левая ссылка — потомок; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, если она — нить.</p>
 </dd>
   </dl>
 
@@ -580,13 +621,15 @@ Determines whether this instance get left is child.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftOrDefault__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftOrDefault(`0)">
   GetLeftOrDefault(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L198"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L237"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the left or default using the specified node.
+Returns the left child of the node, or zero if the left link of the node is a thread or zero.
 </p>
-<p></p>
+<p>
+Возвращает левого потомка узла или ноль, если левая ссылка узла является нитью или равна нулю.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -597,16 +640,16 @@ Gets the left or default using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node.</p>
+<p>Индекс узла.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The left child of the node, or zero.</p>
+<p>Левый потомок узла или ноль.</p>
 </dd>
   </dl>
 
@@ -624,13 +667,15 @@ Gets the left or default using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetLeftest__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetLeftest(`0)">
   GetLeftest(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L107"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the leftest using the specified current.
+Returns the leftmost node of the subtree, that is, the node with the smallest key in it, following only the links that point to children and not the threads.
 </p>
-<p></p>
+<p>
+Возвращает самый левый узел поддерева, то есть узел с наименьшим ключом в нём, переходя только по ссылкам на потомков, а не по нитям.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -641,16 +686,16 @@ Gets the leftest using the specified current.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>current</code> <span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The leftmost node of the subtree, which is the root itself if it has no left child.</p>
+<p>Самый левый узел поддерева; это сам корень, если у него нет левого потомка.</p>
 </dd>
   </dl>
 
@@ -668,13 +713,15 @@ Gets the leftest using the specified current.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetNext__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetNext(`0)">
   GetNext(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L607"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L680"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the next using the specified node.
+Returns the next node in key order: the leftmost node of the right subtree if the node has a right child, otherwise the node that its right thread points to.
 </p>
-<p></p>
+<p>
+Возвращает следующий в порядке ключей узел: самый левый узел правого поддерева, если у узла есть правый потомок, иначе узел, на который указывает его правая нить.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -685,16 +732,16 @@ Gets the next using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The next node, or zero if the node is the last one in the tree.</p>
+<p>Следующий узел или ноль, если узел — последний в дереве.</p>
 </dd>
   </dl>
 
@@ -712,13 +759,15 @@ Gets the next using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetPrevious__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetPrevious(`0)">
   GetPrevious(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L632"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L707"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the previous using the specified node.
+Returns the previous node in key order: the rightmost node of the left subtree if the node has a left child, otherwise the node that its left thread points to.
 </p>
-<p></p>
+<p>
+Возвращает предыдущий в порядке ключей узел: самый правый узел левого поддерева, если у узла есть левый потомок, иначе узел, на который указывает его левая нить.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -729,16 +778,16 @@ Gets the previous using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The previous node, or zero if the node is the first one in the tree.</p>
+<p>Предыдущий узел или ноль, если узел — первый в дереве.</p>
 </dd>
   </dl>
 
@@ -756,13 +805,15 @@ Gets the previous using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightIsChild__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightIsChild(`0)">
   GetRightIsChild(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L266"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L313"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Determines whether this instance get right is child.
+Determines whether the right link of the node points to its right child rather than being a thread to the next node in key order (or zero).
 </p>
-<p></p>
+<p>
+Определяет, указывает ли правая ссылка узла на его правого потомка, а не является нитью к следующему в порядке ключей узлу (или нулём).
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -773,16 +824,16 @@ Determines whether this instance get right is child.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The bool</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the right link is a child; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> if it is a thread.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если правая ссылка — потомок; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, если она — нить.</p>
 </dd>
   </dl>
 
@@ -800,13 +851,15 @@ Determines whether this instance get right is child.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightOrDefault__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightOrDefault(`0)">
   GetRightOrDefault(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L215"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L256"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the right or default using the specified node.
+Returns the right child of the node, or zero if the right link of the node is a thread or zero.
 </p>
-<p></p>
+<p>
+Возвращает правого потомка узла или ноль, если правая ссылка узла является нитью или равна нулю.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -817,16 +870,16 @@ Gets the right or default using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node.</p>
+<p>Индекс узла.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The right child of the node, or zero.</p>
+<p>Правый потомок узла или ноль.</p>
 </dd>
   </dl>
 
@@ -844,13 +897,15 @@ Gets the right or default using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_GetRightest__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.GetRightest(`0)">
   GetRightest(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L79"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the rightest using the specified current.
+Returns the rightmost node of the subtree, that is, the node with the largest key in it, following only the links that point to children and not the threads.
 </p>
-<p></p>
+<p>
+Возвращает самый правый узел поддерева, то есть узел с наибольшим ключом в нём, переходя только по ссылкам на потомков, а не по нитям.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -861,16 +916,16 @@ Gets the rightest using the specified current.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>current</code> <span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The rightmost node of the subtree, which is the root itself if it has no right child.</p>
+<p>Самый правый узел поддерева; это сам корень, если у него нет правого потомка.</p>
 </dd>
   </dl>
 
@@ -888,13 +943,15 @@ Gets the rightest using the specified current.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_IncrementBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.IncrementBalance(`0)">
   IncrementBalance(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L168"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L203"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Increments the balance using the specified node.
+Increases the balance of the node by one, because its right subtree became higher or its left subtree became lower.
 </p>
-<p></p>
+<p>
+Увеличивает баланс узла на единицу, потому что его правое поддерево стало выше или его левое поддерево стало ниже.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -905,8 +962,8 @@ Increments the balance using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
@@ -925,13 +982,19 @@ Increments the balance using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_LeftRotateWithBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.LeftRotateWithBalance(`0)">
   LeftRotateWithBalance(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L481"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L546"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Lefts the rotate with balance using the specified node.
+Rotates the subtree to the left and updates the sizes, the balances and the child flags: the right child becomes the root of the subtree.
+If the right child had no left child, the right link of the old root becomes a thread to the new root.
+The caller must store the returned node in place of the old root.
 </p>
-<p></p>
+<p>
+Поворачивает поддерево влево и обновляет размеры, балансы и флаги потомков: правый потомок становится корнем поддерева.
+Если у правого потомка не было левого потомка, правая ссылка старого корня становится нитью к новому корню.
+Вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -942,16 +1005,16 @@ Lefts the rotate with balance using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The root of the subtree; its right link must point to a child.</p>
+<p>Корень поддерева; его правая ссылка должна указывать на потомка.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The new root of the subtree, which is the former right child.</p>
+<p>Новый корень поддерева, то есть бывший правый потомок.</p>
 </dd>
   </dl>
 
@@ -969,13 +1032,17 @@ Lefts the rotate with balance using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_PrintNode__0_System_Text_StringBuilder_System_Int32_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.PrintNode(`0,System.Text.StringBuilder,System.Int32)">
   PrintNode(TElement, StringBuilder, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L181"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the node using the specified node.
+Appends one node to the string builder as the base method does, and then a space, <code>l</code> if the left link is a child or <code>L</code> if it is a thread,
+<code>r</code> or <code>R</code> for the right link in the same way, another space and the balance of the node.
 </p>
-<p></p>
+<p>
+Добавляет один узел в построитель строк так же, как базовый метод, а затем пробел, <code>l</code>, если левая ссылка — потомок, или <code>L</code>, если она — нить,
+<code>r</code> или <code>R</code> для правой ссылки таким же образом, ещё один пробел и баланс узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -986,16 +1053,16 @@ Prints the node using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The string builder.</p>
-<p></p>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
 </dd>
     <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The level.</p>
-<p></p>
+    <dd><p>The number of tabs to write before the node.</p>
+<p>Число табуляций, записываемых перед узлом.</p>
 </dd>
   </dl>
 
@@ -1014,13 +1081,19 @@ Prints the node using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_RightRotateWithBalance__0_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.RightRotateWithBalance(`0)">
   RightRotateWithBalance(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L544"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L615"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Rights the rotate with balance using the specified node.
+Rotates the subtree to the right and updates the sizes, the balances and the child flags: the left child becomes the root of the subtree.
+If the left child had no right child, the left link of the old root becomes a thread to the new root.
+The caller must store the returned node in place of the old root.
 </p>
-<p></p>
+<p>
+Поворачивает поддерево вправо и обновляет размеры, балансы и флаги потомков: левый потомок становится корнем поддерева.
+Если у левого потомка не было правого потомка, левая ссылка старого корня становится нитью к новому корню.
+Вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1031,16 +1104,16 @@ Rights the rotate with balance using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The root of the subtree; its left link must point to a child.</p>
+<p>Корень поддерева; его левая ссылка должна указывать на потомка.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The new root of the subtree, which is the former left child.</p>
+<p>Новый корень поддерева, то есть бывший левый потомок.</p>
 </dd>
   </dl>
 
@@ -1058,13 +1131,15 @@ Rights the rotate with balance using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetBalance__0_System_SByte_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetBalance(`0,System.SByte)">
   SetBalance(TElement, sbyte)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L317"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L370"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Sets the balance using the specified node.
+Stores the balance of the node: the height of its right subtree minus the height of its left subtree.
 </p>
-<p></p>
+<p>
+Сохраняет баланс узла: высоту его правого поддерева минус высоту его левого поддерева.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1075,12 +1150,12 @@ Sets the balance using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a></dt>
-    <dd><p>The value.</p>
-<p></p>
+    <dd><p>The new balance of the node.</p>
+<p>Новый баланс узла.</p>
 </dd>
   </dl>
 
@@ -1099,13 +1174,15 @@ Sets the balance using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetLeftIsChild__0_System_Boolean_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetLeftIsChild(`0,System.Boolean)">
   SetLeftIsChild(TElement, bool)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L249"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L294"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Sets the left is child using the specified node.
+Stores whether the left link of the node points to its left child or is a thread.
 </p>
-<p></p>
+<p>
+Сохраняет, указывает ли левая ссылка узла на его левого потомка или является нитью.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1116,12 +1193,12 @@ Sets the left is child using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The value.</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the left link is a child; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> if it is a thread.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если левая ссылка — потомок; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, если она — нить.</p>
 </dd>
   </dl>
 
@@ -1140,13 +1217,15 @@ Sets the left is child using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_SetRightIsChild__0_System_Boolean_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.SetRightIsChild(`0,System.Boolean)">
   SetRightIsChild(TElement, bool)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L283"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L332"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Sets the right is child using the specified node.
+Stores whether the right link of the node points to its right child or is a thread.
 </p>
-<p></p>
+<p>
+Сохраняет, указывает ли правая ссылка узла на его правого потомка или является нитью.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1157,12 +1236,12 @@ Sets the right is child using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The value.</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the right link is a child; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> if it is a thread.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если правая ссылка — потомок; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, если она — нить.</p>
 </dd>
   </dl>
 
@@ -1181,7 +1260,7 @@ Sets the right is child using the specified node.
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L30" class="edit-link">Edit this page</a>
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs/#L53" class="edit-link">Edit this page</a>
         </div>
 
 

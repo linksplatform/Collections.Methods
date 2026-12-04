@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class AbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
       
-      <meta name="description" content="Represents the absolute circular doubly linked list methods.">
+      <meta name="description" content="Provides the methods that attach and detach elements of an absolute circular doubly linked list: a single list whose first element, last element and size are stored by the derived class, and whose last element links forward to the first one while the first element links back to the last one. Предоставляет методы присоединения и отсоединения элементов абсолютного кольцевого двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит производный класс, а последний элемент ссылается вперёд на первый, тогда как первый ссылается назад на последний.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -75,7 +75,7 @@
 
 
   <h1 id="Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1" data-uid="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods`1" class="text-break">
-Class AbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L14"><i class="bi bi-code-slash"></i></a>
+Class AbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L18"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -83,10 +83,8 @@ Class AbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt;  <a class="header-
   <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>
-Represents the absolute circular doubly linked list methods.
-</p>
-<p></p>
+  <div class="markdown summary"><p>Provides the methods that attach and detach elements of an absolute circular doubly linked list: a single list whose first element, last element and size are stored by the derived class, and whose last element links forward to the first one while the first element links back to the last one.</p>
+<p>Предоставляет методы присоединения и отсоединения элементов абсолютного кольцевого двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит производный класс, а последний элемент ссылается вперёд на первый, тогда как первый ссылается назад на последний.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -99,7 +97,9 @@ Represents the absolute circular doubly linked list methods.
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the element indices and of the list size; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка; ноль означает, что элемента нет.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -179,6 +179,10 @@ Represents the absolute circular doubly linked list methods.
 
 
 
+  <h2 id="Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>An empty list has zero as both its first and last element. A list of one element links that element to itself in both directions.</p>
+<p>У пустого списка и первый, и последний элемент равны нулю. В списке из одного элемента этот элемент ссылается сам на себя в обоих направлениях.</p>
+</div>
 
 
   <h2 class="section" id="methods">Methods
@@ -192,10 +196,8 @@ Represents the absolute circular doubly linked list methods.
   <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L58"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the after using the specified base element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts a new element into the list immediately after the base element and increases the size by one. If the base element is the last element, the new element becomes the last one.</p>
+<p>Вставляет новый элемент в список сразу после базового элемента и увеличивает размер на единицу. Если базовый элемент является последним, новый элемент становится последним.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -206,12 +208,12 @@ Attaches the after using the specified base element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>baseElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The base element.</p>
-<p></p>
+    <dd><p>The index of an element that is already in the list.</p>
+<p>Индекс элемента, который уже находится в списке.</p>
 </dd>
     <dt><code>newElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The new element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -230,13 +232,11 @@ Attaches the after using the specified base element.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1_AttachAsFirst__0_" data-uid="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods`1.AttachAsFirst(`0)">
   AttachAsFirst(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L80"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the as first using the specified element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts the element at the beginning of the list and increases the size by one. If the list is empty, the element becomes both its first and last element and links to itself in both directions.</p>
+<p>Вставляет элемент в начало списка и увеличивает размер на единицу. Если список пуст, элемент становится одновременно его первым и последним элементом и ссылается сам на себя в обоих направлениях.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -247,8 +247,8 @@ Attaches the as first using the specified element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -267,13 +267,11 @@ Attaches the as first using the specified element.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1_AttachAsLast__0_" data-uid="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods`1.AttachAsLast(`0)">
   AttachAsLast(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L105"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the as last using the specified element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts the element at the end of the list and increases the size by one. If the list is empty, the element is attached as its only element by <a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods-1.html#Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1_AttachAsFirst__0_">AttachAsFirst(TElement)</a>.</p>
+<p>Вставляет элемент в конец списка и увеличивает размер на единицу. Если список пуст, элемент присоединяется как единственный с помощью <a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods-1.html#Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1_AttachAsFirst__0_">AttachAsFirst(TElement)</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -284,8 +282,8 @@ Attaches the as last using the specified element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -304,13 +302,11 @@ Attaches the as last using the specified element.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1_AttachBefore__0__0_" data-uid="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods`1.AttachBefore(`0,`0)">
   AttachBefore(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L32"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Attaches the before using the specified base element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Inserts a new element into the list immediately before the base element and increases the size by one. If the base element is the first element, the new element becomes the first one.</p>
+<p>Вставляет новый элемент в список непосредственно перед базовым элементом и увеличивает размер на единицу. Если базовый элемент является первым, новый элемент становится первым.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -321,12 +317,12 @@ Attaches the before using the specified base element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>baseElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The base element.</p>
-<p></p>
+    <dd><p>The index of an element that is already in the list.</p>
+<p>Индекс элемента, который уже находится в списке.</p>
 </dd>
     <dt><code>newElement</code> <span class="xref">TElement</span></dt>
-    <dd><p>The new element.</p>
-<p></p>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
 </dd>
   </dl>
 
@@ -345,13 +341,11 @@ Attaches the before using the specified base element.
 
   <h3 id="Platform_Collections_Methods_Lists_AbsoluteCircularDoublyLinkedListMethods_1_Detach__0_" data-uid="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods`1.Detach(`0)">
   Detach(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L126"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>
-Detaches the element.
-</p>
-<p></p>
+  <div class="markdown level1 summary"><p>Removes the element from the list: links its previous and next elements to each other, moves the first or last element of the list to a neighbour if the removed element was one of them, empties the list if it was the only element, resets the links of the removed element to zero and decreases the size by one.</p>
+<p>Удаляет элемент из списка: связывает друг с другом его предыдущий и следующий элементы, переносит первый или последний элемент списка на соседний, если удаляемый элемент был одним из них, опустошает список, если элемент был единственным, обнуляет ссылки удалённого элемента и уменьшает размер на единицу.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -362,8 +356,8 @@ Detaches the element.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>element</code> <span class="xref">TElement</span></dt>
-    <dd><p>The element.</p>
-<p></p>
+    <dd><p>The index of an element that is in the list.</p>
+<p>Индекс элемента, который находится в списке.</p>
 </dd>
   </dl>
 
@@ -386,7 +380,7 @@ Detaches the element.
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L14" class="edit-link">Edit this page</a>
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteCircularDoublyLinkedListMethods.cs/#L18" class="edit-link">Edit this page</a>
         </div>
 
 

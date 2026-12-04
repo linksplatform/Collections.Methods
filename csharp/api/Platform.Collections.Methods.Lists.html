@@ -82,55 +82,44 @@ Classes
 </h3>
     <dl class="jumplist">
       <dt><a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods-1.html">AbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt;</a></dt>
-      <dd><p>
-Represents the absolute circular doubly linked list methods.
-</p>
-<p></p>
+      <dd><p>Provides the methods that attach and detach elements of an absolute circular doubly linked list: a single list whose first element, last element and size are stored by the derived class, and whose last element links forward to the first one while the first element links back to the last one.</p>
+<p>Предоставляет методы присоединения и отсоединения элементов абсолютного кольцевого двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит производный класс, а последний элемент ссылается вперёд на первый, тогда как первый ссылается назад на последний.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase-1.html">AbsoluteDoublyLinkedListMethodsBase&lt;TElement&gt;</a></dt>
-      <dd><p>
-Represents the absolute doubly linked list methods base.
-</p>
-<p></p>
+      <dd><p>Provides the base for the methods of an absolute doubly linked list: a single list whose first element, last element and size are stored by the derived class itself (for example, in its fields or in a storage header) rather than by any element.</p>
+<p>Предоставляет основу для методов абсолютного двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит сам производный класс (например, в своих полях или в заголовке хранилища), а не какой-либо элемент.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListMethods-1.html">AbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a></dt>
-      <dd><p>
-Represents the absolute open doubly linked list methods.
-</p>
-<p></p>
+      <dd><p>Provides the methods that attach and detach elements of an absolute open doubly linked list: a single list whose first element, last element and size are stored by the derived class, and whose ends are not linked to each other (the first element has no previous element and the last element has no next element).</p>
+<p>Предоставляет методы присоединения и отсоединения элементов абсолютного незамкнутого двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит производный класс, а концы не связаны друг с другом (у первого элемента нет предыдущего, а у последнего нет следующего).</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Platform.Collections.Methods.Lists.DoublyLinkedListMethodsBase-1.html">DoublyLinkedListMethodsBase&lt;TElement&gt;</a></dt>
-      <dd><p>Provides operations on the links of a doubly linked list stored by a derived class.</p>
+      <dd><p>Provides the base for the methods of doubly linked lists whose elements are identified by unsigned integer indices and whose links to the previous and next elements are stored by a derived class.</p>
+<p>Предоставляет основу для методов двусвязных списков, элементы которых обозначаются беззнаковыми целочисленными индексами, а ссылки на предыдущий и следующий элементы хранит производный класс.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Platform.Collections.Methods.Lists.RelativeCircularDoublyLinkedListMethods-1.html">RelativeCircularDoublyLinkedListMethods&lt;TElement&gt;</a></dt>
-      <dd><p>
-Represents the relative circular doubly linked list methods.
-</p>
-<p></p>
+      <dd><p>Provides the methods that attach and detach elements of relative circular doubly linked lists: each list is identified by its head element, which stores the first element, last element and size of that list, and in each list the last element links forward to the first one while the first element links back to the last one.</p>
+<p>Предоставляет методы присоединения и отсоединения элементов относительных кольцевых двусвязных списков: каждый список обозначается своим головным элементом, который хранит первый элемент, последний элемент и размер этого списка, а в каждом списке последний элемент ссылается вперёд на первый, тогда как первый ссылается назад на последний.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase-1.html">RelativeDoublyLinkedListMethodsBase&lt;TElement&gt;</a></dt>
-      <dd><p>
-Represents the relative doubly linked list methods base.
-</p>
-<p></p>
+      <dd><p>Provides the base for the methods of relative doubly linked lists: many lists share one storage of elements, and each list keeps its first element, last element and size at its head element (for example, the record that owns the list), so every operation takes the head that identifies the list.</p>
+<p>Предоставляет основу для методов относительных двусвязных списков: множество списков используют одно хранилище элементов, и каждый список хранит свой первый элемент, последний элемент и размер в своём головном элементе (например, в записи, которой принадлежит список), поэтому каждая операция принимает головной элемент, обозначающий список.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListMethods-1.html">RelativeOpenDoublyLinkedListMethods&lt;TElement&gt;</a></dt>
-      <dd><p>
-Represents the relative open doubly linked list methods.
-</p>
-<p></p>
+      <dd><p>Provides the methods that attach and detach elements of relative open doubly linked lists: each list is identified by its head element, which stores the first element, last element and size of that list, and the ends of each list are not linked to each other (the first element has no previous element and the last element has no next element).</p>
+<p>Предоставляет методы присоединения и отсоединения элементов относительных незамкнутых двусвязных списков: каждый список обозначается своим головным элементом, который хранит первый элемент, последний элемент и размер этого списка, а концы каждого списка не связаны друг с другом (у первого элемента нет предыдущего, а у последнего нет следующего).</p>
 </dd>
     </dl>
 

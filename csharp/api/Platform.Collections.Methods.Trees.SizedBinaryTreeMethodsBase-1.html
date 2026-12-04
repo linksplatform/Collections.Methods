@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class SizedBinaryTreeMethodsBase&lt;TElement&gt; | LinksPlatform&#39;s Platform.Collections.Methods Library ">
       
-      <meta name="description" content="Represents the sized binary tree methods base.">
+      <meta name="description" content="Represents the base of the methods of binary search trees whose nodes are stored outside of the methods, are identified by indices and keep the sizes of their subtrees.   Представляет основу методов двоичных деревьев поиска, узлы которых хранятся вне методов, обозначаются индексами и хранят размеры своих поддеревьев.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -75,7 +75,7 @@
 
 
   <h1 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1" class="text-break">
-Class SizedBinaryTreeMethodsBase&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L20"><i class="bi bi-code-slash"></i></a>
+Class SizedBinaryTreeMethodsBase&lt;TElement&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -84,9 +84,11 @@ Class SizedBinaryTreeMethodsBase&lt;TElement&gt;  <a class="header-action link-s
   </div>
 
   <div class="markdown summary"><p>
-Represents the sized binary tree methods base.
+Represents the base of the methods of binary search trees whose nodes are stored outside of the methods, are identified by indices and keep the sizes of their subtrees.
 </p>
-<p></p>
+<p>
+Представляет основу методов двоичных деревьев поиска, узлы которых хранятся вне методов, обозначаются индексами и хранят размеры своих поддеревьев.
+</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -99,7 +101,9 @@ Represents the sized binary tree methods base.
   <h4 class="section">Type Parameters</h4>
   <dl class="parameters">
     <dt><code>TElement</code></dt>
-    <dd></dd>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
   </dl>
 
   <dl class="typelist inheritance">
@@ -149,6 +153,18 @@ Represents the sized binary tree methods base.
 
 
 
+  <h2 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+A derived class gives access to the storage of the nodes (the left and the right links and the size) and compares the keys of the nodes.
+A tree is passed to the methods as the index of its root, and the methods that change the tree take a reference to it, because the root can change.
+The size of a node is the number of nodes in the subtree that starts at it, including the node itself.
+</p>
+<p>
+Производный класс предоставляет доступ к хранилищу узлов (левой и правой ссылкам и размеру) и сравнивает ключи узлов.
+Дерево передаётся в методы как индекс его корня, а методы, изменяющие дерево, принимают ссылку на него, потому что корень может измениться.
+Размер узла — это число узлов в поддереве, которое начинается с него, включая сам узел.
+</p>
+</div>
 
 
   <h2 class="section" id="methods">Methods
@@ -159,10 +175,16 @@ Represents the sized binary tree methods base.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AfterAttach" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.AfterAttach">
   AfterAttach()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L623"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L729"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>
+Is called at the end of every <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_">Attach(ref TElement, TElement)</a> that did not throw an exception, after the tree changed. The base implementation does nothing.
+</p>
+<p>
+Вызывается в конце каждого <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_">Attach(ref TElement, TElement)</a>, который не выбросил исключение, после изменения дерева. Базовая реализация ничего не делает.
+</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -185,13 +207,17 @@ Represents the sized binary tree methods base.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.Attach(`0@,`0)">
   Attach(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L569"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L657"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Attaches the root.
+Attaches the node to the tree and rebalances the tree. An empty tree gets the node as its root with size one;
+otherwise <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AttachCore__0___0_">AttachCore(ref TElement, TElement)</a> inserts the node. <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_BeforeAttach">BeforeAttach()</a> is called first and <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AfterAttach">AfterAttach()</a> after a successful attach.
 </p>
-<p></p>
+<p>
+Присоединяет узел к дереву и перебалансирует дерево. Пустое дерево получает узел в качестве корня с размером один;
+иначе узел вставляет <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AttachCore__0___0_">AttachCore(ref TElement, TElement)</a>. Сначала вызывается <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_BeforeAttach">BeforeAttach()</a>, а после успешного присоединения — <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AfterAttach">AfterAttach()</a>.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -202,12 +228,12 @@ Attaches the root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the tree, or to zero for an empty tree; it changes when the root changes.</p>
+<p>Ссылка на корень дерева или на ноль для пустого дерева; она меняется, когда меняется корень.</p>
 </dd>
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The node to attach; it must not be in the tree, and its links and size must be zero.</p>
+<p>Присоединяемый узел; он не должен находиться в дереве, а его ссылки и размер должны быть нулевыми.</p>
 </dd>
   </dl>
 
@@ -226,13 +252,15 @@ Attaches the root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.AttachCore(`0@,`0)">
   AttachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L621"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L719"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Attaches the core using the specified root.
+Inserts the node into a non-empty tree, updates the sizes on the path and rebalances the tree.
 </p>
-<p></p>
+<p>
+Вставляет узел в непустое дерево, обновляет размеры на пути и перебалансирует дерево.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -243,12 +271,12 @@ Attaches the core using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the tree, which is not zero; it changes when the root changes.</p>
+<p>Ссылка на корень дерева, который не равен нулю; она меняется, когда меняется корень.</p>
 </dd>
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The node to attach; it must not be in the tree, and its links and size must be zero.</p>
+<p>Присоединяемый узел; он не должен находиться в дереве, а его ссылки и размер должны быть нулевыми.</p>
 </dd>
   </dl>
 
@@ -267,10 +295,16 @@ Attaches the core using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_BeforeAttach" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.BeforeAttach">
   BeforeAttach()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L603"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L699"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>
+Is called at the start of every <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_">Attach(ref TElement, TElement)</a>, before the tree changes, also when the tree is empty. The base implementation does nothing.
+</p>
+<p>
+Вызывается в начале каждого <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Attach__0___0_">Attach(ref TElement, TElement)</a>, до изменения дерева, в том числе когда дерево пусто. Базовая реализация ничего не делает.
+</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -293,13 +327,15 @@ Attaches the core using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ClearNode__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ClearNode(`0)">
   ClearNode(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L547"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L631"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Clears the node using the specified node.
+Resets the links and the size of the node to zero, so that the node no longer refers to the tree and can be attached again.
 </p>
-<p></p>
+<p>
+Сбрасывает ссылки и размер узла в ноль, чтобы узел больше не ссылался на дерево и мог быть присоединён снова.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -310,8 +346,8 @@ Clears the node using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
@@ -330,13 +366,15 @@ Clears the node using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Contains__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.Contains(`0,`0)">
   Contains(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L516"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L598"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Determines whether this instance contains.
+Determines whether the tree contains a node with the same key as the specified node, by a binary search from the root.
 </p>
-<p></p>
+<p>
+Определяет, содержит ли дерево узел с тем же ключом, что и указанный узел, с помощью двоичного поиска от корня.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -347,20 +385,20 @@ Determines whether this instance contains.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node whose key is searched for; the node itself does not have to be in the tree.</p>
+<p>Индекс узла, ключ которого ищется; сам узел не обязан находиться в дереве.</p>
 </dd>
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The root of the tree, or zero for an empty tree.</p>
+<p>Корень дерева или ноль для пустого дерева.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The bool</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if a node with an equal key is in the tree; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если в дереве есть узел с равным ключом; иначе <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
 </dd>
   </dl>
 
@@ -378,13 +416,15 @@ Determines whether this instance contains.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_DecrementSize__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.DecrementSize(`0)">
   DecrementSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L257"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L305"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Decrements the size using the specified node.
+Decreases the stored size of the node by one.
 </p>
-<p></p>
+<p>
+Уменьшает сохранённый размер узла на единицу.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -395,8 +435,8 @@ Decrements the size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
@@ -415,13 +455,15 @@ Decrements the size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_Detach__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.Detach(`0@,`0)">
   Detach(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L641"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L749"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Detaches the root.
+Detaches the node from the tree with <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_DetachCore__0___0_">DetachCore(ref TElement, TElement)</a>, rebalances the tree and clears the node.
 </p>
-<p></p>
+<p>
+Отсоединяет узел от дерева с помощью <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_DetachCore__0___0_">DetachCore(ref TElement, TElement)</a>, перебалансирует дерево и очищает узел.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -432,12 +474,12 @@ Detaches the root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the tree; it changes when the root changes and becomes zero when the last node is detached.</p>
+<p>Ссылка на корень дерева; она меняется, когда меняется корень, и становится нулём, когда отсоединяется последний узел.</p>
 </dd>
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The node to detach; it must be in the tree.</p>
+<p>Отсоединяемый узел; он должен находиться в дереве.</p>
 </dd>
   </dl>
 
@@ -456,13 +498,15 @@ Detaches the root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.DetachCore(`0@,`0)">
   DetachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L681"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L791"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Detaches the core using the specified root.
+Removes the node from the tree, updates the sizes on the path, rebalances the tree and clears the node.
 </p>
-<p></p>
+<p>
+Удаляет узел из дерева, обновляет размеры на пути, перебалансирует дерево и очищает узел.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -473,12 +517,12 @@ Detaches the core using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the tree; it changes when the root changes and becomes zero when the last node is detached.</p>
+<p>Ссылка на корень дерева; она меняется, когда меняется корень, и становится нулём, когда отсоединяется последний узел.</p>
 </dd>
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The node to detach; it must be in the tree.</p>
+<p>Отсоединяемый узел; он должен находиться в дереве.</p>
 </dd>
   </dl>
 
@@ -497,13 +541,15 @@ Detaches the core using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FirstIsToTheLeftOfSecond__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.FirstIsToTheLeftOfSecond(`0,`0)">
   FirstIsToTheLeftOfSecond(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L176"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L214"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Determines whether this instance first is to the left of second.
+Determines whether the key of the first node is less than the key of the second node, so that the first node belongs to the left of the second one.
 </p>
-<p></p>
+<p>
+Определяет, меньше ли ключ первого узла, чем ключ второго узла, то есть должен ли первый узел находиться слева от второго.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -514,20 +560,20 @@ Determines whether this instance first is to the left of second.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>first</code> <span class="xref">TElement</span></dt>
-    <dd><p>The first.</p>
-<p></p>
+    <dd><p>The index of the first node.</p>
+<p>Индекс первого узла.</p>
 </dd>
     <dt><code>second</code> <span class="xref">TElement</span></dt>
-    <dd><p>The second.</p>
-<p></p>
+    <dd><p>The index of the second node.</p>
+<p>Индекс второго узла.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The bool</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the first node goes before the second one in key order; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если первый узел идёт перед вторым в порядке ключей; иначе <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
 </dd>
   </dl>
 
@@ -545,13 +591,15 @@ Determines whether this instance first is to the left of second.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FirstIsToTheRightOfSecond__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.FirstIsToTheRightOfSecond(`0,`0)">
   FirstIsToTheRightOfSecond(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L197"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L237"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Determines whether this instance first is to the right of second.
+Determines whether the key of the first node is greater than the key of the second node, so that the first node belongs to the right of the second one.
 </p>
-<p></p>
+<p>
+Определяет, больше ли ключ первого узла, чем ключ второго узла, то есть должен ли первый узел находиться справа от второго.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -562,20 +610,20 @@ Determines whether this instance first is to the right of second.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>first</code> <span class="xref">TElement</span></dt>
-    <dd><p>The first.</p>
-<p></p>
+    <dd><p>The index of the first node.</p>
+<p>Индекс первого узла.</p>
 </dd>
     <dt><code>second</code> <span class="xref">TElement</span></dt>
-    <dd><p>The second.</p>
-<p></p>
+    <dd><p>The index of the second node.</p>
+<p>Индекс второго узла.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>The bool</p>
-<p></p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the first node goes after the second one in key order; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если первый узел идёт после второго в порядке ключей; иначе <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
 </dd>
   </dl>
 
@@ -593,13 +641,15 @@ Determines whether this instance first is to the right of second.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FixSize__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.FixSize(`0)">
   FixSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L321"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L377"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Fixes the size using the specified node.
+Recalculates the size of the node from the sizes of its children: the left size plus the right size plus one.
 </p>
-<p></p>
+<p>
+Пересчитывает размер узла по размерам его потомков: левый размер плюс правый размер плюс один.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -610,8 +660,8 @@ Fixes the size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero, and the sizes of its children must be correct.</p>
+<p>Индекс узла; он не должен быть нулём, а размеры его потомков должны быть верными.</p>
 </dd>
   </dl>
 
@@ -630,13 +680,15 @@ Fixes the size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_FixSizes__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.FixSizes(`0)">
   FixSizes(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L810"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L922"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Fixes the sizes using the specified node.
+Recalculates the sizes of all nodes of the subtree from the bottom up, for example after the links were changed by other code.
 </p>
-<p></p>
+<p>
+Пересчитывает размеры всех узлов поддерева снизу вверх, например после того, как ссылки были изменены другим кодом.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -647,8 +699,8 @@ Fixes the sizes using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The root of the subtree, or zero for an empty subtree. The recursion is as deep as the subtree.</p>
+<p>Корень поддерева или ноль для пустого поддерева. Глубина рекурсии равна высоте поддерева.</p>
 </dd>
   </dl>
 
@@ -667,13 +719,17 @@ Fixes the sizes using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeft__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetLeft(`0)">
   GetLeft(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L94"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the left using the specified node.
+Returns the value of the left link of the node: the left child, or zero if the node has no left child.
+In threaded trees the link can hold a thread instead of a child (see <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftOrDefault__0_">GetLeftOrDefault(TElement)</a>).
 </p>
-<p></p>
+<p>
+Возвращает значение левой ссылки узла: левого потомка или ноль, если у узла нет левого потомка.
+В прошитых деревьях ссылка может содержать нить вместо потомка (см. <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftOrDefault__0_">GetLeftOrDefault(TElement)</a>).
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -684,16 +740,16 @@ Gets the left using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The index stored in the left link of the node.</p>
+<p>Индекс, хранящийся в левой ссылке узла.</p>
 </dd>
   </dl>
 
@@ -711,13 +767,15 @@ Gets the left using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftOrDefault__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetLeftOrDefault(`0)">
   GetLeftOrDefault(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L214"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L256"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the left or default using the specified node.
+Returns the left child of the node, or zero if the node is zero or has no left child.
 </p>
-<p></p>
+<p>
+Возвращает левого потомка узла или ноль, если узел равен нулю или у него нет левого потомка.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -728,16 +786,16 @@ Gets the left or default using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The left child of the node, or zero.</p>
+<p>Левый потомок узла или ноль.</p>
 </dd>
   </dl>
 
@@ -755,13 +813,15 @@ Gets the left or default using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftReference__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetLeftReference(`0)">
   GetLeftReference(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L54"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the left reference using the specified node.
+Returns a reference to the storage of the left link of the node, so that the link can be read and replaced in place, for example by a rotation.
 </p>
-<p></p>
+<p>
+Возвращает ссылку на место хранения левой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -772,16 +832,16 @@ Gets the left reference using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The ref element</p>
-<p></p>
+    <dd><p>The reference to the left link of the node.</p>
+<p>Ссылка на левую ссылку узла.</p>
 </dd>
   </dl>
 
@@ -799,13 +859,15 @@ Gets the left reference using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftSize__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetLeftSize(`0)">
   GetLeftSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L274"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L324"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the left size using the specified node.
+Returns the size of the left subtree of the node.
 </p>
-<p></p>
+<p>
+Возвращает размер левого поддерева узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -816,16 +878,16 @@ Gets the left size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The size of the left child, or zero if there is no left child.</p>
+<p>Размер левого потомка или ноль, если левого потомка нет.</p>
 </dd>
   </dl>
 
@@ -843,13 +905,15 @@ Gets the left size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetLeftest__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetLeftest(`0)">
   GetLeftest(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L452"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L524"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the leftest using the specified current.
+Returns the leftmost node of the subtree, that is, the node with the smallest key in it.
 </p>
-<p></p>
+<p>
+Возвращает самый левый узел поддерева, то есть узел с наименьшим ключом в нём.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -860,16 +924,16 @@ Gets the leftest using the specified current.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>current</code> <span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The leftmost node of the subtree, which is the root itself if it has no left child.</p>
+<p>Самый левый узел поддерева; это сам корень, если у него нет левого потомка.</p>
 </dd>
   </dl>
 
@@ -887,7 +951,7 @@ Gets the leftest using the specified current.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetMaximumBalancedHeight__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetMaximumBalancedHeight(`0)">
   GetMaximumBalancedHeight(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L711"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L821"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -945,13 +1009,17 @@ The sparsest tree of either kind with <code>h</code> levels has <code>m(h) = m(h
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetNext__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetNext(`0)">
   GetNext(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L478"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L554"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the next using the specified node.
+Returns the next node in key order from the right subtree of the node: its leftmost node.
+Nodes do not know their parents, so this method does not look for the next node among the ancestors.
 </p>
-<p></p>
+<p>
+Возвращает следующий в порядке ключей узел из правого поддерева узла: его самый левый узел.
+Узлы не знают своих родителей, поэтому этот метод не ищет следующий узел среди предков.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -962,16 +1030,16 @@ Gets the next using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must have a right child.</p>
+<p>Индекс узла; у него должен быть правый потомок.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The leftmost node of the right subtree of the node.</p>
+<p>Самый левый узел правого поддерева узла.</p>
 </dd>
   </dl>
 
@@ -989,13 +1057,17 @@ Gets the next using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetPrevious__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetPrevious(`0)">
   GetPrevious(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L495"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L575"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the previous using the specified node.
+Returns the previous node in key order from the left subtree of the node: its rightmost node.
+Nodes do not know their parents, so this method does not look for the previous node among the ancestors.
 </p>
-<p></p>
+<p>
+Возвращает предыдущий в порядке ключей узел из левого поддерева узла: его самый правый узел.
+Узлы не знают своих родителей, поэтому этот метод не ищет предыдущий узел среди предков.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1006,16 +1078,16 @@ Gets the previous using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must have a left child.</p>
+<p>Индекс узла; у него должен быть левый потомок.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The rightmost node of the left subtree of the node.</p>
+<p>Самый правый узел левого поддерева узла.</p>
 </dd>
   </dl>
 
@@ -1033,13 +1105,17 @@ Gets the previous using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRight__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetRight(`0)">
   GetRight(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L115"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the right using the specified node.
+Returns the value of the right link of the node: the right child, or zero if the node has no right child.
+In threaded trees the link can hold a thread instead of a child (see <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightOrDefault__0_">GetRightOrDefault(TElement)</a>).
 </p>
-<p></p>
+<p>
+Возвращает значение правой ссылки узла: правого потомка или ноль, если у узла нет правого потомка.
+В прошитых деревьях ссылка может содержать нить вместо потомка (см. <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightOrDefault__0_">GetRightOrDefault(TElement)</a>).
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1050,16 +1126,16 @@ Gets the right using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The index stored in the right link of the node.</p>
+<p>Индекс, хранящийся в правой ссылке узла.</p>
 </dd>
   </dl>
 
@@ -1077,13 +1153,15 @@ Gets the right using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightOrDefault__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetRightOrDefault(`0)">
   GetRightOrDefault(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L231"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L275"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the right or default using the specified node.
+Returns the right child of the node, or zero if the node is zero or has no right child.
 </p>
-<p></p>
+<p>
+Возвращает правого потомка узла или ноль, если узел равен нулю или у него нет правого потомка.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1094,16 +1172,16 @@ Gets the right or default using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The right child of the node, or zero.</p>
+<p>Правый потомок узла или ноль.</p>
 </dd>
   </dl>
 
@@ -1121,13 +1199,15 @@ Gets the right or default using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightReference__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetRightReference(`0)">
   GetRightReference(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L73"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the right reference using the specified node.
+Returns a reference to the storage of the right link of the node, so that the link can be read and replaced in place, for example by a rotation.
 </p>
-<p></p>
+<p>
+Возвращает ссылку на место хранения правой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1138,16 +1218,16 @@ Gets the right reference using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The ref element</p>
-<p></p>
+    <dd><p>The reference to the right link of the node.</p>
+<p>Ссылка на правую ссылку узла.</p>
 </dd>
   </dl>
 
@@ -1165,13 +1245,15 @@ Gets the right reference using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightSize__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetRightSize(`0)">
   GetRightSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L291"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L343"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the right size using the specified node.
+Returns the size of the right subtree of the node.
 </p>
-<p></p>
+<p>
+Возвращает размер правого поддерева узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1182,16 +1264,16 @@ Gets the right size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The size of the right child, or zero if there is no right child.</p>
+<p>Размер правого потомка или ноль, если правого потомка нет.</p>
 </dd>
   </dl>
 
@@ -1209,13 +1291,15 @@ Gets the right size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetRightest__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetRightest(`0)">
   GetRightest(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L426"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L496"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the rightest using the specified current.
+Returns the rightmost node of the subtree, that is, the node with the largest key in it.
 </p>
-<p></p>
+<p>
+Возвращает самый правый узел поддерева, то есть узел с наибольшим ключом в нём.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1226,16 +1310,16 @@ Gets the rightest using the specified current.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>current</code> <span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The current.</p>
-<p></p>
+    <dd><p>The rightmost node of the subtree, which is the root itself if it has no right child.</p>
+<p>Самый правый узел поддерева; это сам корень, если у него нет правого потомка.</p>
 </dd>
   </dl>
 
@@ -1253,13 +1337,15 @@ Gets the rightest using the specified current.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSize__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetSize(`0)">
   GetSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L134"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the size using the specified node.
+Returns the stored size of the node: the number of nodes in the subtree that starts at it, including the node itself.
 </p>
-<p></p>
+<p>
+Возвращает сохранённый размер узла: число узлов в поддереве, которое начинается с него, включая сам узел.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1270,16 +1356,16 @@ Gets the size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero (use <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSizeOrZero__0_">GetSizeOrZero(TElement)</a> otherwise).</p>
+<p>Индекс узла; он не должен быть нулём (иначе используйте <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSizeOrZero__0_">GetSizeOrZero(TElement)</a>).</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The size of the subtree that starts at the node.</p>
+<p>Размер поддерева, которое начинается с узла.</p>
 </dd>
   </dl>
 
@@ -1297,13 +1383,15 @@ Gets the size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_GetSizeOrZero__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.GetSizeOrZero(`0)">
   GetSizeOrZero(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L308"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L362"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Gets the size or zero using the specified node.
+Returns the stored size of the node, or zero for an empty subtree.
 </p>
-<p></p>
+<p>
+Возвращает сохранённый размер узла или ноль для пустого поддерева.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1314,16 +1402,16 @@ Gets the size or zero using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node, or zero for an empty subtree.</p>
+<p>Индекс узла или ноль для пустого поддерева.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The element</p>
-<p></p>
+    <dd><p>The size of the subtree that starts at the node, or zero if the node is zero.</p>
+<p>Размер поддерева, которое начинается с узла, или ноль, если узел равен нулю.</p>
 </dd>
   </dl>
 
@@ -1341,13 +1429,15 @@ Gets the size or zero using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_IncrementSize__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.IncrementSize(`0)">
   IncrementSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L244"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L290"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Increments the size using the specified node.
+Increases the stored size of the node by one.
 </p>
-<p></p>
+<p>
+Увеличивает сохранённый размер узла на единицу.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1358,8 +1448,8 @@ Increments the size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
@@ -1378,13 +1468,17 @@ Increments the size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_LeftRotate__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.LeftRotate(`0)">
   LeftRotate(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L351"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L413"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Lefts the rotate using the specified root.
+Rotates the subtree to the left: the right child becomes the root of the subtree and the old root becomes its left child.
+The sizes of both nodes are updated; the caller must store the returned node in place of the old root.
 </p>
-<p></p>
+<p>
+Поворачивает поддерево влево: правый потомок становится корнем поддерева, а старый корень — его левым потомком.
+Размеры обоих узлов обновляются; вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1395,16 +1489,16 @@ Lefts the rotate using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The root of the subtree; it must have a right child.</p>
+<p>Корень поддерева; у него должен быть правый потомок.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The right.</p>
-<p></p>
+    <dd><p>The new root of the subtree, which is the former right child.</p>
+<p>Новый корень поддерева, то есть бывший правый потомок.</p>
 </dd>
   </dl>
 
@@ -1422,13 +1516,15 @@ Lefts the rotate using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_LeftRotate__0__" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.LeftRotate(`0@)">
   LeftRotate(ref TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L334"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L392"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Lefts the rotate using the specified root.
+Rotates the subtree to the left: the right child becomes the root of the subtree, and the reference is updated to it.
 </p>
-<p></p>
+<p>
+Поворачивает поддерево влево: правый потомок становится корнем поддерева, и ссылка обновляется на него.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1439,8 +1535,8 @@ Lefts the rotate using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the subtree; the root must have a right child.</p>
+<p>Ссылка на корень поддерева; у корня должен быть правый потомок.</p>
 </dd>
   </dl>
 
@@ -1459,13 +1555,15 @@ Lefts the rotate using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.PrintNode(`0)">
   PrintNode(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L961"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1085"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the node using the specified node.
+Prints one node without indentation: its index, its value and its size.
 </p>
-<p></p>
+<p>
+Печатает один узел без отступа: его индекс, значение и размер.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1476,16 +1574,16 @@ Prints the node using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>The string</p>
-<p></p>
+    <dd><p>The text of the node.</p>
+<p>Текст узла.</p>
 </dd>
   </dl>
 
@@ -1503,13 +1601,15 @@ Prints the node using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_System_Text_StringBuilder_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.PrintNode(`0,System.Text.StringBuilder)">
   PrintNode(TElement, StringBuilder)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L982"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1108"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the node using the specified node.
+Appends one node without indentation to the string builder: its index, its value and its size.
 </p>
-<p></p>
+<p>
+Добавляет один узел без отступа в построитель строк: его индекс, значение и размер.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1520,12 +1620,12 @@ Prints the node using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The string builder.</p>
-<p></p>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
 </dd>
   </dl>
 
@@ -1544,13 +1644,17 @@ Prints the node using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNode__0_System_Text_StringBuilder_System_Int32_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.PrintNode(`0,System.Text.StringBuilder,System.Int32)">
   PrintNode(TElement, StringBuilder, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1003"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1133"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the node using the specified node.
+Appends one node to the string builder: the indentation, the index of the node, its value from <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodeValue__0_System_Text_StringBuilder_">PrintNodeValue(TElement, StringBuilder)</a>,
+and then a space, the letter <code>s</code> and the size of the node.
 </p>
-<p></p>
+<p>
+Добавляет один узел в построитель строк: отступ, индекс узла, его значение из <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodeValue__0_System_Text_StringBuilder_">PrintNodeValue(TElement, StringBuilder)</a>,
+а затем пробел, букву <code>s</code> и размер узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1561,16 +1665,16 @@ Prints the node using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The string builder.</p>
-<p></p>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
 </dd>
     <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The level.</p>
-<p></p>
+    <dd><p>The number of tabs to write before the node.</p>
+<p>Число табуляций, записываемых перед узлом.</p>
 </dd>
   </dl>
 
@@ -1589,13 +1693,15 @@ Prints the node using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodeValue__0_System_Text_StringBuilder_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.PrintNodeValue(`0,System.Text.StringBuilder)">
   PrintNodeValue(TElement, StringBuilder)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1027"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1159"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the node value using the specified node.
+Appends the value (for example, the key) of the node to the string builder; it is written right after the index of the node.
 </p>
-<p></p>
+<p>
+Добавляет значение (например, ключ) узла в построитель строк; оно записывается сразу после индекса узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1606,12 +1712,12 @@ Prints the node value using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The string builder.</p>
-<p></p>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
 </dd>
   </dl>
 
@@ -1630,13 +1736,15 @@ Prints the node value using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.PrintNodes(`0)">
   PrintNodes(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L893"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1011"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the nodes using the specified node.
+Prints the nodes of the subtree in key order, one node per line, each indented with one tab per level of depth.
 </p>
-<p></p>
+<p>
+Печатает узлы поддерева в порядке ключей, по одному узлу на строку, каждый с отступом в одну табуляцию на каждый уровень глубины.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1647,16 +1755,16 @@ Prints the nodes using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The root of the subtree, or zero for an empty subtree.</p>
+<p>Корень поддерева или ноль для пустого поддерева.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>The string</p>
-<p></p>
+    <dd><p>The text of the subtree, or an empty string for an empty subtree.</p>
+<p>Текст поддерева или пустая строка для пустого поддерева.</p>
 </dd>
   </dl>
 
@@ -1674,13 +1782,15 @@ Prints the nodes using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_System_Text_StringBuilder_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.PrintNodes(`0,System.Text.StringBuilder)">
   PrintNodes(TElement, StringBuilder)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L914"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1034"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the nodes using the specified node.
+Appends the nodes of the subtree in key order to the string builder, one node per line, with the root at the zero level of indentation.
 </p>
-<p></p>
+<p>
+Добавляет узлы поддерева в порядке ключей в построитель строк, по одному узлу на строку, с корнем на нулевом уровне отступа.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1691,12 +1801,12 @@ Prints the nodes using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The root of the subtree, or zero for an empty subtree.</p>
+<p>Корень поддерева или ноль для пустого поддерева.</p>
 </dd>
     <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The string builder.</p>
-<p></p>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
 </dd>
   </dl>
 
@@ -1715,13 +1825,15 @@ Prints the nodes using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_System_Text_StringBuilder_System_Int32_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.PrintNodes(`0,System.Text.StringBuilder,System.Int32)">
   PrintNodes(TElement, StringBuilder, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L935"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L1057"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Prints the nodes using the specified node.
+Appends the nodes of the subtree in key order to the string builder, one node per line, each indented with one tab per level.
 </p>
-<p></p>
+<p>
+Добавляет узлы поддерева в порядке ключей в построитель строк, по одному узлу на строку, каждый с отступом в одну табуляцию на уровень.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1732,16 +1844,16 @@ Prints the nodes using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The root of the subtree, or zero for an empty subtree.</p>
+<p>Корень поддерева или ноль для пустого поддерева.</p>
 </dd>
     <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
-    <dd><p>The string builder.</p>
-<p></p>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
 </dd>
     <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The level.</p>
-<p></p>
+    <dd><p>The level of the root of the subtree: the number of tabs before it; its children get one tab more.</p>
+<p>Уровень корня поддерева: число табуляций перед ним; его потомки получают на одну табуляцию больше.</p>
 </dd>
   </dl>
 
@@ -1760,7 +1872,7 @@ Prints the nodes using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RebuildComplete__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.RebuildComplete(`0)">
   RebuildComplete(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L758"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L868"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -1820,13 +1932,17 @@ Only for trees whose nodes keep just the left child, the right child and the siz
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RightRotate__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.RightRotate(`0)">
   RightRotate(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L395"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L463"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Rights the rotate using the specified root.
+Rotates the subtree to the right: the left child becomes the root of the subtree and the old root becomes its right child.
+The sizes of both nodes are updated; the caller must store the returned node in place of the old root.
 </p>
-<p></p>
+<p>
+Поворачивает поддерево вправо: левый потомок становится корнем поддерева, а старый корень — его правым потомком.
+Размеры обоих узлов обновляются; вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1837,16 +1953,16 @@ Rights the rotate using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The root of the subtree; it must have a left child.</p>
+<p>Корень поддерева; у него должен быть левый потомок.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><span class="xref">TElement</span></dt>
-    <dd><p>The left.</p>
-<p></p>
+    <dd><p>The new root of the subtree, which is the former left child.</p>
+<p>Новый корень поддерева, то есть бывший левый потомок.</p>
 </dd>
   </dl>
 
@@ -1864,13 +1980,15 @@ Rights the rotate using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_RightRotate__0__" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.RightRotate(`0@)">
   RightRotate(ref TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L378"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L442"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Rights the rotate using the specified root.
+Rotates the subtree to the right: the left child becomes the root of the subtree, and the reference is updated to it.
 </p>
-<p></p>
+<p>
+Поворачивает поддерево вправо: левый потомок становится корнем поддерева, и ссылка обновляется на него.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1881,8 +1999,8 @@ Rights the rotate using the specified root.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>root</code> <span class="xref">TElement</span></dt>
-    <dd><p>The root.</p>
-<p></p>
+    <dd><p>The reference to the root of the subtree; the root must have a left child.</p>
+<p>Ссылка на корень поддерева; у корня должен быть левый потомок.</p>
 </dd>
   </dl>
 
@@ -1901,13 +2019,15 @@ Rights the rotate using the specified root.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetLeft__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.SetLeft(`0,`0)">
   SetLeft(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L153"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Sets the left using the specified node.
+Stores the value of the left link of the node.
 </p>
-<p></p>
+<p>
+Сохраняет значение левой ссылки узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1918,12 +2038,12 @@ Sets the left using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>left</code> <span class="xref">TElement</span></dt>
-    <dd><p>The left.</p>
-<p></p>
+    <dd><p>The new left child, a thread in threaded trees, or zero for no left child.</p>
+<p>Новый левый потомок, нить в прошитых деревьях или ноль, если левого потомка нет.</p>
 </dd>
   </dl>
 
@@ -1942,13 +2062,15 @@ Sets the left using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetRight__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.SetRight(`0,`0)">
   SetRight(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L172"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Sets the right using the specified node.
+Stores the value of the right link of the node.
 </p>
-<p></p>
+<p>
+Сохраняет значение правой ссылки узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1959,12 +2081,12 @@ Sets the right using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>right</code> <span class="xref">TElement</span></dt>
-    <dd><p>The right.</p>
-<p></p>
+    <dd><p>The new right child, a thread in threaded trees, or zero for no right child.</p>
+<p>Новый правый потомок, нить в прошитых деревьях или ноль, если правого потомка нет.</p>
 </dd>
   </dl>
 
@@ -1983,13 +2105,15 @@ Sets the right using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_SetSize__0__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.SetSize(`0,`0)">
   SetSize(TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L191"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Sets the size using the specified node.
+Stores the size of the node.
 </p>
-<p></p>
+<p>
+Сохраняет размер узла.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2000,12 +2124,12 @@ Sets the size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
     <dt><code>size</code> <span class="xref">TElement</span></dt>
-    <dd><p>The size.</p>
-<p></p>
+    <dd><p>The number of nodes in the subtree that starts at the node, or zero for a node that is not in a tree.</p>
+<p>Число узлов в поддереве, которое начинается с узла, или ноль для узла, который не находится в дереве.</p>
 </dd>
   </dl>
 
@@ -2024,13 +2148,15 @@ Sets the size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSize__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateSize(`0)">
   ValidateSize(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L867"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L983"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Validates the size using the specified node.
+Checks that the stored size of the node equals the sizes of its children plus one; the children themselves are not checked.
 </p>
-<p></p>
+<p>
+Проверяет, что сохранённый размер узла равен размерам его потомков плюс один; сами потомки не проверяются.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2041,8 +2167,8 @@ Validates the size using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
 </dd>
   </dl>
 
@@ -2057,8 +2183,8 @@ Validates the size using the specified node.
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>Size of {node} is not valid. Expected size: {expectedSize}, actual size: {size}.</p>
-<p></p>
+    <dd><p>The size of the node is wrong; the message names the node, the expected size and the actual size.</p>
+<p>Размер узла неверен; сообщение называет узел, ожидаемый размер и фактический размер.</p>
 </dd>
   </dl>
 
@@ -2068,13 +2194,15 @@ Validates the size using the specified node.
 
   <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSizes__0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateSizes(`0)">
   ValidateSizes(TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L835"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L949"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
-Validates the sizes using the specified node.
+Checks that the stored size of every node of the subtree equals the left size plus the right size plus one.
 </p>
-<p></p>
+<p>
+Проверяет, что сохранённый размер каждого узла поддерева равен левому размеру плюс правый размер плюс один.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2085,8 +2213,8 @@ Validates the sizes using the specified node.
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>node</code> <span class="xref">TElement</span></dt>
-    <dd><p>The node.</p>
-<p></p>
+    <dd><p>The root of the subtree, or zero for an empty subtree.</p>
+<p>Корень поддерева или ноль для пустого поддерева.</p>
 </dd>
   </dl>
 
@@ -2101,8 +2229,8 @@ Validates the sizes using the specified node.
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>Size of {node} is not valid. Expected size: {expectedSize}, actual size: {size}.</p>
-<p></p>
+    <dd><p>The size of a node is wrong; the message names the node, the expected size and the actual size.</p>
+<p>Размер узла неверен; сообщение называет узел, ожидаемый размер и фактический размер.</p>
 </dd>
   </dl>
 
@@ -2112,7 +2240,7 @@ Validates the sizes using the specified node.
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L20" class="edit-link">Edit this page</a>
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs/#L36" class="edit-link">Edit this page</a>
         </div>
 
 
