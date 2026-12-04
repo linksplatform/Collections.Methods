@@ -10,12 +10,24 @@ using Xunit;
 
 namespace Platform.Collections.Methods.Tests
 {
+    /// <summary>
+    /// <para>Checks the partially lock-free size balanced tree: its delayed balancing, its exclusive detach, its argument checks and attaches, detaches and searches that run on several threads at once.</para>
+    /// <para>Проверяет частично неблокирующее дерево, сбалансированное по размеру: его отложенную балансировку, исключительное отсоединение, проверки аргументов, а также присоединения, отсоединения и поиск, выполняемые сразу в нескольких потоках.</para>
+    /// </summary>
     public static class PartiallyLockFreeSizeBalancedTreeTests
     {
         private const int _n = 500;
         private static readonly TimeSpan _stressTimeout = TimeSpan.FromMinutes(2);
         private static readonly int _threads = Math.Clamp(Environment.ProcessorCount, 4, 8);
 
+        /// <summary>
+        /// <para>The tree keeps the right count while it attaches newly allocated nodes and detaches them in key order, in cycles of up to 499 nodes, and ends empty and balanced.</para>
+        /// <para>Дерево сохраняет правильное количество, пока присоединяет вновь выделенные узлы и отсоединяет их в порядке ключей, циклами до 499 узлов, и в конце пусто и сбалансировано.</para>
+        /// </summary>
+        /// <param name="balancingThreshold">
+        /// <para>The number of attaches that are performed without balancing before balancing is triggered.</para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска.</para>
+        /// </param>
         [Theory]
         [InlineData(1)]
         [InlineData(5)]
@@ -27,6 +39,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(0, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
+        /// <summary>
+        /// <para>The tree keeps the right count while it attaches and detaches random nodes in cycles of up to 499 nodes, and is size balanced after an explicit balancing.</para>
+        /// <para>Дерево сохраняет правильное количество, пока присоединяет и отсоединяет случайные узлы циклами до 499 узлов, и сбалансировано по размеру после явной балансировки.</para>
+        /// </summary>
+        /// <param name="balancingThreshold">
+        /// <para>The number of attaches that are performed without balancing before balancing is triggered.</para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска.</para>
+        /// </param>
         [Theory]
         [InlineData(1)]
         [InlineData(10)]
@@ -39,6 +59,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal((int)tree.Count, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
+        /// <summary>
+        /// <para>Sorted attaches below the balancing threshold form an unbalanced chain, and the attach that reaches the threshold balances the tree.</para>
+        /// <para>Отсортированные присоединения ниже порога балансировки образуют несбалансированную цепочку, а присоединение, достигающее порога, балансирует дерево.</para>
+        /// </summary>
         [Fact]
         public static void AttachesAreNotBalancedUntilThresholdIsReachedTest()
         {
@@ -61,6 +85,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.True(tree.GetHeight(tree.Root) <= 5);
         }
 
+        /// <summary>
+        /// <para>An explicit balancing turns a chain of 999 attached nodes into a size balanced tree of logarithmic height in which every node is found.</para>
+        /// <para>Явная балансировка превращает цепочку из 999 присоединённых узлов в дерево, сбалансированное по размеру, логарифмической высоты, в котором находится каждый узел.</para>
+        /// </summary>
         [Fact]
         public static void ManualBalanceTest()
         {
@@ -82,6 +110,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.False(tree.Contains(1000u, ref tree.Root));
         }
 
+        /// <summary>
+        /// <para>Balancing and detaching never read the size of the null node 0, which a storage without element 0 could not provide.</para>
+        /// <para>Балансировка и отсоединение никогда не читают размер пустого узла 0, который хранилище без элемента 0 не смогло бы предоставить.</para>
+        /// </summary>
+        /// <param name="balancingThreshold">
+        /// <para>The number of attaches that are performed without balancing before balancing is triggered.</para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска.</para>
+        /// </param>
         [Theory]
         [InlineData(1)]
         [InlineData(37)]
@@ -105,6 +141,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(n - n / 2, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
+        /// <summary>
+        /// <para>After each detach of a random node the node is not found and the whole tree is size balanced with exact sizes.</para>
+        /// <para>После каждого отсоединения случайного узла узел не находится, а всё дерево сбалансировано по размеру и имеет точные размеры.</para>
+        /// </summary>
         [Fact]
         public static void DetachKeepsTreeSizeBalancedTest()
         {
@@ -126,6 +166,10 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>A detach of a node that is not in the tree throws and leaves the tree unchanged.</para>
+        /// <para>Отсоединение узла, которого нет в дереве, выбрасывает исключение и оставляет дерево без изменений.</para>
+        /// </summary>
         [Fact]
         public static void DetachOfMissingNodeDoesNotChangeTreeTest()
         {
@@ -138,6 +182,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(25, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
+        /// <summary>
+        /// <para>An attach of a node that is already in the tree throws and changes neither its links nor the sizes, before and after balancing.</para>
+        /// <para>Присоединение узла, который уже есть в дереве, выбрасывает исключение и не меняет ни его связи, ни размеры, до и после балансировки.</para>
+        /// </summary>
+        /// <param name="balancingThreshold">
+        /// <para>The number of attaches that are performed without balancing before balancing is triggered.</para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска.</para>
+        /// </param>
         [Theory]
         [InlineData(1)]
         [InlineData(51)]
@@ -160,8 +212,24 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(50, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
+        /// <summary>
+        /// <para>The balancing thresholds outside the allowed range from 1 to the maximum.</para>
+        /// <para>Пороги балансировки вне допустимого диапазона от 1 до максимума.</para>
+        /// </summary>
+        /// <value>
+        /// <para>Zero, a negative threshold and the maximum threshold plus one.</para>
+        /// <para>Ноль, отрицательный порог и наибольший порог плюс один.</para>
+        /// </value>
         public static TheoryData<int> InvalidBalancingThresholds => new() { 0, -1, PartiallyLockFreeSizeBalancedTreeMethods<uint>.MaximumBalancingThreshold + 1 };
 
+        /// <summary>
+        /// <para>A balancing threshold outside the allowed range is rejected by the constructor.</para>
+        /// <para>Порог балансировки вне допустимого диапазона отклоняется конструктором.</para>
+        /// </summary>
+        /// <param name="balancingThreshold">
+        /// <para>The number of attaches that are performed without balancing before balancing is triggered.</para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(InvalidBalancingThresholds))]
         public static void InvalidBalancingThresholdTest(int balancingThreshold)
@@ -169,6 +237,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Throws<ArgumentOutOfRangeException>(() => new PartiallyLockFreeSizeBalancedTree<uint>(10, balancingThreshold));
         }
 
+        /// <summary>
+        /// <para>The tree reports the balancing threshold it was created with, a pending capacity of twice the threshold, and the default threshold when none is given.</para>
+        /// <para>Дерево сообщает порог балансировки, с которым оно создано, ёмкость ожидающих узлов, равную удвоенному порогу, и порог по умолчанию, когда он не задан.</para>
+        /// </summary>
         [Fact]
         public static void BalancingThresholdAndCapacityTest()
         {
@@ -178,6 +250,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(PartiallyLockFreeSizeBalancedTreeMethods<uint>.DefaultBalancingThreshold, new PartiallyLockFreeSizeBalancedTree<uint>(10).BalancingThreshold);
         }
 
+        /// <summary>
+        /// <para>The recursive balancing method is compiled optimized right away, so its first run does not overflow a small stack with large unoptimized frames.</para>
+        /// <para>Рекурсивный метод балансировки сразу компилируется с оптимизацией, поэтому его первый запуск не переполняет маленький стек большими неоптимизированными кадрами.</para>
+        /// </summary>
         [Fact]
         public static void BalancingRecursionIsCompiledOptimizedTest()
         {
@@ -188,6 +264,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.True(maintainPaths.MethodImplementationFlags.HasFlag(MethodImplAttributes.AggressiveOptimization));
         }
 
+        /// <summary>
+        /// <para>Balancing the longest possible chain of pending nodes, formed by sorted attaches with the maximum threshold, fits into a thread stack of 1 MB.</para>
+        /// <para>Балансировка самой длинной возможной цепочки ожидающих узлов, образованной отсортированными присоединениями с наибольшим порогом, помещается в стек потока размером 1 МБ.</para>
+        /// </summary>
         [Fact]
         public static void MaximumThresholdSortedAttachesFitIntoSmallStackTest()
         {
@@ -241,6 +321,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.True(tree.GetHeight(tree.Root) <= 20);
         }
 
+        /// <summary>
+        /// <para>Nodes that share keys are attached concurrently and found, and the tree stays size balanced while they are detached.</para>
+        /// <para>Узлы с общими ключами присоединяются одновременно и находятся, а дерево остаётся сбалансированным по размеру, пока они отсоединяются.</para>
+        /// </summary>
         [Fact]
         public static void DuplicateKeysTest()
         {
@@ -277,6 +361,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.True(detached > 0);
         }
 
+        /// <summary>
+        /// <para>A balancing waits for an attach that is in progress, and a search that starts meanwhile waits for the balancing.</para>
+        /// <para>Балансировка ждёт выполняющегося присоединения, а поиск, начатый в это время, ждёт балансировки.</para>
+        /// </summary>
         [Fact]
         public static void BalancingWaitsForAttachesAndBlocksNewOperationsTest()
         {
@@ -312,6 +400,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(2, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
+        /// <summary>
+        /// <para>When all pending slots are reserved by attaches in progress, the next attach waits until they finish and the tree is balanced.</para>
+        /// <para>Когда все ячейки ожидающих узлов зарезервированы выполняющимися присоединениями, следующее присоединение ждёт, пока они завершатся и дерево будет сбалансировано.</para>
+        /// </summary>
         [Fact]
         public static void AttachesWaitWhenPendingCapacityIsFullTest()
         {
@@ -351,6 +443,14 @@ namespace Platform.Collections.Methods.Tests
             return thread;
         }
 
+        /// <summary>
+        /// <para>Several threads attach 32-bit nodes in random order at once, in five rounds, and the resulting tree is valid and contains every node.</para>
+        /// <para>Несколько потоков одновременно присоединяют 32-битные узлы в случайном порядке, в пять раундов, и полученное дерево корректно и содержит каждый узел.</para>
+        /// </summary>
+        /// <param name="balancingThreshold">
+        /// <para>The number of attaches that are performed without balancing before balancing is triggered.</para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска.</para>
+        /// </param>
         [Theory]
         [InlineData(1)]
         [InlineData(7)]
@@ -364,9 +464,17 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>Several threads attach 64-bit nodes in random order at once, and the resulting tree is valid and contains every node.</para>
+        /// <para>Несколько потоков одновременно присоединяют 64-битные узлы в случайном порядке, и полученное дерево корректно и содержит каждый узел.</para>
+        /// </summary>
         [Fact]
         public static void ConcurrentAttachStressUInt64Test() => ConcurrentAttachStress<ulong>(balancingThreshold: 64, perThread: 5000, seed: 42);
 
+        /// <summary>
+        /// <para>16-bit nodes are not lock-free and use the lock fallback, and several threads attach them at once correctly.</para>
+        /// <para>16-битные узлы не являются неблокирующими и используют резервную блокировку, и несколько потоков одновременно присоединяют их правильно.</para>
+        /// </summary>
         [Fact]
         public static void ConcurrentAttachStressUInt16FallbackTest()
         {
@@ -377,6 +485,14 @@ namespace Platform.Collections.Methods.Tests
             ConcurrentAttachStress<ushort>(balancingThreshold: 16, perThread: 1000, seed: 7);
         }
 
+        /// <summary>
+        /// <para>Threads attach nodes while another thread detaches half of them and another searches for random nodes, in three rounds; every attached node that is never detached is found, and the tree stays valid.</para>
+        /// <para>Потоки присоединяют узлы, пока другой поток отсоединяет половину из них, а ещё один ищет случайные узлы, в три раунда; каждый присоединённый узел, который никогда не отсоединяется, находится, и дерево остаётся корректным.</para>
+        /// </summary>
+        /// <param name="balancingThreshold">
+        /// <para>The number of attaches that are performed without balancing before balancing is triggered.</para>
+        /// <para>Число присоединений, которые выполняются без балансировки до её запуска.</para>
+        /// </param>
         [Theory]
         [InlineData(1)]
         [InlineData(16)]
