@@ -17,6 +17,8 @@ export const selectChecks = (paths) => {
       shared(path) || path.startsWith("csharp/") ||
       path === "experiments/benchmark-smoke.sh" || path.startsWith("experiments/sonar/") ||
       path.startsWith("experiments/csharp-") ||
+      path.startsWith("experiments/unchecked/") ||
+      path === "experiments/UncheckedPerformanceComparison.csproj" ||
       path.startsWith("examples/NuGetConsumer/") ||
       path === ".github/workflows/csharp.yml" ||
       /^\.github\/scripts\/[^/]*csharp/.test(path)),

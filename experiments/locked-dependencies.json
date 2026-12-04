@@ -611,7 +611,7 @@
     "ecosystem": "NuGet",
     "name": "xunit.analyzers",
     "original": "unlocked",
-    "selected": "2.3.0",
+    "selected": "2.4.0",
     "latest": "2.4.0",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.analyzers/index.json"
   },
@@ -619,7 +619,7 @@
     "ecosystem": "NuGet",
     "name": "xunit.v3",
     "original": "unlocked",
-    "selected": "4.0.3",
+    "selected": "4.0.4",
     "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3/index.json"
   },
@@ -627,31 +627,31 @@
     "ecosystem": "NuGet",
     "name": "xunit.v3.assert",
     "original": "unlocked",
-    "selected": "4.0.3",
-    "latest": "4.0.3",
+    "selected": "4.0.4",
+    "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3.assert/index.json"
   },
   {
     "ecosystem": "NuGet",
     "name": "xunit.v3.common",
     "original": "unlocked",
-    "selected": "4.0.3",
-    "latest": "4.0.3",
+    "selected": "4.0.4",
+    "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3.common/index.json"
   },
   {
     "ecosystem": "NuGet",
     "name": "xunit.v3.core.mtp-v2",
     "original": "unlocked",
-    "selected": "4.0.3",
-    "latest": "4.0.3",
+    "selected": "4.0.4",
+    "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3.core.mtp-v2/index.json"
   },
   {
     "ecosystem": "NuGet",
     "name": "xunit.v3.extensibility.core",
     "original": "unlocked",
-    "selected": "4.0.3",
+    "selected": "4.0.4",
     "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3.extensibility.core/index.json"
   },
@@ -659,7 +659,7 @@
     "ecosystem": "NuGet",
     "name": "xunit.v3.mtp-v2",
     "original": "unlocked",
-    "selected": "4.0.3",
+    "selected": "4.0.4",
     "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3.mtp-v2/index.json"
   },
@@ -667,7 +667,7 @@
     "ecosystem": "NuGet",
     "name": "xunit.v3.runner.common",
     "original": "unlocked",
-    "selected": "4.0.3",
+    "selected": "4.0.4",
     "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3.runner.common/index.json"
   },
@@ -675,7 +675,7 @@
     "ecosystem": "NuGet",
     "name": "xunit.v3.runner.inproc.console",
     "original": "unlocked",
-    "selected": "4.0.3",
+    "selected": "4.0.4",
     "latest": "4.0.4",
     "registry": "https://api.nuget.org/v3-flatcontainer/xunit.v3.runner.inproc.console/index.json"
   },

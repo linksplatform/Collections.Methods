@@ -37,14 +37,14 @@ with current registry evidence, reproducible tests, passing CI and review.
 | Requirement | Implementation / verification |
 | --- | --- |
 | Every direct/transitive dependency and toolchain | [Migration report](dependency-update-report.md), [250-package inventory](locked-dependencies.md), primary registry JSON and reproducible research scripts |
-| .NET major migrations and next release | SDK 11 plus SDK 10 LTS; package 2.0.0; nine NuGet locks; native MTP/xUnit v3/Coverlet; both-target hosted tests, 100% coverage and isolated package consumers |
+| .NET major migrations and next release | SDK 11 plus SDK 10 LTS; package 2.0.0; ten NuGet locks; native MTP/xUnit v3/Coverlet; both-target hosted tests, 100% coverage and isolated package consumers |
 | Python/JavaScript manifests and migrations | Private development manifests, hashed locks, current interpreter/Node pins; Python audit/syntax, npm audit, math and secret regressions |
 | C++ and infrastructure | Current CMake/GTest/Benchmark/Interfaces source; pinned GCC 16 and LLVM 23; Windows and Xcode 27.2 matrix; hosted sanitizers, coverage, package and dispatch checks |
 | Native upstream replacements | Removed custom coverage parser, entry-point comparisons and CodeQL feed/query workarounds; uv activation and GitHub self-repository syntax |
 | Retained compatibility constraints | Four package exceptions; nine upstream reports linked with evidence in migration report; focused benchmark, math and Doxygen regressions |
 | Update coverage and earlier PRs | Dependabot covers all manifests, actions and gitlinks; experiment path-selection regression; supersede 107, preserve 117; main Dependabot Health passes |
 | Security and hooks | NuGet/npm/PyPI/Cargo audits report zero advisories; secret negative probe passes; normal installed pre-commit hooks, no bypass |
-| Preserve new main functionality | Merge e71ca36; retain static/dynamic polymorphism; compile four new experiments and preserve all algorithm bodies |
+| Preserve new main functionality | Merge e71ca36 and f9909a1; retain static/dynamic polymorphism and unchecked investigation; compile four polymorphism experiments, run unchecked verification and preserve all algorithm bodies |
 
 Final publication/review status is recorded in
 [PR 122](https://github.com/linksplatform/Collections.Methods/pull/122), where

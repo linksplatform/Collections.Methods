@@ -8,6 +8,7 @@ updates:
       - /csharp/Platform.Collections.Methods.Tests
       - /csharp/Platform.Collections.Methods.Tests.Console
       - /examples/NuGetConsumer
+      - /experiments
       - /experiments/sonar
       - /experiments/csharp-dispatch-benchmarks
       - /experiments/csharp-list-forwarder-regression

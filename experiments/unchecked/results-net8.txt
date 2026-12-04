@@ -1,0 +1,31 @@
+Runtime: .NET 8.0.34; X64
+Compiler: Roslyn 4.11.0.0; Release; CheckForOverflowUnderflow=false
+Tiered compilation: disabled by runtime configuration
+Current sources: 37; unchecked blocks: 5
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:558
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:660
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:723
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:806
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:1059
+PASS: 375 method bodies and all metadata except the module GUID are identical.
+PASS: default arithmetic wraps in both variants; array bounds still throw; /checked+ without unchecked changes IL and throws on overflow.
+PASS: Ascending tree invariants after every attach/detach; matching checksums.
+PASS: Descending tree invariants after every attach/detach; matching checksums.
+PASS: Random tree invariants after every attach/detach; matching checksums.
+Worker with: {"Ascending":[53.9048,49.7408,49.3668,50.0745,50.4712,48.5928,48.5361,49.6969,47.9523,50.2456,49.4654,49.6179],"Descending":[47.2342,46.8702,50.1089,49.3497,51.7485,53.896,54.6446,67.268,62.4061,49.5502,49.5429,54.7485],"Random":[62.8046,57.7984,62.3108,61.8451,63.7705,110.0013,75.3486,66.659,61.6494,59.9678,61.6331,60.6595]}
+Worker without: {"Ascending":[52.9044,49.7943,51.2282,48.0886,49.5004,53.9647,55.4762,47.8628,46.9192,49.9827,51.3492,51.3218],"Descending":[54.6524,55.3122,50.8716,49.2419,52.7255,53.4588,54.8276,77.7171,52.4011,57.0086,53.3347,53.1978],"Random":[58.2116,59.5026,54.7802,64.278,66.2048,68.6899,60.3855,58.2226,55.6999,59.1543,56.1847,61.8554]}
+Worker without: {"Ascending":[50.4745,49.0585,49.5254,50.8785,50.6559,50.897,50.0813,51.301,52.4738,48.7424,47.0267,48.5589],"Descending":[51.219,50.4105,49.8245,49.166,48.8589,49.4518,46.639,50.4177,49.6963,49.6241,49.5558,50.446],"Random":[65.9196,56.1555,54.7374,59.9844,57.665,63.044,70.7649,66.2727,59.832,56.8177,53.8779,54.3783]}
+Worker with: {"Ascending":[49.9244,52.389,49.5294,48.9913,50.3421,47.968,51.5229,56.2572,57.7637,49.5327,49.2501,49.5247],"Descending":[47.6284,44.1089,48.1863,50.2725,50.8661,57.0418,49.3506,50.8009,46.4819,46.2355,47.7456,47.1415],"Random":[51.2133,53.2066,56.0576,55.4325,62.3276,55.9571,55.8441,54.0245,52.7015,54.7606,53.8183,55.6693]}
+Ascending: 1024 nodes, 64 repetitions/sample, 24 samples/variant in two fresh processes each
+  with unchecked:    50.444 +/- 2.414 ms (mean +/- sample SD)
+  without unchecked: 50.336 +/- 2.066 ms (mean +/- sample SD)
+  observed mean change: -0.21% (timing variation; identical IL)
+Descending: 1024 nodes, 64 repetitions/sample, 24 samples/variant in two fresh processes each
+  with unchecked:    50.968 +/- 5.296 ms (mean +/- sample SD)
+  without unchecked: 52.502 +/- 5.913 ms (mean +/- sample SD)
+  observed mean change: 3.01% (timing variation; identical IL)
+Random: 1024 nodes, 64 repetitions/sample, 24 samples/variant in two fresh processes each
+  with unchecked:    61.061 +/- 11.734 ms (mean +/- sample SD)
+  without unchecked: 60.109 +/- 4.800 ms (mean +/- sample SD)
+  observed mean change: -1.56% (timing variation; identical IL)
+No performance improvement can be attributed to removing unchecked under the current overflow setting: compiled code is identical.

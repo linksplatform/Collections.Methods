@@ -3,7 +3,8 @@
 This report covers issue [121](https://github.com/linksplatform/Collections.Methods/issues/121)
 and PR [122](https://github.com/linksplatform/Collections.Methods/pull/122).
 “Original” means the issue's starting main commit `7baee7d`; main subsequently
-advanced to `e71ca36` and was merged without dropping its polymorphism changes.
+advanced through `e71ca36` to `f9909a1`; both the polymorphism changes and the
+unchecked-performance investigation were merged without dropping functionality.
 “Latest” means the latest stable release reported by the primary registry on
 2026-12-04. Preview releases are excluded deliberately.
 
@@ -12,7 +13,7 @@ The [resolved inventory](locked-dependencies.md) lists **every resolved package*
 [JSON](locked-dependencies.json) includes the registry URL for every row.
 The original repository had no corresponding reproducible transitive locks;
 “unlocked” records that fact rather than inventing historical resolutions.
-Nine NuGet locks, `package-lock.json`, `uv.lock`, and the Rust submodule's own
+Ten NuGet locks, `package-lock.json`, `uv.lock`, and the Rust submodule's own
 immutable lock now describe the selected trees.
 
 [research-dependencies.py](research-dependencies.py) captures primary release
@@ -31,11 +32,12 @@ These rows explain direct dependencies that moved, were replaced or removed:
 | Dependency | Original | Selected | Latest stable |
 | --- | --- | --- | --- |
 | BenchmarkDotNet | 0.14.0 | 0.15.8 | 0.15.8 |
+| Microsoft.CodeAnalysis.CSharp | 4.11.0 in newly merged unchecked experiment | 5.12.0 | 5.12.0 |
 | Platform.Numbers | 0.9.0 | 0.9.0 | 0.9.0 |
 | Platform.Diagnostics | 0.1.0 | 0.1.0 | 0.1.0 |
 | SonarAnalyzer.CSharp | 10.4.0.108396 | 10.38.0.16364 | 10.38.0.16364 |
 | xunit | 2.9.3 | Replaced by xunit.v3 | 2.9.3 |
-| xunit.v3 / xunit.v3.mtp-v2 | Absent | 4.0.3 | 4.0.3 |
+| xunit.v3 / xunit.v3.mtp-v2 | Absent | 4.0.4 | 4.0.4 |
 | Microsoft.Testing.Platform | Absent | 2.5.3 | 2.5.3 |
 | xunit.runner.visualstudio | 2.8.2 | Removed; native MTP runner | 4.0.1 |
 | Microsoft.NET.Test.Sdk | 17.14.1 | Removed; native MTP runner | 18.12.0 |
@@ -297,10 +299,13 @@ authored documentation continues to be linted.
 
 ## Update automation and superseded pull requests
 
-Dependabot covers NuGet central versions plus all ten project directories,
+Dependabot covers NuGet central versions plus all eleven project directories,
 Python, npm, GitHub Actions, and git submodules weekly with seven-day cooldowns.
 The four new experiment projects from the latest main are included and their
-locks were regenerated. Local pre-commit hooks have no remote revs, so an
+locks were regenerated. PR 113's newly merged unchecked comparison also uses
+.NET 11, central Roslyn 5.12 and its own lock; its deterministic verification
+remains in CI. Historical .NET 8 timing data is retained as measured.
+Local pre-commit hooks have no remote revs, so an
 unsupported pre-commit Dependabot ecosystem entry is unnecessary.
 
 Dependabot does not update arbitrary CMake source hashes, Conan recipe commits,
@@ -320,7 +325,7 @@ passes.
 
 ## Verification and release limitation
 
-Local checks include 206 Node tests; focused C# rotation tests; warning-free
+Local checks include 207 Node tests; focused C# rotation tests; warning-free
 solution, analyzer and four experiment builds; 14 BenchmarkDotNet dry cases;
 Rust unit/integration/doc tests on 1.100.1; CMake configuration; actionlint,
 ShellCheck, zizmor normal/pedantic checks; Markdown, math and secret lint; and
@@ -351,3 +356,8 @@ already fails main with this explicit action and PR validation does not require
 publishing credentials. No release credential is weakened or bypassed here.
 Publication remains externally blocked until the owner repairs that credential;
 the PR remains unmerged.
+
+After the second main merge, the latest main `f9909a1` confirms the same
+credential failure in [C# run 47390312532](https://github.com/linksplatform/Collections.Methods/actions/runs/47390312532)
+(preserved log line 2663) and the C++ release preflight in
+[run 47390312669](https://github.com/linksplatform/Collections.Methods/actions/runs/47390312669).

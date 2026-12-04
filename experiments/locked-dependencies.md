@@ -85,15 +85,15 @@ in [the migration report](dependency-update-report.md).
 | System.Text.Encodings.Web | unlocked | 11.0.0 | 11.0.0 |
 | System.Text.Json | unlocked | 11.0.0 | 11.0.0 |
 | coverlet.MTP | unlocked | 10.1.1 | 10.1.1 |
-| xunit.analyzers | unlocked | 2.3.0 | 2.4.0 |
-| xunit.v3 | unlocked | 4.0.3 | 4.0.4 |
-| xunit.v3.assert | unlocked | 4.0.3 | 4.0.3 |
-| xunit.v3.common | unlocked | 4.0.3 | 4.0.3 |
-| xunit.v3.core.mtp-v2 | unlocked | 4.0.3 | 4.0.3 |
-| xunit.v3.extensibility.core | unlocked | 4.0.3 | 4.0.4 |
-| xunit.v3.mtp-v2 | unlocked | 4.0.3 | 4.0.4 |
-| xunit.v3.runner.common | unlocked | 4.0.3 | 4.0.4 |
-| xunit.v3.runner.inproc.console | unlocked | 4.0.3 | 4.0.4 |
+| xunit.analyzers | unlocked | 2.4.0 | 2.4.0 |
+| xunit.v3 | unlocked | 4.0.4 | 4.0.4 |
+| xunit.v3.assert | unlocked | 4.0.4 | 4.0.4 |
+| xunit.v3.common | unlocked | 4.0.4 | 4.0.4 |
+| xunit.v3.core.mtp-v2 | unlocked | 4.0.4 | 4.0.4 |
+| xunit.v3.extensibility.core | unlocked | 4.0.4 | 4.0.4 |
+| xunit.v3.mtp-v2 | unlocked | 4.0.4 | 4.0.4 |
+| xunit.v3.runner.common | unlocked | 4.0.4 | 4.0.4 |
+| xunit.v3.runner.inproc.console | unlocked | 4.0.4 | 4.0.4 |
 
 ## PyPI
 
