@@ -568,6 +568,14 @@
         /// <para>Validates the whole tree: the size of every node and the order of the nodes. Trees with more rules (the size balanced tree, the AVL tree) also validate those rules.</para>
         /// <para>Проверяет всё дерево: размер каждого узла и порядок узлов. Деревья с дополнительными правилами (дерево, сбалансированное по размеру, АВЛ-дерево) проверяют и эти правила.</para>
         /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When the tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Если дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
         public: void ValidateTree(TElement root)
         {
             // Valid sizes also guarantee that the walk below ends: no node is reached twice.
@@ -596,6 +604,14 @@
         /// <para>Validates the size balanced tree properties (Chen Qifeng, "Size Balanced Tree", 2006): each subtree is at least as large as both subtrees of its sibling.</para>
         /// <para>Проверяет свойства дерева, сбалансированного по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006): каждое поддерево не меньше обоих поддеревьев своего соседа.</para>
         /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree to check, or zero for an empty subtree.</para>
+        /// <para>Корень проверяемого поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When a node of the subtree is not size balanced.</para>
+        /// <para>Если узел поддерева не сбалансирован по размеру.</para>
+        /// </exception>
         protected: void ValidateSizeBalance(TElement node)
         {
             if (node == 0)

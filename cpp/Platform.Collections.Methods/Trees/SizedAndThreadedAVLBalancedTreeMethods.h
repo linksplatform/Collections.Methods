@@ -171,6 +171,14 @@
         /// <para>Validates the whole tree like g_tree_node_check of GLib (https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388): the size and the balance of every node, the AVL property, the threads and the strict order of the nodes. A node without a left child keeps its previous node in the left link, and a node without a right child keeps its next node in the right link (zero at both ends).</para>
         /// <para>Проверяет всё дерево подобно g_tree_node_check из GLib: размер и баланс каждого узла, свойство АВЛ-дерева, нити и строгий порядок узлов. Узел без левого потомка хранит в левой ссылке предыдущий узел, а узел без правого потомка хранит в правой ссылке следующий узел (ноль на обоих концах).</para>
         /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When the tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Если дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
         public: void ValidateTree(TElement root)
         {
             // Valid sizes also guarantee that the walk below ends: no node is reached twice.

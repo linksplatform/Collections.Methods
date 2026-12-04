@@ -6,12 +6,32 @@ namespace Platform::Collections::Methods::Tests
     /// </summary>
     namespace TreeValidation
     {
+        /// <summary>
+        /// <para>The AVL tree with room for the nodes 1..64.</para>
+        /// <para>АВЛ-дерево с местом для узлов 1..64.</para>
+        /// </summary>
         using AVL = InspectableSizedAndThreadedAVLBalancedTree<65, std::uint32_t>;
+        /// <summary>
+        /// <para>The size balanced tree with room for the nodes 1..64.</para>
+        /// <para>Дерево, сбалансированное по размеру, с местом для узлов 1..64.</para>
+        /// </summary>
         using SizeBalanced = InspectableSizeBalancedTree<65, std::uint32_t>;
+        /// <summary>
+        /// <para>The recursionless size balanced tree with room for the nodes 1..64.</para>
+        /// <para>Безрекурсивное дерево, сбалансированное по размеру, с местом для узлов 1..64.</para>
+        /// </summary>
         using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<65, std::uint32_t>;
 
         using TreeEdgeCase::MessageOf;
 
+        /// <summary>
+        /// <para>The tree passes the validation when it is empty and after each of 64 attaches and 64 detaches in a random order.</para>
+        /// <para>Дерево проходит проверку, когда оно пусто, и после каждого из 64 присоединений и 64 отсоединений в случайном порядке.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable tree type to test.</para>
+        /// <para>Тип исследуемого дерева для теста.</para>
+        /// </typeparam>
         template <typename TTree> void ValidTreesPassTheValidation()
         {
             auto tree = std::make_unique<TTree>();
@@ -36,6 +56,10 @@ namespace Platform::Collections::Methods::Tests
         /// <para>A size balanced tree may keep several nodes with the same key, so equal keys are in order.</para>
         /// <para>Дерево, сбалансированное по размеру, может хранить несколько узлов с одним ключом, поэтому равные ключи упорядочены.</para>
         /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable size balanced tree type to test.</para>
+        /// <para>Тип исследуемого дерева, сбалансированного по размеру, для теста.</para>
+        /// </typeparam>
         template <typename TTree> void EqualKeysOfASizeBalancedTreeAreInOrder()
         {
             auto tree = std::make_unique<TTree>();
@@ -48,6 +72,14 @@ namespace Platform::Collections::Methods::Tests
             }
         }
 
+        /// <summary>
+        /// <para>A size balanced tree reports nodes out of order, a wrong size before everything else, and a node that is not size balanced on either side.</para>
+        /// <para>Дерево, сбалансированное по размеру, сообщает об узлах не по порядку, о неверном размере раньше всего остального и об узле, не сбалансированном по размеру с любой стороны.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable size balanced tree type to test.</para>
+        /// <para>Тип исследуемого дерева, сбалансированного по размеру, для теста.</para>
+        /// </typeparam>
         template <typename TTree> void SizeBalancedTreesReportBrokenRules()
         {
             auto tree = std::make_unique<TTree>();
@@ -79,6 +111,10 @@ namespace Platform::Collections::Methods::Tests
         /// <para>1..7 attached in order give the perfect tree 4 (2 (1, 3), 6 (5, 7)).</para>
         /// <para>1..7, присоединённые по порядку, дают идеальное дерево 4 (2 (1, 3), 6 (5, 7)).</para>
         /// </summary>
+        /// <returns>
+        /// <para>The perfect tree; its root is 4.</para>
+        /// <para>Идеальное дерево; его корень равен 4.</para>
+        /// </returns>
         inline std::unique_ptr<AVL> CreatePerfectAVLTree()
         {
             auto tree = std::make_unique<AVL>();
@@ -90,6 +126,26 @@ namespace Platform::Collections::Methods::Tests
             return tree;
         }
 
+        /// <summary>
+        /// <para>Points the left link of the node to the target, validates the tree and restores the link.</para>
+        /// <para>Направляет левую ссылку узла на цель, проверяет дерево и восстанавливает ссылку.</para>
+        /// </summary>
+        /// <param name="tree">
+        /// <para>The tree to break.</para>
+        /// <para>Ломаемое дерево.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node whose left thread is broken.</para>
+        /// <para>Узел, левой нить которого ломается.</para>
+        /// </param>
+        /// <param name="target">
+        /// <para>The wrong node for the left thread.</para>
+        /// <para>Неверный узел для левой нити.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The message of the error that the validation reports.</para>
+        /// <para>Сообщение ошибки, о которой сообщает проверка.</para>
+        /// </returns>
         inline std::string BreakLeftThread(AVL& tree, std::uint32_t node, std::uint32_t target)
         {
             auto thread = tree.LeftLinkOf(node);
@@ -99,6 +155,26 @@ namespace Platform::Collections::Methods::Tests
             return message;
         }
 
+        /// <summary>
+        /// <para>Points the right link of the node to the target, validates the tree and restores the link.</para>
+        /// <para>Направляет правую ссылку узла на цель, проверяет дерево и восстанавливает ссылку.</para>
+        /// </summary>
+        /// <param name="tree">
+        /// <para>The tree to break.</para>
+        /// <para>Ломаемое дерево.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node whose right thread is broken.</para>
+        /// <para>Узел, правой нить которого ломается.</para>
+        /// </param>
+        /// <param name="target">
+        /// <para>The wrong node for the right thread.</para>
+        /// <para>Неверный узел для правой нити.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The message of the error that the validation reports.</para>
+        /// <para>Сообщение ошибки, о которой сообщает проверка.</para>
+        /// </returns>
         inline std::string BreakRightThread(AVL& tree, std::uint32_t node, std::uint32_t target)
         {
             auto thread = tree.RightLinkOf(node);

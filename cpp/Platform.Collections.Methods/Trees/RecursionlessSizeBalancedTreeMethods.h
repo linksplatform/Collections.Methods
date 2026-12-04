@@ -38,6 +38,14 @@
         /// <para>Validates the whole tree: the size of every node, the order of the nodes and the size balanced tree properties.</para>
         /// <para>Проверяет всё дерево: размер каждого узла, порядок узлов и свойства дерева, сбалансированного по размеру.</para>
         /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When the tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Если дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
         public: void ValidateTree(TElement root)
         {
             base::ValidateTree(root);

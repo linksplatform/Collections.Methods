@@ -11,8 +11,20 @@ namespace Platform.Collections.Methods.Tests
     /// </summary>
     public static class TreeValidationTests
     {
+        /// <summary>
+        /// <para>Both size balanced trees that the theories check.</para>
+        /// <para>Оба дерева, сбалансированных по размеру, которые проверяют теории.</para>
+        /// </summary>
+        /// <value>
+        /// <para>A row with <see langword="false"/> for the recursive tree and a row with <see langword="true"/> for the recursionless one.</para>
+        /// <para>Строка с <see langword="false"/> для рекурсивного дерева и строка с <see langword="true"/> для безрекурсивного.</para>
+        /// </value>
         public static IEnumerable<object[]> SizeBalancedTrees => new[] { new object[] { false }, new object[] { true } };
 
+        /// <summary>
+        /// <para>The AVL tree passes the validation when it is empty and after each of 64 attaches and 64 detaches in a random order.</para>
+        /// <para>АВЛ-дерево проходит проверку, когда оно пусто, и после каждого из 64 присоединений и 64 отсоединений в случайном порядке.</para>
+        /// </summary>
         [Fact]
         public static void ValidAVLTreesPassTheValidation()
         {
@@ -37,6 +49,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(0u, tree.Root);
         }
 
+        /// <summary>
+        /// <para>A size balanced tree passes the validation when it is empty and after each of 64 attaches and 64 detaches in a random order.</para>
+        /// <para>Дерево, сбалансированное по размеру, проходит проверку, когда оно пусто, и после каждого из 64 присоединений и 64 отсоединений в случайном порядке.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void ValidSizeBalancedTreesPassTheValidation(bool recursionless)
@@ -67,6 +87,10 @@ namespace Platform.Collections.Methods.Tests
         /// <para>A size balanced tree may keep several nodes with the same key, so equal keys are in order.</para>
         /// <para>Дерево, сбалансированное по размеру, может хранить несколько узлов с одним ключом, поэтому равные ключи упорядочены.</para>
         /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void EqualKeysOfASizeBalancedTreeAreInOrder(bool recursionless)
@@ -81,6 +105,14 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>A size balanced tree reports nodes out of order, a wrong size before everything else, and a node that is not size balanced on either side.</para>
+        /// <para>Дерево, сбалансированное по размеру, сообщает об узлах не по порядку, о неверном размере раньше всего остального и об узле, не сбалансированном по размеру с любой стороны.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void SizeBalancedTreesReportBrokenRules(bool recursionless)
@@ -130,6 +162,10 @@ namespace Platform.Collections.Methods.Tests
             tree.ValidateTree(tree.Root);
         }
 
+        /// <summary>
+        /// <para>The AVL tree reports a balance that differs from the heights of the subtrees, a wrong size before the balances, and a balance out of -1..1.</para>
+        /// <para>АВЛ-дерево сообщает о балансе, который не совпадает с высотами поддеревьев, о неверном размере раньше балансов и о балансе вне -1..1.</para>
+        /// </summary>
         [Fact]
         public static void AVLTreeReportsBrokenBalances()
         {
