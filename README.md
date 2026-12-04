@@ -161,9 +161,42 @@ using namespace Platform::Collections::Methods::Trees;
 class Tree : public SizeBalancedTreeMethods<Tree, std::uint32_t> { /* accessors */ };
 
 // Dynamic: one compiled algorithm for storages chosen at run time.
-class AnyTree : public DynamicSizeBalancedTreeMethods<std::uint32_t> { /* accessors with override */ };
+class AnyTree : public DynamicSizeBalancedTreeMethods<std::uint32_t> { /* accessors and PrintNodeValue with override */ };
 std::unique_ptr<DynamicSizeBalancedTreeMethods<std::uint32_t>> tree = std::make_unique<AnyTree>();
 ```
+
+The dynamic trees also make virtual the members that are virtual in C#
+(`GetLeftOrDefault`, `GetRightOrDefault`, `GetLeftest`, `GetRightest`,
+`GetNext`, `GetPrevious`, `Contains`, `ClearNode`, `BeforeAttach`,
+`AttachCore`, `AfterAttach`, `DetachCore`, `ValidateTree` and `PrintNode`), so
+an inheritor overrides them as in C#, and declare `PrintNodeValue` pure
+virtual, as it is abstract in C#. A static tree replaces the same members by
+declaring them in `TSelf`, because the algorithm calls all of them through
+`this->object()`; it implements `PrintNodeValue` only if it prints its nodes,
+because a member of a template is compiled only when it is used.
+
+C++ has every feature of the C# trees: `PrintNodes` and `PrintNode` print a
+tree in the same format (a node per line in key order, a tab per level,
+`22 s3` for node 22 of size 3, and the balance and threads of the AVL tree),
+and `BeforeAttach` and `AfterAttach` are called at the start and the end of
+every attach. Two differences remain on purpose:
+
+* The C# tree counts its attaches in the protected field `attachCount`; the
+  C++ tree adds no field, so that a tree stays as small as its accessors (the
+  tests check its size with `static_assert`). A C++ tree that needs the counter
+  keeps it in the hooks, as `TreeWithAttachCounter` in the tests does.
+* The C# validation mode also writes the tree before and after each change with
+  `Debug.WriteLine`, which a debugger shows. The C++ validation mode only
+  validates, so a storage need not implement `PrintNodeValue` for it; call
+  `PrintNodes` to see a tree.
+
+C# itself stays dynamic: its trees and lists are abstract classes with abstract
+accessors, as before. C# could dispatch statically through a generic struct
+that implements an interface of accessors (or static abstract interface
+members), but that would change the public API that the Links Platform
+packages inherit from, so this repository uses static polymorphism only in C++,
+where [issue #79](https://github.com/linksplatform/Collections.Methods/issues/79)
+asked for it.
 
 Prefer the static versions: they make no virtual calls and need no virtual
 table pointer. Choose a dynamic version only when the storage is chosen at run
@@ -173,10 +206,12 @@ checked:
 * `cpp/check-dispatch.sh` compiles every tree and list operation on both
   versions and counts the indirect calls in the disassembly. CI (gcc and clang,
   `-O2`) fails if a static operation makes one. With g++ 13 the dynamic
-  operations reach 4 (search) to 171 (AVL detach) virtual call sites each, 623
+  operations reach 9 (search) to 195 (AVL detach) virtual call sites each, 724
   in all; the static ones reach none.
 * The tests build the same trees and lists with both versions, and one
-  compiled dynamic algorithm on storages chosen at run time.
+  compiled dynamic algorithm on storages chosen at run time. They also derive
+  from each dynamic tree, override every virtual member and check that the
+  algorithm calls the overrides.
 * The [static and dynamic polymorphism
   benchmarks](https://github.com/linksplatform/Collections.Methods#c-static-and-dynamic-polymorphism)
   run the same workload on both versions.
@@ -254,10 +289,11 @@ cd csharp && dotnet test -c Release -p:TreeValidation=true
 TREE_VALIDATION=1 BUILD_TYPE=Debug SANITIZERS='address;undefined' cpp/build-and-test.sh
 ```
 
-The trees pay nothing for being inspected. The library has no counters, logs
-or hooks for tests: the test trees inherit from the library trees and count
-rotations and size reads in the node accessors (`GetSize`, `SetLeft`,
-`SetRight`) that every tree implements anyway. `LeftRotate` and `RightRotate`
+The trees pay nothing for being inspected. The library has no counters or logs
+for tests, and its attach hooks do nothing unless a tree replaces them: the
+test trees inherit from the library trees and count rotations and size reads
+in the node accessors (`GetSize`, `SetLeft`, `SetRight`) that every tree
+implements anyway. `LeftRotate` and `RightRotate`
 stay non-virtual in C#, and in C++ the test trees shadow them through CRTP,
 which compiles to direct calls. The validation mode is a compile-time switch,
 so it costs nothing when it is off.
