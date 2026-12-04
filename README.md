@@ -220,6 +220,12 @@ implements the accessors of `IAbsoluteDoublyLinkedListMethods<TElement>` or
 adds no members and chooses its extension methods, `AttachBefore`,
 `AttachAfter`, `AttachAsFirst`, `AttachAsLast` and `Detach`.
 
+The tree classes search, attach and detach through separate instantiations of
+the internal struct, so .NET dynamic PGO profiles the virtual calls of these
+operations of each class apart, as it did when every class had its own methods;
+with one shared instantiation, a process that used two tree classes optimized
+the calls of one class for the other and ran up to about twice as long.
+
 ### Parity
 
 C++ has every feature of the C# trees: `PrintNodes` and `PrintNode` print a

@@ -78,8 +78,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetRightest(TElement current)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightest<Forwarder, TElement>(ref self, current);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightest<Forwarder<ForwarderSites.Other>, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -101,8 +101,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetLeftest(TElement current)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftest<Forwarder, TElement>(ref self, current);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftest<Forwarder<ForwarderSites.Other>, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -127,8 +127,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public override bool Contains(TElement node, TElement root)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.Contains<Forwarder, TElement>(ref self, node, root);
+            var self = new Forwarder<ForwarderSites.Search>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.Contains<Forwarder<ForwarderSites.Search>, TElement>(ref self, node, root);
         }
 
         /// <summary>
@@ -155,8 +155,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         protected override void PrintNode(TElement node, StringBuilder sb, int level)
         {
-            var self = new Forwarder(this);
-            SizedAndThreadedAVLBalancedTreeAlgorithms.PrintNode<Forwarder, TElement>(ref self, node, sb, level);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.PrintNode<Forwarder<ForwarderSites.Other>, TElement>(ref self, node, sb, level);
         }
 
         /// <summary>
@@ -187,8 +187,8 @@ namespace Platform.Collections.Methods.Trees
         /// </remarks>
         public override void ValidateTree(TElement root)
         {
-            var self = new Forwarder(this);
-            SizedAndThreadedAVLBalancedTreeAlgorithms.ValidateTree<Forwarder, TElement>(ref self, root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.ValidateTree<Forwarder<ForwarderSites.Other>, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -206,8 +206,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void IncrementBalance(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedAndThreadedAVLBalancedTreeAlgorithms.IncrementBalance<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.IncrementBalance<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -225,8 +225,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void DecrementBalance(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedAndThreadedAVLBalancedTreeAlgorithms.DecrementBalance<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.DecrementBalance<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -248,8 +248,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetLeftOrDefault(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftOrDefault<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftOrDefault<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -271,8 +271,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetRightOrDefault(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightOrDefault<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightOrDefault<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -415,8 +415,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected override void AttachCore(ref TElement root, TElement node)
         {
-            var self = new Forwarder(this);
-            SizedAndThreadedAVLBalancedTreeAlgorithms.AttachCore<Forwarder, TElement>(ref self, _path, ref root, node);
+            var self = new Forwarder<ForwarderSites.AvlAttach>(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.AttachCore<Forwarder<ForwarderSites.AvlAttach>, TElement>(ref self, _path, ref root, node);
         }
 
         /// <summary>
@@ -441,8 +441,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         protected TElement LeftRotateWithBalance(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.LeftRotateWithBalance<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.LeftRotateWithBalance<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -467,8 +467,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         protected TElement RightRotateWithBalance(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.RightRotateWithBalance<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.RightRotateWithBalance<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -490,8 +490,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetNext(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetNext<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetNext<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -513,8 +513,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetPrevious(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetPrevious<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetPrevious<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -543,8 +543,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected override void DetachCore(ref TElement root, TElement node)
         {
-            var self = new Forwarder(this);
-            SizedAndThreadedAVLBalancedTreeAlgorithms.DetachCore<Forwarder, TElement>(ref self, _path, ref root, node);
+            var self = new Forwarder<ForwarderSites.AvlDetach>(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.DetachCore<Forwarder<ForwarderSites.AvlDetach>, TElement>(ref self, _path, ref root, node);
         }
 
         /// <summary>
@@ -562,8 +562,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override void ClearNode(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedAndThreadedAVLBalancedTreeAlgorithms.ClearNode<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.ClearNode<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         // Doxygen attributes the members of a nested type of a generic class to the outer class,
@@ -573,8 +573,13 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Forwards the members of <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> to the members of this class: the accessors to its abstract methods and the static members to its virtual methods, so that the generic algorithms serve this class too (dynamic polymorphism) and its overrides are kept.</para>
         /// <para>Перенаправляет члены <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> членам этого класса: методы доступа — его абстрактным методам, а статические члены — его виртуальным методам, чтобы обобщённые алгоритмы обслуживали и этот класс (динамический полиморфизм) с сохранением его переопределений.</para>
         /// </summary>
+        /// <typeparam name="TSite">
+        /// <para>One of the types of <see cref="ForwarderSites"/>: the operation that uses this forwarder. Each operation gets its own compiled copy of the forwarder and of the algorithms, so that dynamic PGO profiles their virtual calls apart.</para>
+        /// <para>Один из типов <see cref="ForwarderSites"/>: операция, которая использует этот перенаправитель. Каждая операция получает собственную скомпилированную копию перенаправителя и алгоритмов, чтобы динамическая PGO профилировала их виртуальные вызовы раздельно.</para>
+        /// </typeparam>
         [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
-        internal new readonly struct Forwarder : ISizedAndThreadedAVLBalancedTreeMethods<Forwarder, TElement>
+        internal new readonly struct Forwarder<TSite> : ISizedAndThreadedAVLBalancedTreeMethods<Forwarder<TSite>, TElement>
+            where TSite : struct
         {
             private readonly SizedAndThreadedAVLBalancedTreeMethods<TElement> _tree;
 
@@ -640,46 +645,46 @@ namespace Platform.Collections.Methods.Trees
             public void SetBalance(TElement node, sbyte value) => _tree.SetBalance(node, value);
 
             /// <inheritdoc/>
-            public static TElement GetLeftOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetLeftOrDefault(node);
+            public static TElement GetLeftOrDefault(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetLeftOrDefault(node);
 
             /// <inheritdoc/>
-            public static TElement GetRightOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetRightOrDefault(node);
+            public static TElement GetRightOrDefault(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetRightOrDefault(node);
 
             /// <inheritdoc/>
-            public static TElement GetRightest(ref Forwarder tree, TElement current) => tree._tree.GetRightest(current);
+            public static TElement GetRightest(ref Forwarder<TSite> tree, TElement current) => tree._tree.GetRightest(current);
 
             /// <inheritdoc/>
-            public static TElement GetLeftest(ref Forwarder tree, TElement current) => tree._tree.GetLeftest(current);
+            public static TElement GetLeftest(ref Forwarder<TSite> tree, TElement current) => tree._tree.GetLeftest(current);
 
             /// <inheritdoc/>
-            public static TElement GetNext(ref Forwarder tree, TElement node) => tree._tree.GetNext(node);
+            public static TElement GetNext(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetNext(node);
 
             /// <inheritdoc/>
-            public static TElement GetPrevious(ref Forwarder tree, TElement node) => tree._tree.GetPrevious(node);
+            public static TElement GetPrevious(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetPrevious(node);
 
             /// <inheritdoc/>
-            public static bool Contains(ref Forwarder tree, TElement node, TElement root) => tree._tree.Contains(node, root);
+            public static bool Contains(ref Forwarder<TSite> tree, TElement node, TElement root) => tree._tree.Contains(node, root);
 
             /// <inheritdoc/>
-            public static void ClearNode(ref Forwarder tree, TElement node) => tree._tree.ClearNode(node);
+            public static void ClearNode(ref Forwarder<TSite> tree, TElement node) => tree._tree.ClearNode(node);
 
             /// <inheritdoc/>
-            public static void ValidateTree(ref Forwarder tree, TElement root) => tree._tree.ValidateTree(root);
+            public static void ValidateTree(ref Forwarder<TSite> tree, TElement root) => tree._tree.ValidateTree(root);
 
             /// <inheritdoc/>
-            public static void PrintNode(ref Forwarder tree, TElement node, StringBuilder sb, int level) => tree._tree.PrintNode(node, sb, level);
+            public static void PrintNode(ref Forwarder<TSite> tree, TElement node, StringBuilder sb, int level) => tree._tree.PrintNode(node, sb, level);
 
             /// <inheritdoc/>
-            public static void BeforeAttach(ref Forwarder tree) => tree._tree.BeforeAttach();
+            public static void BeforeAttach(ref Forwarder<TSite> tree) => tree._tree.BeforeAttach();
 
             /// <inheritdoc/>
-            public static void AfterAttach(ref Forwarder tree) => tree._tree.AfterAttach();
+            public static void AfterAttach(ref Forwarder<TSite> tree) => tree._tree.AfterAttach();
 
             /// <inheritdoc/>
-            public static void AttachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.AttachCore(ref root, node);
+            public static void AttachCore(ref Forwarder<TSite> tree, ref TElement root, TElement node) => tree._tree.AttachCore(ref root, node);
 
             /// <inheritdoc/>
-            public static void DetachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.DetachCore(ref root, node);
+            public static void DetachCore(ref Forwarder<TSite> tree, ref TElement root, TElement node) => tree._tree.DetachCore(ref root, node);
         }
         //! \endcond
     }

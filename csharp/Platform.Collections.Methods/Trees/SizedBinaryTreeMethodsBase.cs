@@ -258,8 +258,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetLeftOrDefault(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetLeftOrDefault<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetLeftOrDefault<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -281,8 +281,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetRightOrDefault(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetRightOrDefault<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetRightOrDefault<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -300,8 +300,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void IncrementSize(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.IncrementSize<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.IncrementSize<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -319,8 +319,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void DecrementSize(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.DecrementSize<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.DecrementSize<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -342,8 +342,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected TElement GetLeftSize(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetLeftSize<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetLeftSize<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -365,8 +365,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected TElement GetRightSize(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetRightSize<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetRightSize<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -388,8 +388,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected TElement GetSizeOrZero(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetSizeOrZero<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetSizeOrZero<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -407,8 +407,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void FixSize(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.FixSize<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.FixSize<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -426,8 +426,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void LeftRotate(ref TElement root)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.LeftRotate<Forwarder, TElement>(ref self, ref root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.LeftRotate<Forwarder<ForwarderSites.Other>, TElement>(ref self, ref root);
         }
 
         /// <summary>
@@ -451,8 +451,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected TElement LeftRotate(TElement root)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.LeftRotate<Forwarder, TElement>(ref self, root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.LeftRotate<Forwarder<ForwarderSites.Other>, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -470,8 +470,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void RightRotate(ref TElement root)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.RightRotate<Forwarder, TElement>(ref self, ref root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.RightRotate<Forwarder<ForwarderSites.Other>, TElement>(ref self, ref root);
         }
 
         /// <summary>
@@ -495,8 +495,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected TElement RightRotate(TElement root)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.RightRotate<Forwarder, TElement>(ref self, root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.RightRotate<Forwarder<ForwarderSites.Other>, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -518,8 +518,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetRightest(TElement current)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetRightest<Forwarder, TElement>(ref self, current);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetRightest<Forwarder<ForwarderSites.Other>, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -541,8 +541,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetLeftest(TElement current)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetLeftest<Forwarder, TElement>(ref self, current);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetLeftest<Forwarder<ForwarderSites.Other>, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -566,8 +566,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetNext(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetNext<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetNext<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -591,8 +591,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetPrevious(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.GetPrevious<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.GetPrevious<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -618,8 +618,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public virtual bool Contains(TElement node, TElement root)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.Contains<Forwarder, TElement>(ref self, node, root);
+            var self = new Forwarder<ForwarderSites.Search>(this);
+            return SizedBinaryTreeAlgorithms.Contains<Forwarder<ForwarderSites.Search>, TElement>(ref self, node, root);
         }
 
         /// <summary>
@@ -637,8 +637,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual void ClearNode(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.ClearNode<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.ClearNode<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -662,8 +662,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Attach(ref TElement root, TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeExtensions.Attach<Forwarder, TElement>(ref self, ref root, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeExtensions.Attach<Forwarder<ForwarderSites.Other>, TElement>(ref self, ref root, node);
         }
 
         /// <summary>
@@ -727,8 +727,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Detach(ref TElement root, TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeExtensions.Detach<Forwarder, TElement>(ref self, ref root, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeExtensions.Detach<Forwarder<ForwarderSites.Other>, TElement>(ref self, ref root, node);
         }
 
         /// <summary>
@@ -811,8 +811,8 @@ namespace Platform.Collections.Methods.Trees
         /// </remarks>
         protected TElement RebuildComplete(TElement root)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeAlgorithms.RebuildComplete<Forwarder, TElement>(ref self, root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeAlgorithms.RebuildComplete<Forwarder<ForwarderSites.Other>, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -829,8 +829,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         public void FixSizes(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeExtensions.FixSizes<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeExtensions.FixSizes<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -851,8 +851,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public void ValidateSizes(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeExtensions.ValidateSizes<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeExtensions.ValidateSizes<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -873,8 +873,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public void ValidateSize(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeExtensions.ValidateSize<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeExtensions.ValidateSize<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -897,8 +897,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public virtual void ValidateTree(TElement root)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.ValidateTree<Forwarder, TElement>(ref self, root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.ValidateTree<Forwarder<ForwarderSites.Other>, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -919,8 +919,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected void ValidateSizeBalance(TElement node)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.ValidateSizeBalance<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.ValidateSizeBalance<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -941,8 +941,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public string PrintNodes(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeExtensions.PrintNodes<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeExtensions.PrintNodes<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -964,8 +964,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void PrintNodes(TElement node, StringBuilder sb)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeExtensions.PrintNodes<Forwarder, TElement>(ref self, node, sb);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeExtensions.PrintNodes<Forwarder<ForwarderSites.Other>, TElement>(ref self, node, sb);
         }
 
         /// <summary>
@@ -990,8 +990,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         public void PrintNodes(TElement node, StringBuilder sb, int level)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeExtensions.PrintNodes<Forwarder, TElement>(ref self, node, sb, level);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeExtensions.PrintNodes<Forwarder<ForwarderSites.Other>, TElement>(ref self, node, sb, level);
         }
 
         /// <summary>
@@ -1012,8 +1012,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public string PrintNode(TElement node)
         {
-            var self = new Forwarder(this);
-            return SizedBinaryTreeExtensions.PrintNode<Forwarder, TElement>(ref self, node);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            return SizedBinaryTreeExtensions.PrintNode<Forwarder<ForwarderSites.Other>, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -1035,8 +1035,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected void PrintNode(TElement node, StringBuilder sb)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.PrintNode<Forwarder, TElement>(ref self, node, sb);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.PrintNode<Forwarder<ForwarderSites.Other>, TElement>(ref self, node, sb);
         }
 
         /// <summary>
@@ -1063,8 +1063,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         protected virtual void PrintNode(TElement node, StringBuilder sb, int level)
         {
-            var self = new Forwarder(this);
-            SizedBinaryTreeAlgorithms.PrintNode<Forwarder, TElement>(ref self, node, sb, level);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizedBinaryTreeAlgorithms.PrintNode<Forwarder<ForwarderSites.Other>, TElement>(ref self, node, sb, level);
         }
 
         /// <summary>
@@ -1092,8 +1092,13 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Forwards the members of <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> to the members of this class: the accessors to its abstract methods and the static members to its virtual methods, so that the generic algorithms serve this class too (dynamic polymorphism) and its overrides are kept.</para>
         /// <para>Перенаправляет члены <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> членам этого класса: методы доступа — его абстрактным методам, а статические члены — его виртуальным методам, чтобы обобщённые алгоритмы обслуживали и этот класс (динамический полиморфизм) с сохранением его переопределений.</para>
         /// </summary>
+        /// <typeparam name="TSite">
+        /// <para>One of the types of <see cref="ForwarderSites"/>: the operation that uses this forwarder. Each operation gets its own compiled copy of the forwarder and of the algorithms, so that dynamic PGO profiles their virtual calls apart.</para>
+        /// <para>Один из типов <see cref="ForwarderSites"/>: операция, которая использует этот перенаправитель. Каждая операция получает собственную скомпилированную копию перенаправителя и алгоритмов, чтобы динамическая PGO профилировала их виртуальные вызовы раздельно.</para>
+        /// </typeparam>
         [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
-        internal readonly struct Forwarder : ISizedBinaryTreeMethods<Forwarder, TElement>
+        internal readonly struct Forwarder<TSite> : ISizedBinaryTreeMethods<Forwarder<TSite>, TElement>
+            where TSite : struct
         {
             private readonly SizedBinaryTreeMethodsBase<TElement> _tree;
 
@@ -1141,46 +1146,46 @@ namespace Platform.Collections.Methods.Trees
             public void PrintNodeValue(TElement node, StringBuilder sb) => _tree.PrintNodeValue(node, sb);
 
             /// <inheritdoc/>
-            public static TElement GetLeftOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetLeftOrDefault(node);
+            public static TElement GetLeftOrDefault(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetLeftOrDefault(node);
 
             /// <inheritdoc/>
-            public static TElement GetRightOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetRightOrDefault(node);
+            public static TElement GetRightOrDefault(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetRightOrDefault(node);
 
             /// <inheritdoc/>
-            public static TElement GetRightest(ref Forwarder tree, TElement current) => tree._tree.GetRightest(current);
+            public static TElement GetRightest(ref Forwarder<TSite> tree, TElement current) => tree._tree.GetRightest(current);
 
             /// <inheritdoc/>
-            public static TElement GetLeftest(ref Forwarder tree, TElement current) => tree._tree.GetLeftest(current);
+            public static TElement GetLeftest(ref Forwarder<TSite> tree, TElement current) => tree._tree.GetLeftest(current);
 
             /// <inheritdoc/>
-            public static TElement GetNext(ref Forwarder tree, TElement node) => tree._tree.GetNext(node);
+            public static TElement GetNext(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetNext(node);
 
             /// <inheritdoc/>
-            public static TElement GetPrevious(ref Forwarder tree, TElement node) => tree._tree.GetPrevious(node);
+            public static TElement GetPrevious(ref Forwarder<TSite> tree, TElement node) => tree._tree.GetPrevious(node);
 
             /// <inheritdoc/>
-            public static bool Contains(ref Forwarder tree, TElement node, TElement root) => tree._tree.Contains(node, root);
+            public static bool Contains(ref Forwarder<TSite> tree, TElement node, TElement root) => tree._tree.Contains(node, root);
 
             /// <inheritdoc/>
-            public static void ClearNode(ref Forwarder tree, TElement node) => tree._tree.ClearNode(node);
+            public static void ClearNode(ref Forwarder<TSite> tree, TElement node) => tree._tree.ClearNode(node);
 
             /// <inheritdoc/>
-            public static void ValidateTree(ref Forwarder tree, TElement root) => tree._tree.ValidateTree(root);
+            public static void ValidateTree(ref Forwarder<TSite> tree, TElement root) => tree._tree.ValidateTree(root);
 
             /// <inheritdoc/>
-            public static void PrintNode(ref Forwarder tree, TElement node, StringBuilder sb, int level) => tree._tree.PrintNode(node, sb, level);
+            public static void PrintNode(ref Forwarder<TSite> tree, TElement node, StringBuilder sb, int level) => tree._tree.PrintNode(node, sb, level);
 
             /// <inheritdoc/>
-            public static void BeforeAttach(ref Forwarder tree) => tree._tree.BeforeAttach();
+            public static void BeforeAttach(ref Forwarder<TSite> tree) => tree._tree.BeforeAttach();
 
             /// <inheritdoc/>
-            public static void AfterAttach(ref Forwarder tree) => tree._tree.AfterAttach();
+            public static void AfterAttach(ref Forwarder<TSite> tree) => tree._tree.AfterAttach();
 
             /// <inheritdoc/>
-            public static void AttachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.AttachCore(ref root, node);
+            public static void AttachCore(ref Forwarder<TSite> tree, ref TElement root, TElement node) => tree._tree.AttachCore(ref root, node);
 
             /// <inheritdoc/>
-            public static void DetachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.DetachCore(ref root, node);
+            public static void DetachCore(ref Forwarder<TSite> tree, ref TElement root, TElement node) => tree._tree.DetachCore(ref root, node);
         }
         //! \endcond
     }

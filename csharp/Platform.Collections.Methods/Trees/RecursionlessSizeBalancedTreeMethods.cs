@@ -86,8 +86,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public override void ValidateTree(TElement root)
         {
-            var self = new Forwarder(this);
-            RecursionlessSizeBalancedTreeAlgorithms.ValidateTree<Forwarder, TElement>(ref self, root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            RecursionlessSizeBalancedTreeAlgorithms.ValidateTree<Forwarder<ForwarderSites.Other>, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -108,8 +108,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         protected override void AttachCore(ref TElement root, TElement node)
         {
-            var self = new Forwarder(this);
-            RecursionlessSizeBalancedTreeAlgorithms.AttachCore<Forwarder, TElement>(ref self, _state, ref root, node);
+            var self = new Forwarder<ForwarderSites.RecursionlessAttach>(this);
+            RecursionlessSizeBalancedTreeAlgorithms.AttachCore<Forwarder<ForwarderSites.RecursionlessAttach>, TElement>(ref self, _state, ref root, node);
         }
 
         /// <summary>
@@ -134,8 +134,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected override void DetachCore(ref TElement root, TElement node)
         {
-            var self = new Forwarder(this);
-            RecursionlessSizeBalancedTreeAlgorithms.DetachCore<Forwarder, TElement>(ref self, _state, ref root, node);
+            var self = new Forwarder<ForwarderSites.RecursionlessDetach>(this);
+            RecursionlessSizeBalancedTreeAlgorithms.DetachCore<Forwarder<ForwarderSites.RecursionlessDetach>, TElement>(ref self, _state, ref root, node);
         }
     }
 }

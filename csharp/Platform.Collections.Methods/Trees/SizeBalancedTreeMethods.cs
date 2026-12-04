@@ -69,8 +69,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public override void ValidateTree(TElement root)
         {
-            var self = new Forwarder(this);
-            SizeBalancedTreeAlgorithms.ValidateTree<Forwarder, TElement>(ref self, root);
+            var self = new Forwarder<ForwarderSites.Other>(this);
+            SizeBalancedTreeAlgorithms.ValidateTree<Forwarder<ForwarderSites.Other>, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -134,8 +134,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         protected override void AttachCore(ref TElement root, TElement node)
         {
-            var self = new Forwarder(this);
-            SizeBalancedTreeAlgorithms.AttachCore<Forwarder, TElement>(ref self, ref root, node);
+            var self = new Forwarder<ForwarderSites.SizeBalancedAttach>(this);
+            SizeBalancedTreeAlgorithms.AttachCore<Forwarder<ForwarderSites.SizeBalancedAttach>, TElement>(ref self, ref root, node);
         }
 
         /// <summary>
@@ -160,8 +160,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected override void DetachCore(ref TElement root, TElement nodeToDetach)
         {
-            var self = new Forwarder(this);
-            SizeBalancedTreeAlgorithms.DetachCore<Forwarder, TElement>(ref self, ref root, nodeToDetach);
+            var self = new Forwarder<ForwarderSites.SizeBalancedDetach>(this);
+            SizeBalancedTreeAlgorithms.DetachCore<Forwarder<ForwarderSites.SizeBalancedDetach>, TElement>(ref self, ref root, nodeToDetach);
         }
     }
 }

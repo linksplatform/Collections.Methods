@@ -25,7 +25,7 @@ namespace Platform.Collections.Methods.Tests
         public static void SizedBinaryTreeForwarderCallsEveryOverride()
         {
             var tree = new RecordingSizeBalancedTree(8);
-            var forwarder = new SizedBinaryTreeMethodsBase<uint>.Forwarder(tree);
+            var forwarder = new SizedBinaryTreeMethodsBase<uint>.Forwarder<ForwarderSites.Other>(tree);
             CallEveryMember(ref forwarder);
             AssertEveryOverrideWasCalled(tree.Calls);
         }
@@ -38,7 +38,7 @@ namespace Platform.Collections.Methods.Tests
         public static void RecursionlessForwarderCallsEveryOverride()
         {
             var tree = new RecordingRecursionlessSizeBalancedTree(8);
-            var forwarder = new SizedBinaryTreeMethodsBase<uint>.Forwarder(tree);
+            var forwarder = new SizedBinaryTreeMethodsBase<uint>.Forwarder<ForwarderSites.Other>(tree);
             var root = CallEveryMember(ref forwarder);
             AssertEveryOverrideWasCalled(tree.Calls);
             tree.ValidateTree(root);
@@ -52,7 +52,7 @@ namespace Platform.Collections.Methods.Tests
         public static void AVLForwarderCallsEveryOverride()
         {
             var tree = new RecordingSizedAndThreadedAVLBalancedTree(8);
-            var forwarder = new SizedAndThreadedAVLBalancedTreeMethods<uint>.Forwarder(tree);
+            var forwarder = new SizedAndThreadedAVLBalancedTreeMethods<uint>.Forwarder<ForwarderSites.Other>(tree);
             var root = CallEveryMember(ref forwarder);
             AssertEveryOverrideWasCalled(tree.Calls);
             Assert.True(forwarder.GetLeftIsChild(root));
