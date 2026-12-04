@@ -215,6 +215,11 @@ so it costs nothing when it is off.
 
 ## Benchmarks
 
+The [unchecked performance comparison](https://github.com/linksplatform/Collections.Methods/blob/main/PERFORMANCE_ANALYSIS.md)
+checks the current C# sources with and without explicit `unchecked` blocks.
+Both variants emit identical IL under the default overflow settings. The
+earlier claim of a 2–9% speedup is withdrawn; the existing blocks remain.
+
 The benchmarks compare the three trees with each other and the four lists with
 each other, in C# ([BenchmarkDotNet](https://benchmarkdotnet.org)) and C++
 ([Google Benchmark](https://github.com/google/benchmark)), with the same

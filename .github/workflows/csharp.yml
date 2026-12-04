@@ -72,6 +72,16 @@ jobs:
       - name: Test C# workflow safeguards
         run: node --test ../.github/scripts/*csharp*.test.mjs ../.github/scripts/*nuget-*.test.mjs
 
+      - name: Verify unchecked comparison against current sources
+        run: |
+          overflow_checks=$(dotnet msbuild Platform.Collections.Methods/Platform.Collections.Methods.csproj -nologo -p:Configuration=Release -getProperty:CheckForOverflowUnderflow)
+          if [[ "$overflow_checks" != 'false' ]]; then
+            echo '::error::Overflow settings changed. Re-evaluate the unchecked comparison before relying on its conclusion.'
+            exit 1
+          fi
+          dotnet run --project ../experiments/UncheckedPerformanceComparison.csproj \
+            --configuration Release -- --verify-only
+
       - name: Upload the validated package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

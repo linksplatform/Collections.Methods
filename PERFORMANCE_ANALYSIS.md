@@ -1,82 +1,136 @@
-# Performance Analysis: unchecked blocks in SizedAndThreadedAVLBalancedTreeMethods
+# Performance of C# unchecked blocks
 
-## Issue
-[GitHub Issue #10](https://github.com/linksplatform/Collections.Methods/issues/10) requested a performance comparison between the current implementation using `unchecked` blocks and a version without them.
+Removing the five `unchecked` blocks in the current C# AVL implementation
+produces **identical compiled code** with the repository's Release settings.
+The earlier claim of a 2–9% speedup is withdrawn. There is no demonstrated
+performance reason to remove the blocks.
 
-## Summary of Findings
+This rechecks [issue #10][issue] against `main` at `7baee7d`, including all
+subsequent tree correctness and validation changes. The [PR feedback][feedback]
+asks to remove `unchecked` across the latest C# code **if** the claimed
+speedup is confirmed. That condition is not established, so the existing
+blocks and overflow behavior are preserved.
 
-**Key Result: Removing `unchecked` blocks improves performance by 2-9%**
+## What unchecked does
 
-The performance analysis revealed that the code performs better **WITHOUT** `unchecked` blocks:
-- Sequential operations: **9.1% faster** without unchecked blocks  
-- Random operations: **2.1% faster** without unchecked blocks
+`unchecked` controls integer overflow checking, not array bounds checking.
+The [C# language documentation][language] states that the compiler option
+`CheckForOverflowUnderflow` determines the default context for nonconstant
+integer expressions; its default is unchecked. The repository confirms this:
 
-## Detailed Results
-
-### Test Setup
-- **Environment**: .NET 8, Release configuration
-- **Test size**: 1500 operations per test
-- **Iterations**: 5 runs each for statistical reliability
-- **Workloads**: Sequential insertions/deletions and random insertions/deletions
-
-### Measured Performance
-
-#### Sequential Operations
-```
-WITH unchecked blocks:    14741.1 ± 4221.8 ms
-WITHOUT unchecked blocks: 13406.3 ± 2496.6 ms
-Performance improvement:  1334.8 ms (9.1% faster without unchecked)
+```sh
+dotnet msbuild csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj \
+  -nologo -p:Configuration=Release \
+  -getProperty:CheckForOverflowUnderflow,Optimize,TargetFramework
 ```
 
-#### Random Operations  
+The properties are `false`, `true` and `net8`, respectively. Removing an
+explicit block under these settings neither restores overflow checking nor
+changes array bounds checks. With `/checked+`, removal can change arithmetic
+behavior; that is a different configuration and requires its own evaluation.
+
+## Verification against current sources
+
+The replacement experiment reads all current library C# sources, the
+repository's plain array-backed AVL benchmark tree, and one shared workload.
+A Roslyn syntax transformation removes unchecked statements and expressions
+from a second compilation. There is no hand-maintained copy of the AVL
+algorithm. Both variants use the same names, references and Release compiler
+options.
+
+The verification checks:
+
+- All five library blocks are included: `AttachCore`, `Balance`,
+  `LeftRotateWithBalance`, `RightRotateWithBalance` and `DetachCore`.
+  A repository-wide C# audit found no other production blocks or expressions.
+- All **157 method bodies** match byte for byte, including method headers,
+  local signatures and exception regions. Metadata also matches, including
+  the tables that give IL tokens their meaning; only the module GUID is
+  excluded. The sole GUID heap entry is checked explicitly.
+- Boundary probes show that both unchecked statements and expressions wrap
+  `int.MaxValue + 1` to `int.MinValue` in both default compilations.
+- Out-of-range array access still throws `IndexOutOfRangeException`.
+- A negative control compiles the probe with overflow checks enabled.
+  Removing `unchecked` then changes the emitted code and throws
+  `OverflowException`, proving the comparison detects a real difference.
+- Both AVL variants pass `ValidateTree` after every attach and detach of
+  64 nodes in ascending, descending and seeded random order. This checks
+  sizes, key order, balances and threads. Workload checksums also match.
+
+The existing C# CI test job runs these checks with `--verify-only`. The CI
+selector also selects C# checks when the comparison sources or project
+change. Wall-clock timings are not a pass/fail condition.
+
+## Timing experiment
+
+The bounded timing run uses .NET 8.0.34, x64, Roslyn 4.11, Release compilation
+and disabled tiered compilation. Each sample attaches 1024 nodes and then
+detaches them, repeated 64 times: 131072 tree operations. Allocation, source
+compilation, reflection, invariant validation and order generation occur
+outside the timed interval. Each workload warms up for 16 repetitions first.
+
+Each variant runs in two fresh processes, with 12 samples per process.
+The process order is with / without / without / with to limit order bias.
+Separate processes avoid comparing different generic instantiations and
+code layouts within one process. Random orders use seed 10; insertion and
+deletion orders differ but are identical between variants. All samples are
+retained, including outliers.
+
+The recorded [raw results][results] contain every sample in milliseconds:
+
+| Order | With unchecked, mean ± sample SD (ms) | Without unchecked, mean ± sample SD (ms) |
+| --- | ---: | ---: |
+| Ascending | 66.784 ± 27.917 | 55.606 ± 3.364 |
+| Descending | 55.121 ± 8.407 | 54.012 ± 3.370 |
+| Random | 68.265 ± 12.932 | 63.167 ± 10.481 |
+
+These are measurements in a shared container, not evidence that a source
+keyword makes execution faster. Identical IL and metadata provide no
+changed instruction sequence to explain a keyword-driven speedup. Timing
+differences can reflect scheduling, runtime code layout and other process
+effects; this experiment does not isolate those effects or claim a precise
+equivalence margin. Do not turn the observed ratios into an optimization
+recommendation.
+
+## Why the original conclusion was unreliable
+
+The original harness always measured the version with unchecked first,
+used separately generated random workloads and timed the much larger test
+helpers rather than isolated tree operations. It compared separately named
+classes copied from an older source tree. The cited sequential difference
+was 1334.8 ms while the reported standard deviations were 4221.8 ms and
+2496.6 ms. Five noisy measurements did not establish the claimed gain.
+
+The explanation about bounds checks, CPU pipelines and improved cache usage
+had no supporting evidence. The assertion that removing `unchecked`
+restores overflow checking was also incorrect for this build configuration.
+The [historical logs][history] are retained as a record of the withdrawn
+analysis, rather than as evidence for a speedup.
+
+## Reproduce
+
+Use a .NET SDK that supports .NET 8, with the .NET 8 runtime installed:
+
+```sh
+# Fast deterministic checks, also run in CI:
+dotnet run --project experiments/UncheckedPerformanceComparison.csproj \
+  --configuration Release -- --verify-only
+
+# The same checks plus the finite performance comparison:
+dotnet run --project experiments/UncheckedPerformanceComparison.csproj \
+  --configuration Release
+
+# CI selector regression tests:
+node --test .github/scripts/plan-ci.test.mjs
 ```
-WITH unchecked blocks:    1221.8 ± 125.0 ms
-WITHOUT unchecked blocks: 1195.8 ± 92.5 ms
-Performance improvement:  26.0 ms (2.1% faster without unchecked)
-```
 
-## Analysis
+The earlier experiment accidentally included every nested experiment C# file
+through the SDK's default glob. The project now lists only its runner files,
+so unrelated experiments cannot introduce duplicate entry points or stale
+tree implementations. The removed copies remain available in Git history.
 
-### Why removing `unchecked` blocks improves performance
-
-1. **JIT Optimization**: Modern .NET JIT compiler (especially in .NET 8) has sophisticated optimizations that can better optimize code when bounds checking is present, as it provides more information about data flow and constraints.
-
-2. **CPU Pipeline Efficiency**: Bounds checking can help the CPU's branch predictor and enable better instruction scheduling.
-
-3. **Memory Access Patterns**: The bounds checking may encourage better cache usage patterns in the specific case of tree operations.
-
-### Specific Impact Areas
-
-The performance improvement was most significant in:
-- **Sequential operations** (9.1% improvement) - These benefit most from predictable memory access patterns
-- **Tree balancing operations** - Complex arithmetic operations in `AttachCore` and `DetachCore` methods
-- **Array indexing** - The `_maxPath` array operations benefit from bounds checking optimizations
-
-## Recommendation
-
-**Remove the `unchecked` blocks** from the `SizedAndThreadedAVLBalancedTreeMethods` class for the following reasons:
-
-1. **Performance Benefit**: Consistent 2-9% improvement across all tested workloads
-2. **Safety**: Removing `unchecked` blocks restores overflow checking, which could prevent subtle bugs
-3. **Modern .NET**: Current JIT optimizations work better with bounds checking enabled
-4. **Low Risk**: The arithmetic operations in this tree implementation are unlikely to cause integer overflow in normal usage
-
-### Files to modify
-- `csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs`
-  - Remove `unchecked` blocks from `AttachCore()` (line ~325)
-  - Remove `unchecked` blocks from `Balance()` (line ~435) 
-  - Remove `unchecked` blocks from `LeftRotateWithBalance()` (line ~478)
-  - Remove `unchecked` blocks from `RightRotateWithBalance()` (line ~541)
-  - Remove `unchecked` blocks from `DetachCore()` (line ~662)
-
-## Benchmark Code
-
-The complete benchmark implementation is available in the `experiments/` directory:
-- `experiments/SizedAndThreadedAVLBalancedTreeMethodsWithoutUnchecked.cs` - Modified class without unchecked blocks
-- `experiments/SizedAndThreadedAVLBalancedTreeWithoutUnchecked.cs` - Test implementation  
-- `experiments/MultiRunBenchmark.cs` - Multi-run statistical benchmark
-- `experiments/UncheckedPerformanceComparison.csproj` - Project file
-
-## Historical Context
-
-The `unchecked` blocks were likely added as a performance optimization in earlier .NET versions where bounds checking had higher overhead. However, with modern JIT compilers (especially .NET 8), the optimization landscape has changed, and the JIT can now better optimize code with bounds checking present.
+[issue]: https://github.com/linksplatform/Collections.Methods/issues/10
+[feedback]: https://github.com/linksplatform/Collections.Methods/pull/113#issuecomment-7417683795
+[language]: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/checked-and-unchecked
+[results]: experiments/unchecked/results-net8.txt
+[history]: experiments/unchecked/historical/README.md

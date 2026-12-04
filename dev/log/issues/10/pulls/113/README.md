@@ -1,0 +1,38 @@
+# Recheck unchecked performance for issue 10
+
+The [issue][issue] requests a performance comparison with and without
+`unchecked`. The [maintainer's comment][feedback] asks to double-check the
+original speedup and remove unchecked throughout the latest C# code if it
+is confirmed. There are no required sub-issues or inline review findings.
+
+| Requirement | Implementation and evidence |
+| --- | --- |
+| Use the latest default branch. | Merged `main` at `7baee7d`, preserving the existing PR history and all subsequent default-branch changes. |
+| Audit all C# code. | Five production unchecked statements, all in the AVL implementation; no other production statements or expressions. The compiler experiment reads every library source file. |
+| Double-check the speedup. | Current-source Roslyn transformation; 157 identical method bodies and matching metadata except the module GUID; default overflow and array bounds probes; checked-mode negative control. |
+| Compare tree performance. | Ascending, descending and seed-10 random attach/detach workloads; 1024 nodes, 64 repetitions, 24 samples per variant across fresh processes; raw results retained. |
+| Remove unchecked everywhere if the speedup is true. | The claimed improvement is not substantiated. Preserve existing blocks and withdraw the earlier recommendation. |
+| Reproducible automated verification. | Existing C# CI job runs `--verify-only`; checks every intermediate tree state on small workloads and matching checksums. CI selection regression tests cover changes to the experiment. |
+| Preserve existing features and prepare release. | No algorithms or APIs removed. Prepare C# 1.0.2 with updated release notes and a README link to the corrected analysis. |
+
+## Validation
+
+- Release experiment builds with warnings treated as errors.
+- .NET 8.0.34 verification passes, including the overflow negative control.
+- The finite timing run and all raw samples are in
+  [results-net8.txt][results]. Observed wall-clock differences between
+  identical compilations are not attributed to the keyword.
+- The focused CI selector tests and workflow policy tests pass (68 tests).
+- Hosted validation, coverage, package consumer and analysis results are
+  available in the [PR checks][checks] for the latest pushed commit.
+
+The [corrected report][report] explains the original methodology problems
+and how to reproduce the replacement experiment. Original raw logs are
+retained under `experiments/unchecked/historical/`; obsolete runners and
+copied trees are preserved in Git history.
+
+[issue]: https://github.com/linksplatform/Collections.Methods/issues/10
+[feedback]: https://github.com/linksplatform/Collections.Methods/pull/113#issuecomment-7417683795
+[checks]: https://github.com/linksplatform/Collections.Methods/pull/113/checks
+[report]: ../../../../../../PERFORMANCE_ANALYSIS.md
+[results]: ../../../../../../experiments/unchecked/results-net8.txt

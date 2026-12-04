@@ -4,7 +4,7 @@
     <Description>LinksPlatform's Platform.Collections.Methods Class Library: methods of size balanced, recursionless size balanced and AVL trees and of four doubly linked lists over storage you provide. README.md compares them by speed, memory and limits, with C# and C++ benchmark results.</Description>
     <Copyright>Konstantin Diachenko</Copyright>
     <AssemblyTitle>Platform.Collections.Methods</AssemblyTitle>
-    <VersionPrefix>1.0.1</VersionPrefix>
+    <VersionPrefix>1.0.2</VersionPrefix>
     <Authors>Konstantin Diachenko</Authors>
     <TargetFramework>net8</TargetFramework>
     <AssemblyName>Platform.Collections.Methods</AssemblyName>
@@ -23,7 +23,7 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <DebugType>embedded</DebugType>
     <LangVersion>latest</LangVersion>
-    <PackageReleaseNotes>Restores the Platform.Collections.Methods.Trees and Platform.Collections.Methods.Lists APIs after the legacy 1.0.0 package. Targets .NET 8 and later. Size balanced trees keep Chen's size balanced property on every attach and detach, so their height never exceeds the AVL bound. The recursionless variant builds the same trees as the recursive one. Trees built by older versions are rebuilt once in linear time. ValidateTree checks sizes, order, the size balanced property and the balances and threads of the AVL tree, like g_tree_node_check of GLib. Every public and protected type and member has XML documentation in English and Russian.</PackageReleaseNotes>
+    <PackageReleaseNotes>Restores the Platform.Collections.Methods.Trees and Platform.Collections.Methods.Lists APIs after the legacy 1.0.0 package. Targets .NET 8 and later. Size balanced trees keep Chen's size balanced property on every attach and detach, so their height never exceeds the AVL bound. The recursionless variant builds the same trees as the recursive one. Trees built by older versions are rebuilt once in linear time. ValidateTree checks sizes, order, the size balanced property and the balances and threads of the AVL tree, like g_tree_node_check of GLib. Every public and protected type and member has XML documentation in English and Russian. Rechecks unchecked performance against current sources: emitted IL is identical under the default overflow settings, so existing overflow behavior is preserved.</PackageReleaseNotes>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
