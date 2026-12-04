@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 
 namespace Platform.Collections.Methods.Lists
@@ -122,6 +123,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>Forwards the accessors of <see cref="IRelativeCircularDoublyLinkedListMethods{TElement}"/> to the abstract members of this class, so that <see cref="RelativeCircularDoublyLinkedListExtensions"/> serves this class too (dynamic polymorphism).</para>
         /// <para>Перенаправляет методы доступа <see cref="IRelativeCircularDoublyLinkedListMethods{TElement}"/> абстрактным членам этого класса, чтобы <see cref="RelativeCircularDoublyLinkedListExtensions"/> обслуживал и этот класс (динамический полиморфизм).</para>
         /// </summary>
+        [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
         private readonly struct Forwarder : IRelativeCircularDoublyLinkedListMethods<TElement>
         {
             private readonly RelativeCircularDoublyLinkedListMethods<TElement> _list;

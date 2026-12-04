@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -23,6 +24,7 @@ namespace Platform.Collections.Methods.Trees
     /// <para>The abstract class <see cref="SizedBinaryTreeMethodsBase{TElement}"/> is the same tree with dynamic polymorphism: it calls the same methods through a structure that forwards to its abstract and virtual members. The interfaces <see cref="ISizeBalancedTreeMethods{TSelf, TElement}"/>, <see cref="IRecursionlessSizeBalancedTreeMethods{TSelf, TElement}"/> and <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> choose the balancing algorithm.</para>
     /// <para>Абстрактный класс <see cref="SizedBinaryTreeMethodsBase{TElement}"/> — то же дерево с динамическим полиморфизмом: он вызывает эти же методы через структуру, которая перенаправляет вызовы его абстрактным и виртуальным членам. Интерфейсы <see cref="ISizeBalancedTreeMethods{TSelf, TElement}"/>, <see cref="IRecursionlessSizeBalancedTreeMethods{TSelf, TElement}"/> и <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> выбирают алгоритм балансировки.</para>
     /// </remarks>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public interface ISizedBinaryTreeMethods<TSelf, TElement>
         where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
         where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>

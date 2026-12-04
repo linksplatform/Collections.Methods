@@ -249,9 +249,9 @@ class. The difference is checked:
   versions and counts the indirect calls in the disassembly of each operation
   and of every function that it reaches through direct calls and through the
   called slots of its virtual tables. CI (gcc and clang, `-O2`) fails if a
-  static operation reaches one. With g++ 13.3 the dynamic operations reach 7
-  (search) to 175 (AVL detach) virtual call sites each, 808 in all; the static
-  ones reach none.
+  static operation reaches one. The dynamic operations reach 7 (search) to 175
+  (AVL detach) virtual call sites each, 808 in all, with g++ 13.3, and 4 to
+  146, 620 in all, with clang 18.1; the static ones reach none.
 * The tests of both languages run the same tree and list tests on both
   versions and check that both build the same trees, and the C++ tests run one
   compiled dynamic algorithm on storages chosen at run time. They also derive

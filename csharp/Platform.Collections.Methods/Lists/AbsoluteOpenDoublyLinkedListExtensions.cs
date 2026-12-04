@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
@@ -11,6 +12,7 @@ namespace Platform.Collections.Methods.Lists
     /// <para>The abstract class <see cref="AbsoluteOpenDoublyLinkedListMethods{TElement}"/> calls the same methods through a structure that forwards to its abstract members, so both kinds of polymorphism share one implementation.</para>
     /// <para>Абстрактный класс <see cref="AbsoluteOpenDoublyLinkedListMethods{TElement}"/> вызывает эти же методы через структуру, которая перенаправляет вызовы его абстрактным членам, поэтому оба вида полиморфизма используют одну реализацию.</para>
     /// </remarks>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public static class AbsoluteOpenDoublyLinkedListExtensions
     {
         /// <summary>

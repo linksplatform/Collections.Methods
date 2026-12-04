@@ -9,8 +9,10 @@
 //    them from its virtual methods through a private forwarder struct: the same
 //    algorithm then serves both the struct (static) and the class (dynamic).
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 
+[SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The experiment checks that a structure passed by reference keeps its changes.")]
 public interface IBaseTree<TElement, TSelf>
     where TElement : IUnsignedNumber<TElement>
     where TSelf : struct, IBaseTree<TElement, TSelf>
@@ -28,6 +30,7 @@ public interface IDerivedTree<TElement, TSelf> : IBaseTree<TElement, TSelf>
     static string IBaseTree<TElement, TSelf>.AttachCore(ref TSelf tree, TElement node) => DerivedTreeDefaults.AttachCore<TElement, TSelf>(ref tree, node);
 }
 
+[SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The experiment checks that a structure passed by reference keeps its changes.")]
 public static class BaseTreeDefaults
 {
     public static TElement GetRightest<TElement, TTree>(ref TTree tree, TElement node)
@@ -40,6 +43,7 @@ public static class BaseTreeDefaults
     }
 }
 
+[SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The experiment checks that a structure passed by reference keeps its changes.")]
 public static class DerivedTreeDefaults
 {
     public static string AttachCore<TElement, TTree>(ref TTree tree, TElement node)
@@ -48,6 +52,7 @@ public static class DerivedTreeDefaults
         => "core sees rightest " + TTree.GetRightest(ref tree, node);
 }
 
+[SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The experiment checks that a structure passed by reference keeps its changes.")]
 public static class TreeMethods
 {
     public static string Attach<TElement, TTree>(ref this TTree tree, TElement node)
@@ -56,12 +61,14 @@ public static class TreeMethods
         => TTree.AttachCore(ref tree, node);
 }
 
+[SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared.")]
 public struct Plain : IDerivedTree<uint, Plain>
 {
-    public int Calls;
+    public int Calls { get; private set; }
     public uint GetRight(uint node) { Calls++; return node < 3 ? node + 1 : 0; }
 }
 
+[SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared.")]
 public struct Custom : IDerivedTree<uint, Custom>
 {
     public uint GetRight(uint node) => 0;
@@ -82,6 +89,7 @@ public abstract class DynamicTree
         var forwarder = new Forwarder(this);
         return forwarder.Attach(node);
     }
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared.")]
     private struct Forwarder : IDerivedTree<uint, Forwarder>
     {
         private readonly DynamicTree _tree;

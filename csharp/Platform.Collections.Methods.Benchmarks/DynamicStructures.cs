@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Platform.Collections.Methods.Lists;
 using Platform.Collections.Methods.Tests;
@@ -14,6 +15,7 @@ namespace Platform.Collections.Methods.Benchmarks
     /// </summary>
     internal sealed class DynamicSizeBalancedTree : SizeBalancedTreeMethods<uint>
     {
+        [SuppressMessage("Major Code Smell", "S2933:Fields that are only assigned in the constructor should be \"readonly\"", Justification = "A readonly structure field would make every mutating accessor run on a defensive copy.")]
         private StructSizeBalancedTree _storage;
 
         /// <summary>
@@ -66,6 +68,7 @@ namespace Platform.Collections.Methods.Benchmarks
     /// </summary>
     internal sealed class DynamicRecursionlessSizeBalancedTree : RecursionlessSizeBalancedTreeMethods<uint>
     {
+        [SuppressMessage("Major Code Smell", "S2933:Fields that are only assigned in the constructor should be \"readonly\"", Justification = "A readonly structure field would make every mutating accessor run on a defensive copy.")]
         private StructRecursionlessSizeBalancedTree _storage;
 
         /// <summary>
@@ -118,6 +121,7 @@ namespace Platform.Collections.Methods.Benchmarks
     /// </summary>
     internal sealed class DynamicSizedAndThreadedAVLBalancedTree : SizedAndThreadedAVLBalancedTreeMethods<uint>
     {
+        [SuppressMessage("Major Code Smell", "S2933:Fields that are only assigned in the constructor should be \"readonly\"", Justification = "A readonly structure field would make every mutating accessor run on a defensive copy.")]
         private StructSizedAndThreadedAVLBalancedTree _storage;
 
         /// <summary>
@@ -188,6 +192,7 @@ namespace Platform.Collections.Methods.Benchmarks
     /// </summary>
     internal sealed class DynamicAbsoluteCircularDoublyLinkedList : AbsoluteCircularDoublyLinkedListMethods<uint>
     {
+        [SuppressMessage("Major Code Smell", "S2933:Fields that are only assigned in the constructor should be \"readonly\"", Justification = "A readonly structure field would make every mutating accessor run on a defensive copy.")]
         private StructAbsoluteCircularDoublyLinkedList _storage;
 
         /// <summary>
@@ -237,6 +242,7 @@ namespace Platform.Collections.Methods.Benchmarks
     /// </summary>
     internal sealed class DynamicAbsoluteOpenDoublyLinkedList : AbsoluteOpenDoublyLinkedListMethods<uint>
     {
+        [SuppressMessage("Major Code Smell", "S2933:Fields that are only assigned in the constructor should be \"readonly\"", Justification = "A readonly structure field would make every mutating accessor run on a defensive copy.")]
         private StructAbsoluteOpenDoublyLinkedList _storage;
 
         /// <summary>
@@ -286,6 +292,7 @@ namespace Platform.Collections.Methods.Benchmarks
     /// </summary>
     internal sealed class DynamicRelativeCircularDoublyLinkedList : RelativeCircularDoublyLinkedListMethods<uint>
     {
+        [SuppressMessage("Major Code Smell", "S2933:Fields that are only assigned in the constructor should be \"readonly\"", Justification = "A readonly structure field would make every mutating accessor run on a defensive copy.")]
         private StructRelativeCircularDoublyLinkedList _storage;
 
         /// <summary>
@@ -335,6 +342,7 @@ namespace Platform.Collections.Methods.Benchmarks
     /// </summary>
     internal sealed class DynamicRelativeOpenDoublyLinkedList : RelativeOpenDoublyLinkedListMethods<uint>
     {
+        [SuppressMessage("Major Code Smell", "S2933:Fields that are only assigned in the constructor should be \"readonly\"", Justification = "A readonly structure field would make every mutating accessor run on a defensive copy.")]
         private StructRelativeOpenDoublyLinkedList _storage;
 
         /// <summary>

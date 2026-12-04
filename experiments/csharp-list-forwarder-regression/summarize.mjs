@@ -13,7 +13,8 @@ for (const line of readFileSync(0, "utf8").split("\n")) {
     if (!groups.has(key)) {
       groups.set(key, { main: [], head: [] });
     }
-    groups.get(key)[tree].push(Number(median));
+    const entry = groups.get(key);
+    (tree === 'main' ? entry.main : entry.head).push(Number(median));
   }
 }
 const middle = (values) => {

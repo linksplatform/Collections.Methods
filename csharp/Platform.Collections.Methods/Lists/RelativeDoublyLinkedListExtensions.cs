@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
@@ -7,6 +8,7 @@ namespace Platform.Collections.Methods.Lists
     /// <para>Provides the helper methods that every kind of a relative doubly linked list stored by a structure uses, as <see cref="RelativeDoublyLinkedListMethodsBase{TElement}"/> provides them to its derived classes.</para>
     /// <para>Предоставляет вспомогательные методы, которые использует любой вид относительного двусвязного списка, хранимого структурой, как <see cref="RelativeDoublyLinkedListMethodsBase{TElement}"/> предоставляет их своим производным классам.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public static class RelativeDoublyLinkedListExtensions
     {
         /// <summary>

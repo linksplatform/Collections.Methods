@@ -6,14 +6,15 @@
 // AbsoluteCircularDoublyLinkedListMethods (dynamic) with a copy of its
 // algorithm over such a struct (static), on the same arrays and workload.
 // The dynamic list is called in one of three ways (the last argument):
-// * sealed: through its sealed class, so the JIT may inline the library methods
-//   (AggressiveInlining) and devirtualize their accessor calls;
-// * base (default): through the abstract base class, as code that accepts any storage;
+// * sealed: through its sealed class, so the JIT may inline the library methods,
+//   which are marked to inline aggressively, and devirtualize their accessor calls.
+// * base (default): through the abstract base class, as code that accepts any storage.
 // * polymorphic: through the base class, with a second storage type at the same
 //   call sites, as when one compiled algorithm serves storages chosen at run time.
 // Usage: dotnet run -c Release -- [N] [rounds] [sealed|base|polymorphic]
 using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using Platform.Collections.Methods.Lists;
 
 int n = args.Length > 0 ? int.Parse(args[0]) : 1000;
@@ -28,29 +29,53 @@ var staticList = new StaticAbsoluteCircularList<ArrayListStorage> { Storage = ne
 
 void RunDynamicOn(AbsoluteCircularDoublyLinkedListMethods<uint> list)
 {
-    for (uint i = 1; i <= n; i++) list.AttachAsLast(i);
-    for (uint i = 1; i <= n; i++) list.Detach(i);
+    for (uint i = 1; i <= n; i++)
+    {
+        list.AttachAsLast(i);
+    }
+    for (uint i = 1; i <= n; i++)
+    {
+        list.Detach(i);
+    }
 }
 void RunSealed()
 {
-    for (uint i = 1; i <= n; i++) sealedList.AttachAsLast(i);
-    for (uint i = 1; i <= n; i++) sealedList.Detach(i);
+    for (uint i = 1; i <= n; i++)
+    {
+        sealedList.AttachAsLast(i);
+    }
+    for (uint i = 1; i <= n; i++)
+    {
+        sealedList.Detach(i);
+    }
 }
 void RunDynamic()
 {
     if (mode == "sealed") { RunSealed(); return; }
     RunDynamicOn(dynamicList);
-    if (polymorphic) RunDynamicOn(otherDynamicList);
+    if (polymorphic)
+    {
+        RunDynamicOn(otherDynamicList);
+    }
 }
 void RunStaticOnce()
 {
-    for (uint i = 1; i <= n; i++) staticList.AttachAsLast(i);
-    for (uint i = 1; i <= n; i++) staticList.Detach(i);
+    for (uint i = 1; i <= n; i++)
+    {
+        staticList.AttachAsLast(i);
+    }
+    for (uint i = 1; i <= n; i++)
+    {
+        staticList.Detach(i);
+    }
 }
 void RunStatic()
 {
     RunStaticOnce();
-    if (polymorphic) RunStaticOnce(); // the same work as the dynamic run
+    if (polymorphic) // the same work as the dynamic run
+    {
+        RunStaticOnce();
+    }
 }
 
 // Both must build the same list.
@@ -59,18 +84,26 @@ for (uint i = 1; i <= n; i++)
 {
     var list = sealedList;
     if (list.NextOf(i) != staticList.Storage.GetNext(i) || list.PreviousOf(i) != staticList.Storage.GetPrevious(i))
+    {
         throw new InvalidOperationException($"The lists differ at {i}.");
+    }
 }
 for (uint i = 1; i <= n; i++) { dynamicList.Detach(i); staticList.Detach(i); }
 
 double Measure(Action run)
 {
-    for (int i = 0; i < rounds / 4; i++) run(); // warm up: tier-1 JIT and PGO
+    for (int i = 0; i < rounds / 4; i++) // warm up: tier-1 JIT and PGO
+    {
+        run();
+    }
     var best = double.MaxValue;
     for (int sample = 0; sample < 5; sample++)
     {
         var watch = Stopwatch.StartNew();
-        for (int i = 0; i < rounds; i++) run();
+        for (int i = 0; i < rounds; i++)
+        {
+            run();
+        }
         best = Math.Min(best, watch.Elapsed.TotalMilliseconds * 1000.0 / rounds);
     }
     return best;
@@ -129,6 +162,7 @@ interface IAbsoluteListStorage
     void SetPrevious(uint element, uint previous); void SetNext(uint element, uint next);
 }
 
+[SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithm access to a storage.")]
 struct ArrayListStorage : IAbsoluteListStorage
 {
     private readonly uint[] _previous, _next;
@@ -158,7 +192,10 @@ sealed class StaticAbsoluteCircularList<TStorage> where TStorage : struct, IAbso
         var baseElementPrevious = Storage.GetPrevious(baseElement);
         Storage.SetPrevious(newElement, baseElementPrevious);
         Storage.SetNext(newElement, baseElement);
-        if (baseElement == Storage.GetFirst()) Storage.SetFirst(newElement);
+        if (baseElement == Storage.GetFirst())
+        {
+            Storage.SetFirst(newElement);
+        }
         Storage.SetNext(baseElementPrevious, newElement);
         Storage.SetPrevious(baseElement, newElement);
         Storage.SetSize(Storage.GetSize() + 1);
@@ -168,7 +205,10 @@ sealed class StaticAbsoluteCircularList<TStorage> where TStorage : struct, IAbso
         var baseElementNext = Storage.GetNext(baseElement);
         Storage.SetPrevious(newElement, baseElement);
         Storage.SetNext(newElement, baseElementNext);
-        if (baseElement == Storage.GetLast()) Storage.SetLast(newElement);
+        if (baseElement == Storage.GetLast())
+        {
+            Storage.SetLast(newElement);
+        }
         Storage.SetPrevious(baseElementNext, newElement);
         Storage.SetNext(baseElement, newElement);
         Storage.SetSize(Storage.GetSize() + 1);
@@ -184,13 +224,22 @@ sealed class StaticAbsoluteCircularList<TStorage> where TStorage : struct, IAbso
             Storage.SetNext(element, element);
             Storage.SetSize(Storage.GetSize() + 1);
         }
-        else AttachBefore(first, element);
+        else
+        {
+            AttachBefore(first, element);
+        }
     }
     public void AttachAsLast(uint element)
     {
         var last = Storage.GetLast();
-        if (last == 0) AttachAsFirst(element);
-        else AttachAfter(last, element);
+        if (last == 0)
+        {
+            AttachAsFirst(element);
+        }
+        else
+        {
+            AttachAfter(last, element);
+        }
     }
     public void Detach(uint element)
     {
@@ -205,8 +254,14 @@ sealed class StaticAbsoluteCircularList<TStorage> where TStorage : struct, IAbso
         {
             Storage.SetNext(elementPrevious, elementNext);
             Storage.SetPrevious(elementNext, elementPrevious);
-            if (element == Storage.GetFirst()) Storage.SetFirst(elementNext);
-            if (element == Storage.GetLast()) Storage.SetLast(elementPrevious);
+            if (element == Storage.GetFirst())
+            {
+                Storage.SetFirst(elementNext);
+            }
+            if (element == Storage.GetLast())
+            {
+                Storage.SetLast(elementPrevious);
+            }
         }
         Storage.SetPrevious(element, 0);
         Storage.SetNext(element, 0);

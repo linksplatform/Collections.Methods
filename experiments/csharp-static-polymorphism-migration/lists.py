@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""One-off migration: moves the bodies of the C# list methods into extension
+"""
+Move the C# list algorithms into extension methods (one-off migration).
+
+Moves the bodies of the C# list methods into extension
 methods over structures (static polymorphism) and makes the abstract classes
 call them through a forwarding structure (dynamic polymorphism).
 

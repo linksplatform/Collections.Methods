@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -572,6 +573,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Forwards the members of <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> to the members of this class: the accessors to its abstract methods and the static members to its virtual methods, so that the generic algorithms serve this class too (dynamic polymorphism) and its overrides are kept.</para>
         /// <para>Перенаправляет члены <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> членам этого класса: методы доступа — его абстрактным методам, а статические члены — его виртуальным методам, чтобы обобщённые алгоритмы обслуживали и этот класс (динамический полиморфизм) с сохранением его переопределений.</para>
         /// </summary>
+        [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
         internal new readonly struct Forwarder : ISizedAndThreadedAVLBalancedTreeMethods<Forwarder, TElement>
         {
             private readonly SizedAndThreadedAVLBalancedTreeMethods<TElement> _tree;

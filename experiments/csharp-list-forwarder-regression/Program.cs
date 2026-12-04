@@ -20,9 +20,9 @@ IList list = kind switch
     "open" => new OpenList(n + 1),
     "relative-circular" => new RelativeList(new RelativeCircularList(n + 1, 1)),
     "relative-open" => new RelativeList(new RelativeOpenList(n + 1, 1)),
-    "sbt" => TreeList.Create(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate(), n),
-    "recursionless" => TreeList.Create(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate(), n),
-    "avl" => TreeList.Create(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate(), n),
+    "sbt" => CreateTreeList(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
+    "recursionless" => CreateTreeList(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
+    "avl" => CreateTreeList(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
     _ => throw new ArgumentException($"Unknown list kind {kind}."),
 };
 Measure(kind, list, n, rounds);
@@ -50,18 +50,19 @@ static void Measure(string name, IList list, int n, int rounds)
     Console.WriteLine($"{name,-17} N={n,-7} median {times[rounds / 2] / 1000,9:F2} us  min {times[0] / 1000,9:F2} us");
 }
 
-static uint Pass(IList list, int n)
+static TreeList CreateTreeList<TTree>(TTree tree, Func<TTree, Func<uint>> allocate, int n) where TTree : SizedBinaryTreeMethodsBase<uint> => new(tree, allocate(tree), n);
+
+static void Pass(IList list, int n)
 {
     for (var element = 1u; element <= n; element++)
     {
         list.AttachAsLast(element);
     }
-    var size = list.Size;
+    _ = list.Size;
     for (var element = 1u; element <= n; element++)
     {
         list.Detach(element);
     }
-    return size;
 }
 
 interface IList
@@ -90,22 +91,18 @@ class TreeList : IList
     private readonly uint[] _attach;
     private readonly uint[] _detach;
     private uint _root;
-    private TreeList(SizedBinaryTreeMethodsBase<uint> tree, int n)
+    // The storages hand out the nodes 1 to n in order.
+    public TreeList(SizedBinaryTreeMethodsBase<uint> tree, Func<uint> allocate, int n)
     {
+        for (var i = 0; i < n; i++)
+        {
+            allocate();
+        }
         _tree = tree;
         var nodes = Enumerable.Range(1, n).Select(node => (uint)node).ToArray();
         var random = new Random(115);
         _attach = nodes.OrderBy(_ => random.Next()).ToArray();
         _detach = nodes.OrderBy(_ => random.Next()).ToArray();
-    }
-    // The storages hand out the nodes 1 to n in order.
-    public static TreeList Create<TTree>(TTree tree, Func<TTree, uint> allocate, int n) where TTree : SizedBinaryTreeMethodsBase<uint>
-    {
-        for (var i = 0; i < n; i++)
-        {
-            allocate(tree);
-        }
-        return new TreeList(tree, n);
     }
     public uint Size => _root;
     public void AttachAsLast(uint element) => _tree.Attach(ref _root, _attach[element - 1]);

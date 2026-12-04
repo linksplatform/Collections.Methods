@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Platform.Collections.Methods.Lists;
 
 namespace Platform.Collections.Methods.Tests
@@ -6,6 +7,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>A single circular doubly linked list stored by a structure that keeps the links in two arrays and the first element, the last element and the size in its own fields, so the extension methods must change it by reference; the list tests check <see cref="AbsoluteCircularDoublyLinkedListExtensions"/> through it, the static polymorphism counterpart of <see cref="AbsoluteCircularDoublyLinkedList"/>.</para>
     /// <para>Один кольцевой двусвязный список, хранимый структурой, которая хранит ссылки в двух массивах, а первый элемент, последний элемент и размер — в собственных полях, поэтому методы расширения должны изменять её по ссылке; через неё тесты списков проверяют <see cref="AbsoluteCircularDoublyLinkedListExtensions"/> — аналог <see cref="AbsoluteCircularDoublyLinkedList"/> со статическим полиморфизмом.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public struct StructAbsoluteCircularDoublyLinkedList : IAbsoluteCircularDoublyLinkedListMethods<uint>, IInspectableList
     {
         private readonly uint[] _previous;
@@ -208,7 +210,7 @@ namespace Platform.Collections.Methods.Tests
         /// </param>
         public void SetNext(uint element, uint next) => _next[element] = next;
 
-        // Doxygen misreads explicit interface implementations, so they are hidden from it;
+        // Doxygen misreads explicit interface implementations, so they are hidden from it.
         // the members are documented by IInspectableList.
         //! \cond
         /// <inheritdoc/>
@@ -232,6 +234,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>A single open doubly linked list stored by a structure that keeps the links in two arrays and the first element, the last element and the size in its own fields, so the extension methods must change it by reference; the list tests check <see cref="AbsoluteOpenDoublyLinkedListExtensions"/> through it, the static polymorphism counterpart of <see cref="AbsoluteOpenDoublyLinkedList"/>.</para>
     /// <para>Один незамкнутый двусвязный список, хранимый структурой, которая хранит ссылки в двух массивах, а первый элемент, последний элемент и размер — в собственных полях, поэтому методы расширения должны изменять её по ссылке; через неё тесты списков проверяют <see cref="AbsoluteOpenDoublyLinkedListExtensions"/> — аналог <see cref="AbsoluteOpenDoublyLinkedList"/> со статическим полиморфизмом.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public struct StructAbsoluteOpenDoublyLinkedList : IAbsoluteOpenDoublyLinkedListMethods<uint>, IInspectableList
     {
         private readonly uint[] _previous;
@@ -434,7 +437,7 @@ namespace Platform.Collections.Methods.Tests
         /// </param>
         public void SetNext(uint element, uint next) => _next[element] = next;
 
-        // Doxygen misreads explicit interface implementations, so they are hidden from it;
+        // Doxygen misreads explicit interface implementations, so they are hidden from it.
         // the members are documented by IInspectableList.
         //! \cond
         /// <inheritdoc/>
@@ -458,6 +461,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>Several circular lists stored by a structure that keeps the links, the first and last elements and the sizes in arrays; each list is identified by its head element; the list tests check <see cref="RelativeCircularDoublyLinkedListExtensions"/> through it, the static polymorphism counterpart of <see cref="RelativeCircularDoublyLinkedList"/>.</para>
     /// <para>Несколько кольцевых списков, хранимых структурой, которая хранит ссылки, первые и последние элементы и размеры в массивах; каждый список определяется своим головным элементом; через неё тесты списков проверяют <see cref="RelativeCircularDoublyLinkedListExtensions"/> — аналог <see cref="RelativeCircularDoublyLinkedList"/> со статическим полиморфизмом.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public struct StructRelativeCircularDoublyLinkedList : IRelativeCircularDoublyLinkedListMethods<uint>
     {
         private readonly uint[] _previous;
@@ -683,6 +687,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>Several open lists stored by a structure that keeps the links, the first and last elements and the sizes in arrays; each list is identified by its head element; the list tests check <see cref="RelativeOpenDoublyLinkedListExtensions"/> through it, the static polymorphism counterpart of <see cref="RelativeOpenDoublyLinkedList"/>.</para>
     /// <para>Несколько незамкнутых списков, хранимых структурой, которая хранит ссылки, первые и последние элементы и размеры в массивах; каждый список определяется своим головным элементом; через неё тесты списков проверяют <see cref="RelativeOpenDoublyLinkedListExtensions"/> — аналог <see cref="RelativeOpenDoublyLinkedList"/> со статическим полиморфизмом.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public struct StructRelativeOpenDoublyLinkedList : IRelativeOpenDoublyLinkedListMethods<uint>
     {
         private readonly uint[] _previous;

@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -16,6 +17,7 @@ namespace Platform.Collections.Methods.Trees
     /// <para>The path buffer of the operations of the structures belongs to the current thread and is reused, so the operations allocate nothing.</para>
     /// <para>Буфер пути операций структур принадлежит текущему потоку и используется повторно, поэтому операции ничего не выделяют.</para>
     /// </remarks>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public static class SizedAndThreadedAVLBalancedTreeAlgorithms
     {
         /// <summary>

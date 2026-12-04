@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""One-off migration of the C# trees to static and dynamic polymorphism, like lists.py for the lists.
+"""
+One-off migration of the C# trees to static and dynamic polymorphism, like lists.py for the lists.
 
 For every tree family it moves the bodies of the methods of the abstract class into static generic
 methods over a structure TSelf that implements an interface with instance accessors and static
@@ -142,6 +143,7 @@ def find_arity(text, open_index):
 @dataclass
 class Context:
     """Says how a call by name is written in the generic code of one algorithms class."""
+
     algorithms: str
     accessors: list
     overridable: list

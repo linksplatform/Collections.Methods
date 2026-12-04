@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -15,6 +16,7 @@ namespace Platform.Collections.Methods.Trees
     /// <para>The explicit stacks of the operations of the structures belong to the current thread and are reused, so the operations allocate nothing after the stacks have grown to the height of the tree.</para>
     /// <para>Явные стеки операций структур принадлежат текущему потоку и используются повторно, поэтому операции ничего не выделяют после того, как стеки выросли до высоты дерева.</para>
     /// </remarks>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public static class RecursionlessSizeBalancedTreeAlgorithms
     {
         /// <summary>
@@ -138,7 +140,7 @@ namespace Platform.Collections.Methods.Trees
                 SizedBinaryTreeAlgorithms.IncrementSize<TSelf, TElement>(ref tree, current);
                 var goLeft = tree.FirstIsToTheLeftOfSecond(node, current);
                 // The subtree that grows may become too heavy.
-                PushPath<TSelf, TElement>(ref tree, state, new Step<TElement>(parent, isLeft, goLeft));
+                PushPath(state, new Step<TElement>(parent, isLeft, goLeft));
                 parent = current;
                 isLeft = goLeft;
                 current = ref goLeft ? ref tree.GetLeftReference(current) : ref tree.GetRightReference(current);
@@ -262,7 +264,7 @@ namespace Platform.Collections.Methods.Trees
                     break;
                 }
                 // The other subtree may become too heavy when this one shrinks.
-                PushPath<TSelf, TElement>(ref tree, state, new Step<TElement>(parent, isLeft, !goLeft));
+                PushPath(state, new Step<TElement>(parent, isLeft, !goLeft));
                 parent = current;
                 isLeft = goLeft;
             }
@@ -291,7 +293,7 @@ namespace Platform.Collections.Methods.Trees
                         break;
                     }
                     SizedBinaryTreeAlgorithms.DecrementSize<TSelf, TElement>(ref tree, replacement);
-                    PushPath<TSelf, TElement>(ref tree, state, new Step<TElement>(replacementParent, replacementIsLeft, fromLeft));
+                    PushPath(state, new Step<TElement>(replacementParent, replacementIsLeft, fromLeft));
                     replacementParent = replacement;
                     replacementIsLeft = !fromLeft;
                     replacement = next;
@@ -366,8 +368,7 @@ namespace Platform.Collections.Methods.Trees
             return ref isLeft ? ref tree.GetLeftReference(parent) : ref tree.GetRightReference(parent);
         }
 
-        private static void PushPath<TSelf, TElement>(ref TSelf tree, State<TElement> state, Step<TElement> step)
-            where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
+        private static void PushPath<TElement>(State<TElement> state, Step<TElement> step)
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
         {
             if (state.PathLength == state.Path.Length)

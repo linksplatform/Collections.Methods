@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Inserts a documented PrintNodeValue after the FirstIsToTheRightOfSecond member of a test tree storage.
+"""
+Inserts a documented PrintNodeValue after the FirstIsToTheRightOfSecond member of a test tree storage.
 
 Usage: python3 experiments/add-print-node-value.py <file> <element type> [override]
 """

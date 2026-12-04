@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Platform.Collections.Methods.Trees;
 
@@ -8,6 +9,8 @@ namespace Platform.Collections.Methods.Tests
     /// <para>A size balanced tree stored by a structure that keeps the links and the sizes of the nodes in arrays and counts the attaches in its own field, so the extension methods must change it by reference; the tree tests check <see cref="SizeBalancedTreeAlgorithms"/> through it, the static polymorphism counterpart of <see cref="SizeBalancedTreeMethods{TElement}"/>.</para>
     /// <para>Дерево, сбалансированное по размеру, хранимое структурой, которая хранит ссылки и размеры узлов в массивах и считает присоединения в собственном поле, поэтому методы расширения должны изменять её по ссылке; через неё тесты деревьев проверяют <see cref="SizeBalancedTreeAlgorithms"/> — аналог <see cref="SizeBalancedTreeMethods{TElement}"/> со статическим полиморфизмом.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public struct StructSizeBalancedTree : ISizeBalancedTreeMethods<StructSizeBalancedTree, uint>, IInspectableTree<uint>
     {
         private readonly uint[] _left;
@@ -320,6 +323,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>A size balanced tree without recursion stored by a structure that keeps the links and the sizes of the nodes in arrays; the tree tests check <see cref="RecursionlessSizeBalancedTreeAlgorithms"/> through it, the static polymorphism counterpart of <see cref="RecursionlessSizeBalancedTreeMethods{TElement}"/>.</para>
     /// <para>Дерево, сбалансированное по размеру, без рекурсии, хранимое структурой, которая хранит ссылки и размеры узлов в массивах; через неё тесты деревьев проверяют <see cref="RecursionlessSizeBalancedTreeAlgorithms"/> — аналог <see cref="RecursionlessSizeBalancedTreeMethods{TElement}"/> со статическим полиморфизмом.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public struct StructRecursionlessSizeBalancedTree : IRecursionlessSizeBalancedTreeMethods<StructRecursionlessSizeBalancedTree, uint>, IInspectableTree<uint>
     {
         private readonly uint[] _left;
@@ -606,6 +610,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>A threaded AVL tree that keeps the sizes of its subtrees, stored by a structure that keeps the links, the sizes, the balances and the child flags of the nodes in arrays; the tree tests check <see cref="SizedAndThreadedAVLBalancedTreeAlgorithms"/> through it, the static polymorphism counterpart of <see cref="SizedAndThreadedAVLBalancedTreeMethods{TElement}"/>.</para>
     /// <para>Прошитое АВЛ-дерево, хранящее размеры своих поддеревьев, хранимое структурой, которая хранит ссылки, размеры, балансы и флаги потомков узлов в массивах; через неё тесты деревьев проверяют <see cref="SizedAndThreadedAVLBalancedTreeAlgorithms"/> — аналог <see cref="SizedAndThreadedAVLBalancedTreeMethods{TElement}"/> со статическим полиморфизмом.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public struct StructSizedAndThreadedAVLBalancedTree : ISizedAndThreadedAVLBalancedTreeMethods<StructSizedAndThreadedAVLBalancedTree, uint>, IInspectableTree<uint>
     {
         private readonly uint[] _left;
@@ -1004,6 +1009,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>Reads the trees stored by structures through the static members of their interfaces, the way the tree algorithms read them.</para>
     /// <para>Читает деревья, хранимые структурами, через статические члены их интерфейсов, так же как их читают алгоритмы деревьев.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public static class StructTreeInspection
     {
         /// <summary>

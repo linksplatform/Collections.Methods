@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Platform.Collections.Methods.Trees;
 
@@ -8,6 +9,7 @@ namespace Platform.Collections.Methods.Tests
     /// <para>A sized binary search tree without balancing that derives directly from <see cref="SizedBinaryTreeMethodsBase{TElement}"/>: it shows that a new tree can be written on the base class alone and lets the tests reach its protected helpers and the default <see cref="SizedBinaryTreeMethodsBase{TElement}.ValidateTree(TElement)"/>. Detach rotates the node down to a leaf, so both forms of both rotations are used.</para>
     /// <para>Двоичное дерево поиска с размерами без балансировки, наследуемое прямо от <see cref="SizedBinaryTreeMethodsBase{TElement}"/>: оно показывает, что новое дерево можно написать на одном базовом классе, и даёт тестам доступ к его защищённым вспомогательным методам и к <see cref="SizedBinaryTreeMethodsBase{TElement}.ValidateTree(TElement)"/> по умолчанию. Отсоединение поворотами опускает узел до листа, поэтому используются обе формы обоих поворотов.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public class UnbalancedTree : SizedBinaryTreeMethodsBase<uint>
     {
         private readonly uint[] _left;
@@ -439,6 +441,8 @@ namespace Platform.Collections.Methods.Tests
     /// <para>The same tree as <see cref="UnbalancedTree"/>, stored by a structure that implements <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> directly with the helpers of <see cref="SizedBinaryTreeAlgorithms"/>: a new tree with static polymorphism needs only its accessors, <c>AttachCore</c> and <c>DetachCore</c>, and gets the default <c>ValidateTree</c> of the interface.</para>
     /// <para>То же дерево, что и <see cref="UnbalancedTree"/>, хранимое структурой, которая прямо реализует <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> вспомогательными методами <see cref="SizedBinaryTreeAlgorithms"/>: новому дереву со статическим полиморфизмом нужны только методы доступа, <c>AttachCore</c> и <c>DetachCore</c>, а <c>ValidateTree</c> по умолчанию оно получает от интерфейса.</para>
     /// </summary>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
+    [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
     public readonly struct StructUnbalancedTree : ISizedBinaryTreeMethods<StructUnbalancedTree, uint>
     {
         private readonly uint[] _left;

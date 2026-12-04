@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""One-off migration: copies the documented protected abstract members of the
-C# abstract classes into interfaces that structures implement for static
-polymorphism.
+"""
+Copy the documented protected abstract members into interfaces (one-off migration).
+
+Copies the documented protected abstract members of the C# abstract classes
+into interfaces that structures implement for static polymorphism.
 
 Usage: python3 interfaces.py <repository root>
 """

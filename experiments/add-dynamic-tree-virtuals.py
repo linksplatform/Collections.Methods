@@ -1,4 +1,5 @@
-"""Adds to the dynamic tree methods the virtual members that are virtual or abstract in C#.
+"""
+Adds to the dynamic tree methods the virtual members that are virtual or abstract in C#.
 
 Usage: python3 experiments/add-dynamic-tree-virtuals.py <header> <last declaration of the class, after which the members are added>
 """

@@ -1,6 +1,7 @@
 //#define ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -15,6 +16,7 @@ namespace Platform.Collections.Methods.Trees
     /// <para>The methods are not extension methods, so that an override of a static virtual member cannot be bypassed by accident: an algorithm calls a step through <c>TSelf</c>, and only the default implementation is here.</para>
     /// <para>Методы не являются методами расширения, чтобы переопределение статического виртуального члена нельзя было случайно обойти: алгоритм вызывает шаг через <c>TSelf</c>, а здесь находится только реализация по умолчанию.</para>
     /// </remarks>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public static class SizedBinaryTreeAlgorithms
     {
         /// <summary>

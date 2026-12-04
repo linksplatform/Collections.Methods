@@ -2,6 +2,7 @@
 
 using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -33,6 +34,7 @@ namespace Platform.Collections.Methods.Trees
     /// Размер узла — это число узлов в поддереве, которое начинается с него, включая сам узел.
     /// </para>
     /// </remarks>
+    [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.")]
     public abstract class SizedBinaryTreeMethodsBase<TElement>   where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
@@ -1090,6 +1092,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Forwards the members of <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> to the members of this class: the accessors to its abstract methods and the static members to its virtual methods, so that the generic algorithms serve this class too (dynamic polymorphism) and its overrides are kept.</para>
         /// <para>Перенаправляет члены <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> членам этого класса: методы доступа — его абстрактным методам, а статические члены — его виртуальным методам, чтобы обобщённые алгоритмы обслуживали и этот класс (динамический полиморфизм) с сохранением его переопределений.</para>
         /// </summary>
+        [SuppressMessage("Major Code Smell", "S3898:Value types should implement \"IEquatable<T>\"", Justification = "The structure is never compared; it only gives the algorithms access to a storage.")]
         internal readonly struct Forwarder : ISizedBinaryTreeMethods<Forwarder, TElement>
         {
             private readonly SizedBinaryTreeMethodsBase<TElement> _tree;

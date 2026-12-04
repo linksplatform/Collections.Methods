@@ -19,7 +19,7 @@ polymorphism (CRTP) in the C++ version. Two comments on the PR widen it:
 | --- | --- |
 | Static polymorphism (CRTP) in C++ | All 7 C++ methods classes are CRTP templates over `Platform::Interfaces::Polymorph<TSelf>`. |
 | Both static and dynamic, configurable | Each C++ class has a `Dynamic*Methods<TElement>` version that instantiates the same template with itself as `TSelf`; a storage chooses by its base class. |
-| Prove fewer virtual calls | `cpp/check-dispatch.sh` counts the indirect calls reached from each operation in the disassembly; CI fails if a static operation reaches one. It follows direct calls and, for virtual calls, the called slots of the virtual tables. Locally g++ 13.3 finds 0 static and 808 dynamic call sites, clang 21 finds 0 and 621. |
+| Prove fewer virtual calls | `cpp/check-dispatch.sh` counts the indirect calls reached from each operation in the disassembly; CI fails if a static operation reaches one. It follows direct calls and, for virtual calls, the called slots of the virtual tables. In CI ([Test cpp run 47325775760][dispatch-run]) g++ 13.3 finds 0 static and 808 dynamic call sites and clang 18.1.3 finds 0 and 620; locally clang 21 finds 0 and 621. |
 | Prove better performance | `DispatchBenchmarks` in C++ and C# run the same workload on both versions; the README renders them side by side. |
 | C++ parity with C# | The C++ trees got `PrintNodes`/`PrintNode` in the C# format, `BeforeAttach`/`AfterAttach` hooks and, in the dynamic versions, virtual members wherever C# has virtual members. The two remaining differences are documented in the README under "Parity". |
 | Static polymorphism in C# | C# 11 static abstract and static virtual interface members: a struct implements `ISizeBalancedTreeMethods<TSelf, TElement>` (and the other tree and list interfaces) and gets the algorithms as generic extension methods, without virtual calls. |
@@ -129,6 +129,24 @@ passed by value would lose it).
   `main` (the median of 3 to 5 alternating runs at N = 1000 and 100000). This
   is the cost of sharing one implementation with the structs, which have no
   forwarder; it stays unresolved.
+* Codacy reported 179 new issues on the PR: 158 SonarC# findings (S3874 `ref`
+  parameters, S3898 `IEquatable` on structs, S2933 `readonly` fields, S121
+  braces and 6 others), 15 pydocstyle findings in the migration scripts and 1
+  ESLint finding. The S3874 findings were already suppressed in
+  `GlobalSuppressions.cs`, but Codacy compiles every C# file on its own and
+  does not see assembly-level attributes; the `codacy/codacy-sonar-csharp`
+  image run locally confirmed that an attribute on the type is seen. The
+  library, test, benchmark and experiment types now carry `[SuppressMessage]`
+  attributes with their reasons (`experiments/codacy-suppressions` inserts
+  them). A `ref` parameter keeps the changes of a struct, an `IEquatable`
+  would never be called, and a readonly struct field would make every
+  mutating accessor work on a defensive copy. The rest were fixed in the
+  code. One was an unused parameter of the recursionless tree helper
+  `PushPath`. The others were the braces, comments that read as code, a
+  public field, an unused return value, a class with only private
+  constructors, the docstrings and an object-injection sink. The same image
+  reports none of these rules on the 45 changed C# files, and 13 on the
+  unsuppressed `SizedBinaryTreeExtensions.cs` as a control.
 * No test proved a bug in the existing algorithms of either language, so the
   library code needed no fix beyond the changes above.
 
@@ -155,3 +173,4 @@ ran before every commit, and the checks above ran before pushing.
 [pull]: https://github.com/linksplatform/Collections.Methods/pull/108
 [comment-proof]: https://github.com/linksplatform/Collections.Methods/pull/108#issuecomment-7395247310
 [comment-parity]: https://github.com/linksplatform/Collections.Methods/pull/108#issuecomment-7404762930
+[dispatch-run]: https://github.com/linksplatform/Collections.Methods/actions/runs/47325775760
