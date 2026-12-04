@@ -71,7 +71,7 @@ internal static class Program
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory != null; directory = directory.Parent)
         {
-            if (File.Exists(Path.Combine(directory.FullName, "csharp", "Platform.Collections.Methods.sln")))
+            if (File.Exists(Path.Join(directory.FullName, "csharp", "Platform.Collections.Methods.sln")))
             {
                 return directory.FullName;
             }
@@ -178,8 +178,8 @@ internal static class Program
         };
         try
         {
-            File.WriteAllBytes(Path.Combine(directory, "with.dll"), baseline);
-            File.WriteAllBytes(Path.Combine(directory, "without.dll"), candidate);
+            File.WriteAllBytes(Path.Join(directory, "with.dll"), baseline);
+            File.WriteAllBytes(Path.Join(directory, "without.dll"), candidate);
             foreach (var variant in new[] { "with", "without", "without", "with" })
             {
                 var start = new ProcessStartInfo(Environment.ProcessPath!)
@@ -191,7 +191,7 @@ internal static class Program
                     start.ArgumentList.Add(typeof(Program).Assembly.Location);
                 }
                 start.ArgumentList.Add("--worker");
-                start.ArgumentList.Add(Path.Combine(directory, $"{variant}.dll"));
+                start.ArgumentList.Add(Path.Join(directory, $"{variant}.dll"));
                 using var process = Process.Start(start)!;
                 var output = process.StandardOutput.ReadToEnd();
                 var error = process.StandardError.ReadToEnd();

@@ -3,7 +3,8 @@
 The [issue][issue] requests a performance comparison with and without
 `unchecked`. The [maintainer's comment][feedback] asks to double-check the
 original speedup and remove unchecked throughout the latest C# code if it
-is confirmed. There are no required sub-issues or inline review findings.
+is confirmed. There are no required sub-issues. The subsequent CodeQL review
+found eight issues in the experiment harness, described below.
 
 | Requirement | Implementation and evidence |
 | --- | --- |
@@ -31,8 +32,24 @@ and how to reproduce the replacement experiment. Original raw logs are
 retained under `experiments/unchecked/historical/`; obsolete runners and
 copied trees are preserved in Git history.
 
+## CodeQL review
+
+The first hosted [CodeQL run][codeql] tested `d3bb04d`, after the latest
+implementation commit. The failed C# job reported eight findings in lines
+7409–7418 of the [preserved log][codeql-log]: one `cs/local-not-disposed`
+in `Compilation.cs:100` and seven `cs/path-combine` findings in
+`Compilation.cs:22,26,28` and `Program.cs:74,181,182,194`.
+
+The assembly-loading stream now has a `using` declaration, so it is disposed
+after `LoadFromStream` copies the assembly. All seven path constructions now
+use `Path.Join`, which retains earlier components when a later argument is
+rooted. The Release build and the focused .NET 8 verification pass after
+these changes. The current-commit CodeQL check verifies their analysis.
+
 [issue]: https://github.com/linksplatform/Collections.Methods/issues/10
 [feedback]: https://github.com/linksplatform/Collections.Methods/pull/113#issuecomment-7417683795
 [checks]: https://github.com/linksplatform/Collections.Methods/pull/113/checks
 [report]: ../../../../../../PERFORMANCE_ANALYSIS.md
 [results]: ../../../../../../experiments/unchecked/results-net8.txt
+[codeql]: https://github.com/linksplatform/Collections.Methods/actions/runs/47381584797
+[codeql-log]: CodeQL-47381584797.log.gz

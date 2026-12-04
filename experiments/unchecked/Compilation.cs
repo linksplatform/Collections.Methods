@@ -19,13 +19,13 @@ internal static class Compilation
 
     internal static SyntaxTree[] ReadSources(string root)
     {
-        var library = Path.Combine(root, "csharp", "Platform.Collections.Methods");
+        var library = Path.Join(root, "csharp", "Platform.Collections.Methods");
         var files = Directory.EnumerateFiles(library, "*.cs", SearchOption.AllDirectories)
             .Where(path => !Path.GetRelativePath(library, path).Split(Path.DirectorySeparatorChar)
                 .Any(part => part is "bin" or "obj"))
-            .Append(Path.Combine(root, "csharp", "Platform.Collections.Methods.Tests",
+            .Append(Path.Join(root, "csharp", "Platform.Collections.Methods.Tests",
                 "SizedAndThreadedAVLBalancedTree.cs"))
-            .Append(Path.Combine(root, "experiments", "unchecked", "TreeWorkload.cs"))
+            .Append(Path.Join(root, "experiments", "unchecked", "TreeWorkload.cs"))
             .OrderBy(path => path, StringComparer.Ordinal);
         return files.Select(path => CSharpSyntaxTree.ParseText(File.ReadAllText(path), path: path)).ToArray();
     }
@@ -97,7 +97,8 @@ internal static class Compilation
     {
         var context = new AssemblyLoadContext(name, isCollectible: true);
         context.Resolving += (_, assemblyName) => AssemblyLoadContext.Default.LoadFromAssemblyName(assemblyName);
-        return context.LoadFromStream(new MemoryStream(bytes));
+        using var stream = new MemoryStream(bytes);
+        return context.LoadFromStream(stream);
     }
 
     internal static void Require(bool condition, string message)
