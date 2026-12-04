@@ -24,7 +24,7 @@ bool polymorphic = mode == "polymorphic";
 var sealedList = new DynamicList(n);
 AbsoluteCircularDoublyLinkedListMethods<uint> dynamicList = sealedList;
 AbsoluteCircularDoublyLinkedListMethods<uint> otherDynamicList = new OtherDynamicList(n);
-var staticList = new StaticAbsoluteCircularList<ArrayListStorage>(new ArrayListStorage(n));
+var staticList = new StaticAbsoluteCircularList<ArrayListStorage> { Storage = new ArrayListStorage(n) };
 
 void RunDynamicOn(AbsoluteCircularDoublyLinkedListMethods<uint> list)
 {
@@ -150,8 +150,9 @@ struct ArrayListStorage : IAbsoluteListStorage
 // every accessor called on the struct field.
 sealed class StaticAbsoluteCircularList<TStorage> where TStorage : struct, IAbsoluteListStorage
 {
+    // Not readonly: the accessors mutate the struct, and a readonly field would
+    // make every call work on a defensive copy and lose the first, last and size.
     public TStorage Storage;
-    public StaticAbsoluteCircularList(TStorage storage) => Storage = storage;
     public void AttachBefore(uint baseElement, uint newElement)
     {
         var baseElementPrevious = Storage.GetPrevious(baseElement);

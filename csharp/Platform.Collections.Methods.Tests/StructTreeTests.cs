@@ -149,7 +149,10 @@ namespace Platform.Collections.Methods.Tests
                 AttachOrDetach(ref inner, ref innerRoot, node);
                 AttachOrDetach(ref expectedInner, ref expectedInnerRoot, node);
             };
-            RunNestedOperations(ref outer, ref outerRoot, ref expectedOuter, ref expectedOuterRoot);
+            // The expected tree has no comparison callback, so running the same operations on it afterwards gives the order of the operations that the outer tree ran.
+            RunRandomOperations(ref outer, ref outerRoot);
+            RunRandomOperations(ref expectedOuter, ref expectedOuterRoot);
+            AssertSameStructures(ref outer, outerRoot, ref expectedOuter, expectedOuterRoot);
             Assert.True(nested > Nodes);
             AssertSameStructures(ref inner, innerRoot, ref expectedInner, expectedInnerRoot);
         }
@@ -179,7 +182,10 @@ namespace Platform.Collections.Methods.Tests
                 AttachOrDetach(ref inner, ref innerRoot, node);
                 AttachOrDetach(ref expectedInner, ref expectedInnerRoot, node);
             };
-            RunNestedOperations(ref outer, ref outerRoot, ref expectedOuter, ref expectedOuterRoot);
+            // The expected tree has no comparison callback, so running the same operations on it afterwards gives the order of the operations that the outer tree ran.
+            RunRandomOperations(ref outer, ref outerRoot);
+            RunRandomOperations(ref expectedOuter, ref expectedOuterRoot);
+            AssertSameStructures(ref outer, outerRoot, ref expectedOuter, expectedOuterRoot);
             Assert.True(nested > Nodes);
             AssertSameStructures(ref inner, innerRoot, ref expectedInner, expectedInnerRoot);
         }
@@ -355,17 +361,15 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
-        private static void RunNestedOperations<TTree>(ref TTree outer, ref uint outerRoot, ref TTree expected, ref uint expectedRoot)
-            where TTree : struct, ISizedBinaryTreeMethods<TTree, uint>, IInspectableTree<uint>
+        private static void RunRandomOperations<TTree>(ref TTree tree, ref uint root)
+            where TTree : struct, ISizedBinaryTreeMethods<TTree, uint>
         {
+            // The fixed seed gives every tree the same sequence of operations.
             var random = new System.Random(108);
             for (var i = 0; i < 1000; i++)
             {
-                var node = (uint)random.Next(1, Nodes + 1);
-                AttachOrDetach(ref outer, ref outerRoot, node);
-                AttachOrDetach(ref expected, ref expectedRoot, node);
+                AttachOrDetach(ref tree, ref root, (uint)random.Next(1, Nodes + 1));
             }
-            AssertSameStructures(ref outer, outerRoot, ref expected, expectedRoot);
         }
 
         private static void AttachOrDetach<TTree>(ref TTree tree, ref uint root, uint node)
