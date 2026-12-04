@@ -16,13 +16,17 @@
     /// <para>The unsigned integer type of the node indices and sizes.</para>
     /// <para>Беззнаковый целочисленный тип индексов и размеров узлов.</para>
     /// </typeparam>
-    template <typename TSelf, std::size_t N, typename TElement> class SizeBalancedTreeBase : public Platform::Collections::Methods::Trees::SizeBalancedTreeMethods<TSelf, TElement>
+    /// <typeparam name="TMethods">
+    /// <para>The library tree methods class that this storage serves: the static SizeBalancedTreeMethods&lt;TSelf, TElement&gt; by default, or DynamicSizeBalancedTreeMethods&lt;TElement&gt;, whose pure virtual storage methods the members below override, so that the same storage is reached through virtual calls.</para>
+    /// <para>Класс методов дерева из библиотеки, которому служит это хранилище: по умолчанию статический SizeBalancedTreeMethods&lt;TSelf, TElement&gt; или DynamicSizeBalancedTreeMethods&lt;TElement&gt;, чисто виртуальные методы хранилища которого переопределяются членами ниже, так что к тому же хранилищу обращаются виртуальные вызовы.</para>
+    /// </typeparam>
+    template <typename TSelf, std::size_t N, typename TElement, typename TMethods = Platform::Collections::Methods::Trees::SizeBalancedTreeMethods<TSelf, TElement>> class SizeBalancedTreeBase : public TMethods
     {
         /// <summary>
         /// <para>The library class with the recursive size balanced tree algorithms that this storage serves.</para>
         /// <para>Класс библиотеки с алгоритмами рекурсивного дерева, сбалансированного по размеру, которому служит это хранилище.</para>
         /// </summary>
-        protected: using base = Platform::Collections::Methods::Trees::SizeBalancedTreeMethods<TSelf, TElement>;
+        protected: using base = TMethods;
         /// <summary>
         /// <para>Lets the library tree methods call the storage members of this class, such as GetLeftReference and GetSize, through this->object().</para>
         /// <para>Позволяет методам дерева из библиотеки вызывать члены хранилища этого класса, такие как GetLeftReference и GetSize, через this->object().</para>
@@ -33,7 +37,7 @@
         /// <para>Lets SizedBinaryTreeMethodsBase, the base of the library tree methods, call the storage members of this class through this->object().</para>
         /// <para>Позволяет SizedBinaryTreeMethodsBase, базовому классу методов дерева из библиотеки, вызывать члены хранилища этого класса через this->object().</para>
         /// </summary>
-        friend typename base::base;
+        friend Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase<TSelf, TElement>;
 
         /// <summary>
         /// <para>One node of the tree: its size and the indices of its children, 0 meaning no child.</para>
@@ -174,6 +178,20 @@
         protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return first > second; }
 
         /// <summary>
+        /// <para>Appends the value of the node to the text that PrintNode builds; the value of a node of this storage is its index, as in the C# tests.</para>
+        /// <para>Добавляет значение узла к тексту, который строит PrintNode; значение узла этого хранилища — его индекс, как в тестах C#.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node.</para>
+        /// <para>Индекс узла.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The text to append the value to.</para>
+        /// <para>Текст, к которому добавляется значение.</para>
+        /// </param>
+        protected: void PrintNodeValue(TElement node, std::string& sb) { sb.append(std::to_string(node)); }
+
+        /// <summary>
         /// <para>Returns a pointer to the field that holds the left child of the node, so that the library can relink it in place.</para>
         /// <para>Возвращает указатель на поле, которое хранит левого потомка узла, чтобы библиотека могла перепривязать его на месте.</para>
         /// </summary>
@@ -301,6 +319,22 @@
     /// <para>Беззнаковый целочисленный тип индексов и размеров узлов.</para>
     /// </typeparam>
     template <std::size_t N, typename TElement> class SizeBalancedTree : public SizeBalancedTreeBase<SizeBalancedTree<N, TElement>, N, TElement>
+    {
+    };
+
+    /// <summary>
+    /// <para>The same plain recursive size balanced tree of N nodes with dynamic polymorphism: the algorithm of DynamicSizeBalancedTreeMethods reaches the same storage through virtual calls.</para>
+    /// <para>То же рекурсивное дерево, сбалансированное по размеру из N узлов с динамическим полиморфизмом: алгоритм DynamicSizeBalancedTreeMethods обращается к тому же хранилищу через виртуальные вызовы.</para>
+    /// </summary>
+    /// <typeparam name="N">
+    /// <para>The number of node slots, including the slot of the null node 0.</para>
+    /// <para>Число ячеек узлов, включая ячейку нулевого узла 0.</para>
+    /// </typeparam>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices and sizes.</para>
+    /// <para>Беззнаковый целочисленный тип индексов и размеров узлов.</para>
+    /// </typeparam>
+    template <std::size_t N, typename TElement> class DynamicSizeBalancedTree : public SizeBalancedTreeBase<DynamicSizeBalancedTree<N, TElement>, N, TElement, Platform::Collections::Methods::Trees::DynamicSizeBalancedTreeMethods<TElement>>
     {
     };
 }

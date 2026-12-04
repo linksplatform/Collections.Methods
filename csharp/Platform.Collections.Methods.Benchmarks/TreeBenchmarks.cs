@@ -118,15 +118,36 @@ namespace Platform.Collections.Methods.Benchmarks
                 RecursionlessSizeBalanced.Allocate();
                 Avl.Allocate();
             }
-            var nodes = Enumerable.Range(1, N).Select(node => (uint)node).ToArray();
+            (AttachOrder, DetachOrder) = CreateOrders(N, Order);
+        }
+
+        /// <summary>
+        /// <para>Arranges the nodes 1 to <paramref name="n"/> in the given order for attaching and for detaching; the random orders start from seed 115, so every benchmark that uses them gets the same orders.</para>
+        /// <para>Упорядочивает узлы с 1 по <paramref name="n"/> в заданном порядке для присоединения и для отсоединения; случайные порядки начинаются с начального значения 115, поэтому каждый тест производительности, который их использует, получает одни и те же порядки.</para>
+        /// </summary>
+        /// <param name="n">
+        /// <para>The number of nodes.</para>
+        /// <para>Количество узлов.</para>
+        /// </param>
+        /// <param name="order">
+        /// <para>The order of the nodes.</para>
+        /// <para>Порядок узлов.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The attach order and the detach order; they are the same array for the ascending and the descending orders.</para>
+        /// <para>Порядок присоединения и порядок отсоединения; для возрастающего и убывающего порядков это один и тот же массив.</para>
+        /// </returns>
+        internal static (uint[] Attach, uint[] Detach) CreateOrders(int n, Order order)
+        {
+            var nodes = Enumerable.Range(1, n).Select(node => (uint)node).ToArray();
             var random = new System.Random(115);
-            AttachOrder = Order switch
+            var attach = order switch
             {
                 Order.Ascending => nodes,
                 Order.Descending => Enumerable.Reverse(nodes).ToArray(),
                 _ => nodes.OrderBy(_ => random.Next()).ToArray(),
             };
-            DetachOrder = Order == Order.Random ? nodes.OrderBy(_ => random.Next()).ToArray() : AttachOrder;
+            return (attach, order == Order.Random ? nodes.OrderBy(_ => random.Next()).ToArray() : attach);
         }
 
         // Both return the new root, so the callers decide where the root is kept.
