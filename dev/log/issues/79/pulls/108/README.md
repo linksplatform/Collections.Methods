@@ -19,7 +19,7 @@ polymorphism (CRTP) in the C++ version. Two comments on the PR widen it:
 | --- | --- |
 | Static polymorphism (CRTP) in C++ | All 7 C++ methods classes are CRTP templates over `Platform::Interfaces::Polymorph<TSelf>`. |
 | Both static and dynamic, configurable | Each C++ class has a `Dynamic*Methods<TElement>` version that instantiates the same template with itself as `TSelf`; a storage chooses by its base class. |
-| Prove fewer virtual calls | `cpp/check-dispatch.sh` counts the indirect calls reached from each operation in the disassembly; CI fails if a static operation reaches one. Locally g++ 13.3 finds 0 static and 724 dynamic call sites, clang 21 finds 0 and 146. |
+| Prove fewer virtual calls | `cpp/check-dispatch.sh` counts the indirect calls reached from each operation in the disassembly; CI fails if a static operation reaches one. It follows direct calls and, for virtual calls, the called slots of the virtual tables. Locally g++ 13.3 finds 0 static and 808 dynamic call sites, clang 21 finds 0 and 621. |
 | Prove better performance | `DispatchBenchmarks` in C++ and C# run the same workload on both versions; the README renders them side by side. |
 | C++ parity with C# | The C++ trees got `PrintNodes`/`PrintNode` in the C# format, `BeforeAttach`/`AfterAttach` hooks and, in the dynamic versions, virtual members wherever C# has virtual members. The two remaining differences are documented in the README under "Parity". |
 | Static polymorphism in C# | C# 11 static abstract and static virtual interface members: a struct implements `ISizeBalancedTreeMethods<TSelf, TElement>` (and the other tree and list interfaces) and gets the algorithms as generic extension methods, without virtual calls. |
@@ -69,6 +69,43 @@ passed by value would lose it).
   `StructTreeTests` was too small, because every attach and detach validates
   the whole tree; the budget is 100 million comparisons in that mode and 10
   million otherwise.
+* CodeQL flagged two findings in the new C# code. A helper of
+  `StructTreeTests` took four `ref` parameters; `RunRandomOperations` now runs
+  the seeded (108) sequence on one tree and is called for the outer and the
+  expected tree. The list field of `experiments/csharp-static-polymorphism`
+  could be `readonly`, but a readonly struct field would make every mutating
+  accessor run on a defensive copy; it is now set by an object initializer
+  and a comment explains why it stays mutable.
+* The dispatch checker undercounted clang: clang emitted no virtual tables
+  for the probe, because nothing constructed the structures, and left the
+  bodies of the virtual `AttachCore` and `DetachCore` out of the object file,
+  so a dynamic tree operation stopped at its first virtual call. The probe now
+  exports a `<Structure>Vtable` function per structure that constructs it, and
+  the checker follows the relocations of those tables.
+* Resolving the slot of each virtual call found false negatives in the first
+  version of the checker, which read every call through a register as slot 0
+  (a destructor):
+  * gcc chooses between two neighboring slots by a bool with
+    `call *0x10(%rax,%rcx,8)`, and clang between two slots with constant
+    offsets with `call *(%rax,%r8,1)`; both now count both slots.
+  * clang computes the slot address with `add $0x20,%rcx`,
+    `sub $0xffffffffffffff80,%rcx` or `add %r15,%rcx` before `call *(%rcx)`;
+    the added offset or constant counts when the register holds a vtable
+    pointer.
+  * gcc loads the vtable pointer with `mov 0x0(%r13),%rax` or, through a base
+    subobject, `mov -0x8(%rdi),%rax`; both count as vtable pointer loads.
+  * A call through a register whose slot no rule finds falls back to every
+    slot that its function loads and prints a warning; neither compiler prints
+    one. With these fixes the clang AVL `Contains` reaches 8 virtual call sites
+    in 10 functions instead of 4 in 4.
+  * `experiments/check-dispatch-wide/compare.sh` runs the checker with the
+    fallback applied to every function: with both compilers the precise mode
+    reaches no function that the wide mode misses, and each of the 27
+    functions that only the wide mode reaches is unreachable in the source
+    (destructors, `AttachCore` from a detach, `GetLast` from the open list
+    `Detach` and similar). The precise mode still lists the destructor of the
+    recursionless tree under its gcc attach and detach; it has no indirect
+    call, so the counts are exact.
 * No test proved a bug in the existing algorithms of either language, so the
   library code needed no fix beyond the changes above.
 
