@@ -37,7 +37,7 @@ fi
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-indirect_pattern='[[:space:]](callq?|jmpq?)[[:space:]]+\*|[[:space:]]bl?r[[:space:]]+x[0-9]+'
+indirect_pattern='[[:space:]](callq?|jmpq?)[[:space:]]+[*]|[[:space:]]bl?r[[:space:]]+x[0-9]+'
 
 operations="$(grep -oE '^ +(void|bool) [A-Za-z]+\(' Platform.Collections.Methods.Dispatch/DispatchProbe.cpp | sed -E 's/^ +(void|bool) //; s/\($//' | tr '\n' ' ')"
 
