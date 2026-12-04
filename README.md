@@ -204,9 +204,12 @@ balanced property, and for the AVL tree the balance of every node (the height
 of the right subtree minus the height of the left one, within -1..1) and the
 threads (the left thread of a node points to the previous node and the right
 thread to the next one, 0 at both ends). The tests run it after every attach
-and detach, and check that it reports each broken rule. The tests also run
-with `ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which makes every tree validate
-itself after each change:
+and detach, and check that it reports each broken rule. The partially
+lock-free tree counts attached nodes in the sizes only when it balances, so
+its `ValidateTree` also throws while nodes wait for balancing: call `Balance`
+first. The tests also run with `ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which
+makes every tree validate itself after each change (the partially lock-free
+tree after each balancing and detach):
 
 ```sh
 cd csharp && dotnet test -c Release -p:TreeValidation=true
