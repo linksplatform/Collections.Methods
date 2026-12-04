@@ -47,8 +47,9 @@ keeps it so:
   `<typeparam>`, `<returns>` and `<remarks>` has an English and then a Russian
   paragraph, and that every generic type parameter has a `<typeparam>`;
 * `.github/scripts/check-doxygen-coverage.sh` runs the pinned Doxygen release
-  with the repository [`Doxyfile`](Doxyfile) and fails on any undocumented
-  element, parameter or return value.
+  with the repository
+  [`Doxyfile`](https://github.com/linksplatform/Collections.Methods/blob/main/Doxyfile)
+  and fails on any undocumented element, parameter or return value.
 
 Every C# project also sets `GenerateDocumentationFile`, so
 `dotnet build -warnaserror` fails on a missing comment (CS1591).
