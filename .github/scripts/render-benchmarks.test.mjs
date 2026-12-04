@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import {
+  DISPATCHES,
   END_MARKER,
   GROUPS,
   LISTS,
@@ -211,7 +212,7 @@ test("renders a table for every group with ratios against the first structure", 
   });
   assert.ok(section.startsWith(START_MARKER) && section.endsWith(END_MARKER));
   for (const group of GROUPS) {
-    assert.match(section, new RegExp(`^### ${group.title}$`, "m"));
+    assert.ok(section.includes(`\n### ${group.title}\n`), group.title);
   }
   assert.match(section, /\[Benchmarks\s+workflow\s+run\]\(https:\/\/github\.com\/linksplatform\/Collections\.Methods\/actions\/runs\/1\)\s+of\s+commit\s+`abcdef0`\s+on\s+2026-01-02/);
   assert.match(section, /^\* C\+\+: not measured yet\./m);
@@ -224,6 +225,43 @@ test("renders a table for every group with ratios against the first structure", 
   assert.match(section, /\| 1000 \| Random \| SizedAndThreadedAVLBalancedTree \| 50 ns \| 0\.50 \| 0 B \| – \| – \| – \|/);
   assert.doesNotMatch(section, /RecursionlessSizeBalancedTree \|/);
   assert.match(section, /\| 1000 \| AbsoluteOpenDoublyLinkedList \| – \| – \| 7\.83 KB \| 8\.0 \|/);
+});
+
+test("compares the static and dynamic versions of every C++ structure", () => {
+  const record = (structure, parameters, meanNanoseconds) => ({
+    language: "C++",
+    group: "DispatchBenchmarks",
+    structure,
+    parameters,
+    meanNanoseconds,
+    allocatedBytes: 0,
+  });
+  const merged = mergeResults(
+    undefined,
+    [
+      record(LISTS[0], { N: 1000, Dispatch: "Dynamic" }, 8000),
+      record(TREES[0], { N: 1000, Order: "Random", Dispatch: "Dynamic" }, 300),
+      record(TREES[0], { N: 1000, Order: "Random", Dispatch: "Static" }, 200),
+      record(LISTS[0], { N: 1000, Dispatch: "Static" }, 1000),
+      record(TREES[1], { N: 1000, Order: "Random", Dispatch: "Static" }, 100),
+    ],
+    { environments: {}, date: "2026-01-02T00:00:00Z", commit: null, runUrl: null },
+  );
+  assert.deepEqual(
+    merged.records.map(({ structure, parameters }) => `${structure}/${parameters.Dispatch}`),
+    // Records without an order (the lists) come first, as in the other groups.
+    [`${LISTS[0]}/Static`, `${LISTS[0]}/Dynamic`, `${TREES[0]}/Static`, `${TREES[0]}/Dynamic`, `${TREES[1]}/Static`],
+  );
+  assert.deepEqual(DISPATCHES, ["Static", "Dynamic"]);
+  const section = renderSection(merged);
+  const table = section.slice(section.indexOf("### C++: static and dynamic polymorphism"));
+  assert.match(table, /^\| N \| Structure \| Static mean \| Dynamic mean \| Dynamic \/ static \|$/m);
+  assert.match(table, /^\| 1000 \| SizeBalancedTree \| 200 ns \| 300 ns \| 1\.50 \|$/m);
+  assert.match(table, /^\| 1000 \| RecursionlessSizeBalancedTree \| 100 ns \| – \| – \|$/m);
+  assert.match(table, /^\| 1000 \| AbsoluteCircularDoublyLinkedList \| 1 μs \| 8 μs \| 8\.00 \|$/m);
+  assert.doesNotMatch(table, /SizedAndThreadedAVLBalancedTree|RelativeOpenDoublyLinkedList/);
+  // The dispatch records stay out of the other tables.
+  assert.doesNotMatch(section.slice(0, section.indexOf("### C++: static")), /\| 200 ns \|/);
 });
 
 test("wraps prose at the line width without starting markdown on a new line", () => {

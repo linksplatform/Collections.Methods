@@ -101,6 +101,55 @@ below measure these trade-offs:
   faster than those of a tree with 1000 elements. The
   `*Open*` lists are about 0.8 of the time of the `*Circular*` ones.
 
+## Static and dynamic polymorphism in C++
+
+Every C++ methods class is a CRTP template: `SizeBalancedTreeMethods<TSelf,
+TElement>` reaches the storage of the nodes through
+`Platform::Interfaces::Polymorph<TSelf>`, so the compiler resolves every
+accessor (`GetLeft`, `SetSize`, ...) at compile time and usually inlines it.
+Each class also has a dynamic version that instantiates the same template with
+itself as `TSelf` and declares the accessors pure virtual:
+
+| Static (CRTP) | Dynamic (virtual) |
+| --- | --- |
+| `SizeBalancedTreeMethods<TSelf, TElement>` | `DynamicSizeBalancedTreeMethods<TElement>` |
+| `RecursionlessSizeBalancedTreeMethods<TSelf, TElement>` | `DynamicRecursionlessSizeBalancedTreeMethods<TElement>` |
+| `SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>` | `DynamicSizedAndThreadedAVLBalancedTreeMethods<TElement>` |
+| `AbsoluteCircularDoublyLinkedListMethods<TSelf, TElement>` | `DynamicAbsoluteCircularDoublyLinkedListMethods<TElement>` |
+| `AbsoluteOpenDoublyLinkedListMethods<TSelf, TElement>` | `DynamicAbsoluteOpenDoublyLinkedListMethods<TElement>` |
+| `RelativeCircularDoublyLinkedListMethods<TSelf, TElement>` | `DynamicRelativeCircularDoublyLinkedListMethods<TElement>` |
+| `RelativeOpenDoublyLinkedListMethods<TSelf, TElement>` | `DynamicRelativeOpenDoublyLinkedListMethods<TElement>` |
+
+A storage chooses by its base class, and the accessors stay the same; a storage
+that takes the base as a template parameter, as the test trees do, offers both:
+
+```cpp
+using namespace Platform::Collections::Methods::Trees;
+
+// Static: no virtual table, every accessor call is a direct (inlined) call.
+class Tree : public SizeBalancedTreeMethods<Tree, std::uint32_t> { /* accessors */ };
+
+// Dynamic: one compiled algorithm for storages chosen at run time.
+class AnyTree : public DynamicSizeBalancedTreeMethods<std::uint32_t> { /* accessors with override */ };
+std::unique_ptr<DynamicSizeBalancedTreeMethods<std::uint32_t>> tree = std::make_unique<AnyTree>();
+```
+
+Prefer the static versions: they make no virtual calls and need no virtual
+table pointer. Choose a dynamic version only when the storage is chosen at run
+time or has to be used through a pointer to a base class. The difference is
+checked:
+
+* `cpp/check-dispatch.sh` compiles every tree and list operation on both
+  versions and counts the indirect calls in the disassembly. CI (gcc and clang,
+  `-O2`) fails if a static operation makes one. With g++ 13 the dynamic
+  operations reach 4 (search) to 171 (AVL detach) virtual call sites each, 623
+  in all; the static ones reach none.
+* The tests build the same trees and lists with both versions, and one
+  compiled dynamic algorithm on storages chosen at run time.
+* The [static and dynamic polymorphism
+  benchmarks](https://github.com/linksplatform/Collections.Methods#c-static-and-dynamic-polymorphism)
+  run the same workload on both versions.
+
 ## Memory
 
 The methods store nothing per node: the inheritor decides where the fields of
@@ -309,6 +358,15 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 | 100000 | AbsoluteOpenDoublyLinkedList | 781.52 KB | 8.0 | 781.27 KB | 8.0 |
 | 100000 | RelativeCircularDoublyLinkedList | 781.63 KB | 8.0 | 781.27 KB | 8.0 |
 | 100000 | RelativeOpenDoublyLinkedList | 781.62 KB | 8.0 | 781.27 KB | 8.0 |
+
+### C++: static and dynamic polymorphism
+
+Runs the attach and detach of the tables above (in random order for the trees)
+on the static (CRTP) methods and on their dynamic (virtual) versions, which
+share the same algorithms; the ratio divides the dynamic mean by the static one.
+
+| N | Structure | Static mean | Dynamic mean | Dynamic / static |
+| --- | --- | ---: | ---: | ---: |
 
 <!-- benchmarks:end -->
 
