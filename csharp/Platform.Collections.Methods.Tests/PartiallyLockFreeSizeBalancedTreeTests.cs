@@ -422,6 +422,7 @@ namespace Platform.Collections.Methods.Tests
             var attachersLeft = attachers;
             var detachedCount = 0;
             var checkedCount = 0;
+            var readerStarted = 0;
             RunConcurrently(attachers + 2, thread =>
             {
                 if (thread < attachers)
@@ -437,6 +438,8 @@ namespace Platform.Collections.Methods.Tests
                             detachQueue.Enqueue(node);
                         }
                     }
+                    // On a machine with fewer cores than threads the attachers could finish before the reader is scheduled.
+                    SpinWait.SpinUntil(() => Volatile.Read(ref readerStarted) == 1);
                     Interlocked.Decrement(ref attachersLeft);
                 }
                 else if (thread == attachers)
@@ -458,7 +461,9 @@ namespace Platform.Collections.Methods.Tests
                 else
                 {
                     var readerRandom = new System.Random(seed + 1000);
-                    while (Volatile.Read(ref attachersLeft) > 0)
+                    // No attacher finishes before this, so the first check starts while attaches can still be in flight.
+                    Volatile.Write(ref readerStarted, 1);
+                    do
                     {
                         var node = (uint)readerRandom.Next(1, n + 1);
                         var state = Volatile.Read(ref attached[node]);
@@ -470,6 +475,7 @@ namespace Platform.Collections.Methods.Tests
                         }
                         checkedCount++;
                     }
+                    while (Volatile.Read(ref attachersLeft) > 0);
                 }
             });
             var expectedCount = n - detachedCount;
