@@ -1,0 +1,4 @@
+var searchData=
+[
+  ['base_0',['base',['../classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1RecursionlessSizeBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#ae7afc918e08a7fa11432d55534c57cb4',1,'Platform::Collections::Methods::Trees::RecursionlessSizeBalancedTreeMethods&lt; TSelf, TElement &gt;::base'],['../classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizeBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#abb4ff97952c149ac72ad5cc82fb13f37',1,'Platform::Collections::Methods::Trees::SizeBalancedTreeMethods&lt; TSelf, TElement &gt;::base'],['../classPlatform_1_1Collections_1_1Methods_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods_3_01TSelf_00_01TElement_01_4.html#aeb2c904446cad62c8eb53a32dd7cc5d0',1,'Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods&lt; TSelf, TElement &gt;::base']]]
+];

@@ -1,0 +1,5 @@
+var classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteDoublyLinkedListMethodsBase_3_01TSelf_00_01TElement_01_4 =
+[
+    [ "DecrementSize", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteDoublyLinkedListMethodsBase_3_01TSelf_00_01TElement_01_4.html#a12a02b7c3bca0a8ee6351b5fb4fab50e", null ],
+    [ "IncrementSize", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteDoublyLinkedListMethodsBase_3_01TSelf_00_01TElement_01_4.html#a62bfc17dbebea60373a0a7feb7a52c83", null ]
+];

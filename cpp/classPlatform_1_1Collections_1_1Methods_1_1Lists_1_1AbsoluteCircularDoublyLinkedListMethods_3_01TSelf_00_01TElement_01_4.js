@@ -1,0 +1,8 @@
+var classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods_3_01TSelf_00_01TElement_01_4 =
+[
+    [ "AttachAfter", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods_3_01TSelf_00_01TElement_01_4.html#abda81188e6a376ea4e580e55ea8f8f4a", null ],
+    [ "AttachAsFirst", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods_3_01TSelf_00_01TElement_01_4.html#a7b61f2604c15111061fb040f30ed8158", null ],
+    [ "AttachAsLast", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods_3_01TSelf_00_01TElement_01_4.html#a01848e4b50d25e8b6825a7753b9d255c", null ],
+    [ "AttachBefore", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods_3_01TSelf_00_01TElement_01_4.html#ab2e42aeb8cfa47949a6f3d3626cb4740", null ],
+    [ "Detach", "classPlatform_1_1Collections_1_1Methods_1_1Lists_1_1AbsoluteCircularDoublyLinkedListMethods_3_01TSelf_00_01TElement_01_4.html#a52741e212fcffc01884e7aa223041de4", null ]
+];
