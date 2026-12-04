@@ -343,6 +343,11 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build API documentation
+        env:
+          # DocFX waits for every PDF page to stop loading, 30 s by default. The
+          # README page loads external badge images, and one slow badge would
+          # time out that wait, which --warningsAsErrors turns into a failure.
+          DOCFX_PDF_TIMEOUT: '120000'
         run: |
           dotnet tool install docfx --tool-path "$RUNNER_TEMP/docfx" --version 2.80.1
           "$RUNNER_TEMP/docfx/docfx" docfx.json --warningsAsErrors

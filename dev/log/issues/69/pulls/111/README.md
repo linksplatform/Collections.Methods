@@ -55,6 +55,23 @@ returned 404 when checked on 2026-12-04. `xml-docs.yml` now publishes the C++
 site there from `main`. It shares the `gh-pages` concurrency group with the C#
 publication, so the two pushes to `gh-pages` never race.
 
+## PDF rendering timeout of the C# documentation
+
+The `csharp` run of commit `171ef2f` failed in `buildDocumentation` with
+`warning: Timeout waiting for page to load, generated PDF page may be
+incomplete: .../README.html`, and `--warningsAsErrors` made DocFX exit with
+255. The same sources had passed on the previous commit. DocFX 2.80.1
+(`PdfBuilder.cs`) renders each page with Playwright, waits for the network to
+be idle and only warns when the 30 s default timeout runs out. The README page
+loads eight external badge images, so one slow badge service is enough. In the
+log the warning comes 24 s after the other pages had finished.
+
+`experiments/docfx-pdf-slow-image.sh` adds a badge served after 40 s to a copy
+of the README. With the default timeout it reproduces the warning and exit
+code 255. With `DOCFX_PDF_TIMEOUT=120000`, which DocFX passes to Playwright's
+`SetDefaultTimeout`, it builds with 0 warnings. The `Build API documentation`
+step now sets that variable, and `csharp-workflow-policy.test.mjs` checks it.
+
 ## Verification
 
 All commands ran on the final tree of this pull request.
@@ -64,7 +81,9 @@ All commands ran on the final tree of this pull request.
   public and protected C# and C++ element is documented.
 * `.github/scripts/build-cpp-docs.sh` and `.github/scripts/validate-cpp-docs.sh`:
   no warnings, validation passed.
-* `docfx docfx.json` (2.80.1) in `csharp/`: 0 warnings, 0 errors.
+* `docfx docfx.json` (2.80.1) in `csharp/`: 0 warnings, 0 errors. With a
+  40 s badge, 0 warnings with `DOCFX_PDF_TIMEOUT=120000` and the CI warning
+  without it.
 * `dotnet test` of the C# tests: 86 passed.
 * `node --test .github/scripts/*.test.mjs`: 206 passed.
 * actionlint, shellcheck and zizmor 1.29.0 with online audits: no findings.
