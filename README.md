@@ -185,9 +185,20 @@ They check after every attach and detach that the trees keep their sizes, order
 and balance property, that the height stays within the AVL bound, that the
 recursive and the recursionless tree build identical trees with the minimum
 number of rotations, and that every line of the libraries is executed (100%
-line coverage for C# and C++). They also run with
-`ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which makes every tree validate itself
-after each change:
+line coverage for C# and C++).
+
+`ValidateTree(root)` checks a whole tree like
+[`g_tree_node_check`](https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388)
+of GLib and throws (`InvalidOperationException` in C#, `std::runtime_error` in
+C++) with the first broken rule: the size of every node, the order of the
+nodes (equal keys are allowed only in the size balanced trees), the size
+balanced property, and for the AVL tree the balance of every node (the height
+of the right subtree minus the height of the left one, within -1..1) and the
+threads (the left thread of a node points to the previous node and the right
+thread to the next one, 0 at both ends). The tests run it after every attach
+and detach, and check that it reports each broken rule. The tests also run
+with `ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which makes every tree validate
+itself after each change:
 
 ```sh
 cd csharp && dotnet test -c Release -p:TreeValidation=true

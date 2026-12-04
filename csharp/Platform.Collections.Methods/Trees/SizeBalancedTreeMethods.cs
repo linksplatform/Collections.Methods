@@ -53,6 +53,28 @@ namespace Platform.Collections.Methods.Trees
     {
         /// <summary>
         /// <para>
+        /// Validates the whole tree: the size of every node, the order of the nodes and the size balanced tree properties.
+        /// </para>
+        /// <para>
+        /// Проверяет всё дерево: размер каждого узла, порядок узлов и свойства дерева, сбалансированного по размеру.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="InvalidOperationException">
+        /// <para>The tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
+        public override void ValidateTree(TElement root)
+        {
+            base.ValidateTree(root);
+            ValidateSizeBalance(root);
+        }
+
+        /// <summary>
+        /// <para>
         /// Counts the attaches; it is kept for derived trees that read it, and the balancing does not use it.
         /// <see cref="BeforeAttach"/> increases it and <see cref="AfterAttach"/> resets it to zero when it is greater than one,
         /// so after the attaches it is 1, 0, 1, 0 and so on.
