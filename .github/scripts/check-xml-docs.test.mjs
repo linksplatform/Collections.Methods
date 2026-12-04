@@ -89,6 +89,9 @@ test("finds the type parameters of C# and C++ declarations", () => {
   assert.deepEqual(findTypeParameters("public class X<TFirst, TSecond> : Y<TFirst>"), ["TFirst", "TSecond"]);
   assert.deepEqual(findTypeParameters("public static T Max<T>(T first, T second)"), ["T"]);
   assert.deepEqual(findTypeParameters("public Dictionary<int, int> Build(List<int> values)"), []);
+  assert.deepEqual(findTypeParameters("private readonly TElement[] _path = Algorithms.CreatePath<TElement>()"), []);
+  assert.deepEqual(findTypeParameters("public static T Max<T>(T first, T second = default)"), ["T"]);
+  assert.deepEqual(findTypeParameters("public static bool operator ==(X first, X second)"), []);
   assert.deepEqual(findTypeParameters("template <typename TSelf, typename TElement> class X<TSelf, TElement> : public Y"), ["TSelf", "TElement"]);
   assert.deepEqual(
     findTypeParameters("template <template <typename, std::size_t, typename> typename TTree, std::size_t N, typename TElement> class InspectableTree : public Base"),

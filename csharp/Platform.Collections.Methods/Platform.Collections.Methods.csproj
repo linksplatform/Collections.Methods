@@ -36,6 +36,11 @@
     <PackageReference Include="Platform.Numbers" Version="0.9.0" />
   </ItemGroup>
 
+  <!-- The tests call every member of the internal forwarders of the dynamic trees to the generic algorithms. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Platform.Collections.Methods.Tests" />
+  </ItemGroup>
+
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="\" />
     <None Include="icon.png" Pack="true" PackagePath="\" />

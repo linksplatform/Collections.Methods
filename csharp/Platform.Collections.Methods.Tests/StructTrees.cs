@@ -63,46 +63,256 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns a reference to the storage of the left link of the node, so that the link can be read and replaced in place, for example by a rotation.
+        /// </para>
+        /// <para>
+        /// Возвращает ссылку на место хранения левой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The reference to the left link of the node.</para>
+        /// <para>Ссылка на левую ссылку узла.</para>
+        /// </returns>
         public ref uint GetLeftReference(uint node) => ref _left[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns a reference to the storage of the right link of the node, so that the link can be read and replaced in place, for example by a rotation.
+        /// </para>
+        /// <para>
+        /// Возвращает ссылку на место хранения правой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The reference to the right link of the node.</para>
+        /// <para>Ссылка на правую ссылку узла.</para>
+        /// </returns>
         public ref uint GetRightReference(uint node) => ref _right[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the value of the left link of the node: the left child, or zero if the node has no left child.
+        /// In threaded trees the link can hold a thread instead of a child (see <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetLeftOrDefault"/>).
+        /// </para>
+        /// <para>
+        /// Возвращает значение левой ссылки узла: левого потомка или ноль, если у узла нет левого потомка.
+        /// В прошитых деревьях ссылка может содержать нить вместо потомка (см. <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetLeftOrDefault"/>).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The index stored in the left link of the node.</para>
+        /// <para>Индекс, хранящийся в левой ссылке узла.</para>
+        /// </returns>
         public uint GetLeft(uint node) => _left[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the value of the right link of the node: the right child, or zero if the node has no right child.
+        /// In threaded trees the link can hold a thread instead of a child (see <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetRightOrDefault"/>).
+        /// </para>
+        /// <para>
+        /// Возвращает значение правой ссылки узла: правого потомка или ноль, если у узла нет правого потомка.
+        /// В прошитых деревьях ссылка может содержать нить вместо потомка (см. <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetRightOrDefault"/>).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The index stored in the right link of the node.</para>
+        /// <para>Индекс, хранящийся в правой ссылке узла.</para>
+        /// </returns>
         public uint GetRight(uint node) => _right[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the stored size of the node: the number of nodes in the subtree that starts at it, including the node itself.
+        /// </para>
+        /// <para>
+        /// Возвращает сохранённый размер узла: число узлов в поддереве, которое начинается с него, включая сам узел.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero (use <see cref="SizedBinaryTreeAlgorithms.GetSizeOrZero{TSelf, TElement}"/> otherwise).</para>
+        /// <para>Индекс узла; он не должен быть нулём (иначе используйте <see cref="SizedBinaryTreeAlgorithms.GetSizeOrZero{TSelf, TElement}"/>).</para>
+        /// </param>
+        /// <returns>
+        /// <para>The size of the subtree that starts at the node.</para>
+        /// <para>Размер поддерева, которое начинается с узла.</para>
+        /// </returns>
         public uint GetSize(uint node) => _size[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the value of the left link of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет значение левой ссылки узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="left">
+        /// <para>The new left child, a thread in threaded trees, or zero for no left child.</para>
+        /// <para>Новый левый потомок, нить в прошитых деревьях или ноль, если левого потомка нет.</para>
+        /// </param>
         public void SetLeft(uint node, uint left) => _left[node] = left;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the value of the right link of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет значение правой ссылки узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="right">
+        /// <para>The new right child, a thread in threaded trees, or zero for no right child.</para>
+        /// <para>Новый правый потомок, нить в прошитых деревьях или ноль, если правого потомка нет.</para>
+        /// </param>
         public void SetRight(uint node, uint right) => _right[node] = right;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the size of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет размер узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="size">
+        /// <para>The number of nodes in the subtree that starts at the node, or zero for a node that is not in a tree.</para>
+        /// <para>Число узлов в поддереве, которое начинается с узла, или ноль для узла, который не находится в дереве.</para>
+        /// </param>
         public void SetSize(uint node, uint size) => _size[node] = size;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Determines whether the key of the first node is less than the key of the second node, so that the first node belongs to the left of the second one.
+        /// </para>
+        /// <para>
+        /// Определяет, меньше ли ключ первого узла, чем ключ второго узла, то есть должен ли первый узел находиться слева от второго.
+        /// </para>
+        /// </summary>
+        /// <param name="first">
+        /// <para>The index of the first node.</para>
+        /// <para>Индекс первого узла.</para>
+        /// </param>
+        /// <param name="second">
+        /// <para>The index of the second node.</para>
+        /// <para>Индекс второго узла.</para>
+        /// </param>
+        /// <returns>
+        /// <para><see langword="true"/> if the first node goes before the second one in key order; otherwise, <see langword="false"/>.</para>
+        /// <para><see langword="true"/>, если первый узел идёт перед вторым в порядке ключей; иначе <see langword="false"/>.</para>
+        /// </returns>
         public bool FirstIsToTheLeftOfSecond(uint first, uint second) => first < second;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Determines whether the key of the first node is greater than the key of the second node, so that the first node belongs to the right of the second one.
+        /// </para>
+        /// <para>
+        /// Определяет, больше ли ключ первого узла, чем ключ второго узла, то есть должен ли первый узел находиться справа от второго.
+        /// </para>
+        /// </summary>
+        /// <param name="first">
+        /// <para>The index of the first node.</para>
+        /// <para>Индекс первого узла.</para>
+        /// </param>
+        /// <param name="second">
+        /// <para>The index of the second node.</para>
+        /// <para>Индекс второго узла.</para>
+        /// </param>
+        /// <returns>
+        /// <para><see langword="true"/> if the first node goes after the second one in key order; otherwise, <see langword="false"/>.</para>
+        /// <para><see langword="true"/>, если первый узел идёт после второго в порядке ключей; иначе <see langword="false"/>.</para>
+        /// </returns>
         public bool FirstIsToTheRightOfSecond(uint first, uint second) => first > second;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Appends the value (for example, the key) of the node to the string builder; it is written right after the index of the node.
+        /// </para>
+        /// <para>
+        /// Добавляет значение (например, ключ) узла в построитель строк; оно записывается сразу после индекса узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string builder that receives the text.</para>
+        /// <para>Построитель строк, который получает текст.</para>
+        /// </param>
         public void PrintNodeValue(uint node, StringBuilder sb) => sb.Append(node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the left child of the node.</para>
+        /// <para>Возвращает левого потомка узла.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node whose left child is returned.</para>
+        /// <para>Узел, левый потомок которого возвращается.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The left child of <paramref name="node"/>, or zero when it has none.</para>
+        /// <para>Левый потомок узла <paramref name="node"/> или ноль, если его нет.</para>
+        /// </returns>
         public uint LeftOf(uint node) => StructTreeInspection.LeftOf(ref this, node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the right child of the node.</para>
+        /// <para>Возвращает правого потомка узла.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node whose right child is returned.</para>
+        /// <para>Узел, правый потомок которого возвращается.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The right child of <paramref name="node"/>, or zero when it has none.</para>
+        /// <para>Правый потомок узла <paramref name="node"/> или ноль, если его нет.</para>
+        /// </returns>
         public uint RightOf(uint node) => StructTreeInspection.RightOf(ref this, node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the size stored in the node.</para>
+        /// <para>Возвращает размер, хранящийся в узле.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of a subtree, or zero for an empty subtree.</para>
+        /// <para>Корень поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The number of nodes in the subtree that starts at <paramref name="node"/>, or zero when <paramref name="node"/> is zero.</para>
+        /// <para>Число узлов в поддереве, которое начинается с узла <paramref name="node"/>, или ноль, если <paramref name="node"/> равен нулю.</para>
+        /// </returns>
         public uint SizeOf(uint node) => StructTreeInspection.SizeOf(ref this, node);
     }
 
@@ -139,28 +349,152 @@ namespace Platform.Collections.Methods.Tests
         /// </value>
         public Action? OnCompare { get; set; }
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns a reference to the storage of the left link of the node, so that the link can be read and replaced in place, for example by a rotation.
+        /// </para>
+        /// <para>
+        /// Возвращает ссылку на место хранения левой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The reference to the left link of the node.</para>
+        /// <para>Ссылка на левую ссылку узла.</para>
+        /// </returns>
         public ref uint GetLeftReference(uint node) => ref _left[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns a reference to the storage of the right link of the node, so that the link can be read and replaced in place, for example by a rotation.
+        /// </para>
+        /// <para>
+        /// Возвращает ссылку на место хранения правой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The reference to the right link of the node.</para>
+        /// <para>Ссылка на правую ссылку узла.</para>
+        /// </returns>
         public ref uint GetRightReference(uint node) => ref _right[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the value of the left link of the node: the left child, or zero if the node has no left child.
+        /// In threaded trees the link can hold a thread instead of a child (see <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetLeftOrDefault"/>).
+        /// </para>
+        /// <para>
+        /// Возвращает значение левой ссылки узла: левого потомка или ноль, если у узла нет левого потомка.
+        /// В прошитых деревьях ссылка может содержать нить вместо потомка (см. <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetLeftOrDefault"/>).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The index stored in the left link of the node.</para>
+        /// <para>Индекс, хранящийся в левой ссылке узла.</para>
+        /// </returns>
         public uint GetLeft(uint node) => _left[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the value of the right link of the node: the right child, or zero if the node has no right child.
+        /// In threaded trees the link can hold a thread instead of a child (see <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetRightOrDefault"/>).
+        /// </para>
+        /// <para>
+        /// Возвращает значение правой ссылки узла: правого потомка или ноль, если у узла нет правого потомка.
+        /// В прошитых деревьях ссылка может содержать нить вместо потомка (см. <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetRightOrDefault"/>).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The index stored in the right link of the node.</para>
+        /// <para>Индекс, хранящийся в правой ссылке узла.</para>
+        /// </returns>
         public uint GetRight(uint node) => _right[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the stored size of the node: the number of nodes in the subtree that starts at it, including the node itself.
+        /// </para>
+        /// <para>
+        /// Возвращает сохранённый размер узла: число узлов в поддереве, которое начинается с него, включая сам узел.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero (use <see cref="SizedBinaryTreeAlgorithms.GetSizeOrZero{TSelf, TElement}"/> otherwise).</para>
+        /// <para>Индекс узла; он не должен быть нулём (иначе используйте <see cref="SizedBinaryTreeAlgorithms.GetSizeOrZero{TSelf, TElement}"/>).</para>
+        /// </param>
+        /// <returns>
+        /// <para>The size of the subtree that starts at the node.</para>
+        /// <para>Размер поддерева, которое начинается с узла.</para>
+        /// </returns>
         public uint GetSize(uint node) => _size[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the value of the left link of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет значение левой ссылки узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="left">
+        /// <para>The new left child, a thread in threaded trees, or zero for no left child.</para>
+        /// <para>Новый левый потомок, нить в прошитых деревьях или ноль, если левого потомка нет.</para>
+        /// </param>
         public void SetLeft(uint node, uint left) => _left[node] = left;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the value of the right link of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет значение правой ссылки узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="right">
+        /// <para>The new right child, a thread in threaded trees, or zero for no right child.</para>
+        /// <para>Новый правый потомок, нить в прошитых деревьях или ноль, если правого потомка нет.</para>
+        /// </param>
         public void SetRight(uint node, uint right) => _right[node] = right;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the size of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет размер узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="size">
+        /// <para>The number of nodes in the subtree that starts at the node, or zero for a node that is not in a tree.</para>
+        /// <para>Число узлов в поддереве, которое начинается с узла, или ноль для узла, который не находится в дереве.</para>
+        /// </param>
         public void SetSize(uint node, uint size) => _size[node] = size;
 
         /// <summary>
@@ -185,19 +519,86 @@ namespace Platform.Collections.Methods.Tests
             return first < second;
         }
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Determines whether the key of the first node is greater than the key of the second node, so that the first node belongs to the right of the second one.
+        /// </para>
+        /// <para>
+        /// Определяет, больше ли ключ первого узла, чем ключ второго узла, то есть должен ли первый узел находиться справа от второго.
+        /// </para>
+        /// </summary>
+        /// <param name="first">
+        /// <para>The index of the first node.</para>
+        /// <para>Индекс первого узла.</para>
+        /// </param>
+        /// <param name="second">
+        /// <para>The index of the second node.</para>
+        /// <para>Индекс второго узла.</para>
+        /// </param>
+        /// <returns>
+        /// <para><see langword="true"/> if the first node goes after the second one in key order; otherwise, <see langword="false"/>.</para>
+        /// <para><see langword="true"/>, если первый узел идёт после второго в порядке ключей; иначе <see langword="false"/>.</para>
+        /// </returns>
         public bool FirstIsToTheRightOfSecond(uint first, uint second) => first > second;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Appends the value (for example, the key) of the node to the string builder; it is written right after the index of the node.
+        /// </para>
+        /// <para>
+        /// Добавляет значение (например, ключ) узла в построитель строк; оно записывается сразу после индекса узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string builder that receives the text.</para>
+        /// <para>Построитель строк, который получает текст.</para>
+        /// </param>
         public void PrintNodeValue(uint node, StringBuilder sb) => sb.Append(node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the left child of the node.</para>
+        /// <para>Возвращает левого потомка узла.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node whose left child is returned.</para>
+        /// <para>Узел, левый потомок которого возвращается.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The left child of <paramref name="node"/>, or zero when it has none.</para>
+        /// <para>Левый потомок узла <paramref name="node"/> или ноль, если его нет.</para>
+        /// </returns>
         public uint LeftOf(uint node) => StructTreeInspection.LeftOf(ref this, node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the right child of the node.</para>
+        /// <para>Возвращает правого потомка узла.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node whose right child is returned.</para>
+        /// <para>Узел, правый потомок которого возвращается.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The right child of <paramref name="node"/>, or zero when it has none.</para>
+        /// <para>Правый потомок узла <paramref name="node"/> или ноль, если его нет.</para>
+        /// </returns>
         public uint RightOf(uint node) => StructTreeInspection.RightOf(ref this, node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the size stored in the node.</para>
+        /// <para>Возвращает размер, хранящийся в узле.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of a subtree, or zero for an empty subtree.</para>
+        /// <para>Корень поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The number of nodes in the subtree that starts at <paramref name="node"/>, or zero when <paramref name="node"/> is zero.</para>
+        /// <para>Число узлов в поддереве, которое начинается с узла <paramref name="node"/>, или ноль, если <paramref name="node"/> равен нулю.</para>
+        /// </returns>
         public uint SizeOf(uint node) => StructTreeInspection.SizeOf(ref this, node);
     }
 
@@ -238,46 +639,260 @@ namespace Platform.Collections.Methods.Tests
         /// </value>
         public Action? OnCompare { get; set; }
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Determines whether the left link of the node points to its left child rather than being a thread to the previous node in key order (or zero).
+        /// </para>
+        /// <para>
+        /// Определяет, указывает ли левая ссылка узла на его левого потомка, а не является нитью к предыдущему в порядке ключей узлу (или нулём).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para><see langword="true"/> if the left link is a child; <see langword="false"/> if it is a thread.</para>
+        /// <para><see langword="true"/>, если левая ссылка — потомок; <see langword="false"/>, если она — нить.</para>
+        /// </returns>
         public bool GetLeftIsChild(uint node) => _leftIsChild[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores whether the left link of the node points to its left child or is a thread.
+        /// </para>
+        /// <para>
+        /// Сохраняет, указывает ли левая ссылка узла на его левого потомка или является нитью.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="value">
+        /// <para><see langword="true"/> if the left link is a child; <see langword="false"/> if it is a thread.</para>
+        /// <para><see langword="true"/>, если левая ссылка — потомок; <see langword="false"/>, если она — нить.</para>
+        /// </param>
         public void SetLeftIsChild(uint node, bool value) => _leftIsChild[node] = value;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Determines whether the right link of the node points to its right child rather than being a thread to the next node in key order (or zero).
+        /// </para>
+        /// <para>
+        /// Определяет, указывает ли правая ссылка узла на его правого потомка, а не является нитью к следующему в порядке ключей узлу (или нулём).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para><see langword="true"/> if the right link is a child; <see langword="false"/> if it is a thread.</para>
+        /// <para><see langword="true"/>, если правая ссылка — потомок; <see langword="false"/>, если она — нить.</para>
+        /// </returns>
         public bool GetRightIsChild(uint node) => _rightIsChild[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores whether the right link of the node points to its right child or is a thread.
+        /// </para>
+        /// <para>
+        /// Сохраняет, указывает ли правая ссылка узла на его правого потомка или является нитью.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="value">
+        /// <para><see langword="true"/> if the right link is a child; <see langword="false"/> if it is a thread.</para>
+        /// <para><see langword="true"/>, если правая ссылка — потомок; <see langword="false"/>, если она — нить.</para>
+        /// </param>
         public void SetRightIsChild(uint node, bool value) => _rightIsChild[node] = value;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the balance of the node: the height of its right subtree minus the height of its left subtree.
+        /// </para>
+        /// <para>
+        /// Возвращает баланс узла: высоту его правого поддерева минус высоту его левого поддерева.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The balance, from -1 to 1 between operations; -2 or 2 only for a short time while the tree is rebalanced.</para>
+        /// <para>Баланс, от -1 до 1 между операциями; -2 или 2 лишь ненадолго, пока дерево перебалансируется.</para>
+        /// </returns>
         public sbyte GetBalance(uint node) => _balance[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the balance of the node: the height of its right subtree minus the height of its left subtree.
+        /// </para>
+        /// <para>
+        /// Сохраняет баланс узла: высоту его правого поддерева минус высоту его левого поддерева.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="value">
+        /// <para>The new balance of the node.</para>
+        /// <para>Новый баланс узла.</para>
+        /// </param>
         public void SetBalance(uint node, sbyte value) => _balance[node] = value;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns a reference to the storage of the left link of the node, so that the link can be read and replaced in place, for example by a rotation.
+        /// </para>
+        /// <para>
+        /// Возвращает ссылку на место хранения левой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The reference to the left link of the node.</para>
+        /// <para>Ссылка на левую ссылку узла.</para>
+        /// </returns>
         public ref uint GetLeftReference(uint node) => ref _left[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns a reference to the storage of the right link of the node, so that the link can be read and replaced in place, for example by a rotation.
+        /// </para>
+        /// <para>
+        /// Возвращает ссылку на место хранения правой ссылки узла, чтобы её можно было прочитать и заменить на месте, например при повороте.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The reference to the right link of the node.</para>
+        /// <para>Ссылка на правую ссылку узла.</para>
+        /// </returns>
         public ref uint GetRightReference(uint node) => ref _right[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the value of the left link of the node: the left child, or zero if the node has no left child.
+        /// In threaded trees the link can hold a thread instead of a child (see <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetLeftOrDefault"/>).
+        /// </para>
+        /// <para>
+        /// Возвращает значение левой ссылки узла: левого потомка или ноль, если у узла нет левого потомка.
+        /// В прошитых деревьях ссылка может содержать нить вместо потомка (см. <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetLeftOrDefault"/>).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The index stored in the left link of the node.</para>
+        /// <para>Индекс, хранящийся в левой ссылке узла.</para>
+        /// </returns>
         public uint GetLeft(uint node) => _left[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the value of the right link of the node: the right child, or zero if the node has no right child.
+        /// In threaded trees the link can hold a thread instead of a child (see <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetRightOrDefault"/>).
+        /// </para>
+        /// <para>
+        /// Возвращает значение правой ссылки узла: правого потомка или ноль, если у узла нет правого потомка.
+        /// В прошитых деревьях ссылка может содержать нить вместо потомка (см. <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.GetRightOrDefault"/>).
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The index stored in the right link of the node.</para>
+        /// <para>Индекс, хранящийся в правой ссылке узла.</para>
+        /// </returns>
         public uint GetRight(uint node) => _right[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Returns the stored size of the node: the number of nodes in the subtree that starts at it, including the node itself.
+        /// </para>
+        /// <para>
+        /// Возвращает сохранённый размер узла: число узлов в поддереве, которое начинается с него, включая сам узел.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero (use <see cref="SizedBinaryTreeAlgorithms.GetSizeOrZero{TSelf, TElement}"/> otherwise).</para>
+        /// <para>Индекс узла; он не должен быть нулём (иначе используйте <see cref="SizedBinaryTreeAlgorithms.GetSizeOrZero{TSelf, TElement}"/>).</para>
+        /// </param>
+        /// <returns>
+        /// <para>The size of the subtree that starts at the node.</para>
+        /// <para>Размер поддерева, которое начинается с узла.</para>
+        /// </returns>
         public uint GetSize(uint node) => _size[node];
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the value of the left link of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет значение левой ссылки узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="left">
+        /// <para>The new left child, a thread in threaded trees, or zero for no left child.</para>
+        /// <para>Новый левый потомок, нить в прошитых деревьях или ноль, если левого потомка нет.</para>
+        /// </param>
         public void SetLeft(uint node, uint left) => _left[node] = left;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the value of the right link of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет значение правой ссылки узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="right">
+        /// <para>The new right child, a thread in threaded trees, or zero for no right child.</para>
+        /// <para>Новый правый потомок, нить в прошитых деревьях или ноль, если правого потомка нет.</para>
+        /// </param>
         public void SetRight(uint node, uint right) => _right[node] = right;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Stores the size of the node.
+        /// </para>
+        /// <para>
+        /// Сохраняет размер узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="size">
+        /// <para>The number of nodes in the subtree that starts at the node, or zero for a node that is not in a tree.</para>
+        /// <para>Число узлов в поддереве, которое начинается с узла, или ноль для узла, который не находится в дереве.</para>
+        /// </param>
         public void SetSize(uint node, uint size) => _size[node] = size;
 
         /// <summary>
@@ -302,19 +917,86 @@ namespace Platform.Collections.Methods.Tests
             return first < second;
         }
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Determines whether the key of the first node is greater than the key of the second node, so that the first node belongs to the right of the second one.
+        /// </para>
+        /// <para>
+        /// Определяет, больше ли ключ первого узла, чем ключ второго узла, то есть должен ли первый узел находиться справа от второго.
+        /// </para>
+        /// </summary>
+        /// <param name="first">
+        /// <para>The index of the first node.</para>
+        /// <para>Индекс первого узла.</para>
+        /// </param>
+        /// <param name="second">
+        /// <para>The index of the second node.</para>
+        /// <para>Индекс второго узла.</para>
+        /// </param>
+        /// <returns>
+        /// <para><see langword="true"/> if the first node goes after the second one in key order; otherwise, <see langword="false"/>.</para>
+        /// <para><see langword="true"/>, если первый узел идёт после второго в порядке ключей; иначе <see langword="false"/>.</para>
+        /// </returns>
         public bool FirstIsToTheRightOfSecond(uint first, uint second) => first > second;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>
+        /// Appends the value (for example, the key) of the node to the string builder; it is written right after the index of the node.
+        /// </para>
+        /// <para>
+        /// Добавляет значение (например, ключ) узла в построитель строк; оно записывается сразу после индекса узла.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string builder that receives the text.</para>
+        /// <para>Построитель строк, который получает текст.</para>
+        /// </param>
         public void PrintNodeValue(uint node, StringBuilder sb) => sb.Append(node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the left child of the node.</para>
+        /// <para>Возвращает левого потомка узла.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node whose left child is returned.</para>
+        /// <para>Узел, левый потомок которого возвращается.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The left child of <paramref name="node"/>, or zero when it has none.</para>
+        /// <para>Левый потомок узла <paramref name="node"/> или ноль, если его нет.</para>
+        /// </returns>
         public uint LeftOf(uint node) => StructTreeInspection.LeftOf(ref this, node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the right child of the node.</para>
+        /// <para>Возвращает правого потомка узла.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node whose right child is returned.</para>
+        /// <para>Узел, правый потомок которого возвращается.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The right child of <paramref name="node"/>, or zero when it has none.</para>
+        /// <para>Правый потомок узла <paramref name="node"/> или ноль, если его нет.</para>
+        /// </returns>
         public uint RightOf(uint node) => StructTreeInspection.RightOf(ref this, node);
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// <para>Returns the size stored in the node.</para>
+        /// <para>Возвращает размер, хранящийся в узле.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of a subtree, or zero for an empty subtree.</para>
+        /// <para>Корень поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The number of nodes in the subtree that starts at <paramref name="node"/>, or zero when <paramref name="node"/> is zero.</para>
+        /// <para>Число узлов в поддереве, которое начинается с узла <paramref name="node"/>, или ноль, если <paramref name="node"/> равен нулю.</para>
+        /// </returns>
         public uint SizeOf(uint node) => StructTreeInspection.SizeOf(ref this, node);
     }
 

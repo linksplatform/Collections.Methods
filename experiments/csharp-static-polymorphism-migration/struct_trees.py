@@ -237,3 +237,8 @@ text += "\n" + struct("StructSizedAndThreadedAVLBalancedTree", "ISizedAndThreade
 text += "\n" + INSPECTION.replace("{methods}", "\n".join(METHOD.format(name=n, en=a, ru=b, ren=c, rru=d, body=e) for n, a, b, c, d, e in methods))
 text += "}\n"
 Path(sys.argv[1]).write_text(text)
+
+# Doxygen does not follow <inheritdoc/> to the interfaces, so the members get their full documentation.
+sys.path.insert(0, str(Path(__file__).parent))
+import expand_inheritdoc  # noqa: E402
+sys.exit(expand_inheritdoc.main([sys.argv[1]]))

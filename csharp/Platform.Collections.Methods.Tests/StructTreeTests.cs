@@ -15,7 +15,13 @@ namespace Platform.Collections.Methods.Tests
         private const int Nodes = 200;
 
         // The nested tests make about 170 thousand comparisons; sixty times more means a loop.
+        // With the tree validation every operation also compares the whole tree, and every comparison
+        // of the outer AVL tree starts nested operations, so that test makes about 12 million comparisons.
+#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
+        private const int ComparisonBudget = 100_000_000;
+#else
         private const int ComparisonBudget = 10_000_000;
+#endif
 
         /// <summary>
         /// <para>The names of the three tree implementations that the theories check.</para>

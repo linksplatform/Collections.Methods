@@ -156,7 +156,11 @@ export const findTypeParameters = (declaration) => {
   if (csharpType) {
     return names(csharpType[1]);
   }
-  const csharpMethod = /\b\w+\s*<([^<>()]*(?:<[^<>()]*>[^<>()]*)*)>\s*\(/.exec(declaration);
+  // The initializer of a field may call a generic method, as in "T[] _path = Create<T>()":
+  // the declaration ends at an assignment that comes before any parameter list.
+  const initializer = /^[^(]*?[^=!<>]=(?![=>])/.exec(declaration);
+  const signature = initializer ? declaration.slice(0, initializer[0].length - 1) : declaration;
+  const csharpMethod = /\b\w+\s*<([^<>()]*(?:<[^<>()]*>[^<>()]*)*)>\s*\(/.exec(signature);
   if (csharpMethod && !/^template\b/.test(declaration)) {
     return names(csharpMethod[1]);
   }
