@@ -156,11 +156,21 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Download the benchmark results
+      # Downloads each language by name into its own directory: a pattern that
+      # matches a single artifact extracts it without that directory.
+      - name: Download the C# benchmark results
+        if: ${{ needs.csharp.result == 'success' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          pattern: '*-benchmarks'
-          path: ${{ runner.temp }}/results
+          name: csharp-benchmarks
+          path: ${{ runner.temp }}/results/csharp-benchmarks
+
+      - name: Download the C++ benchmark results
+        if: ${{ needs.cpp.result == 'success' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: cpp-benchmarks
+          path: ${{ runner.temp }}/results/cpp-benchmarks
 
       - name: Render the results into README.md
         env:
