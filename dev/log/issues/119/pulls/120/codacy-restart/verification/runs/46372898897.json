@@ -1,0 +1,514 @@
+{
+  "conclusion": "success",
+  "headSha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+  "jobs": [
+    {
+      "completedAt": "2026-11-30T07:20:09Z",
+      "conclusion": "success",
+      "databaseId": 141693639697,
+      "name": "plan",
+      "startedAt": "2026-11-30T07:20:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:06Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:06Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/ci-plan",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:06Z",
+          "conclusion": "success",
+          "name": "Explain why release jobs are skipped",
+          "number": 4,
+          "startedAt": "2026-11-30T07:20:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:07Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 8,
+          "startedAt": "2026-11-30T07:20:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:07Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-11-30T07:20:07Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693639697"
+    },
+    {
+      "completedAt": "2026-11-30T07:21:18Z",
+      "conclusion": "success",
+      "databaseId": 141693702256,
+      "name": "coverage",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:13Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:15Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:10Z",
+          "conclusion": "success",
+          "name": "Build and run the tests with gcov",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:16Z",
+          "conclusion": "success",
+          "name": "Require full line coverage of the headers",
+          "number": 4,
+          "startedAt": "2026-11-30T07:21:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 8,
+          "startedAt": "2026-11-30T07:21:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:16Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-11-30T07:21:16Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702256"
+    },
+    {
+      "completedAt": "2026-11-30T07:20:39Z",
+      "conclusion": "success",
+      "databaseId": 141693702264,
+      "name": "pack",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:14Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:15Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:16Z",
+          "conclusion": "success",
+          "name": "Setup .NET",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:16Z",
+          "conclusion": "success",
+          "name": "Test the build script",
+          "number": 4,
+          "startedAt": "2026-11-30T07:20:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:33Z",
+          "conclusion": "success",
+          "name": "Test the NuGet release scripts",
+          "number": 5,
+          "startedAt": "2026-11-30T07:20:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:34Z",
+          "conclusion": "success",
+          "name": "Pack NuGet package",
+          "number": 6,
+          "startedAt": "2026-11-30T07:20:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:36Z",
+          "conclusion": "success",
+          "name": "Restore and use the NuGet package",
+          "number": 7,
+          "startedAt": "2026-11-30T07:20:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:37Z",
+          "conclusion": "success",
+          "name": "Upload NuGet package",
+          "number": 8,
+          "startedAt": "2026-11-30T07:20:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:37Z",
+          "conclusion": "success",
+          "name": "Post Setup .NET",
+          "number": 15,
+          "startedAt": "2026-11-30T07:20:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:37Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 16,
+          "startedAt": "2026-11-30T07:20:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:38Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-30T07:20:37Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702264"
+    },
+    {
+      "completedAt": "2026-11-30T07:21:04Z",
+      "conclusion": "success",
+      "databaseId": 141693702367,
+      "name": "test (linux-gcc)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:14Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:15Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:02Z",
+          "conclusion": "success",
+          "name": "Build and run the tests",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:02Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 6,
+          "startedAt": "2026-11-30T07:21:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:02Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-11-30T07:21:02Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702367"
+    },
+    {
+      "completedAt": "2026-11-30T07:21:41Z",
+      "conclusion": "success",
+      "databaseId": 141693702430,
+      "name": "test (windows-msvc)",
+      "startedAt": "2026-11-30T07:20:13Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:15Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:25Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:37Z",
+          "conclusion": "success",
+          "name": "Build and run the tests",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:40Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 6,
+          "startedAt": "2026-11-30T07:21:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:40Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-11-30T07:21:40Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702430"
+    },
+    {
+      "completedAt": "2026-11-30T07:23:54Z",
+      "conclusion": "success",
+      "databaseId": 141693702444,
+      "name": "test (linux-gcc-sanitizers-validation)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:14Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:19Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:23:53Z",
+          "conclusion": "success",
+          "name": "Build and run the tests",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:23:53Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 6,
+          "startedAt": "2026-11-30T07:23:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:23:53Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-11-30T07:23:53Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702444"
+    },
+    {
+      "completedAt": "2026-11-30T07:20:45Z",
+      "conclusion": "success",
+      "databaseId": 141693702460,
+      "name": "test (macos-appleclang)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:14Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:16Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:42Z",
+          "conclusion": "success",
+          "name": "Build and run the tests",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:42Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 6,
+          "startedAt": "2026-11-30T07:20:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:43Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-11-30T07:20:42Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702460"
+    },
+    {
+      "completedAt": "2026-11-30T07:21:02Z",
+      "conclusion": "success",
+      "databaseId": 141693702838,
+      "name": "test (linux-clang)",
+      "startedAt": "2026-11-30T07:20:12Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:20:15Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:20:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:20:19Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-30T07:20:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:01Z",
+          "conclusion": "success",
+          "name": "Build and run the tests",
+          "number": 3,
+          "startedAt": "2026-11-30T07:20:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:01Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 6,
+          "startedAt": "2026-11-30T07:21:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:21:01Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-11-30T07:21:01Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141693702838"
+    },
+    {
+      "completedAt": "2026-11-30T07:24:00Z",
+      "conclusion": "success",
+      "databaseId": 141695233243,
+      "name": "C++ pipeline status",
+      "startedAt": "2026-11-30T07:23:57Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T07:23:58Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T07:23:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:23:58Z",
+          "conclusion": "success",
+          "name": "Require each selected C++ check",
+          "number": 2,
+          "startedAt": "2026-11-30T07:23:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T07:23:58Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 3,
+          "startedAt": "2026-11-30T07:23:58Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897/job/141695233243"
+    }
+  ],
+  "url": "https://github.com/linksplatform/Collections.Methods/actions/runs/46372898897"
+}

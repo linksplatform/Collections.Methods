@@ -1,6 +1,16 @@
 ﻿namespace Platform::Collections::Methods::Trees
 {
     template <typename ...> class SizedAndThreadedAVLBalancedTreeMethods;
+
+    /// <summary>
+    /// <para>Combination of Size, Height (AVL), and threads.</para>
+    /// <para>Сочетание размера, высоты (АВЛ) и прошивки.</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>Based on: TreeLib.AVLTreeList by Thomas R. Lawrence (2016), https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs. Which itself based on: GNOME/glib/gtree by Peter Mattis, Spencer Kimball, Josh MacDonald and the GLib Team, https://github.com/GNOME/glib/blob/master/glib/gtree.c; TreeLib attributes its threaded AVL tree to Maurizio Monge.</para>
+    /// <para>The AVL tree was invented by Georgy Adelson-Velsky and Evgenii Landis: "An algorithm for the organization of information", Doklady Akademii Nauk SSSR 146, 263–266 (1962), https://en.wikipedia.org/wiki/AVL_tree. Threads in place of empty child links were introduced by Alan J. Perlis and Charles Thornton: "Symbol manipulation by threaded lists", Communications of the ACM 3(4), 195–204 (1960), https://doi.org/10.1145/367177.367202.</para>
+    /// <para>АВЛ-дерево придумали Георгий Адельсон-Вельский и Евгений Ландис (1962); прошивку вместо пустых ссылок на потомков предложили Алан Перлис и Чарльз Торнтон (1960).</para>
+    /// </remarks>
     template <typename TSelf, typename TElement> class SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement> : public SizedBinaryTreeMethodsBase<TSelf, TElement>
     {
         public: using base = SizedBinaryTreeMethodsBase<TSelf, TElement>;
@@ -61,14 +71,10 @@
         protected: void AttachCore(TElement* root, TElement node)
         {
             {
-#if USEARRAYPOOL
-                auto path = ArrayPool.Allocate<TElement>(MaxPath);
-                auto pathPosition = 0;
-                path[pathPosition++] = 0;
-#else
-                TElement path[_maxPath] = {0};
+                // at() throws std::out_of_range for a tree deeper than any AVL tree, which only
+                // other code can build, instead of writing past the end of the stack array.
+                std::array<TElement, _maxPath> path{};
                 auto pathPosition = 1;
-#endif
                 auto currentNode = *root;
                 while (true)
                 {
@@ -77,7 +83,7 @@
                         if (this->object().GetLeftIsChild(currentNode))
                         {
                             this->object().IncrementSize(currentNode);
-                            path[pathPosition++] = currentNode;
+                            path.at(pathPosition++) = currentNode;
                             currentNode = this->object().GetLeft(currentNode);
                         }
                         else
@@ -97,7 +103,7 @@
                         if (this->object().GetRightIsChild(currentNode))
                         {
                             this->object().IncrementSize(currentNode);
-                            path[pathPosition++] = currentNode;
+                            path.at(pathPosition++) = currentNode;
                             currentNode = this->object().GetRight(currentNode);
                         }
                         else
@@ -114,6 +120,7 @@
                     }
                     else
                     {
+                        this->UndoSizeChanges(path.data(), pathPosition, true);
                         throw std::runtime_error("Node with the same key already attached to a tree.");
                     }
                 }
@@ -155,9 +162,6 @@
                     }
                     currentNode = parent;
                 }
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
 
@@ -301,38 +305,53 @@
             return current;
         }
 
+        // Undoes the size changes that the search made on the path, so that a failed attach or detach leaves the tree intact.
+        private: void UndoSizeChanges(const TElement* path, std::int32_t pathPosition, bool sizesWereIncremented)
+        {
+            while (--pathPosition > 0)
+            {
+                if (sizesWereIncremented)
+                {
+                    this->object().DecrementSize(path[pathPosition]);
+                }
+                else
+                {
+                    this->object().IncrementSize(path[pathPosition]);
+                }
+            }
+        }
+
         protected: void DetachCore(TElement* root, TElement node)
         {
             {
-#if USEARRAYPOOL
-                auto path = ArrayPool.Allocate<TElement>(MaxPath);
-                auto pathPosition = 0;
-                path[pathPosition++] = 0;
-#else
-                TElement path[_maxPath] = {0};
+                // at() throws std::out_of_range for a tree deeper than any AVL tree, which only
+                // other code can build, instead of writing past the end of the stack array.
+                std::array<TElement, _maxPath> path{};
                 auto pathPosition = 1;
-#endif
                 auto currentNode = *root;
+                // Track ancestors whose subtree sizes shrink if the search succeeds.
                 while (true)
                 {
                     if (this->object().FirstIsToTheLeftOfSecond(node, currentNode))
                     {
                         if (!this->object().GetLeftIsChild(currentNode))
                         {
+                            this->UndoSizeChanges(path.data(), pathPosition, false);
                             throw std::runtime_error("Cannot find a node.");
                         }
                         this->object().DecrementSize(currentNode);
-                        path[pathPosition++] = currentNode;
+                        path.at(pathPosition++) = currentNode;
                         currentNode = this->object().GetLeft(currentNode);
                     }
                     else if (this->object().FirstIsToTheRightOfSecond(node, currentNode))
                     {
                         if (!this->object().GetRightIsChild(currentNode))
                         {
+                            this->UndoSizeChanges(path.data(), pathPosition, false);
                             throw std::runtime_error("Cannot find a node.");
                         }
                         this->object().DecrementSize(currentNode);
-                        path[pathPosition++] = currentNode;
+                        path.at(pathPosition++) = currentNode;
                         currentNode = this->object().GetRight(currentNode);
                     }
                     else
@@ -343,6 +362,7 @@
                 auto parent = path[--pathPosition];
                 auto balanceNode = parent;
                 auto isLeftNode = parent != 0 && currentNode == this->object().GetLeft(parent);
+                // With at most one child, reconnect the parent and repair the adjacent thread.
                 if (!this->object().GetLeftIsChild(currentNode))
                 {
                     if (!this->object().GetRightIsChild(currentNode))
@@ -413,16 +433,17 @@
                         auto successor = this->object().GetRight(currentNode);
                         auto successorParent = currentNode;
                         std::int32_t previousPathPosition = ++pathPosition;
+                        // Find the in-order successor and record the path that will need rebalancing.
                         while (this->object().GetLeftIsChild(successor))
                         {
-                            path[++pathPosition] = successorParent = successor;
+                            path.at(++pathPosition) = successorParent = successor;
                             successor = this->object().GetLeft(successor);
                             if (successorParent != currentNode)
                             {
                                 this->object().DecrementSize(successorParent);
                             }
                         }
-                        path[previousPathPosition] = successor;
+                        path.at(previousPathPosition) = successor;
                         balanceNode = path[pathPosition];
                         if (successorParent != currentNode)
                         {
@@ -447,6 +468,7 @@
                             predecessor = this->object().GetRight(predecessor);
                         }
                         this->object().SetRight(predecessor, successor);
+                        // Move the successor into the removed node's position, keeping the left subtree.
                         auto left = this->object().GetLeft(currentNode);
                         this->object().SetLeftIsChild(successor, true);
                         this->object().SetLeft(successor, left);
@@ -468,6 +490,7 @@
                 }
                 if (balanceNode != 0)
                 {
+                    // Propagate a height decrease only while the rebalanced subtree has balance zero.
                     while (true)
                     {
                         auto balanceParent = path[--pathPosition];
@@ -506,9 +529,6 @@
                     }
                 }
                 this->object().ClearNode(node);
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
             }
         }
 

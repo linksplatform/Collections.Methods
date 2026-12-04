@@ -1,0 +1,170 @@
+[
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 10,
+    "rule": "markdownlint_MD025",
+    "message": "Multiple top-level headings in the same document",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 12,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 120",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 14,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 92",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 16,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 109",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 23,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 182",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 25,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 247",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 26,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 193",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 27,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 492",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 29,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 115",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 37,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 206",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 39,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 472",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 45,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 366",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 49,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 304",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 53,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 177",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 59,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 227",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 65,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 275",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 69,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 126",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 75,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 435",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 78,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 177",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 82,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 214",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 90,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 108",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 94,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 145",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 98,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 83",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  },
+  {
+    "path": "dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md",
+    "line": 102,
+    "rule": "markdownlint_MD013",
+    "message": "Expected: 80; Actual: 227",
+    "sha": "45956a37e6e78369ce20b1df00405fcca76be5f9"
+  }
+]

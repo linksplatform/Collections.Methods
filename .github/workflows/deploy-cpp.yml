@@ -2,15 +2,162 @@ name: Deploy new cpp version
 
 on:
   push:
-    branches: main 
-    paths:
-      - 'cpp/**/*.nuspec'
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Retry publication from main
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cpp-${{ github.ref }}
+  queue: max
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
 
 jobs:
-  main:
-    uses: linksplatform/Workflows/.github/workflows/deploy-cpp.yml@main
-    with:
-      recipe_folder: "platform.delegates"
-    secrets:
-        NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cpp: ${{ steps.select.outputs.cpp }}
+      release: ${{ steps.select.outputs.cpp == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+
+  test:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
+    uses: ./.github/workflows/cpp-test.yml
+
+  releasePreflight:
+    needs: plan
+    if: ${{ needs.plan.outputs.release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NUSPEC: cpp/Platform.Collections.Methods/Platform.Collections.Methods.TemplateLibrary.nuspec
+    outputs:
+      publishRequired: ${{ steps.preflight.outputs.publish_required }}
+      auth: ${{ steps.preflight.outputs.auth }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check public package version
+        id: version
+        run: node .github/scripts/preflight-nuget-release.mjs check-version
+
+      - name: Log in to NuGet for release preflight
+        id: nuget-login
+        if: ${{ steps.version.outputs.published_state != 'true' && vars.NUGET_USER != '' }}
+        continue-on-error: true
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Check release credentials
+        id: preflight
+        env:
+          PUBLISHED_STATE: ${{ steps.version.outputs.published_state }}
+          PUBLISHED_VERSION: ${{ steps.version.outputs.published_version }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: node .github/scripts/preflight-nuget-release.mjs
+
+  pushToNuget:
+    needs: [test, releasePreflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download NuGet package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: cpp-nuget-package
+          path: ${{ runner.temp }}/cpp-nuget
+
+      - name: Log in to NuGet with trusted publishing
+        id: nuget-login
+        if: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && needs.releasePreflight.outputs.publishRequired == 'true' }}
+        continue-on-error: true
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push NuGet package to NuGet.org
+        env:
+          NUGET_USER: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && vars.NUGET_USER || '' }}
+          PUBLISH_REQUIRED: ${{ needs.releasePreflight.outputs.publishRequired }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+        run: .github/scripts/push-nuget-package.sh "$RUNNER_TEMP/cpp-nuget"/*.nupkg
+
+      - name: Verify the public NuGet package
+        env:
+          PACKAGE_ID: ${{ needs.test.outputs.package_id }}
+          PACKAGE_VERSION: ${{ needs.test.outputs.version }}
+        run: node .github/scripts/preflight-nuget-release.mjs wait-for-package
+
+  # Waits for the push, so a release always has its package on nuget.org.
+  publishRelease:
+    needs: [test, pushToNuget]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Download NuGet package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: cpp-nuget-package
+          path: ${{ runner.temp }}/cpp-nuget
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PACKAGE_ID: ${{ needs.test.outputs.package_id }}
+          VERSION: ${{ needs.test.outputs.version }}
+        run: |
+          tag="cpp_${VERSION}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release ${tag} already exists."
+            exit 0
+          fi
+          archive="$RUNNER_TEMP/platform.collections.methods_${VERSION}.zip"
+          (cd cpp && zip -q -r "$archive" Platform.Collections.Methods)
+          notes="https://www.nuget.org/packages/${PACKAGE_ID}/${VERSION}"$'\n\n'"$(cat "$RUNNER_TEMP/cpp-nuget/release-notes.md")"
+          gh release create "$tag" "$archive" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "[C++] ${VERSION}" --notes "$notes"

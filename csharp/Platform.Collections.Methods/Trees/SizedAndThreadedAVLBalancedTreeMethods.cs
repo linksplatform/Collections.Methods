@@ -2,9 +2,6 @@ using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
-#if USEARRAYPOOL
-using Platform.Collections;
-#endif
 using Platform.Reflection;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
@@ -15,12 +12,30 @@ namespace Platform.Collections.Methods.Trees
     /// Combination of Size, Height (AVL), and threads.
     /// </summary>
     /// <remarks>
-    /// Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>.
-    /// Which itself based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>.
+    /// <para>
+    /// Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a> by Thomas R. Lawrence (2016).
+    /// Which itself based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a> by Peter Mattis, Spencer Kimball, Josh MacDonald and the GLib Team; TreeLib attributes its threaded AVL tree to Maurizio Monge.
+    /// </para>
+    /// <para>
+    /// The AVL tree was invented by Georgy Adelson-Velsky and Evgenii Landis: <a href="https://en.wikipedia.org/wiki/AVL_tree">"An algorithm for the organization of information"</a>, Doklady Akademii Nauk SSSR 146, 263–266 (1962).
+    /// Threads in place of empty child links were introduced by Alan J. Perlis and Charles Thornton: <a href="https://doi.org/10.1145/367177.367202">"Symbol manipulation by threaded lists"</a>, Communications of the ACM 3(4), 195–204 (1960).
+    /// </para>
+    /// <para>
+    /// АВЛ-дерево придумали Георгий Адельсон-Вельский и Евгений Ландис (1962); прошивку вместо пустых ссылок на потомков предложили Алан Перлис и Чарльз Торнтон (1960).
+    /// </para>
+    /// <para>
+    /// The path buffer belongs to the instance, so one instance must not be used by several threads at once.
+    /// </para>
     /// </remarks>
     public abstract class SizedAndThreadedAVLBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         private static readonly int _maxPath = 11 * NumericType<TElement>.BytesSize + 4;
+
+        /// <summary>
+        /// <para>The path from the root that an attach or a detach walks; it is reused, so the operations allocate nothing. Its first element always stays zero.</para>
+        /// <para>Путь от корня, который проходит присоединение или отсоединение; он используется повторно, поэтому операции ничего не выделяют. Его первый элемент всегда остаётся нулём.</para>
+        /// </summary>
+        private readonly TElement[] _path = new TElement[_maxPath];
 
         /// <summary>
         /// <para>
@@ -123,7 +138,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </param>
         /// <param name="sb">
-        /// <para>The sb.</para>
+        /// <para>The string builder.</para>
         /// <para></para>
         /// </param>
         /// <param name="level">
@@ -181,7 +196,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override TElement GetLeftOrDefault(TElement node) => GetLeftIsChild(node) ? GetLeft(node) : default;
+        protected override TElement GetLeftOrDefault(TElement node) => GetLeftIsChild(node) ? GetLeft(node) : TElement.Zero;
 
         /// <summary>
         /// <para>
@@ -198,7 +213,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override TElement GetRightOrDefault(TElement node) => GetRightIsChild(node) ? GetRight(node) : default;
+        protected override TElement GetRightOrDefault(TElement node) => GetRightIsChild(node) ? GetRight(node) : TElement.Zero;
 
         /// <summary>
         /// <para>
@@ -324,16 +339,8 @@ namespace Platform.Collections.Methods.Trees
         {
             unchecked
             {
-                // TODO: Check what is faster to use simple array or array from array pool
-                // TODO: Try to use stackalloc as an optimization (requires code generation, because of generics)
-#if USEARRAYPOOL
-                var path = ArrayPool.Allocate<TElement>(MaxPath);
-                var pathPosition = 0;
-                path[pathPosition++] = default;
-#else
-                var path = new TElement[_maxPath];
+                var path = _path;
                 var pathPosition = 1;
-#endif
                 var currentNode = root;
                 while (true)
                 {
@@ -381,6 +388,7 @@ namespace Platform.Collections.Methods.Trees
                     }
                     else
                     {
+                        UndoSizeChanges(path, pathPosition, true);
                         throw new InvalidOperationException("Node with the same key already attached to a tree.");
                     }
                 }
@@ -425,15 +433,6 @@ namespace Platform.Collections.Methods.Trees
                     }
                     currentNode = parent;
                 }
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-                ValidateTree(root);
-                Debug.WriteLine("--AfterAttach--");
-                Debug.WriteLine(PrintNodes(root));
-                Debug.WriteLine("----------------");
-#endif
             }
         }
         private TElement Balance(TElement node)
@@ -643,6 +642,29 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>
+        /// Undoes the size changes that the search made on the path, so that a failed attach or detach leaves the tree intact.
+        /// </para>
+        /// <para>
+        /// Отменяет изменения размеров, сделанные поиском на пути, чтобы неудачное присоединение или отсоединение оставляло дерево нетронутым.
+        /// </para>
+        /// </summary>
+        private void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
+        {
+            while (--pathPosition > 0)
+            {
+                if (sizesWereIncremented)
+                {
+                    DecrementSize(path[pathPosition]);
+                }
+                else
+                {
+                    IncrementSize(path[pathPosition]);
+                }
+            }
+        }
+
+        /// <summary>
+        /// <para>
         /// Detaches the core using the specified root.
         /// </para>
         /// <para></para>
@@ -667,14 +689,8 @@ namespace Platform.Collections.Methods.Trees
         {
             unchecked
             {
-#if USEARRAYPOOL
-                var path = ArrayPool.Allocate<TElement>(MaxPath);
-                var pathPosition = 0;
-                path[pathPosition++] = default;
-#else
-                var path = new TElement[_maxPath];
+                var path = _path;
                 var pathPosition = 1;
-#endif
                 var currentNode = root;
                 while (true)
                 {
@@ -682,6 +698,7 @@ namespace Platform.Collections.Methods.Trees
                     {
                         if (!GetLeftIsChild(currentNode))
                         {
+                            UndoSizeChanges(path, pathPosition, false);
                             throw new InvalidOperationException("Cannot find a node.");
                         }
                         DecrementSize(currentNode);
@@ -692,6 +709,7 @@ namespace Platform.Collections.Methods.Trees
                     {
                         if (!GetRightIsChild(currentNode))
                         {
+                            UndoSizeChanges(path, pathPosition, false);
                             throw new InvalidOperationException("Cannot find a node.");
                         }
                         DecrementSize(currentNode);
@@ -874,15 +892,6 @@ namespace Platform.Collections.Methods.Trees
                     }
                 }
                 ClearNode(node);
-#if USEARRAYPOOL
-                ArrayPool.Free(path);
-#endif
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-                ValidateTree(root);
-                Debug.WriteLine("--AfterDetach--");
-                Debug.WriteLine(PrintNodes(root));
-                Debug.WriteLine("----------------");
-#endif
             }
         }
 
@@ -906,112 +915,5 @@ namespace Platform.Collections.Methods.Trees
             SetRightIsChild(node, false);
             SetBalance(node, 0);
         }
-
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-        /// <summary>
-        /// <para>
-        /// Calculates the height of a tree node, following GLib's g_tree_node_height logic.
-        /// </para>
-        /// <para></para>
-        /// </summary>
-        /// <param name="node">
-        /// <para>The node.</para>
-        /// <para></para>
-        /// </param>
-        /// <returns>
-        /// <para>The height of the node.</para>
-        /// <para></para>
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected int GetNodeHeight(TElement node)
-        {
-            if (node == TElement.Zero)
-                return 0;
-
-            int leftHeight = 0;
-            int rightHeight = 0;
-
-            if (GetLeftIsChild(node))
-                leftHeight = GetNodeHeight(GetLeft(node));
-
-            if (GetRightIsChild(node))
-                rightHeight = GetNodeHeight(GetRight(node));
-
-            return Math.Max(leftHeight, rightHeight) + 1;
-        }
-
-        /// <summary>
-        /// <para>
-        /// Validates the AVL tree node structure, following GLib's g_tree_node_check logic.
-        /// </para>
-        /// <para></para>
-        /// </summary>
-        /// <param name="node">
-        /// <para>The node.</para>
-        /// <para></para>
-        /// </param>
-        /// <exception cref="InvalidOperationException">
-        /// <para>Thrown when tree structure validation fails.</para>
-        /// <para></para>
-        /// </exception>
-        public void ValidateNodeStructure(TElement node)
-        {
-            if (node == TElement.Zero)
-                return;
-
-            // Validate balance factor
-            int leftHeight = 0;
-            int rightHeight = 0;
-
-            if (GetLeftIsChild(node))
-                leftHeight = GetNodeHeight(GetLeft(node));
-
-            if (GetRightIsChild(node))
-                rightHeight = GetNodeHeight(GetRight(node));
-
-            int calculatedBalance = rightHeight - leftHeight;
-            int storedBalance = GetBalance(node);
-
-            if (calculatedBalance != storedBalance)
-            {
-                throw new InvalidOperationException($"Balance factor mismatch for node {node}. Expected: {calculatedBalance}, Actual: {storedBalance}");
-            }
-
-            // AVL property: balance factor must be -1, 0, or 1
-            if (Math.Abs(calculatedBalance) > 1)
-            {
-                throw new InvalidOperationException($"AVL balance violation for node {node}. Balance factor: {calculatedBalance}");
-            }
-
-            // Recursively validate left and right subtrees
-            if (GetLeftIsChild(node))
-                ValidateNodeStructure(GetLeft(node));
-
-            if (GetRightIsChild(node))
-                ValidateNodeStructure(GetRight(node));
-        }
-
-        /// <summary>
-        /// <para>
-        /// Validates the complete tree structure including sizes and AVL properties.
-        /// </para>
-        /// <para></para>
-        /// </summary>
-        /// <param name="root">
-        /// <para>The root node.</para>
-        /// <para></para>
-        /// </param>
-        public void ValidateTree(TElement root)
-        {
-            if (root == TElement.Zero)
-                return;
-
-            // Validate sizes (from base class)
-            ValidateSizes(root);
-
-            // Validate AVL structure
-            ValidateNodeStructure(root);
-        }
-#endif
     }
 }

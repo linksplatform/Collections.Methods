@@ -1,7 +1,15 @@
 #pragma once
 
+#include <algorithm>
 #include <functional>
+#include <iostream>
+#include <memory>
+#include <numeric>
+#include <random>
+#include <set>
+#include <string>
 #include <unordered_set>
+#include <vector>
 
 bool iszero(void* ptr, int bytes)
 {
@@ -20,4 +28,6 @@ bool iszero(void* ptr, int bytes)
 #include "RecursionlessSizeBalancedTree.cpp"
 #include "SizeBalancedTree.cpp"
 #include "SizedAndThreadedAVLBalancedTree.cpp"
+#include "InspectableTree.cpp"
 #include "TestExtensions.cpp"
+#include "DoublyLinkedLists.cpp"

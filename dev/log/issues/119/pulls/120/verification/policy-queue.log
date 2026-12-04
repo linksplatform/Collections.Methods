@@ -1,0 +1,36 @@
+::error title=C# pipeline status invalid::The CI plan did not provide every job selection.
+✔ accepts a pull request after validation and documentation builds pass (3.405925ms)
+✔ rejects a skipped documentation assembly on pull requests (0.706598ms)
+✔ accepts expected documentation skips when no maintained input changed (0.338663ms)
+✔ turns a failed publish and its skipped release into an explicit failure (0.436134ms)
+✔ rejects a pull request whose coverage or tree validation failed (0.324886ms)
+✔ reports cancelled jobs instead of allowing a grey timeout (0.449578ms)
+✔ allows unrelated changes to skip tests with a successful planner (0.341918ms)
+✔ rejects a successful planner that omitted a job selection (1.443242ms)
+✔ rejects an unexpected PR publication (0.465119ms)
+✔ finds every workflow (2.326681ms)
+✔ pins runner images so -latest label migrations cannot change builds (3.244833ms)
+✔ caps every job that runs on a runner (4.047009ms)
+✔ declares least-privilege token permissions in every workflow (0.578288ms)
+✔ never persists checkout credentials (0.801735ms)
+✔ names the default branch so checkout prints no 'Using master' hint (1.276422ms)
+✔ uses no actions that run on the deprecated Node 20 runtime (1.230614ms)
+✔ pins all actions to a full commit hash (1.279226ms)
+✔ keeps CI definitions in this repository instead of a mutable @main (1.769381ms)
+✔ does not install the nuget CLI that Ubuntu 24.04 no longer ships (1.2377ms)
+✔ runs pull request checks on code changes, not only on edits (2.02589ms)
+✔ does not trust the spoofable github.actor for bot checks (0.687793ms)
+✔ lets cancelled runs stop instead of forcing jobs with always() (0.526832ms)
+✔ lets every workflow supersede stale runs without cancelling a writer (0.86825ms)
+✔ keeps pending release and documentation writers queued (1.462449ms)
+✔ scans the repository for committed secrets with a pinned scanner (0.566657ms)
+✔ runs the extra zizmor pass offline on purpose, so it prints no fallback warning (0.453767ms)
+✔ keeps every shell script executable, since the workflows run them directly (9.784493ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.178424
