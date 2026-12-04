@@ -9,6 +9,8 @@
 
 // add headers that you want to pre-compile here
 
+#include <type_traits>
+
 #include <Platform.Collections.Methods.h>
 
 #endif //PCH_H

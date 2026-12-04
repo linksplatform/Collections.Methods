@@ -1,0 +1,12 @@
+{
+  "id": "platform.collections.methods",
+  "target_version": "0.8.0",
+  "publicly_visible": false,
+  "most_recent_index_version": "1.0.0"
+}
+{
+  "id": "platform.collections.methods.templatelibrary",
+  "target_version": "0.4.0",
+  "publicly_visible": false,
+  "most_recent_index_version": "0.3.0"
+}

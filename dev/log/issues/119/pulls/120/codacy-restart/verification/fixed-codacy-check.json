@@ -1,0 +1,14 @@
+{
+  "conclusion": "success",
+  "details_url": "https://app.codacy.com/gh/linksplatform/Collections.Methods/pull-requests/120",
+  "head_sha": "ce815a0396726bab7d859357c59e6b1687a7dfc4",
+  "id": 141694286189,
+  "name": "Codacy Static Code Analysis",
+  "output": {
+    "annotations_count": 0,
+    "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141694286189/annotations",
+    "summary": "Codacy found no issues in your code",
+    "text": null,
+    "title": "Your pull request is up to standards!"
+  }
+}

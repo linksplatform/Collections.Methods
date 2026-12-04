@@ -1,0 +1,28 @@
+✔ reports overdue open Dependabot updates across all pages (9.727886ms)
+✔ fails on an unexpected response or invalid Dependabot creation date (1.030062ms)
+✔ finds every workflow (2.719754ms)
+✔ pins runner images so -latest label migrations cannot change builds (7.217242ms)
+✔ caps every job that runs on a runner (1.755504ms)
+✔ declares least-privilege token permissions in every workflow (0.40198ms)
+✔ never persists checkout credentials (1.309383ms)
+✔ names the default branch so checkout prints no 'Using master' hint (0.493551ms)
+✔ uses no actions that run on the deprecated Node 20 runtime (1.301288ms)
+✔ pins all actions to a full commit hash (1.404941ms)
+✔ keeps CI definitions in this repository instead of a mutable @main (1.846564ms)
+✔ does not install the nuget CLI that Ubuntu 24.04 no longer ships (2.276306ms)
+✔ runs pull request checks on code changes, not only on edits (2.447405ms)
+✔ does not trust the spoofable github.actor for bot checks (2.098415ms)
+✔ lets cancelled runs stop instead of forcing jobs with always() (1.109931ms)
+✔ lets every workflow supersede stale runs without cancelling a writer (10.665494ms)
+✔ keeps pending release and documentation writers queued (4.713962ms)
+✔ scans the repository for committed secrets with a pinned scanner (0.584099ms)
+✔ runs the extra zizmor pass offline on purpose, so it prints no fallback warning (0.349561ms)
+✔ keeps every shell script executable, since the workflows run them directly (26.028711ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.322989

@@ -1,0 +1,173 @@
+- generic [active] [ref=e1]:
+  - region "We value your privacy" [ref=e101]:
+    - generic [ref=e102]:
+      - generic [ref=e104]:
+        - heading "We value your privacy" [level=2] [ref=e105]
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - paragraph [ref=e108]:
+              - text: This website stores cookies on your computer. These cookies are used to collect information about how you interact with our website and allow us to remember you. We use this information in order to improve and customize your browsing experience and for analytics and metrics about our visitors both on this website and other media. To find out more about the cookies we use, see our
+              - link "Privacy Policy" [ref=e109] [cursor=pointer]:
+                - /url: https://www.codacy.com/privacy
+              - text: . If you decline, your information won’t be tracked when you visit this website. A single cookie will be used in your browser to remember your preference not to be tracked.
+            - paragraph [ref=e110]
+          - group [ref=e111]:
+            - button "Customise" [ref=e112] [cursor=pointer]
+            - button "Accept All" [ref=e113] [cursor=pointer]
+      - generic [ref=e116]:
+        - text: Powered by
+        - link "Visit CookieYes website" [ref=e117] [cursor=pointer]:
+          - /url: https://www.cookieyes.com/product/cookie-consent/?ref=cypbcyb&utm_source=cookie-banner&utm_medium=fl-branding
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - generic [ref=e6]:
+        - navigation [ref=e7]:
+          - link [ref=e8] [cursor=pointer]:
+            - /url: /organizations
+            - img "codacy-white" [ref=e10]
+        - navigation [ref=e19]:
+          - generic [ref=e21]:
+            - link [ref=e26] [cursor=pointer]:
+              - /url: /organizations/gh/linksplatform
+              - strong [ref=e27]: linksplatform
+            - button [disabled]
+          - separator [ref=e28]
+          - generic [ref=e30]:
+            - paragraph [ref=e35]: Collections.Methods
+            - button [disabled]
+      - navigation [ref=e36]:
+        - link "Platform" [ref=e38] [cursor=pointer]:
+          - /url: https://www.codacy.com/
+        - link "Pricing" [ref=e40] [cursor=pointer]:
+          - /url: https://www.codacy.com/pricing
+        - link "Login" [ref=e42] [cursor=pointer]:
+          - /url: https://app.codacy.com/login?accessUri=/gh/linksplatform/Collections.Methods/pull-requests/120/issues
+        - separator [ref=e43]
+        - link [ref=e45] [cursor=pointer]:
+          - /url: https://www.codacy.com/signup
+          - button "Sign up" [ref=e46]
+    - main [ref=e49]:
+      - generic [ref=e51]:
+        - link [ref=e53] [cursor=pointer]:
+          - /url: /gh/linksplatform/Collections.Methods/dashboard
+          - paragraph [ref=e55]: Overview
+        - link [ref=e57] [cursor=pointer]:
+          - /url: /gh/linksplatform/Collections.Methods/commits
+          - paragraph [ref=e59]: Commits
+        - link [ref=e61] [cursor=pointer]:
+          - /url: /gh/linksplatform/Collections.Methods/files
+          - paragraph [ref=e63]: Files
+        - link [ref=e65] [cursor=pointer]:
+          - /url: /gh/linksplatform/Collections.Methods/issues
+          - paragraph [ref=e67]: Issues
+        - link [ref=e69] [cursor=pointer]:
+          - /url: /gh/linksplatform/Collections.Methods/coverage
+          - paragraph [ref=e71]: Coverage
+        - link [ref=e73] [cursor=pointer]:
+          - /url: /gh/linksplatform/Collections.Methods/pull-requests
+          - paragraph [ref=e75]: Pull requests
+      - generic [ref=e131]:
+        - generic [ref=e132]:
+          - generic [ref=e133]:
+            - generic [ref=e134]:
+              - generic [ref=e135]: "[WIP] Check for all false positives, false negatives, warnings and errors in CI/CD and fix them all"
+              - generic [ref=e136]: Open
+            - generic [ref=e143]:
+              - generic [ref=e144]:
+                - paragraph [ref=e145]:
+                  - strong [ref=e146]: konard
+                  - text: wants to merge
+                  - strong [ref=e147]: issue-119-5753d3bf192f
+                  - text: into
+                  - strong [ref=e148]: main
+                - paragraph [ref=e149]: "#120"
+              - paragraph [ref=e150]:
+                - text: Last updated
+                - time [ref=e151]: 4 minutes ago
+              - generic [ref=e152]:
+                - link "View in GitHub" [ref=e153] [cursor=pointer]:
+                  - /url: https://github.com/linksplatform/Collections.Methods/pull/120
+                - button "View logs" [ref=e157] [cursor=pointer]
+          - generic [ref=e160]:
+            - generic [ref=e161]:
+              - generic "Failed" [ref=e162]
+              - heading "Not up to quality standards." [level=2] [ref=e164]
+            - generic [ref=e166]:
+              - heading "Issues" [level=5] [ref=e168]
+              - paragraph [ref=e170] [cursor=pointer]: "+2"
+              - paragraph [ref=e171]:
+                - text: Fails
+                - link "≤ 0 minor issues" [ref=e172] [cursor=pointer]:
+                  - /url: /gh/linksplatform/Collections.Methods/settings/gates
+        - tablist "Pull request navigation" [ref=e173]:
+          - tab "Issues +2" [selected] [ref=e174] [cursor=pointer]:
+            - generic [ref=e175]: Issues
+            - generic "New issues" [ref=e182]: "+2"
+          - tab "Duplication" [ref=e184] [cursor=pointer]
+          - tab "Complexity +94" [ref=e191] [cursor=pointer]:
+            - generic [ref=e192]: Complexity
+            - generic "Complexity variation" [ref=e201]: "+94"
+          - tab "Diff" [ref=e203] [cursor=pointer]
+          - tab "Files" [ref=e212] [cursor=pointer]
+          - tab "Commits" [ref=e221] [cursor=pointer]
+        - generic [ref=e227]:
+          - generic [ref=e229]:
+            - heading "Filter by" [level=6] [ref=e230]
+            - generic [ref=e231]:
+              - generic [ref=e234] [cursor=pointer]:
+                - generic [ref=e235]: New issues
+                - generic [ref=e243]: "+2"
+              - generic [ref=e246] [cursor=pointer]:
+                - generic [ref=e247]: With quick fix
+                - generic [ref=e255]: "+2"
+              - generic [ref=e258] [cursor=pointer]:
+                - generic [ref=e259]: Minor
+                - generic [ref=e269]: "+2"
+              - generic [ref=e272] [cursor=pointer]:
+                - generic [ref=e273]: Code style
+                - generic [ref=e284]: "+2"
+            - heading "Files with new issues" [level=6] [ref=e285]
+            - generic [ref=e290] [cursor=pointer]:
+              - generic [ref=e291]: README.md
+              - generic [ref=e298]: "+2"
+          - generic [ref=e299]:
+            - generic [ref=e300]:
+              - heading "Showing 2 issues" [level=3] [ref=e301]
+              - button "Fix issues" [ref=e303] [cursor=pointer]
+            - generic [ref=e311]:
+              - generic [ref=e312] [cursor=pointer]:
+                - generic [ref=e314]:
+                  - generic [ref=e315]: MINOR
+                  - paragraph [ref=e325]: Code style
+                  - generic [ref=e326]: Quick fix
+                - paragraph [ref=e332]: "Expected: underscore; Actual: asterisk"
+              - paragraph [ref=e342]: README.md
+              - code [ref=e345]:
+                - generic [ref=e346]:
+                  - generic [ref=e347]: "- 330"
+                  - generic [ref=e348]: main** selected. Both workflows confirm the version on the anonymous NuGet
+                - generic [ref=e349]:
+                  - generic [ref=e350]: + 330
+                  - generic [ref=e351]: main__ selected. Both workflows confirm the version on the anonymous NuGet
+            - generic [ref=e352]:
+              - generic [ref=e353] [cursor=pointer]:
+                - generic [ref=e355]:
+                  - generic [ref=e356]: MINOR
+                  - paragraph [ref=e366]: Code style
+                  - generic [ref=e367]: Quick fix
+                - paragraph [ref=e373]: "Expected: underscore; Actual: asterisk"
+              - paragraph [ref=e383]: README.md
+              - code [ref=e386]:
+                - generic [ref=e387]:
+                  - generic [ref=e388]: "- 329"
+                  - generic [ref=e389]: "credentials, run the C# or C++ workflow on `main` with **Retry publication from"
+                - generic [ref=e390]:
+                  - generic [ref=e391]: + 329
+                  - generic [ref=e392]: "credentials, run the C# or C++ workflow on `main` with __Retry publication from"
+  - alertdialog [ref=e84]:
+    - generic [ref=e90]:
+      - paragraph [ref=e91]: "NEW: Automatic configurations that understand your project"
+      - paragraph [ref=e92]: Get better feedback and reduce noise to a zero. Auto-config understands your project, reviews your issues, and adjusts your configurations.
+    - generic [ref=e94]:
+      - button "Explore" [ref=e95] [cursor=pointer]
+      - button "Close" [ref=e98] [cursor=pointer]
