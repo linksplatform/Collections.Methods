@@ -4,8 +4,10 @@
     <TargetFramework>net8</TargetFramework>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
+    <!-- This experiment uses the API of the first attempt (commit bb183b7), see README.md. -->
+    <LibraryProject Condition="'$(LibraryProject)' == ''">/tmp/collections-methods-bb183b7/csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj</LibraryProject>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj" />
+    <ProjectReference Include="$(LibraryProject)" />
   </ItemGroup>
 </Project>

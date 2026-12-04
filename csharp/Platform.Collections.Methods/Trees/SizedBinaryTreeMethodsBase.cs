@@ -568,7 +568,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Attach(ref TElement root, TElement node)
+        public virtual void Attach(ref TElement root, TElement node)
         {
             BeforeAttach();
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -638,7 +638,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para></para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Detach(ref TElement root, TElement node)
+        public virtual void Detach(ref TElement root, TElement node)
         {
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             ValidateSizes(root);

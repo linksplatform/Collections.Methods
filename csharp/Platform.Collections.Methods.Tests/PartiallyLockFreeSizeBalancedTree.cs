@@ -22,7 +22,7 @@ namespace Platform.Collections.Methods.Tests
 
         public TElement Count => GetSizeOrZero(Root);
 
-        public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold = 10) 
+        public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold = DefaultBalancingThreshold) 
             : base(balancingThreshold)
         {
             _elements = new TreeElement[capacity];
@@ -76,19 +76,54 @@ namespace Platform.Collections.Methods.Tests
 
         private bool IsEmpty(TElement node) => GetSize(node) == TElement.Zero;
 
+        protected override ref TElement GetSizeReference(TElement node) => ref _elements[int.CreateTruncating(node)].Size;
+
         /// <summary>
-        /// <para>
-        /// Performs delayed balancing operation on the tree root.
-        /// </para>
-        /// <para></para>
+        /// Validates binary search tree order, subtree sizes and (optionally) the size balanced tree property of the whole tree.
+        /// Must be called when no other operation is in flight.
         /// </summary>
-        protected override void PerformDelayedBalancing()
+        /// <returns>The number of nodes reachable from the root.</returns>
+        public int Validate(TElement root, bool requireSizeBalance)
         {
-            // Apply balancing to the root when threshold is reached
-            if (Root != TElement.Zero)
-            {
-                ApplyDelayedBalancing(ref Root);
-            }
+            var visited = new System.Collections.Generic.HashSet<TElement>();
+            return Validate(root, default, false, default, false, requireSizeBalance, visited);
         }
+
+        private int Validate(TElement node, TElement min, bool hasMin, TElement max, bool hasMax, bool requireSizeBalance, System.Collections.Generic.HashSet<TElement> visited)
+        {
+            if (node == TElement.Zero)
+            {
+                return 0;
+            }
+            if (!visited.Add(node))
+            {
+                throw new InvalidOperationException($"Node {node} is reachable twice.");
+            }
+            if ((hasMin && !FirstIsToTheRightOfSecond(node, min)) || (hasMax && !FirstIsToTheLeftOfSecond(node, max)))
+            {
+                throw new InvalidOperationException($"Node {node} breaks the binary search tree order.");
+            }
+            var left = GetLeft(node);
+            var right = GetRight(node);
+            var leftCount = Validate(left, min, hasMin, node, true, requireSizeBalance, visited);
+            var rightCount = Validate(right, node, true, max, hasMax, requireSizeBalance, visited);
+            var count = leftCount + rightCount + 1;
+            if (int.CreateTruncating(GetSize(node)) != count)
+            {
+                throw new InvalidOperationException($"Size of {node} is {GetSize(node)}, but {count} nodes are reachable.");
+            }
+            if (requireSizeBalance)
+            {
+                var leftSize = GetSizeOrZero(left);
+                var rightSize = GetSizeOrZero(right);
+                if (GetLeftSize(right) > leftSize || GetRightSize(right) > leftSize || GetLeftSize(left) > rightSize || GetRightSize(left) > rightSize)
+                {
+                    throw new InvalidOperationException($"Node {node} breaks the size balanced tree property.");
+                }
+            }
+            return count;
+        }
+
+        public int GetHeight(TElement node) => node == TElement.Zero ? 0 : 1 + Math.Max(GetHeight(GetLeft(node)), GetHeight(GetRight(node)));
     }
 }

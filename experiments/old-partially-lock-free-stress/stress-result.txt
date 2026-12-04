@@ -1,0 +1,11 @@
+round 0: BROKEN - expected 30000 nodes, reachable 30000, root size 29978
+round 1: BROKEN - expected 30000 nodes, reachable 30000, root size 29982
+round 2: BROKEN - expected 30000 nodes, reachable 30000, root size 29992
+round 3: BROKEN - expected 30000 nodes, reachable 30000, root size 29972
+round 4: ok
+round 5: BROKEN - expected 30000 nodes, reachable 30000, root size 29979
+round 6: BROKEN - expected 30000 nodes, reachable 30000, root size 29993
+round 7: BROKEN - expected 30000 nodes, reachable 30000, root size 29981
+round 8: BROKEN - expected 30000 nodes, reachable 30000, root size 29969
+round 9: BROKEN - expected 30000 nodes, reachable 30000, root size 29997
+9/10 rounds produced a broken tree
