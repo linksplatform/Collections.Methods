@@ -24,6 +24,12 @@ release evidence from their official sources.
 resolved package with its registry. Both scripts perform read-only queries;
 the inventory uses four bounded workers and installs nothing.
 
+Research scripts use defusedxml for manifests and requests for HTTPS registry
+reads with finite network waits. Their fixed, read-only Git/GitHub CLI calls
+resolve executables to full paths and never use a shell or accept commands from
+user input. Targeted Bandit B404/B603 annotations document those reviewed calls;
+other security checks remain active.
+
 ## .NET packages and runtime
 
 The complete active direct/transitive table is in the resolved inventory.
@@ -97,11 +103,13 @@ in the inventory, including dependency overrides across major versions.
 | uv | Absent | 0.13.13 | 0.13.13 |
 | cmake (PyPI binary distribution) | Runner default | 4.5.1 | 4.5.1 |
 | conan | Unlocked pip install | 2.35.0 | 2.35.0 |
+| defusedxml | No development manifest | 0.7.1 | 0.7.1 |
 | gcovr | Unlocked pip install | 8.9 | 8.9 |
 | latexminted | Ubuntu's 0.6.0 on the new image | 0.7.1 | 0.7.1 |
 | Pygments | Unlocked apt package | 2.21.0 | 2.21.0 |
 | pip-audit | Absent | 2.10.1 | 2.10.1 |
 | pre-commit | Unavailable locally initially | 4.7.0 | 4.7.0 |
+| requests | No development manifest | 2.34.2 | 2.34.2 |
 | zizmor | 1.29.0 | 1.33.1 | 1.33.1 |
 | Node.js | 24 | 26.14.0 | 26.14.0 |
 | npm | Runner default | 12.2.3 | 12.2.3 |

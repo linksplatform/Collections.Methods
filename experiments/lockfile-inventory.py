@@ -3,20 +3,29 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
-import subprocess
+import shutil
+# Read-only Git commands below use argument lists, never a shell.
+import subprocess  # nosec B404
 import tomllib
-import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
+from defusedxml import ElementTree as ET
+import requests
+
 ROOT = Path(__file__).resolve().parents[1]
+GIT = shutil.which("git")
+if GIT is None:
+    raise FileNotFoundError("git is required to read the original dependency manifests")
 rows = set()
 original = {}
-for path in subprocess.check_output(
-    ["git", "ls-tree", "-r", "--name-only", "7baee7d"], text=True
+# The command and revision are fixed; no shell or user input is involved.
+for path in subprocess.check_output(  # nosec B603
+    [GIT, "ls-tree", "-r", "--name-only", "7baee7d"], text=True
 ).splitlines():
     if path.endswith(".csproj"):
-        tree = ET.fromstring(subprocess.check_output(["git", "show", f"7baee7d:{path}"]))
+        # Paths come only from the fixed trusted Git revision and remain one argument.
+        xml = subprocess.check_output([GIT, "show", f"7baee7d:{path}"])  # nosec B603
+        tree = ET.fromstring(xml)
         for ref in tree.iter("PackageReference"):
             original[ref.attrib["Include"].lower()] = ref.attrib.get("Version", "unlocked")
 
@@ -50,9 +59,9 @@ def query(row):
         url = f"https://pypi.org/pypi/{name}/json"
     else:
         url = f"https://crates.io/api/v1/crates/{name}"
-    request = urllib.request.Request(url, headers={"User-Agent": "Collections.Methods dependency inventory"})
-    with urllib.request.urlopen(request) as response:
-        data = json.load(response)
+    with requests.get(url, headers={"User-Agent": "Collections.Methods dependency inventory"}, timeout=30) as response:
+        response.raise_for_status()
+        data = response.json()
     if ecosystem == "NuGet":
         latest = [v for v in data["versions"] if "-" not in v][-1]
     elif ecosystem == "npm":

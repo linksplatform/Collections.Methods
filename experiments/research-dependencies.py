@@ -3,30 +3,39 @@
 import json
 import pathlib
 import re
-import subprocess
-import urllib.request
+import shutil
+# All subprocesses use fixed read-only gh API arguments, never a shell.
+import subprocess  # nosec B404
+
+import requests
 
 root = pathlib.Path(__file__).resolve().parents[1]
 output = root / "experiments/dependency-registry"
 output.mkdir(exist_ok=True)
+GH = shutil.which("gh")
+if GH is None:
+    raise FileNotFoundError("gh is required for authenticated primary-source research")
 
 
 def capture(name, url=None, api=None):
     """Save compact primary-source evidence without historical asset lists."""
     if api:
         if api == "repos/github/codeql-action/releases/latest":
-            pages = json.loads(subprocess.check_output([
-                "gh", "api", "repos/github/codeql-action/releases", "--paginate", "--slurp"
+            # Fixed API route and options; the executable was resolved above.
+            pages = json.loads(subprocess.check_output([  # nosec B603
+                GH, "api", "repos/github/codeql-action/releases", "--paginate", "--slurp"
             ], text=True))
             releases = [release for page in pages for release in page
                         if re.fullmatch(r"v\d+\.\d+\.\d+", release["tag_name"])
                         and not release["prerelease"] and not release["draft"]]
             value = max(releases, key=lambda release: tuple(map(int, release["tag_name"][1:].split("."))))
         else:
-            value = json.loads(subprocess.check_output(["gh", "api", api], text=True))
+            # API routes are fixed release/commit paths declared below, not user input.
+            value = json.loads(subprocess.check_output([GH, "api", api], text=True))  # nosec B603
     else:
-        with urllib.request.urlopen(url) as response:
-            value = json.load(response)
+        with requests.get(url, timeout=30) as response:
+            response.raise_for_status()
+            value = response.json()
     saved = value
     if name.startswith("pypi-"):
         saved = {"info": value["info"], "urls": value["urls"]}
@@ -82,7 +91,7 @@ for package in ["markdownlint-cli2", "secretlint", "@secretlint/secretlint-rule-
                     url=f"https://registry.npmjs.org/{package}/latest")
     print("npm", package, value["version"], flush=True)
 
-for package in ["gcovr", "zizmor", "conan", "pre-commit", "pip-audit", "cmake", "latexminted", "pygments"]:
+for package in ["gcovr", "zizmor", "conan", "pre-commit", "pip-audit", "cmake", "latexminted", "pygments", "defusedxml", "requests"]:
     value = capture("pypi-" + package, url=f"https://pypi.org/pypi/{package}/json")
     print("pypi", package, value["info"]["version"], flush=True)
 

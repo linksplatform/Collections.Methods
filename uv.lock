@@ -139,11 +139,13 @@ source = { virtual = "." }
 dev = [
     { name = "cmake" },
     { name = "conan" },
+    { name = "defusedxml" },
     { name = "gcovr" },
     { name = "latexminted" },
     { name = "pip-audit" },
     { name = "pre-commit" },
     { name = "pygments" },
+    { name = "requests" },
     { name = "zizmor" },
 ]
 
@@ -153,11 +155,13 @@ dev = [
 dev = [
     { name = "cmake", specifier = "==4.5.1" },
     { name = "conan", specifier = "==2.35.0" },
+    { name = "defusedxml", specifier = "==0.7.1" },
     { name = "gcovr", specifier = "==8.9" },
     { name = "latexminted", specifier = "==0.7.1" },
     { name = "pip-audit", specifier = "==2.10.1" },
     { name = "pre-commit", specifier = "==4.7.0" },
     { name = "pygments", specifier = "==2.21.0" },
+    { name = "requests", specifier = "==2.34.2" },
     { name = "zizmor", specifier = "==1.33.1" },
 ]
 
