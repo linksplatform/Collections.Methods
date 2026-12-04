@@ -134,15 +134,38 @@ passed by value would lose it).
   sorted order. `DOTNET_JitDisasm` showed that the `AggressiveInlining` loop
   of `SizedBinaryTreeAlgorithms.Contains` inlined into the class method
   `Contains`, whose tier-0 code has no loop and so no profile; its tier-1 code
-  reported "No PGO data" and called the `GetElement` of the test storage
-  instead of inlining it, as `main` does. `GetLeftest` and `GetRightest` of
-  both algorithm classes, the other `AggressiveInlining` algorithms with a
-  loop, had the same problem. None of the four is `AggressiveInlining` any
-  more; the class methods now call algorithms compiled with their own
-  profile, which inline `GetElement`. A search at N = 100000 misses the cache
-  on the local machine, so all versions took the same time within 20% noise
-  there; `experiments/csharp-list-forwarder-regression` describes the
-  disassembly, and the Benchmarks workflow measured the result on its runner.
+  reported "No PGO data". `Contains`, `GetLeftest` and `GetRightest` are no
+  longer `AggressiveInlining`, so the class methods call algorithms compiled
+  with their own profile. That was not the cause: the Benchmarks run
+  47335749354 on that commit still measured the size balanced search 2.13 to
+  2.19 times as long as on `main` at N = 100000 in sorted order, and both size
+  balanced searches 1.41 to 1.42 times at N = 1000 in random order.
+* The cause was a profile shared between classes. Tier-0 code does not inline,
+  so dynamic PGO records the receivers of the accessor calls in the bodies of
+  the forwarder members, and the size balanced and the recursionless trees
+  shared one forwarder type. The setup of `TreeSearchBenchmarks` attaches to
+  the size balanced, the recursionless and the AVL tree, so the type guards of
+  a search tested whichever size balanced class dominated the profile when
+  the search was compiled. Locally (.NET 8, N = 100000) the tier-1 `Contains`
+  of the recursionless search guarded 3 of its 4 accessor calls on the method
+  table of the other class and took 20.6 to 22.3 ms, against 10.7 to 12.7 ms
+  for the size balanced search, whose guards were right; on the runner the
+  size balanced tree lost. The AVL tree has its own forwarder type and was not
+  slower. The same sharing made the attach and detach of the recursionless
+  tree take 458 to 494 ms at N = 100000 after the setup of all three trees,
+  against 336 ms on `main`.
+* The fix makes the forwarder generic, `Forwarder<TSite>`, over an empty
+  struct of the internal `ForwarderSites`. The JIT compiles a generic type
+  separately for every struct argument, so each site has its own copy of the
+  forwarder and of the algorithms, and its own profile. The sites follow the
+  methods of `main`, which kept a profile per method: each class attaches and
+  detaches through its own site, the size balanced trees search through one
+  site, as they shared `Contains` on `main`, and the other operations run
+  through `Other`. With it, the tier-1 `Contains` of each search guards all 4
+  accessor calls on its own class: the size balanced search took 11.2 to 12.2
+  ms and the recursionless one 12.2 ms; after the setup of all three trees, the
+  attach and detach of the recursionless tree took 330 to 333 ms.
+  `experiments/csharp-list-forwarder-regression` reproduces all of this.
 * Codacy reported 179 new issues on the PR: 158 SonarC# findings (S3874 `ref`
   parameters, S3898 `IEquatable` on structs, S2933 `readonly` fields, S121
   braces and 6 others), 15 pydocstyle findings in the migration scripts and 1
