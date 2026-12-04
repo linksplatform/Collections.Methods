@@ -5,6 +5,9 @@ using System.Runtime.CompilerServices;
 
 namespace Platform.Collections.Methods.Lists
 {
+    /// <summary>
+    /// Provides operations on the links of a doubly linked list stored by a derived class.
+    /// </summary>
     /// <remarks>
     /// Based on <a href="https://en.wikipedia.org/wiki/Doubly_linked_list">doubly linked list</a> implementation.
     /// </remarks>

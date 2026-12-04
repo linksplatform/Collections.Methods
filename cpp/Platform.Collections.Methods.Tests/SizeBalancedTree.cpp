@@ -1,11 +1,14 @@
 ﻿namespace Platform::Collections::Methods::Tests
 {
-    template <std::size_t N, typename ...> class SizeBalancedTree;
-    template <std::size_t N, typename TElement> class SizeBalancedTree<N, TElement> : public Platform::Collections::Methods::Trees::SizeBalancedTreeMethods<SizeBalancedTree<N, TElement>, TElement>
+    /// <summary>
+    /// <para>A plain recursive size balanced tree that stores its N nodes in an array and does nothing but what the tree needs. TSelf is the most derived tree, which the library calls back: SizeBalancedTree for the benchmarks, InspectableTree for the tests.</para>
+    /// <para>Простое рекурсивное дерево, сбалансированное по размеру, которое хранит свои N узлов в массиве и делает только то, что нужно дереву. TSelf — самое производное дерево, которое вызывает библиотека: SizeBalancedTree для бенчмарков, InspectableTree для тестов.</para>
+    /// </summary>
+    template <typename TSelf, std::size_t N, typename TElement> class SizeBalancedTreeBase : public Platform::Collections::Methods::Trees::SizeBalancedTreeMethods<TSelf, TElement>
     {
-        using base = Platform::Collections::Methods::Trees::SizeBalancedTreeMethods<SizeBalancedTree<N, TElement>, TElement>;
+        protected: using base = Platform::Collections::Methods::Trees::SizeBalancedTreeMethods<TSelf, TElement>;
         friend base;
-        friend base::base;
+        friend typename base::base;
 
         struct TreeElement
         {
@@ -15,42 +18,29 @@
         };
 
         private: TreeElement _elements[N] = { {0} };
-        private: TElement _allocated = 0;
+        private: TElement _allocated = 1;
 
         public: TElement Root = 0;
 
         public: TElement Count() { return this->GetSizeOrZero(Root); }
 
-        public: SizeBalancedTree() { _allocated = 1; }
-
         public: TElement Allocate()
         {
             auto newNode = _allocated;
-            if (this->IsEmpty(newNode))
-            {
-                _allocated = _allocated + 1;
-                return newNode;
-            }
-            else
+            if (!this->IsEmpty(newNode))
             {
                 throw std::runtime_error("Allocated tree element is not empty.");
             }
+            _allocated = _allocated + 1;
+            return newNode;
         }
 
         public: void Free(TElement node)
         {
-            while (_allocated != 1 && this->IsEmpty(node))
+            while (_allocated != 1 && this->IsEmpty(node) && _allocated - 1 == node)
             {
-                auto lastNode = _allocated - 1;
-                if (lastNode == node)
-                {
-                    _allocated = lastNode;
-                    node = node - 1;
-                }
-                else
-                {
-                    return;
-                }
+                _allocated = node;
+                node = node - 1;
             }
         }
 
@@ -77,5 +67,13 @@
         protected: void SetSize(TElement node, TElement size) { this->GetElement(node)->Size = size; }
 
         private: TreeElement* GetElement(TElement node) { return &_elements[node]; }
+    };
+
+    /// <summary>
+    /// <para>The plain recursive size balanced tree of N nodes, which the benchmarks measure.</para>
+    /// <para>Простое рекурсивное дерево, сбалансированное по размеру из N узлов, которое измеряют бенчмарки.</para>
+    /// </summary>
+    template <std::size_t N, typename TElement> class SizeBalancedTree : public SizeBalancedTreeBase<SizeBalancedTree<N, TElement>, N, TElement>
+    {
     };
 }

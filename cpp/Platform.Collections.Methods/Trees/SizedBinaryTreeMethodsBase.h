@@ -55,6 +55,83 @@
             return left;
         }
 
+        /// <summary>
+        /// <para>Returns the largest height that a size balanced tree with the given number of nodes can have.</para>
+        /// <para>Возвращает наибольшую высоту, которую может иметь дерево, сбалансированное по размеру, с заданным числом узлов.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>The smallest size balanced tree of height h has m(h) = m(h - 1) + m(h - 2) + 1 nodes, the same bound as for AVL trees, so the height never exceeds about 1.44 * log2(n).</para>
+        /// <para>Наименьшее дерево, сбалансированное по размеру, высоты h содержит m(h) = m(h - 1) + m(h - 2) + 1 узлов, как и AVL-дерево, поэтому высота не превышает примерно 1.44 * log2(n).</para>
+        /// </remarks>
+        public: static int GetMaximumBalancedHeight(TElement size)
+        {
+            auto count = static_cast<std::uint64_t>(size);
+            auto height = 0;
+            std::uint64_t previous = 0;
+            std::uint64_t current = 1;
+            while (current <= count)
+            {
+                height++;
+                if (current > UINT64_MAX - previous - 1)
+                {
+                    break;
+                }
+                auto next = current + previous + 1;
+                previous = current;
+                current = next;
+            }
+            return height;
+        }
+
+        /// <summary>
+        /// <para>Rebuilds the tree into a complete tree in linear time with the Day-Stout-Warren algorithm, using only rotations.</para>
+        /// <para>Перестраивает дерево в полное за линейное время алгоритмом Day-Stout-Warren, используя только повороты.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>The last level is filled from the left, so the result is also a size balanced tree. Not for threaded trees.</para>
+        /// <para>Последний уровень заполняется слева, поэтому результат также является деревом, сбалансированным по размеру. Не для прошитых деревьев.</para>
+        /// </remarks>
+        protected: void RebuildComplete(TElement* root)
+        {
+            if (*root == 0)
+            {
+                return;
+            }
+            // Turn the tree into a vine: a path of right children in key order.
+            auto* position = root;
+            while (*position != 0)
+            {
+                if (this->object().GetLeft(*position) != 0)
+                {
+                    this->object().RightRotate(position);
+                }
+                else
+                {
+                    position = this->object().GetRightReference(*position);
+                }
+            }
+            // Fold the vine: first the nodes of the incomplete last level, then halve the rest until one node is left.
+            auto size = static_cast<std::uint64_t>(this->object().GetSize(*root));
+            auto lastLevel = size + 1 - std::bit_floor(size + 1);
+            this->Fold(root, lastLevel);
+            auto vine = size - lastLevel;
+            while (vine > 1)
+            {
+                vine /= 2;
+                this->Fold(root, vine);
+            }
+        }
+
+        private: void Fold(TElement* root, std::uint64_t rotations)
+        {
+            auto* position = root;
+            for (std::uint64_t i = 0; i < rotations; i++)
+            {
+                this->object().LeftRotate(position);
+                position = this->object().GetRightReference(*position);
+            }
+        }
+
         protected: TElement GetRightest(TElement current)
         {
             auto currentRight = this->object().GetRight(current);
@@ -112,22 +189,18 @@
         {
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             this->object().ValidateSizes(*root);
-            Debug.WriteLine("--BeforeAttach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
-            auto sizeBefore = this->object().GetSize(*root);
+            auto sizeBefore = this->object().GetSizeOrZero(*root);
 #endif
             if (*root == 0)
             {
                 this->object().SetSize(node, 1);
                 *root = node;
-                return;
             }
-            this->object().AttachCore(root, node);
+            else
+            {
+                this->object().AttachCore(root, node);
+            }
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            Debug.WriteLine("--AfterAttach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
             this->object().ValidateSizes(*root);
             auto sizeAfter = this->object().GetSize(*root);
             if ((sizeBefore + 1) != sizeAfter)
@@ -141,27 +214,63 @@
         {
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             this->object().ValidateSizes(*root);
-            Debug.WriteLine("--BeforeDetach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
-            auto sizeBefore = this->object().GetSize(*root);
-            if (*root == 0)
-            {
-                throw std::runtime_error(std::string("Элемент с ").append(Platform::Converters::To<std::string>(node)).append(" не содержится в дереве."));
-            }
+            // DetachCore reports a missing node (also in an empty tree) with the
+            // same exception as without validation.
+            auto sizeBefore = this->object().GetSizeOrZero(*root);
 #endif
             this->object().DetachCore(root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            Debug.WriteLine("--AfterDetach--");
-            Debug.WriteLine(this->object().PrintNodes(*root));
-            Debug.WriteLine("----------------");
             this->object().ValidateSizes(*root);
-            auto sizeAfter = this->object().GetSize(*root);
+            auto sizeAfter = this->object().GetSizeOrZero(*root);
             if ((sizeBefore - 1) != sizeAfter)
             {
                 throw std::runtime_error("Tree was broken after detach.");
             }
 #endif
+        }
+
+        /// <summary>
+        /// <para>Recalculates the sizes of all nodes of the subtree from the sizes of their children.</para>
+        /// <para>Пересчитывает размеры всех узлов поддерева по размерам их потомков.</para>
+        /// </summary>
+        public: void FixSizes(TElement node)
+        {
+            if (node == 0)
+            {
+                return;
+            }
+            this->object().FixSizes(this->object().GetLeftOrDefault(node));
+            this->object().FixSizes(this->object().GetRightOrDefault(node));
+            this->object().FixSize(node);
+        }
+
+        /// <summary>
+        /// <para>Throws an exception if the size of any node of the subtree is not the sum of the sizes of its children plus one.</para>
+        /// <para>Выбрасывает исключение, если размер любого узла поддерева не равен сумме размеров его потомков плюс один.</para>
+        /// </summary>
+        public: void ValidateSizes(TElement node)
+        {
+            if (node == 0)
+            {
+                return;
+            }
+            this->object().ValidateSize(node);
+            this->object().ValidateSizes(this->object().GetLeftOrDefault(node));
+            this->object().ValidateSizes(this->object().GetRightOrDefault(node));
+        }
+
+        /// <summary>
+        /// <para>Throws an exception if the size of the node is not the sum of the sizes of its children plus one.</para>
+        /// <para>Выбрасывает исключение, если размер узла не равен сумме размеров его потомков плюс один.</para>
+        /// </summary>
+        public: void ValidateSize(TElement node)
+        {
+            auto size = this->object().GetSize(node);
+            auto expectedSize = this->object().GetLeftSize(node) + this->object().GetRightSize(node) + 1;
+            if (size != expectedSize)
+            {
+                throw std::runtime_error(std::string("Size of ").append(std::to_string(node)).append(" is not valid. Expected size: ").append(std::to_string(expectedSize)).append(", actual size: ").append(std::to_string(size)).append("."));
+            }
         }
     };
 }

@@ -1,0 +1,106 @@
+name: Workflows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Superseded pull request runs are cancelled; runs on main finish so a
+  # release or documentation push that already started is never interrupted.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      workflows: ${{ steps.select.outputs.workflows }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+      - name: Check source and documentation file sizes
+        run: node .github/scripts/check-file-sizes.mjs
+
+  actionlint:
+    needs: plan
+    if: ${{ needs.plan.outputs.workflows == 'true' }}
+    name: Lint workflows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Lint workflow files and tracked shell scripts
+        run: |
+          lint_image=rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+          # actionlint 1.7.12 predates GitHub's concurrency queuing option.
+          docker run --rm -v "$PWD:/repo:ro" -w /repo "$lint_image" \
+            -color -ignore 'unexpected key .queue. for .concurrency. section'
+          git ls-files -z '*.sh' | xargs -0 docker run --rm \
+            -v "$PWD:/repo:ro" -w /repo --entrypoint shellcheck "$lint_image"
+
+  zizmor:
+    needs: plan
+    if: ${{ needs.plan.outputs.workflows == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Audit workflow files
+        uses: zizmorcore/zizmor-action@cc914d7f3750a2d13d75c7f184a1060aa0e9d482 # v0.6.4
+        with:
+          advanced-security: false
+          annotations: true
+          config: .github/zizmor.yml
+          inputs: .github
+          min-confidence: medium
+          version: 1.29.0
+
+      # Image pinning audits are pedantic-only; this pass keeps them enforced
+      # without the stylistic findings of the full pedantic persona. The online
+      # audits already ran in the step above; --offline says so, instead of
+      # zizmor warning that it fell back to offline mode without a token.
+      - name: Audit for pedantic-only high-severity findings
+        run: |
+          pipx run zizmor==1.29.0 --offline --config .github/zizmor.yml \
+            --persona pedantic --min-severity high --min-confidence high \
+            .github
+
+  policy:
+    needs: plan
+    if: ${{ needs.plan.outputs.workflows == 'true' }}
+    name: Workflow policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Test workflow policies
+        run: >-
+          node --test .github/scripts/*workflow-policy.test.mjs .github/scripts/plan-ci.test.mjs
+          .github/scripts/check-codeql-results.test.mjs .github/scripts/check-dependabot-health.test.mjs

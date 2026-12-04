@@ -1,0 +1,62 @@
+name: Check README badges
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Superseded pull request runs are cancelled; runs on main finish so a
+  # release or documentation push that already started is never interrupted.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      badges: ${{ steps.select.outputs.badges }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+
+  check:
+    needs: plan
+    if: ${{ needs.plan.outputs.badges == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+      - name: Lint README and evidence Markdown
+        run: npx --yes markdownlint-cli2@0.22.0 README.md 'dev/log/**/*.md'
+
+      - name: Test the badge check
+        run: node --test .github/scripts/check-readme-badges.test.mjs
+      - name: Check that README badges reference existing workflows
+        run: node .github/scripts/check-readme-badges.mjs --verbose
+      - name: Test the benchmark report
+        run: node --test .github/scripts/render-benchmarks.test.mjs
+      - name: Check that README shows the committed benchmark results
+        run: node .github/scripts/render-benchmarks.mjs readme --check

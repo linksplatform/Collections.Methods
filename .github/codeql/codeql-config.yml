@@ -1,0 +1,18 @@
+name: Collections.Methods CodeQL config
+
+# Both excluded queries only report the way the C++ tests and benchmarks are
+# built, not defects. Every other query of the security-extended and
+# security-and-quality suites still runs.
+query-filters:
+  # The C++ tests and benchmarks are unity builds: AllTests.cpp and
+  # AllBenchmarks.cpp include the other .cpp files of their directory, as in
+  # every linksplatform C++ library, so each is one translation unit.
+  - exclude:
+      id: cpp/include-non-header
+  # Without a build (build-mode: none) the Google Test and Google Benchmark
+  # headers, which CMake fetches at configure time, are missing, so CodeQL
+  # cannot tell that benchmark::State is a type and reads the function
+  # template "void AttachAndDetach(benchmark::State& state)" as a static
+  # variable initialized with "benchmark::State & state".
+  - exclude:
+      id: cpp/unused-static-variable

@@ -1,0 +1,3060 @@
+{
+  "truncated": false,
+  "entries": [
+    {
+      "path": ".clang-format",
+      "type": "blob",
+      "sha": "d126d57d21d2083e2daa6ff16c5215d3620da020"
+    },
+    {
+      "path": ".clang-tidy",
+      "type": "blob",
+      "sha": "a60a0bd75cb9040906ac2bbe5a0d78feccd3a525"
+    },
+    {
+      "path": ".editorconfig",
+      "type": "blob",
+      "sha": "12cb2276ca5a6018f8d971e10558fef866c5bbdf"
+    },
+    {
+      "path": ".github",
+      "type": "tree",
+      "sha": "d6050d44c47583ede5b43f9a85c68a9fa7889d34"
+    },
+    {
+      "path": ".github/actionlint.yaml",
+      "type": "blob",
+      "sha": "46265867d10cc19ba4fd7d74411e4b4121d1138f"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "type": "blob",
+      "sha": "7fe1951100bfa86eff318f934f12b4f286eedbfd"
+    },
+    {
+      "path": ".github/workflows",
+      "type": "tree",
+      "sha": "0b63b38b40a18407cf997709f5514efbc8779cd8"
+    },
+    {
+      "path": ".github/workflows/dependabot-health.yml",
+      "type": "blob",
+      "sha": "6a5d67b47495fa144e53aab5316c879eb5488541"
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "type": "blob",
+      "sha": "bfca7648bb64dc02819d14e63a02261806d990e2"
+    },
+    {
+      "path": ".github/workflows/links.yml",
+      "type": "blob",
+      "sha": "324b0c4784f8756e82d3ee9e7be335d3b92aeb26"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "type": "blob",
+      "sha": "1999bd921710346c66cb813a09fc00f29d12ef62"
+    },
+    {
+      "path": ".github/workflows/rerun-infrastructure-failures.yml",
+      "type": "blob",
+      "sha": "7cc65bcce555862d7c5ceb543c4fe39fa295471f"
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "type": "blob",
+      "sha": "5e48628c9fb614df9a43c0527700e2e8fd011c0f"
+    },
+    {
+      "path": ".github/workflows/workflows.yml",
+      "type": "blob",
+      "sha": "71de472e24f555f017216a0c00004f109962e892"
+    },
+    {
+      "path": ".github/zizmor.yml",
+      "type": "blob",
+      "sha": "4062c62f26bae0765552f578572df690a290b843"
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "33f150a44ba3089c9b1ef284718a3604c6448626"
+    },
+    {
+      "path": ".lycheeignore",
+      "type": "blob",
+      "sha": "c6ddfd12671ad8a10f2f818d52a6460f57a646b6"
+    },
+    {
+      "path": ".node-version",
+      "type": "blob",
+      "sha": "a2e8115a72f5caabe937810c73de1f7f637f7fe3"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "type": "blob",
+      "sha": "7f48ed75932f269274297145b72dbf7bee92bc3e"
+    },
+    {
+      "path": ".python-version",
+      "type": "blob",
+      "sha": "861845e450f570a6e923d43052feb4773ecabb88"
+    },
+    {
+      "path": ".secretlintrc.json",
+      "type": "blob",
+      "sha": "7a1a5df3c28e6739fd639bc2a2eac39f62f9a122"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "type": "blob",
+      "sha": "c24b8e32785f5737f63bbc0f835baafd57d1b39f"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "type": "blob",
+      "sha": "e5d19cac6d67f87c4d1e648bebb040df5cc1438b"
+    },
+    {
+      "path": "CMakePresets.json",
+      "type": "blob",
+      "sha": "925028e0644128e75cd0f689e158144e9ce97f1f"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "blob",
+      "sha": "b066bb1016b9942a942354e3f7387167fb1622cf"
+    },
+    {
+      "path": "Doxyfile",
+      "type": "blob",
+      "sha": "06bb692c70f8370adfcbce6b3a7ca1fc16d761b0"
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657"
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "3df8d35e94c33ebe54c0a8e4bb7f7c556bb14522"
+    },
+    {
+      "path": "benchmarks",
+      "type": "tree",
+      "sha": "ecf1071b857763537cd982e75f0917f2ab0c5d4e"
+    },
+    {
+      "path": "benchmarks/CMakeLists.txt",
+      "type": "blob",
+      "sha": "1dd05077597cd3a2418d3cc5280dd22cb7738239"
+    },
+    {
+      "path": "benchmarks/my_package_benchmarks.cpp",
+      "type": "blob",
+      "sha": "c8e103bc3f5b4f2ed80035c4abc5ad4cb14af4cb"
+    },
+    {
+      "path": "changelog.d",
+      "type": "tree",
+      "sha": "b279d65ceb298dfa6920b4ecaf87bde44163105b"
+    },
+    {
+      "path": "changelog.d/README.md",
+      "type": "blob",
+      "sha": "62244d24367b34f48fdf8561572f87d2f19ad480"
+    },
+    {
+      "path": "cmake",
+      "type": "tree",
+      "sha": "d55f8cfc880de9712218d4219ef33b154ed2626a"
+    },
+    {
+      "path": "cmake/Dependencies.cmake",
+      "type": "blob",
+      "sha": "df6ca5d55b8b8a297fb6b6a8bba3f8dcf5129065"
+    },
+    {
+      "path": "cmake/Documentation.cmake",
+      "type": "blob",
+      "sha": "7407562d2143d9a87aea1a02e0494d700cae2eb2"
+    },
+    {
+      "path": "cmake/PackageConfig.cmake.in",
+      "type": "blob",
+      "sha": "8c9ad12aa63c1bbb6e03b8f3c933c918a2d7eb4d"
+    },
+    {
+      "path": "cmake/PackageInstall.cmake",
+      "type": "blob",
+      "sha": "c6ae133ee23b9237ade0929069b2223a878defaa"
+    },
+    {
+      "path": "cmake/ProjectOptions.cmake",
+      "type": "blob",
+      "sha": "d42e8d735157e14ac64a897080fb5eaf125fa35e"
+    },
+    {
+      "path": "cmake/package.pc.in",
+      "type": "blob",
+      "sha": "96ea4a8f773a6b28607020601bf35fc5134c0615"
+    },
+    {
+      "path": "conanfile.py",
+      "type": "blob",
+      "sha": "f28fce3dfc5267118b6e677de8c132adebabba07"
+    },
+    {
+      "path": "dev",
+      "type": "tree",
+      "sha": "7da322139ad5fbadcfb9ecb77857816859d89031"
+    },
+    {
+      "path": "dev/log",
+      "type": "tree",
+      "sha": "f816adfdd54980fcca31257de7d8002b43649de3"
+    },
+    {
+      "path": "dev/log/issues",
+      "type": "tree",
+      "sha": "ff0123edae5c641b98c36c3d5a763c8aa071e8e8"
+    },
+    {
+      "path": "dev/log/issues/30",
+      "type": "tree",
+      "sha": "fe08edf58564a3f63f54880fde785136d87d2227"
+    },
+    {
+      "path": "dev/log/issues/30/pulls",
+      "type": "tree",
+      "sha": "fa1891f23da1974d4f2e34c36ac0a539bdb146d6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31",
+      "type": "tree",
+      "sha": "967e24dbd958b8a5092bfc7c92e59d063d061325"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/ANALYSIS.md",
+      "type": "blob",
+      "sha": "70220fab3f4ca7c2960ee82382b56ee5dad097e7"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/DEPENDENCIES.md",
+      "type": "blob",
+      "sha": "ff7b97c47fa3c4831da413dd5a926137661c459e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/NPM-LOCK.md",
+      "type": "blob",
+      "sha": "210c9220489db22a56ddabbcf20bfa5cdfe7289e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/NPM-MIGRATIONS.md",
+      "type": "blob",
+      "sha": "515f02f7368461a935c94736757eb3c8566b6e28"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/PLAN.md",
+      "type": "blob",
+      "sha": "4d792ab015b257539f3abb2dff20fd02aa9176a2"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/PYTHON-LOCK.md",
+      "type": "blob",
+      "sha": "a109f4ddd768513f6bc06ed65a7fb9353249b01c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/UPSTREAM.md",
+      "type": "blob",
+      "sha": "95b6a8c0a62d7903f505ad056cf1892f9ec35e36"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/VERIFICATION.md",
+      "type": "blob",
+      "sha": "38cfb0940498179a109b336b1de80bba17bba6c4"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/ci-logs",
+      "type": "tree",
+      "sha": "8904c1ee809ea5e8ea44632f101a20aff148ae1e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/ci-logs/links-43578484004.log",
+      "type": "blob",
+      "sha": "1edce403152330be2f1beeb631f00aa879eca879"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/ci-logs/links-43581561688.log",
+      "type": "blob",
+      "sha": "125179e7ea430ac0fa2c9db8269d38bff009c1a0"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/ci-logs/main-security-43575793401.log",
+      "type": "blob",
+      "sha": "23ef4c0792a373d47cc23b3bd2e22e72d0080006"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw",
+      "type": "tree",
+      "sha": "fafb33fc0b104a71a561d27817f746219517a074"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/actionlint-657-description.txt",
+      "type": "blob",
+      "sha": "4d219528fd63bee6ee528d1b205bfe979c8490c0"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/actionlint-657.txt",
+      "type": "blob",
+      "sha": "3ed87e4873c43b0a3272a59802a94eb83d03c87e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/actionlint-682.txt",
+      "type": "blob",
+      "sha": "0cc771e9dfe6aad655a46d7e6a90b094ec555669"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/actionlint.log",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/argparse-changelog.txt",
+      "type": "blob",
+      "sha": "e66f7bda3b68c7629df6c8b97dd0b235e2c71a8f"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/argparse-migration.txt",
+      "type": "blob",
+      "sha": "9be803852a2da65feeebd96e410b55e52be311a5"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/branch-runs-after-research.json",
+      "type": "blob",
+      "sha": "41bf941aa7d8842d842460ccfad0c59761602a6c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/branch-runs.json",
+      "type": "blob",
+      "sha": "87289f787b337337fcb017da42a3d9f74df9b157"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/clang-format-hooks.yaml",
+      "type": "blob",
+      "sha": "e67fdd1c96fd3c50798db542ad8a2f7996057ef6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/clang-tidy-wheel-issues.json",
+      "type": "blob",
+      "sha": "d27c76e7a63ba7914c3013369765c43bb5e752dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-action-actionlint.log",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-action-policy-tests.log",
+      "type": "blob",
+      "sha": "e6cd996a4f2cfcf3c1a06838349554dec3b30b94"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-action-pre-commit.log",
+      "type": "blob",
+      "sha": "152293248d8c9400eada83cd6ca3f6fec2957fe9"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-action-regression.log",
+      "type": "blob",
+      "sha": "660addcfdc6bd88ce62497bf505c10b46b223ab6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-action-zizmor-pedantic.log",
+      "type": "blob",
+      "sha": "dbcadab4accd6a89328a6eba2240c67778d8bbfa"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-action-zizmor.log",
+      "type": "blob",
+      "sha": "4f1a4e0a8763c36f6fcd9d4a699419e775665bfb"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-lint.log",
+      "type": "blob",
+      "sha": "93e153dec4eb113cba25cdda0984219d5475431b"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cmake-release.log",
+      "type": "blob",
+      "sha": "b133ad016a43fefdd35f7e862b9211582b875f8b"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/codeql-action-release.json",
+      "type": "blob",
+      "sha": "68d7ee85b7c0c49a410d95238d033ddd26d34590"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/conan-cmake-31443.json",
+      "type": "blob",
+      "sha": "0d0bb4964deac9191f292204c31f2c50fd02ec35"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/conan-cmake-issues.json",
+      "type": "blob",
+      "sha": "32687e40b6431f7a7ccd06bd63814abef663191e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/conan-cmake-versions.txt",
+      "type": "blob",
+      "sha": "196565e6f4b36ba311358e667d51c69cd6879005"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/conan-create.log",
+      "type": "blob",
+      "sha": "63523ec77896dc7bbf7501bc343bd01c415bc08f"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/consumers.log",
+      "type": "blob",
+      "sha": "2b9696ce5b6985634aadc113691f928a3bdaabe7"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cpp-lint.log",
+      "type": "blob",
+      "sha": "78b36f5b434c269d1a3815c6e0806e3a38fa4e40"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cppcheck-release.json",
+      "type": "blob",
+      "sha": "4911b038d7e08008d185f0cfcecbdd2c056833e7"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cppcheck-wheel-197.json",
+      "type": "blob",
+      "sha": "29cca62d93c471e452e4f7bf6cc6ecf48dcfc0e7"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cppcheck-wheel-issues.json",
+      "type": "blob",
+      "sha": "35ea54a4dc90c9b9551fc034b55e783a1eaa47aa"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/cppcheck-wheel-release.json",
+      "type": "blob",
+      "sha": "b1b69885b70822938c76385de7e7a10134ecbbbc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/dependency-pins-final.log",
+      "type": "blob",
+      "sha": "d506421d4ba185b77f18653a63f4d04319475e66"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/dependency-policy-tests.log",
+      "type": "blob",
+      "sha": "6537cdf11784308f124b0fbf7130873537c35a13"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/dependency-update-practices.txt",
+      "type": "blob",
+      "sha": "032bc17557d98a5570fe77c9ed9dc446d2ebabe6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/dotnet-releases.json",
+      "type": "blob",
+      "sha": "97cd486875edafb2582cdc60290cdc137074a1ea"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/doxygen.log",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/formatter-regression.log",
+      "type": "blob",
+      "sha": "8d35750bb28aead1e32ca282a3941f57d0d8162c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/get-cmake-action.txt",
+      "type": "blob",
+      "sha": "f3fa62850305cbb701f746f6d6a14fc8cf2a8739"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/get-cmake-catalog.json",
+      "type": "blob",
+      "sha": "7eb21945a3cfe036a2d29edeec61fd14016dc567"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/get-cmake-package.json",
+      "type": "blob",
+      "sha": "d3115ea1c42c0b49146fac5285cf62d14163e3a2"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/get-cmake-release.json",
+      "type": "blob",
+      "sha": "caef133d5e4a5be6876f0dbb05be4be0b9e95525"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/get-cmake-smoke.log",
+      "type": "blob",
+      "sha": "e4efa590cafbe9ab612640181c91fd01adfcd444"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/get-cmake-tag.json",
+      "type": "blob",
+      "sha": "dbfa1ce8bf46cf3a9aeaa1ea5a1592cebbe324cc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/github-releases.json",
+      "type": "blob",
+      "sha": "3bd942a9fb825711b96141544abc0a48c5f02b7e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/hooks-changelog.txt",
+      "type": "blob",
+      "sha": "8038ead86cbccd4e68227c2c5e90f8c13bc506de"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/implementation-runs.json",
+      "type": "blob",
+      "sha": "c70d952f09951a1dabe9cf4cbe56a682d846713f"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/issue-comments-final.json",
+      "type": "blob",
+      "sha": "430709f318484dfd2255698477f9af38b0c34cb3"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/issue-comments.json",
+      "type": "blob",
+      "sha": "430709f318484dfd2255698477f9af38b0c34cb3"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/issue.json",
+      "type": "blob",
+      "sha": "cc156bc4e83ed1c1540b01c4c3e65941f92591d6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/js-tokens-changelog.txt",
+      "type": "blob",
+      "sha": "2535cc8d625ddb04600b5035e5032c84e741f83a"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/js-yaml-changelog.txt",
+      "type": "blob",
+      "sha": "cb3ce3d235525ef1d465fc83a661a486b0938eba"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/js-yaml-migration.txt",
+      "type": "blob",
+      "sha": "420b2870db8005665ae1918c5d8f568d31cc803f"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/lychee-2297-description.txt",
+      "type": "blob",
+      "sha": "ec76c6a03686257489e09563593cceb7ac7838e1"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/lychee-2297.txt",
+      "type": "blob",
+      "sha": "3da9f69dae95fd814626236f08db1fcea5f52a42"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/lychee-release.json",
+      "type": "blob",
+      "sha": "b21ff376b0f49919c4d0b41558a8a817d268f81a"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/macos26-software.txt",
+      "type": "blob",
+      "sha": "df5d3950c08c80e3a8a6caa99084261dbd6a50d2"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/main-runs.json",
+      "type": "blob",
+      "sha": "529d87830cf4d5c41892a063d926c9e793f9bf3b"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/merged-prs.json",
+      "type": "blob",
+      "sha": "ccb2db68d6e08501e6703a4e8590d555a4e750ce"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native-audit.log",
+      "type": "blob",
+      "sha": "a4fe8d48c83c9d048738b3c1565a28872135496b"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native",
+      "type": "tree",
+      "sha": "965d75a460f88414d55b1e6982dcc734701ae06e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native/cmake-tools.json",
+      "type": "blob",
+      "sha": "c6c4edb123241b90c48f814a76923fc5b0a0939a"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native/developer-graph.json",
+      "type": "blob",
+      "sha": "2452d43e97527b89d181a94f29e9edbc38957bb6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native/project-graph.json",
+      "type": "blob",
+      "sha": "5263017e5ff0d0e1eb57f6ddf27c4f982f083522"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native/resolved.cdx.json",
+      "type": "blob",
+      "sha": "eb90c8978ce90710c0bce63729b19e23c5b23927"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native/status.json",
+      "type": "blob",
+      "sha": "c7ba58b7bc5bf35bf5a2d6cec325fd2f692716aa"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native/vcpkg-coordinates.json",
+      "type": "blob",
+      "sha": "f2cc87cf8b481134c51863483c604b2bff850ee7"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/native/vcpkg-plan.txt",
+      "type": "blob",
+      "sha": "cecf4e527d9c1f5fb4952a87ca876c7d8b4128c0"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-audit.json",
+      "type": "blob",
+      "sha": "e48283e3151467f0f9d7c2341c61c77ac2f9feca"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-ci.log",
+      "type": "blob",
+      "sha": "d159ee6cdc0091faa7484a294b812d50825652d4"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-cli-advisories-report.json",
+      "type": "blob",
+      "sha": "29ede67e62bf700d22c140dd3f0d2e221bd974b8"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-cli-audit.json",
+      "type": "blob",
+      "sha": "98fd212b66a7b544229416f97738a91d5ad39b22"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-direct.json",
+      "type": "blob",
+      "sha": "263ec1e75cc23e9af2b22eb2a4ef18b8801f0f30"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-esm-guide.txt",
+      "type": "blob",
+      "sha": "30b3fd8cef7bebd7aef87b09104ca29783a24dfe"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-glob-issues.json",
+      "type": "blob",
+      "sha": "ee4cad9299ea30e6fb7a1759f80eb6a33d61186f"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-lock-research.log",
+      "type": "blob",
+      "sha": "6da7a8db38a2d6dcb247eb1f4588fd763cee7913"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-lock.json",
+      "type": "blob",
+      "sha": "230e1280cb2b3aba55bb06c141209fb3524d766c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-major-migrations.json",
+      "type": "blob",
+      "sha": "2e213a0c529c66636b90ef6c03ee897f4ea7de52"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-major-probe.log",
+      "type": "blob",
+      "sha": "05b5c8c625f85d98faa4b5d4f0c6830530b94cc5"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-minimatch-issues.json",
+      "type": "blob",
+      "sha": "6cd858d52c540d837f40a32a16b2ffd6d3f87c73"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-resolution.log",
+      "type": "blob",
+      "sha": "57e962d52d900781a885717d7d51fa0da14e2aca"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-test.log",
+      "type": "blob",
+      "sha": "d48cfc2fc9021eb4eda456853c23c4360a09cab9"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-upstream-reports.json",
+      "type": "blob",
+      "sha": "3ac45d43d3582d3f96578109b0df7633b1e3983a"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/npm-upstream-search.json",
+      "type": "blob",
+      "sha": "aa3a9633a7cf60b56085d470cffa1b1eafba898a"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pip-audit.json",
+      "type": "blob",
+      "sha": "a82a23fc92759d16a6588030f1abb3800220cdee"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pip-audit.log",
+      "type": "blob",
+      "sha": "5c418afc9a53c075fb2b41bfa8ed0b56fcfef5dd"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pr-conversation-final.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pr-conversation.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pr-inline-comments.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pr-inline-final.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pr-reviews-final.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pr-reviews.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pr.json",
+      "type": "blob",
+      "sha": "6481ebb995463a5f6aad769f9ced03a64264122c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pre-action-replacement-runs.json",
+      "type": "blob",
+      "sha": "8704c02203473434410a18394b140cfaadb533ea"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pre-commit-clean.log",
+      "type": "blob",
+      "sha": "a9eebe61f4dd9edd8583abf905db6b1641d0cfad"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pre-commit-final.log",
+      "type": "blob",
+      "sha": "a9eebe61f4dd9edd8583abf905db6b1641d0cfad"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pre-commit-hooks.json",
+      "type": "blob",
+      "sha": "5c29230b13686ba3904c25e44d962fcbb86fe854"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pre-commit-review.log",
+      "type": "blob",
+      "sha": "0612152cdc55f3738e38255e9b2e8b3fcb4782ca"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pypi-direct.json",
+      "type": "blob",
+      "sha": "565f02063a5463e069790d1fc2dbb86fbd8e9506"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/pypi-lock.json",
+      "type": "blob",
+      "sha": "d5d7f3201107842005bbb8afa16ee53d62d795fd"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/python-stable-tags.json",
+      "type": "blob",
+      "sha": "1a50ea3b00d709b7e7f70c9a15b62a25f1bd843e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/registry-research.log",
+      "type": "blob",
+      "sha": "9604b3a59efb4c488ee071f5da735b8f02bd6a9f"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/ruamel.yaml.clib.json",
+      "type": "blob",
+      "sha": "c9b59411250909ac4ad029af6b4d94f2ccf5e794"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/ruamel.yaml.json",
+      "type": "blob",
+      "sha": "475652d22b53361eb7052e16d7e0fc4355c207be"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/runner-images.txt",
+      "type": "blob",
+      "sha": "cbb0ec6433933cd83d6c749bffbb24a2513388be"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/secretlint-release.json",
+      "type": "blob",
+      "sha": "c780559ee038e1e51fc91d8b16bd7ac3703003d3"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/secretlint-transitive-issues.json",
+      "type": "blob",
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/setup-cmake-deprecation-before.log",
+      "type": "blob",
+      "sha": "1a61cd8aba6419a32b7d286a0f100e0d7060a54d"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/setup-cmake-pipeline-warnings.log",
+      "type": "blob",
+      "sha": "356e2beaf2907fd424745d1377d7c9beae3a1100"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/setup-cmake-release.json",
+      "type": "blob",
+      "sha": "6090e4ac0dc22fac12d349ff19c5627d903e1945"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/setup-cmake-report-url.txt",
+      "type": "blob",
+      "sha": "2441a10ba594d6e2cc3d627baa538a9f6b719b68"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/setup-cmake-warning-97.json",
+      "type": "blob",
+      "sha": "621353b803b8ae71cc2530f5660e755b73fb60d8"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/setup-node-release.json",
+      "type": "blob",
+      "sha": "798c32e9f2b6a4c10db537ca5f92199adf351b7c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/sub-issues.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/textlint-transitive-issues.json",
+      "type": "blob",
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/ubuntu26-software.txt",
+      "type": "blob",
+      "sha": "9f822d9b2cf05c0bc2295d225c6c89603d08e38a"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/upstream-actionlint-issues.json",
+      "type": "blob",
+      "sha": "61fa2341c59ba12a3aacca3e7009c6bdeed5de00"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/upstream-conan-issues.json",
+      "type": "blob",
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/upstream-lychee-issues.json",
+      "type": "blob",
+      "sha": "23fdf9c02f2a715194613e58f3197556990bd8cb"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-benchmark-issues.json",
+      "type": "blob",
+      "sha": "d5e9fc2c9b78823b74d17c07687f73c76cff35a8"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-benchmark-report.json",
+      "type": "blob",
+      "sha": "adfdc58eb23e9ce808149340a3035372d2dbf0cf"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-benchmark.json",
+      "type": "blob",
+      "sha": "808e5b505be139b398ceda6530ceea3e4ab35a6b"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-build.log",
+      "type": "blob",
+      "sha": "3fa70f7bc559e9befe4771e6db56c84d74e1d98e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-core-after.log",
+      "type": "blob",
+      "sha": "fc58e9f986500a84df4cf087d289c68b1fb425d6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-feature-regression.log",
+      "type": "blob",
+      "sha": "9287a268abe74240aead08fcd2abf7c22a64d5ff"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-feature-report-url.txt",
+      "type": "blob",
+      "sha": "5c5b68d41f2c7c3ea5b1e88584c433a4f61d89f3"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-feature-search.json",
+      "type": "blob",
+      "sha": "cec319d1680502fbee8ff2e144579be0338f1803"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-gtest.json",
+      "type": "blob",
+      "sha": "eaa2fbd7976df283fddb434b97b05c92597cff2e"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-master.json",
+      "type": "blob",
+      "sha": "a0c7989946d96c3adb74127ddfb00202e79cb897"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-tools-before.log",
+      "type": "blob",
+      "sha": "3ae09dd7ba981b2ebacf4475d4777a148e00dff6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/vcpkg-tools-search.json",
+      "type": "blob",
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/windows2025-software.txt",
+      "type": "blob",
+      "sha": "6d5d43293d7530a2687ae1cd50c7864da41ec6ea"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/zizmor-action-175.json",
+      "type": "blob",
+      "sha": "f3a348ac6caeadd7b162c8c6fb3118544400051c"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/zizmor-action-issues.json",
+      "type": "blob",
+      "sha": "44bdb49a98556294b7a24c210874a9298ee53693"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/zizmor-action-release.json",
+      "type": "blob",
+      "sha": "e0298827d8c2cc16fb97143fc7f6e9822fe571bd"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/zizmor-pedantic.log",
+      "type": "blob",
+      "sha": "2bac40bc4490afbf24da6c3b66ab11d6f35b9cd6"
+    },
+    {
+      "path": "dev/log/issues/30/pulls/31/raw/zizmor.log",
+      "type": "blob",
+      "sha": "f480816e75af86449b2d070edcf6be02f80f548d"
+    },
+    {
+      "path": "dev/log/issues/33",
+      "type": "tree",
+      "sha": "ab6adc00da72f41b8178bac46d0a6c97344c7db1"
+    },
+    {
+      "path": "dev/log/issues/33/pulls",
+      "type": "tree",
+      "sha": "5b8c37195c01b62f4afe81467f72db7c1a6f5773"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34",
+      "type": "tree",
+      "sha": "0affdb58efdd070996cb341aab4b1e31a1cfa1ce"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/ANALYSIS.md",
+      "type": "blob",
+      "sha": "1971350ce77147cb146643c1ff50905287166435"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/DEPENDENCIES.md",
+      "type": "blob",
+      "sha": "37b0bfd9add9db34a43d7241101e4f721b758bbd"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/NPM-CLI.md",
+      "type": "blob",
+      "sha": "36911c8773aa8623ffa75576289574e731173d63"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/NPM-LOCK.md",
+      "type": "blob",
+      "sha": "274aa679fdcbc877c4044b53d603729369b42101"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/PLAN.md",
+      "type": "blob",
+      "sha": "c701d1d0194001030c23ef025a2cf9a54ee2dc75"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/PR-BODY.md",
+      "type": "blob",
+      "sha": "c55ff135ef978feb19e1e326be1d9c674903c01a"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/PYTHON-LOCK.md",
+      "type": "blob",
+      "sha": "a1706a8da00ead08010b1f91775c5b75a2b73fa1"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/SELF-REVIEW.md",
+      "type": "blob",
+      "sha": "001b2d10c5be59a11d5d0e375bbb70118da1d4fa"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/UPSTREAM.md",
+      "type": "blob",
+      "sha": "2b7cbb12a10ec1aba43dc015cb43f1afed5eb0b4"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/VALIDATION.md",
+      "type": "blob",
+      "sha": "66208f2613e10d8b0f473c61cfac9ae7f559afd6"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/ci-logs",
+      "type": "tree",
+      "sha": "3d6ac5431800e6b2b2425b041eb5078636200211"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/ci-logs/pipeline-pr-43626041805.log",
+      "type": "blob",
+      "sha": "c79238c5c27f8d09dbc088c4f8bc5d6175407def"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/ci-logs/security-main-43623795378.log",
+      "type": "blob",
+      "sha": "fde9f7e868e376e9a1e022971e1fab780e3e9c6e"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/ci-logs/security-pr-43626041895.log",
+      "type": "blob",
+      "sha": "695915671188be4194382435d0cf449d2be43849"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/issue-comments-final.json",
+      "type": "blob",
+      "sha": "599bb3cbb255c88661947c5192f9df0374308e88"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/issue-comments.json",
+      "type": "blob",
+      "sha": "599bb3cbb255c88661947c5192f9df0374308e88"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/issue.json",
+      "type": "blob",
+      "sha": "6a4de0d6962cf683a134e1fb6ea0d5141aaabc09"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/pr-comments-final.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/pr-initial.json",
+      "type": "blob",
+      "sha": "d44b966d5c112d6695b38150f6595eaef866f721"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research",
+      "type": "tree",
+      "sha": "87600936083b315288f85311eef6db1b5b370da1"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/actionlint-image.txt",
+      "type": "blob",
+      "sha": "097ccf3fcdc6f50e5a34d2f6ced53c012a7656b7"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/active-manifests.txt",
+      "type": "blob",
+      "sha": "1a9c4fcfb5f0e653ec101639fb55132c5738ad8e"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/branch-runs-before-push.json",
+      "type": "blob",
+      "sha": "5b76c99b6ea646d7f8a0ca8968c33a58d74e40b7"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/branch-runs-first-push.json",
+      "type": "blob",
+      "sha": "3879ae957dedcbdeeff5e426fdbfacc4a26420d3"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/branch-runs-verified-46dfbdb.json",
+      "type": "blob",
+      "sha": "50453b704c16a9ddd1f9a7070d52b6244fe3d741"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/checks-first-push.json",
+      "type": "blob",
+      "sha": "38968f0d5f42d5d8566a5b07039820ba3d15c476"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/checks-verified-46dfbdb.json",
+      "type": "blob",
+      "sha": "8089fc0f08d20923bde30f853007907f5679dedf"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb",
+      "type": "tree",
+      "sha": "a47d434351f398523e8d979252ce0c406fcdadf4"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb/cmake-tools.json",
+      "type": "blob",
+      "sha": "c6c4edb123241b90c48f814a76923fc5b0a0939a"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb/developer-graph.json",
+      "type": "blob",
+      "sha": "2803a0987d6e6dda116d3d148c0cc69b2d5c89e8"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb/project-graph.json",
+      "type": "blob",
+      "sha": "971b9b9a62e0110734b3dc8ae33dfa6e0cdf7d26"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb/resolved.cdx.json",
+      "type": "blob",
+      "sha": "eb90c8978ce90710c0bce63729b19e23c5b23927"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb/status.json",
+      "type": "blob",
+      "sha": "c7ba58b7bc5bf35bf5a2d6cec325fd2f692716aa"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb/vcpkg-coordinates.json",
+      "type": "blob",
+      "sha": "f2cc87cf8b481134c51863483c604b2bff850ee7"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ci-native-46dfbdb/vcpkg-plan.txt",
+      "type": "blob",
+      "sha": "12d9f883ad2ab033476003743b4007c7c9e6eb16"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/conan-cmake-versions.txt",
+      "type": "blob",
+      "sha": "be81fe14babe836c238f9453ff9a6019e1872fc3"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependabot-baseline-issues.json",
+      "type": "blob",
+      "sha": "d4535fe51923033e33e7c246d0dc7d7606626263"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependabot-report-url.txt",
+      "type": "blob",
+      "sha": "f4e9f2538dbcca9faf11314b0aba2e49d5e15e4b"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependabot-report.md.txt",
+      "type": "blob",
+      "sha": "73e475c5d450a13244daa128d499198d8f2db139"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependabot-vcpkg-issues.json",
+      "type": "blob",
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependabot-vcpkg-latest-version-finder.txt",
+      "type": "blob",
+      "sha": "ce74c8633a2e0f606e04fcdcfa26436ea83bd0aa"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependabot-vcpkg-update-checker.txt",
+      "type": "blob",
+      "sha": "1c6641925182058e3ce4a5467258e7040bcb72e0"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependency-graph-comparison.json",
+      "type": "blob",
+      "sha": "f23f8b4b34aa9854518192e7201b1a0309d230c3"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dependency-update-best-practices.md.txt",
+      "type": "blob",
+      "sha": "032bc17557d98a5570fe77c9ed9dc446d2ebabe6"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/dotnet-index.json",
+      "type": "blob",
+      "sha": "97cd486875edafb2582cdc60290cdc137074a1ea"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/enable-dependency-graph.txt",
+      "type": "blob",
+      "sha": "d0261655200710f50ab26d243e9f1f99e835ce83"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/evidence-stat.txt",
+      "type": "blob",
+      "sha": "81235ab373f52956a1aa057bf15111c9557842f0"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/file-size-final.log",
+      "type": "blob",
+      "sha": "7d34971304f2be70e8d16d28b501893fc1d5e30c"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/file-size.log",
+      "type": "blob",
+      "sha": "26e25148e941be1c649400c9a9a936a46c65ef39"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/github-releases.json",
+      "type": "blob",
+      "sha": "115934301b0db09b28e8387d5c28ac8b35054460"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/macos26-software.txt",
+      "type": "blob",
+      "sha": "46488458459c316ca463633b5d3e2c17fc50e5d3"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/main-pipeline-jobs.json",
+      "type": "blob",
+      "sha": "3f4020a884ed21937c99d7349a11bfa40d43c127"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/main-runs-final.json",
+      "type": "blob",
+      "sha": "1b3f3e2da80049bdd751b69e4a9e9f54728648e0"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/main-runs-initial.json",
+      "type": "blob",
+      "sha": "64181cbfa33721efb323dea6481ebff7eabbd50e"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/main-security-jobs.json",
+      "type": "blob",
+      "sha": "aefa86cbca0e2a339404ae4991cd318ad8d26b96"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/node-checksum.txt",
+      "type": "blob",
+      "sha": "36238311e6663d4fc149bdbd853f3c85141041cf"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/node-releases.json",
+      "type": "blob",
+      "sha": "f1057b29c20c8db208326050b689c7fea25af589"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-check-updates-latest.json",
+      "type": "blob",
+      "sha": "2b61f667653492952077a593342660a2ee1e6077"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-check-updates.log",
+      "type": "blob",
+      "sha": "70cf3ce965d82ebb3a5873752da3cca3d4f9e219"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-cli-audit-install.log",
+      "type": "blob",
+      "sha": "82b95d5e4bb30c2a2424ffb06f4b1cca902372db"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-cli-audit-stderr.txt",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-cli-audit.json",
+      "type": "blob",
+      "sha": "d9498be459406d9aa99d627a8256899ecbf11c64"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-cli-probe.log",
+      "type": "blob",
+      "sha": "64386f158e8bf7d8a899d25a075870e1631b9e29"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-cli-tree.json",
+      "type": "blob",
+      "sha": "aaeadd762956eb3cb4168b1624cec508692bbe3c"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-install-upgrade.log",
+      "type": "blob",
+      "sha": "7d828769a9bc5556dc3c3f9500080987170bb282"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-latest.json",
+      "type": "blob",
+      "sha": "1c54e75a24c96911d897939685c1d8990d4235ab"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-lock.json",
+      "type": "blob",
+      "sha": "bfcebdf16bc0224a9a9ffde29b09a569e77b7a67"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-project-audit.json",
+      "type": "blob",
+      "sha": "e48283e3151467f0f9d7c2341c61c77ac2f9feca"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/npm-test-after.log",
+      "type": "blob",
+      "sha": "c9e0f65a3faf754f5f59d218efadb319554fd17a"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pip-audit.json",
+      "type": "blob",
+      "sha": "8dea01950d5b4bd26e30281c282bd79d665e3d3f"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pip-audit.log",
+      "type": "blob",
+      "sha": "5c418afc9a53c075fb2b41bfa8ed0b56fcfef5dd"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pipeline-first-results.json",
+      "type": "blob",
+      "sha": "c9e4e0dba0fa2bb0e238ff2db750f586be0fdc9f"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pr-32.json",
+      "type": "blob",
+      "sha": "b0ef6528d6aa6156a9adc9b5e74474f9222b7e20"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pr-changed-files.txt",
+      "type": "blob",
+      "sha": "4f09d1a7335dc98b795eb78c8afbe5f1bedc8399"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pr-edit.txt",
+      "type": "blob",
+      "sha": "e6038442cf4fe4ca67b7e918b2b93c1ecfb3e541"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pr-midpoint.json",
+      "type": "blob",
+      "sha": "34c79f9d63e2e1f50e21fae536a7098589da4f62"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pr-ready.txt",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pr-reviewed.json",
+      "type": "blob",
+      "sha": "ab76a7512b43d643e9a06c8244eee630886d509f"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pre-commit-autoupdate.log",
+      "type": "blob",
+      "sha": "cd710e684802f16235b208a068aa873806d46998"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pre-commit.log",
+      "type": "blob",
+      "sha": "8b539cd0f50ebe3c54e7226e7321bee541d0b4e8"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pypi-direct.json",
+      "type": "blob",
+      "sha": "e5c69d70b123d2a27e4fd6556f23d7e322b016af"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/pypi-lock.json",
+      "type": "blob",
+      "sha": "039b017dbe5b19cd66f6d5d616dca1f9ff38e6cc"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/python-lock-regeneration.log",
+      "type": "blob",
+      "sha": "841e16b62905fe21358815079cc975fc6a5f100d"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/python-tests.log",
+      "type": "blob",
+      "sha": "4e9de0b41e718f8f9610efb63eb6fc7a90b7b90c"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/rc-config-loader-package.json",
+      "type": "blob",
+      "sha": "ede08d0060c50705342f9d73af9bc058678074f8"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/rc-config-loader-readme.txt",
+      "type": "blob",
+      "sha": "210cedaead2c7fe1619c04ce1169f1f067efe5b9"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/rc-config-loader-release.json",
+      "type": "blob",
+      "sha": "6218c6ebbcfc3de21b00fc5709308a93ac4df430"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/rc-loader-before.log",
+      "type": "blob",
+      "sha": "49086a30fdbbf3573ddc8194cb52dc217d54afb2"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/recent-prs.json",
+      "type": "blob",
+      "sha": "85389b4adccc6450eb2eb506e8fd56847b7c1ad4"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/related-baselines.json",
+      "type": "blob",
+      "sha": "6570f5ab40eac5698eae9f7bc516f1a72efdee58"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/repository-secret-names.json",
+      "type": "blob",
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/repository-security-state.json",
+      "type": "blob",
+      "sha": "c182ad4633a38f0c748685fbc0a8829d7fc15ffe"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/secretlint-loader-issues.json",
+      "type": "blob",
+      "sha": "9b4ddd7ee70b31357f3969d9410cca02163f6456"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/secretlint-report-url.txt",
+      "type": "blob",
+      "sha": "0a79114a980bd88d771c2e4389944efbf7ea9e29"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/secretlint-report.md.txt",
+      "type": "blob",
+      "sha": "9ca583e9ee70f7590aef70accf734fe28f1de226"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/ubuntu26-software.txt",
+      "type": "blob",
+      "sha": "9f822d9b2cf05c0bc2295d225c6c89603d08e38a"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream-rc-config-loader-30.json",
+      "type": "blob",
+      "sha": "9f295d8c58885d7f5a343bc3d957b5dbb3d917b3"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream",
+      "type": "tree",
+      "sha": "649b745580158c01973282cf3532076337d51893"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/ajv-validator-ajv-2705.json",
+      "type": "blob",
+      "sha": "de36d3c07749a9f205817bf34185085949304a86"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/azu-rc-config-loader-30.json",
+      "type": "blob",
+      "sha": "acbd7bf91f40754f271b3e4c24d7037de2882a65"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/conan-io-conan-center-index-31443.json",
+      "type": "blob",
+      "sha": "757700af29500312f27d89a58277130ceaaa872a"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/gajus-table-246.json",
+      "type": "blob",
+      "sha": "2b0d0cb72a2427ef952185b35852733bb4ebc0bd"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/jslicense-spdx-correct.js-46.json",
+      "type": "blob",
+      "sha": "db971a53839f4b2f62babc66a9cab577d5963f56"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/jwlawson-actions-setup-cmake-97.json",
+      "type": "blob",
+      "sha": "f205db713f240dac2683a189ae5437ca1a6a602f"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/kemitchell-validate-npm-package-license.js-16.json",
+      "type": "blob",
+      "sha": "655258b428c63aef684d88f4adaea80c090ccf3c"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/lycheeverse-lychee-2297.json",
+      "type": "blob",
+      "sha": "069844c2efa5ff466b532cc35d762725c3259ca7"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/microsoft-vcpkg-55056.json",
+      "type": "blob",
+      "sha": "6245116872aefc8e372d6eae3c9c9e6fc0e1309a"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/msclock-cppcheck-wheel-197.json",
+      "type": "blob",
+      "sha": "061ef8e202f5ed60015deb0b6c6074c61b848ea0"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/npm-cli-10299.json",
+      "type": "blob",
+      "sha": "871aee828c7f4472203c1fa0a2fb8ed3ef718a32"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/rhysd-actionlint-654.json",
+      "type": "blob",
+      "sha": "92547caf3d5e2e739c9fa612efbd2402c49a575d"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/rhysd-actionlint-657.json",
+      "type": "blob",
+      "sha": "39713b3ad328bbee4105bbc2fe04790e7e981a62"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/rhysd-actionlint-682.json",
+      "type": "blob",
+      "sha": "2f0a8c7d59fd78d04bd30d90c7853e23a23278b0"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/secretlint-secretlint-1831.json",
+      "type": "blob",
+      "sha": "4102bebd3fdf0cdec22efc69c5246813d7b9f935"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/sindresorhus-parse-json-54.json",
+      "type": "blob",
+      "sha": "56b083fa06687af5de4510fe279d0cff9dc3a252"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/sindresorhus-read-pkg-35.json",
+      "type": "blob",
+      "sha": "3b9a260f4564841696a5f9709bebb91b1c697135"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/sindresorhus-terminal-link-29.json",
+      "type": "blob",
+      "sha": "53939055087f92c17adc97a752a0177e994ea143"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/ssciwr-clang-tidy-wheel-133.json",
+      "type": "blob",
+      "sha": "c0a65c98ab109c77f8a010c56b7dbe6f271e7035"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/summary.json",
+      "type": "blob",
+      "sha": "0790cb30e39213336937c11ed3bc90b216f56b49"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/textlint-textlint-2179.json",
+      "type": "blob",
+      "sha": "7da97df14f05d05552547debc50c6073289b63cc"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/upstream/zizmorcore-zizmor-action-175.json",
+      "type": "blob",
+      "sha": "a615cff00438da0bdb2d7c0d8ef1517fba9f1f1c"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-ancestry.json",
+      "type": "blob",
+      "sha": "2d30262dfe4e964b0bd7485316f22ed75180c11e"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-before-benchmark-vcpkg.json",
+      "type": "blob",
+      "sha": "808e5b505be139b398ceda6530ceea3e4ab35a6b"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-before-gtest-vcpkg.json",
+      "type": "blob",
+      "sha": "eaa2fbd7976df283fddb434b97b05c92597cff2e"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-before-scripts-vcpkg-tool-metadata.txt",
+      "type": "blob",
+      "sha": "ca63446e52c46cd6fd1556f16086ee95e7cfcf69"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-before-vcpkg-cmake-config-vcpkg.json",
+      "type": "blob",
+      "sha": "d9c6b6dc1819f7a287f3d3cc03ab580ead8a2d01"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-before-vcpkg-cmake-vcpkg.json",
+      "type": "blob",
+      "sha": "54af6712959fa8a725767150f4412745a7126d63"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-head.json",
+      "type": "blob",
+      "sha": "6870f69e0ec9bf693050fc29a8d9861482f68a12"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-latest-benchmark-vcpkg.json",
+      "type": "blob",
+      "sha": "808e5b505be139b398ceda6530ceea3e4ab35a6b"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-latest-gtest-vcpkg.json",
+      "type": "blob",
+      "sha": "eaa2fbd7976df283fddb434b97b05c92597cff2e"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-latest-scripts-vcpkg-tool-metadata.txt",
+      "type": "blob",
+      "sha": "c3087de27174b5f166face31281c434d9f1f0fcf"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-latest-vcpkg-cmake-config-vcpkg.json",
+      "type": "blob",
+      "sha": "d9c6b6dc1819f7a287f3d3cc03ab580ead8a2d01"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/vcpkg-latest-vcpkg-cmake-vcpkg.json",
+      "type": "blob",
+      "sha": "54af6712959fa8a725767150f4412745a7126d63"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/research/windows2025-software.txt",
+      "type": "blob",
+      "sha": "5be7b110e55f71e7d05aeb377c22e241f11c34b7"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/review-comments-final.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/review-comments.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/reviews-final.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/reviews.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "dev/log/issues/33/pulls/34/sub-issues.json",
+      "type": "blob",
+      "sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "docs",
+      "type": "tree",
+      "sha": "7839ff8ce880fc4a29e2671f6262af3f994854ce"
+    },
+    {
+      "path": "docs/case-studies",
+      "type": "tree",
+      "sha": "51d9f82c400838eafdcfc57f11e229b6eefdd8fe"
+    },
+    {
+      "path": "docs/case-studies/issue-1",
+      "type": "tree",
+      "sha": "cce81c11fe8fc34e4b1d2fe601a83b74271aeecd"
+    },
+    {
+      "path": "docs/case-studies/issue-1/CICD-COMPARISON.md",
+      "type": "blob",
+      "sha": "d23e03f10bfc091f30cbbff669349cbe5b12f7cd"
+    },
+    {
+      "path": "docs/case-studies/issue-1/ONLINE-RESEARCH.md",
+      "type": "blob",
+      "sha": "deb105ffb82e4f25c01d14bd8921d7d71d39bab1"
+    },
+    {
+      "path": "docs/case-studies/issue-1/README.md",
+      "type": "blob",
+      "sha": "beb86d17060edeb7bfd441a675075c70309007f7"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data",
+      "type": "tree",
+      "sha": "d14747918e6264cd3afffadd76e3403f61108f31"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/README.md",
+      "type": "blob",
+      "sha": "c1804164bc0701628210686c033d977471de41ae"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/issue-1.json",
+      "type": "blob",
+      "sha": "ac73423b0a334d00ee88593769106668da716d90"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows",
+      "type": "tree",
+      "sha": "8daab9e59e5e2cc96ae6d3c8b4ac542f907da86f"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Data.Doublets-cpp-CMakeLists.txt",
+      "type": "blob",
+      "sha": "012b18fad9889b67876c5914b44ddda754a5818b"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Data.Doublets-cpp-conanfile.txt",
+      "type": "blob",
+      "sha": "6eb78305593395c18ec9af254098c2e9f31b2b99"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Data.Doublets-cpp-install-local-conan-dependencies.sh",
+      "type": "blob",
+      "sha": "a6de532e41b6d2d38742768bc4dcbbe988bc791b"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Data.Doublets-cpp-test.yml",
+      "type": "blob",
+      "sha": "fc4d56bdf75b8abba0367ee8d1b1faf31402eeba"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Data.Doublets-deploy-cpp.yml",
+      "type": "blob",
+      "sha": "93049347cfb7a836f826827b4231763c78174018"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Disposables-cpp.yml",
+      "type": "blob",
+      "sha": "f9ddc21f31ca61d400d0ed66cdf6833f4f9ada82"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Documentation-cpp.yml",
+      "type": "blob",
+      "sha": "f9ddc21f31ca61d400d0ed66cdf6833f4f9ada82"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-.github-scripts-check-cpp-docs.py",
+      "type": "blob",
+      "sha": "d7bca5923e7106bc5b272a1b557353ebbddc39ae"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-codeql.yml",
+      "type": "blob",
+      "sha": "01bdd8a626d5a5bdae7cc357e8fe8744a0599a48"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-cpp-CMakeLists.txt",
+      "type": "blob",
+      "sha": "acda0f3cd6cefb2934d14187d010a105c496d483"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-cpp-Doxyfile",
+      "type": "blob",
+      "sha": "da8a1e3be0b94f6bf4e9cbfba3387fbd1392df3d"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-cpp-Platform.Interfaces.TemplateLibrary.nuspec",
+      "type": "blob",
+      "sha": "662458940c4444dff745832a8b315e58681d1c30"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-cpp-conanfile.txt",
+      "type": "blob",
+      "sha": "66222ebfac4fdd6415bdd0201ea273e324609b80"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-cpp-docs.yml",
+      "type": "blob",
+      "sha": "904d8356b3bafad46eab95ee201c5539eb1b2107"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-cpp-test.yml",
+      "type": "blob",
+      "sha": "fc4d56bdf75b8abba0367ee8d1b1faf31402eeba"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-deploy-cpp.yml",
+      "type": "blob",
+      "sha": "96fa94b68ef347a9c386d640b9ca891ec32bf06c"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Interfaces-readme-badges.yml",
+      "type": "blob",
+      "sha": "df4664d0ea358dc2ac9de8d26576bb8b4ab82d0e"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Numbers-cpp-CMakeLists.txt",
+      "type": "blob",
+      "sha": "1285374ed568197d4b119d12a4558dbc3798bf2d"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Numbers-cpp-test.yml",
+      "type": "blob",
+      "sha": "fc4d56bdf75b8abba0367ee8d1b1faf31402eeba"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Numbers-deploy-cpp.yml",
+      "type": "blob",
+      "sha": "93049347cfb7a836f826827b4231763c78174018"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Numbers-rust.yml",
+      "type": "blob",
+      "sha": "2c25037f45bb307b09d3011e006da1ce18a25151"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Scripts-MultiProjectRepository-publish-cpp-release.sh",
+      "type": "blob",
+      "sha": "f6f2ebd4bb129051e8d984f853a3eda67851e4c6"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Scripts-MultiProjectRepository-push-cpp-nuget.sh",
+      "type": "blob",
+      "sha": "5951f839edd33ea05d0f431729f5856f25395f42"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Scripts-MultiProjectRepository-read_cpp_package_info.sh",
+      "type": "blob",
+      "sha": "e9d167c64677b978d5e4fcbe55f476c4d332b637"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Settings-.clang-format",
+      "type": "blob",
+      "sha": "c8204603cef5be3d8b2f8fd332b114c29bfbd8fd"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Workflows-cpp-test.yml",
+      "type": "blob",
+      "sha": "2f73ae374d02dc42a40e139f2e9625a4f82b51ff"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Workflows-cpp.yml",
+      "type": "blob",
+      "sha": "310b567d3c405d5c12975f87bfb169f8b86d81d1"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Workflows-deploy-cpp.yml",
+      "type": "blob",
+      "sha": "b99ce9fa6493bc869d7bd5d0d098bd54ac56c5cb"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Workflows-get-cpp-conan-package-info.yml",
+      "type": "blob",
+      "sha": "1986836e04ebcdc64c7a8d7fb677e2fac656fe17"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Workflows-get-cpp-package-info.yml",
+      "type": "blob",
+      "sha": "abe5ed0a441eb1e4bd6c3f4643db12858f2d0c46"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/Workflows-publish-to-conan.yml",
+      "type": "blob",
+      "sha": "f850b4d318a6298430c0ad1a3415f9a066ceb0c7"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/conan-center-index-platform.interfaces-conandata.yml",
+      "type": "blob",
+      "sha": "25b51e862badd7d82af4619df98d2eb9ff678c8a"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/conan-center-index-platform.interfaces-conanfile.py",
+      "type": "blob",
+      "sha": "b269b0438ae49ef5966e6992fd6fc9eb23701e52"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/conan-center-index-platform.interfaces-test_package-CMakeLists.txt",
+      "type": "blob",
+      "sha": "b54dd14513b95411602b8af4398c6862e0cb0ede"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/conan-center-index-platform.interfaces-test_package-conanfile.py",
+      "type": "blob",
+      "sha": "e845ae751a3017500460465eeacd874fd96cec9d"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-cpp-workflows/linksplatform-Files-TemplateLibrary.targets",
+      "type": "blob",
+      "sha": "174d2d1fd12645c764866f183e33f8634fed3984"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/linksplatform-repos.json",
+      "type": "blob",
+      "sha": "bc02b3d960f680505e089a4bd1d09cb3f6d73500"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw",
+      "type": "tree",
+      "sha": "3dcdb7315ac4464bf4c74bf24cfc58a16f01f8af"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/conan-center-index-platform-prs.json",
+      "type": "blob",
+      "sha": "7dd620ef3e707293ccf5f7e9e01986bd3f6088fd"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/conancenter-upstream-platform-recipes.txt",
+      "type": "blob",
+      "sha": "d209041d5c2359ca27938cf78fdbc41a72dcb9d4"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/cpp-repo-probe.txt",
+      "type": "blob",
+      "sha": "5474d5bfbb1d81491f9dbb6539e2316ed791d455"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/cpp-repos.txt",
+      "type": "blob",
+      "sha": "7830b8d9708eb3fae584e30b5b018d7dc4da46b6"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/hive-mind-CI-CD-BEST-PRACTICES.md.txt",
+      "type": "blob",
+      "sha": "5368e672573b30febd5613fbd0ef02caf843fd3e"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/interfaces-deploy-cpp-failed-run-36213155523.txt",
+      "type": "blob",
+      "sha": "63ec27f02c42059e1519ae8158146ccc9e2287e8"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/interfaces-recent-runs.json",
+      "type": "blob",
+      "sha": "c7e1cf78e0719641554dbaf84c5d0421e15dc61d"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/interfaces-releases.txt",
+      "type": "blob",
+      "sha": "be938606288366b684661a4b86028ebe604f31c1"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/linksplatform-Files-TemplateLibrary.targets.txt",
+      "type": "blob",
+      "sha": "174d2d1fd12645c764866f183e33f8634fed3984"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/linksplatform-conan-center-index-platform.interfaces-conandata.yml.txt",
+      "type": "blob",
+      "sha": "25b51e862badd7d82af4619df98d2eb9ff678c8a"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/linksplatform-conan-center-index-platform.interfaces-conanfile.py.txt",
+      "type": "blob",
+      "sha": "b269b0438ae49ef5966e6992fd6fc9eb23701e52"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/linksplatform-conan-recipes.txt",
+      "type": "blob",
+      "sha": "2c36d28a467593f0515cb7a2c2279be8e7274cfd"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/linksplatform-release-tags-sample.txt",
+      "type": "blob",
+      "sha": "ae0171cbc03f7697b763a0e0a3f9352ceba47ef3"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/linksplatform-repo-list.json",
+      "type": "blob",
+      "sha": "cae53b58c4582242f22c02722c854b1b9fc3ec38"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/non-cpp-repo-probe.txt",
+      "type": "blob",
+      "sha": "76ba30ac9061e2649d8b94c6ef038dc0751c2813"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/non-cpp-repos.txt",
+      "type": "blob",
+      "sha": "71e2b7b351b3dfb6e461fc1cb695bbf412da372b"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/nuget-templatelibrary-packages.txt",
+      "type": "blob",
+      "sha": "f0baecff292d176e1e6ad6ce7a16f468dd97b08a"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-cmake.txt",
+      "type": "blob",
+      "sha": "4f1d05ebaa4a9f33b4d35b9285164ebeb534bd8c"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-codeql.txt",
+      "type": "blob",
+      "sha": "fec81e1c08fc9333216bd134a6a8afea81d62f51"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-conan.txt",
+      "type": "blob",
+      "sha": "cfe6c8ff805e17b1e259d88ef77f9b1048afcd01"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-docs-quality.txt",
+      "type": "blob",
+      "sha": "db6b89b8f9c6d5d6a17ff3573ef1834294493d9c"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-github-releases.txt",
+      "type": "blob",
+      "sha": "ce20fab959d27ef6361fe4b1d09c344b9f4d9ad7"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-other-package-managers.txt",
+      "type": "blob",
+      "sha": "d0c8b1d0e79f355400a6e21809762b418060b297"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-runner-images.txt",
+      "type": "blob",
+      "sha": "748c0612c74eb87e87b3a699cab68382e3251b1a"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-templates-release.txt",
+      "type": "blob",
+      "sha": "4c21763f5f230c0652f085bddd5c5d02a6cb386e"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/online-vcpkg.txt",
+      "type": "blob",
+      "sha": "e1c35990d73608add295b158c4fe6547e2cdb942"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/template-workflow-structure.txt",
+      "type": "blob",
+      "sha": "bcac8bfefef57ff1bb22b1f62ae80edfaab3ba76"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/raw/vcpkg-linksplatform-presence.txt",
+      "type": "blob",
+      "sha": "374b0317fe80ff042f09679b628a6ae9d33fdc91"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees",
+      "type": "tree",
+      "sha": "4d1d200958bb68d445658f18c8bf7b1674f132e7"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees/csharp.txt",
+      "type": "blob",
+      "sha": "e4a852defdcb49d4c831081d0170fa5e14800084"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees/go.txt",
+      "type": "blob",
+      "sha": "832c8a6e6b7bf9216717d295db01a8f111469f20"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees/java.txt",
+      "type": "blob",
+      "sha": "8420c939b2e056960e25812ea8278625707f5137"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees/js.txt",
+      "type": "blob",
+      "sha": "04f215863ade313ca98d6b12deea531ebf288b9a"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees/php.txt",
+      "type": "blob",
+      "sha": "46d45f8dbd935acf7b32f8313104232ad099646f"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees/python.txt",
+      "type": "blob",
+      "sha": "ba5ad8edd655c2241a72ddac041f6cbf623d5e20"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-trees/rust.txt",
+      "type": "blob",
+      "sha": "7c28af56ea9885c40be58bd4a7e19b47bee88da2"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows",
+      "type": "tree",
+      "sha": "f0d35528cdf3324b3070a481561a50b9af93bd54"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/csharp",
+      "type": "tree",
+      "sha": "b382d2edd697b90148331860d7f460f75df8804a"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/csharp/docs.yml",
+      "type": "blob",
+      "sha": "a67c679c308baf72264e8c55bffccdade04f6f10"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/csharp/links.yml",
+      "type": "blob",
+      "sha": "cb35a58424f5278a9791c37cffd5097451df119c"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/csharp/release.yml",
+      "type": "blob",
+      "sha": "80de52ff65648b1da782c8f0ed6ee69f6e98dd52"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/csharp/security.yml",
+      "type": "blob",
+      "sha": "0b646cbdadf60d19527afb128b794659a14d00ea"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/csharp/workflows.yml",
+      "type": "blob",
+      "sha": "dbc721681be23c3f1307412bd72fb18fdfd1d3bf"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/go",
+      "type": "tree",
+      "sha": "77e015ddb44fc1b251f9a0ef35fd27e429b3c170"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/go/release.yml",
+      "type": "blob",
+      "sha": "422ec97e07f7329be466e7d54f69cc22a8ce5eb8"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/go/workflows.yml",
+      "type": "blob",
+      "sha": "25995f018407bc0fd46167ba59891023ea7e4831"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/java",
+      "type": "tree",
+      "sha": "a7eaf34b91458ca5a9ea1e90616f08db5dd1b240"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/java/release.yml",
+      "type": "blob",
+      "sha": "82ced95475b32b79d5f5948910d8df30b68a4ac6"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/js",
+      "type": "tree",
+      "sha": "52f133aa043dd7b2a1f63622e2209fbe2b7ffcd3"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/js/example-app.yml",
+      "type": "blob",
+      "sha": "6fd0724a98d6e144d145db9780a4f5b3b41d56db"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/js/links.yml",
+      "type": "blob",
+      "sha": "7f00159370b66ba31330b06e21f0e7773b0dbe23"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/js/release.yml",
+      "type": "blob",
+      "sha": "2b822e577e05efe15ff011fb2215c6ca0497152e"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/js/security.yml",
+      "type": "blob",
+      "sha": "3cb20c4ff5e3e361803d82d787e7aee29ed0dc93"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/js/workflows.yml",
+      "type": "blob",
+      "sha": "b2f91f84542ca485230835444b4ec9e677bb984f"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/php",
+      "type": "tree",
+      "sha": "13a82306c11f076dd9a88b4ae0f2a3ced7e08da4"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/php/docs.yml",
+      "type": "blob",
+      "sha": "eba7a5ebb9122acb3a15a271f1ff9d78fab78758"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/php/links.yml",
+      "type": "blob",
+      "sha": "43a8c73f5df414b0c2b334c50ae09eed8a4b81b5"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/php/release.yml",
+      "type": "blob",
+      "sha": "2b35340329d1e9bbbaccfd9c6210b0d95d1a9016"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/php/security.yml",
+      "type": "blob",
+      "sha": "381e5cbff0b20d93e50183c0eac936e1fd31f8a7"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/php/workflows.yml",
+      "type": "blob",
+      "sha": "5a4da59252345ec0a1b7b53449a86cbdc5900908"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/python",
+      "type": "tree",
+      "sha": "138a9ba3ee7f268f102b35e16337d3e8f90b8476"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/python/docs.yml",
+      "type": "blob",
+      "sha": "f88e8cfc05dc0bca92f25eb0054924d68c48ae07"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/python/links.yml",
+      "type": "blob",
+      "sha": "35b39cae7dfcf9ce712f634cc90746b238550961"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/python/release.yml",
+      "type": "blob",
+      "sha": "71487a56b37db92a2510e936ffae24bec0698bea"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/python/security.yml",
+      "type": "blob",
+      "sha": "81aeb1c1a2612f60bfd2c15a8139bf43ad1fbb09"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/python/workflows.yml",
+      "type": "blob",
+      "sha": "6073833dff47f4df219733470d41e7067f4d6405"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/rust",
+      "type": "tree",
+      "sha": "bcc452cb7c6ed30b82396baaa61632bc47b4ab9f"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/rust/desktop-release.yml",
+      "type": "blob",
+      "sha": "a466707da879f3aa2df3b8c3561986ddc9176543"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/rust/links.yml",
+      "type": "blob",
+      "sha": "3348890deb2def2c2c8f3c99c1a19576e31a80aa"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/rust/release.yml",
+      "type": "blob",
+      "sha": "0c79f0e97cb1b590f277eeef091454bb9e443c37"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/rust/security.yml",
+      "type": "blob",
+      "sha": "41e10688eadb32a78bdc00dd9f665bf75e189b6f"
+    },
+    {
+      "path": "docs/case-studies/issue-1/data/template-workflows/rust/workflows.yml",
+      "type": "blob",
+      "sha": "a87b04e429bf366efdd9d2d7445c53ca6e6d5806"
+    },
+    {
+      "path": "docs/case-studies/issue-16",
+      "type": "tree",
+      "sha": "a49629370f0ce9707447c230721d80a7f6de1d29"
+    },
+    {
+      "path": "docs/case-studies/issue-16/README.md",
+      "type": "blob",
+      "sha": "902c64e18e3912016577a0fa2fc164d020aa78a2"
+    },
+    {
+      "path": "docs/case-studies/issue-16/action-pins.json",
+      "type": "blob",
+      "sha": "49ce03afb5b1a79914e67b80663f76186483d954"
+    },
+    {
+      "path": "docs/case-studies/issue-24",
+      "type": "tree",
+      "sha": "b81fba9180051c4ef0c1296b9a506d548cc7a169"
+    },
+    {
+      "path": "docs/case-studies/issue-24/README.md",
+      "type": "blob",
+      "sha": "223a8ec07b4cae30c902345bc10bf800a91e52e6"
+    },
+    {
+      "path": "docs/case-studies/issue-28",
+      "type": "tree",
+      "sha": "91b6e0ba34131ba63b4dbbc7cd4a1541c3b821ff"
+    },
+    {
+      "path": "docs/case-studies/issue-28/README.md",
+      "type": "blob",
+      "sha": "f73f7280e2a351d0de50e588c22a894a6fe0cf0a"
+    },
+    {
+      "path": "docs/case-studies/issue-7",
+      "type": "tree",
+      "sha": "bd1376753bc09c6367779bc25f20870ebccafd6b"
+    },
+    {
+      "path": "docs/case-studies/issue-7/README.md",
+      "type": "blob",
+      "sha": "f0dfdc66e2d451bea499905a2137abc89056cdf5"
+    },
+    {
+      "path": "docs/ci-cd.md",
+      "type": "blob",
+      "sha": "986b4833a64eb2bf68ab220b148149c007719c50"
+    },
+    {
+      "path": "docs/dependencies.md",
+      "type": "blob",
+      "sha": "2a675dbac8aeba30cfd5fe8a1373dfdb0aa21357"
+    },
+    {
+      "path": "docs/distribution.md",
+      "type": "blob",
+      "sha": "b3b42db9fdcb5421f5bd69d36474f072921f6813"
+    },
+    {
+      "path": "docs/mainpage.md",
+      "type": "blob",
+      "sha": "d6376951bbbf72d11b1ba4c8876fb4ebc59c1012"
+    },
+    {
+      "path": "docs/multi-language.md",
+      "type": "blob",
+      "sha": "bd1fd1ce8e576be7ead13ae6b1b6d0c4ebf5121b"
+    },
+    {
+      "path": "examples",
+      "type": "tree",
+      "sha": "87b8c36a7fdf80bb57e821adf816d24423cdaa4e"
+    },
+    {
+      "path": "examples/CMakeLists.txt",
+      "type": "blob",
+      "sha": "d416559e43f340fdf48d14373ade1fe95203081c"
+    },
+    {
+      "path": "examples/basic_usage.cpp",
+      "type": "blob",
+      "sha": "556cf4d263b957ac1d595223c8a4303e4c7472c0"
+    },
+    {
+      "path": "examples/consumers",
+      "type": "tree",
+      "sha": "90c2ab4fd611dab3c8c281fbff31269565925d2c"
+    },
+    {
+      "path": "examples/consumers/add_subdirectory",
+      "type": "tree",
+      "sha": "3f3a899ae645a5dcce7788cd52e7d28c5775a741"
+    },
+    {
+      "path": "examples/consumers/add_subdirectory/CMakeLists.txt",
+      "type": "blob",
+      "sha": "5e617a34fc80237aa05df0d6a62165854405e655"
+    },
+    {
+      "path": "examples/consumers/cpm",
+      "type": "tree",
+      "sha": "3b36fd3195ebecfc26ce0254a0f59903689bf420"
+    },
+    {
+      "path": "examples/consumers/cpm/CMakeLists.txt",
+      "type": "blob",
+      "sha": "0c19fa7552450ce65b5ab8d7eb0c6b05c8a4eadb"
+    },
+    {
+      "path": "examples/consumers/fetch_content",
+      "type": "tree",
+      "sha": "2a9c48a568c2eda0e3420daf7f85a8b6c8d8bf6a"
+    },
+    {
+      "path": "examples/consumers/fetch_content/CMakeLists.txt",
+      "type": "blob",
+      "sha": "7254e9cb929fe54c882f672713f63966e0148f17"
+    },
+    {
+      "path": "examples/consumers/find_package",
+      "type": "tree",
+      "sha": "79392943394faefb461cdb2eeb5414047fb4e0be"
+    },
+    {
+      "path": "examples/consumers/find_package/CMakeLists.txt",
+      "type": "blob",
+      "sha": "af3c9ff3859a51b56ab77138e5ffb42c18f7dc36"
+    },
+    {
+      "path": "examples/consumers/main.cpp",
+      "type": "blob",
+      "sha": "455f8802bc901d69e51befd2a8d843843e8ed851"
+    },
+    {
+      "path": "examples/consumers/pkg_config",
+      "type": "tree",
+      "sha": "d84084e9dde37af499fa729a1db7695ebfb13b0c"
+    },
+    {
+      "path": "examples/consumers/pkg_config/build.sh",
+      "type": "blob",
+      "sha": "144a29c9ff6773040df375c82487d8e92772160d"
+    },
+    {
+      "path": "experiments",
+      "type": "tree",
+      "sha": "87266de27760eb3454976de896ab04dab401c84a"
+    },
+    {
+      "path": "experiments/audit_issue_33_npm_cli.py",
+      "type": "blob",
+      "sha": "28c179025d59e77cd1b0905cd7cd1a432fc35dd4"
+    },
+    {
+      "path": "experiments/check_actionlint_queue.py",
+      "type": "blob",
+      "sha": "cf424656be94414d04ce3644fbcf1051f7e36681"
+    },
+    {
+      "path": "experiments/check_unacquired_real_run.sh",
+      "type": "blob",
+      "sha": "808af572a7cd32a22f696f0050b43eefbfb05350"
+    },
+    {
+      "path": "experiments/issue-21-dependency-updates.diff",
+      "type": "blob",
+      "sha": "28df1e3426f7057305e9e61afd42516647bc2ffe"
+    },
+    {
+      "path": "experiments/multi_language_layout.py",
+      "type": "blob",
+      "sha": "f0f38c3f559509bf71419e00fb053f576eaa7ed3"
+    },
+    {
+      "path": "experiments/probe_issue_30_npm_majors.py",
+      "type": "blob",
+      "sha": "e5fe657ff6bedf93be719dc5f8c5b1275523bef3"
+    },
+    {
+      "path": "experiments/render_issue_33_inventory.py",
+      "type": "blob",
+      "sha": "ac0422759e24ef592fd5921153ad0b6e514fb7fa"
+    },
+    {
+      "path": "experiments/reproduce_issue_30_formatter_drift.py",
+      "type": "blob",
+      "sha": "a0e5154df97ccb45565f833a07ef740db4226019"
+    },
+    {
+      "path": "experiments/reproduce_issue_30_vcpkg_feature.py",
+      "type": "blob",
+      "sha": "4e496f877453b9fe97c808fea04b3d2634333bea"
+    },
+    {
+      "path": "experiments/research_issue_30_dependencies.py",
+      "type": "blob",
+      "sha": "98c2b6b5eccd0d05e8102f2e26340da2d72b4501"
+    },
+    {
+      "path": "experiments/research_issue_30_lock.py",
+      "type": "blob",
+      "sha": "0b3c2bdc0f51b335352664e22935fe6889475181"
+    },
+    {
+      "path": "experiments/research_issue_30_npm.py",
+      "type": "blob",
+      "sha": "9fd60355b6e3376e50aa075dc3a03de7039811d2"
+    },
+    {
+      "path": "experiments/research_issue_30_npm_migrations.py",
+      "type": "blob",
+      "sha": "3fee64ed5f4973f02448d54d445168ac157d0bc3"
+    },
+    {
+      "path": "experiments/research_issue_33_dependencies.py",
+      "type": "blob",
+      "sha": "0d2f53140697375f2441cdec536807564c7bbb4b"
+    },
+    {
+      "path": "experiments/research_issue_33_upstream.py",
+      "type": "blob",
+      "sha": "f35cd99102170bc9677505c0feeda9e59a9f7818"
+    },
+    {
+      "path": "experiments/review_action_pins.py",
+      "type": "blob",
+      "sha": "305da02086544ad1561a6ee5989419c29702c2bb"
+    },
+    {
+      "path": "experiments/verify_issue_24_regressions.py",
+      "type": "blob",
+      "sha": "091bfe143b96e61429ebb2566ac78b7608ea8325"
+    },
+    {
+      "path": "experiments/verify_issue_30_cmake_action.py",
+      "type": "blob",
+      "sha": "1738b4adc415de880e4fe51e7540495eb1684c38"
+    },
+    {
+      "path": "gcovr.cfg",
+      "type": "blob",
+      "sha": "9e4e9380ae60801c8f059e234ef6d29f5a3d45bc"
+    },
+    {
+      "path": "global.json",
+      "type": "blob",
+      "sha": "1ab7a3c415aabd88d676657c9d092a938f7b87d4"
+    },
+    {
+      "path": "include",
+      "type": "tree",
+      "sha": "804682d489e29edf6ebc5a95cab8bf79d85e2457"
+    },
+    {
+      "path": "include/my_package",
+      "type": "tree",
+      "sha": "ed7484615397e02dfac00e8b29d421a1de48e73d"
+    },
+    {
+      "path": "include/my_package/my_package.hpp",
+      "type": "blob",
+      "sha": "396649e57b6b42146fcc91a6e66e02b2515579e0"
+    },
+    {
+      "path": "package-lock.json",
+      "type": "blob",
+      "sha": "9977d80980c327ad9d78d69e6fb981d777769670"
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "ac49b43fa839902d2e353dd73789251ebebf1eca"
+    },
+    {
+      "path": "packaging",
+      "type": "tree",
+      "sha": "6343b6eae3c7816d6720f1e037e7b75a8e450ed7"
+    },
+    {
+      "path": "packaging/nuget",
+      "type": "tree",
+      "sha": "529832b5f763f28998566943f08faf21a62235c8"
+    },
+    {
+      "path": "packaging/nuget/package.nuspec.in",
+      "type": "blob",
+      "sha": "b8eeef402029be9b0482ebff7109d4f1a487342b"
+    },
+    {
+      "path": "packaging/nuget/package.targets.in",
+      "type": "blob",
+      "sha": "4fb08bed0a02e39c0c1210d6fde5af4413adeabc"
+    },
+    {
+      "path": "packaging/vcpkg-overlays",
+      "type": "tree",
+      "sha": "6a03bac23cf3b0653dfca0034cdfb752b15efb51"
+    },
+    {
+      "path": "packaging/vcpkg-overlays/benchmark",
+      "type": "tree",
+      "sha": "e12933f29441f33a48d90454ad6a9387f212badf"
+    },
+    {
+      "path": "packaging/vcpkg-overlays/benchmark/portfile.cmake",
+      "type": "blob",
+      "sha": "daa5be46d2480212ec571104790bd38f5f61e8d3"
+    },
+    {
+      "path": "packaging/vcpkg-overlays/benchmark/vcpkg.json",
+      "type": "blob",
+      "sha": "953cb2636d9f9eeeb053023a2e55f2e5dea20d7b"
+    },
+    {
+      "path": "packaging/vcpkg",
+      "type": "tree",
+      "sha": "7fe684bf055179a3981cfe0ba1b490273b314c9c"
+    },
+    {
+      "path": "packaging/vcpkg/portfile.cmake.in",
+      "type": "blob",
+      "sha": "d57d41856682420567c44fb0d54311e6f1758030"
+    },
+    {
+      "path": "packaging/vcpkg/usage.in",
+      "type": "blob",
+      "sha": "a6cdc5e48a35f85f1b3dd586e411176acbe40802"
+    },
+    {
+      "path": "packaging/vcpkg/vcpkg.json.in",
+      "type": "blob",
+      "sha": "ff1524b59f01f910161975728f37fb60a6aa486b"
+    },
+    {
+      "path": "scripts",
+      "type": "tree",
+      "sha": "9930fd2da5816a31ce5b867530288f055e8edc73"
+    },
+    {
+      "path": "scripts/audit_native_dependencies.py",
+      "type": "blob",
+      "sha": "b54c9b47cf53f2bf71d4a734efc5301e9a9c9c5e"
+    },
+    {
+      "path": "scripts/build_codeql.py",
+      "type": "blob",
+      "sha": "eaf4108d594e6465f4bb6833ffcf51bf9145b678"
+    },
+    {
+      "path": "scripts/bump_version.py",
+      "type": "blob",
+      "sha": "18c6b45a3270d8318decb5ca6934c3f35d23f943"
+    },
+    {
+      "path": "scripts/check-dependency-review-support.sh",
+      "type": "blob",
+      "sha": "c3aee62c0fc9f82d23a36a9869167e939b0e8d7b"
+    },
+    {
+      "path": "scripts/check-nuget-package.sh",
+      "type": "blob",
+      "sha": "a1cc45a697b0cb7f6bd4c4d7bfd0804e6d9d4166"
+    },
+    {
+      "path": "scripts/check-pipeline-status.sh",
+      "type": "blob",
+      "sha": "bea8d4f8544d7170e4d8e5798d16b93f7783c4ad"
+    },
+    {
+      "path": "scripts/check-required-docs.sh",
+      "type": "blob",
+      "sha": "1e325b426099fd2ba4d5a758aa2ae40904a7648f"
+    },
+    {
+      "path": "scripts/check-vcpkg-port.sh",
+      "type": "blob",
+      "sha": "4b4b97ead020b1261ea13f03ca66194848e62569"
+    },
+    {
+      "path": "scripts/check_changelog_fragment.py",
+      "type": "blob",
+      "sha": "6a87606d18f750b17c29d1ec84dcb99ad711f7b9"
+    },
+    {
+      "path": "scripts/check_consumers.py",
+      "type": "blob",
+      "sha": "78e34cdb44ed5f802f169474563bcf32d7d424c8"
+    },
+    {
+      "path": "scripts/check_dependabot_health.py",
+      "type": "blob",
+      "sha": "e5a43cf62da49ff5d8328609fc97d27912185fdb"
+    },
+    {
+      "path": "scripts/check_file_size.py",
+      "type": "blob",
+      "sha": "8af2e070316281757ca97fdd13434d6edd308f10"
+    },
+    {
+      "path": "scripts/check_nuget_size.py",
+      "type": "blob",
+      "sha": "343b3fbafa27bdfe4fc336e17755459a9caf24aa"
+    },
+    {
+      "path": "scripts/check_python_audit.py",
+      "type": "blob",
+      "sha": "4fedd17007f01222b8e53531b1226508cb0ed631"
+    },
+    {
+      "path": "scripts/check_release_needed.py",
+      "type": "blob",
+      "sha": "c5fa63602f943509bfb9e22e284e611fe48d9546"
+    },
+    {
+      "path": "scripts/check_sarif.py",
+      "type": "blob",
+      "sha": "f49634ffc735d7ca7197dce66dfde285fc0392c0"
+    },
+    {
+      "path": "scripts/check_version_modification.py",
+      "type": "blob",
+      "sha": "fc7f5a66ea992b91f0b46c5cf0dc0db8642b6821"
+    },
+    {
+      "path": "scripts/check_web_archive.py",
+      "type": "blob",
+      "sha": "d0ce27cc2db822072aca421496efb38b953092f9"
+    },
+    {
+      "path": "scripts/check_workflow_concurrency.py",
+      "type": "blob",
+      "sha": "44fbc8eadb77d86a141b034ddd431b7a6b5f4bd8"
+    },
+    {
+      "path": "scripts/collect_changelog.py",
+      "type": "blob",
+      "sha": "43b0d36cc3246e87452855b969d6c587535efb05"
+    },
+    {
+      "path": "scripts/constraints.txt",
+      "type": "blob",
+      "sha": "133ae3e14115b1fcefe1ebfe1c502ef75f22e05e"
+    },
+    {
+      "path": "scripts/cpp_project.py",
+      "type": "blob",
+      "sha": "b994cbdd8ebacacf0a58573b7c7e0c38dc8358e9"
+    },
+    {
+      "path": "scripts/create_changelog_fragment.py",
+      "type": "blob",
+      "sha": "be769db7d262acd71fce214a83ab8ac17b04e52f"
+    },
+    {
+      "path": "scripts/create_github_release.py",
+      "type": "blob",
+      "sha": "66eade4fc62092cee9700ef6c8b016eed1c752f5"
+    },
+    {
+      "path": "scripts/detect_code_changes.py",
+      "type": "blob",
+      "sha": "301befbe145e2a9699242ce3d9c78d701c2167b7"
+    },
+    {
+      "path": "scripts/download-archive.sh",
+      "type": "blob",
+      "sha": "d683912cdb4024dfb01b672568522a6f817d800f"
+    },
+    {
+      "path": "scripts/get_bump_type.py",
+      "type": "blob",
+      "sha": "8e38ce6cf73d06d9313982c6329be2efe3788340"
+    },
+    {
+      "path": "scripts/get_version.py",
+      "type": "blob",
+      "sha": "dbfa283f35a40a8121f824bbad94014fa2a9d4c3"
+    },
+    {
+      "path": "scripts/lint_cpp.py",
+      "type": "blob",
+      "sha": "f58f028cf8bc7aacf57b299703268a0de652ef62"
+    },
+    {
+      "path": "scripts/pack_nuget.py",
+      "type": "blob",
+      "sha": "1fb4c1ae7e08f98ba38bd2e726fe8eb8140c9546"
+    },
+    {
+      "path": "scripts/package_release.py",
+      "type": "blob",
+      "sha": "d7c1fc517209dd338f34ed1363c562469f0b43f1"
+    },
+    {
+      "path": "scripts/preflight-credentials.sh",
+      "type": "blob",
+      "sha": "9ee362e91ba2647b917d14a03dca1acfbe1b514f"
+    },
+    {
+      "path": "scripts/publish-release.sh",
+      "type": "blob",
+      "sha": "6ad8c3777fd699327b858f33feef57ad69561e08"
+    },
+    {
+      "path": "scripts/read-job-cancel-in-progress.sh",
+      "type": "blob",
+      "sha": "6457391568a48e2df0eaa0d7d123c0413f037357"
+    },
+    {
+      "path": "scripts/recheck_broken_links.py",
+      "type": "blob",
+      "sha": "cd2c832f70682da1153775d3ef1c8ddaf7efab93"
+    },
+    {
+      "path": "scripts/rename_project.py",
+      "type": "blob",
+      "sha": "e77cad4f21fd384d2a7f67c84a367084e522f870"
+    },
+    {
+      "path": "scripts/render_vcpkg_port.py",
+      "type": "blob",
+      "sha": "1464bd5ba1dd4c16f617ec0c78e765131fb9807a"
+    },
+    {
+      "path": "scripts/requirements-ci.in",
+      "type": "blob",
+      "sha": "2ed9e3964b86521835fea289c96c2a58b94d76b9"
+    },
+    {
+      "path": "scripts/requirements-ci.txt",
+      "type": "blob",
+      "sha": "9770ace0d4f4c679ada68ab856fb91eb68064ec0"
+    },
+    {
+      "path": "scripts/requirements-security.in",
+      "type": "blob",
+      "sha": "32283614a1c0a226f8367985635348904624973b"
+    },
+    {
+      "path": "scripts/requirements-security.txt",
+      "type": "blob",
+      "sha": "7798463045f3889a35773b06c0fd7d0345097acb"
+    },
+    {
+      "path": "scripts/requirements-toolchain.in",
+      "type": "blob",
+      "sha": "16746d81362ae34e522c69e5414e62785731f7ad"
+    },
+    {
+      "path": "scripts/requirements-toolchain.txt",
+      "type": "blob",
+      "sha": "cff4972214a049dfdcce523ed935ca377ffe3b8c"
+    },
+    {
+      "path": "scripts/run-with-budget-warning.sh",
+      "type": "blob",
+      "sha": "f5ee0c3c351286037802bdff09bd0fcc453a7ab3"
+    },
+    {
+      "path": "scripts/simulate-fresh-merge.sh",
+      "type": "blob",
+      "sha": "61cf5edae49d4954043e3a6c6e0a3db06c3dab22"
+    },
+    {
+      "path": "scripts/test_secretlint.mjs",
+      "type": "blob",
+      "sha": "8813fc06d08fac76b783828bd97cfdd106dbc786"
+    },
+    {
+      "path": "scripts/tests",
+      "type": "tree",
+      "sha": "d6963de551222107dd58f25773277ff85d72a182"
+    },
+    {
+      "path": "scripts/tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "scripts/tests/conftest.py",
+      "type": "blob",
+      "sha": "64b900bf2a3ea905108bddc7ed270ce7ec2c540a"
+    },
+    {
+      "path": "scripts/tests/test_audit_dependencies.py",
+      "type": "blob",
+      "sha": "98f2b2d13494fb208d3cc7dda58b6770c45fad89"
+    },
+    {
+      "path": "scripts/tests/test_build_codeql.py",
+      "type": "blob",
+      "sha": "1bf5ae741fb360f6c979595b079516db566d9b76"
+    },
+    {
+      "path": "scripts/tests/test_changelog.py",
+      "type": "blob",
+      "sha": "150e03009d1bd38794fab837f1db0b77b5d5990c"
+    },
+    {
+      "path": "scripts/tests/test_check_consumers.py",
+      "type": "blob",
+      "sha": "b3089ed1ea6858ee8471216b6b6810704dcf1d48"
+    },
+    {
+      "path": "scripts/tests/test_check_dependabot_health.py",
+      "type": "blob",
+      "sha": "b34a50e65abd23115675b0feefe6adfe696ba5ca"
+    },
+    {
+      "path": "scripts/tests/test_check_dependency_review_support.py",
+      "type": "blob",
+      "sha": "21ca552f318ab1c5d83a54561d0a845b1d843552"
+    },
+    {
+      "path": "scripts/tests/test_check_nuget_size.py",
+      "type": "blob",
+      "sha": "1affbf6f14d300bcb7cf6e53fbdaa0ad0c1ff856"
+    },
+    {
+      "path": "scripts/tests/test_check_pipeline_status.py",
+      "type": "blob",
+      "sha": "ae70e18a42b50832a463b73c9e47012796770f3b"
+    },
+    {
+      "path": "scripts/tests/test_check_required_docs.py",
+      "type": "blob",
+      "sha": "4de8d3967d7f62725f103e93f33114e60e5add2a"
+    },
+    {
+      "path": "scripts/tests/test_check_sarif.py",
+      "type": "blob",
+      "sha": "aa1f24288da1f5c1205da5b6be18bd008d9c6433"
+    },
+    {
+      "path": "scripts/tests/test_check_web_archive.py",
+      "type": "blob",
+      "sha": "03a6a93e58abb18bb4c9068c6112aaede25794f8"
+    },
+    {
+      "path": "scripts/tests/test_check_workflow_concurrency.py",
+      "type": "blob",
+      "sha": "05698d4fc64a3c0e891f10a2209932390dcb7957"
+    },
+    {
+      "path": "scripts/tests/test_cpp_project.py",
+      "type": "blob",
+      "sha": "6015580376b5e2fb80c8965108a09938aebe2742"
+    },
+    {
+      "path": "scripts/tests/test_dependency_pins.py",
+      "type": "blob",
+      "sha": "9a30e1697e4c0a20f0a4173d1879c120b6e1b858"
+    },
+    {
+      "path": "scripts/tests/test_download_archive.py",
+      "type": "blob",
+      "sha": "6444289d640cb40ba49a9350da7b687ffc835751"
+    },
+    {
+      "path": "scripts/tests/test_lint_cpp.py",
+      "type": "blob",
+      "sha": "668056e021576e4bc7f1a18c7e26266921d47925"
+    },
+    {
+      "path": "scripts/tests/test_packaging.py",
+      "type": "blob",
+      "sha": "18da8aefba45ad4b82aa6c242b7a1a336ce4fe74"
+    },
+    {
+      "path": "scripts/tests/test_pr_checks.py",
+      "type": "blob",
+      "sha": "4f520019c7822936a57dadcc197fc6318689cdfe"
+    },
+    {
+      "path": "scripts/tests/test_preflight_credentials.py",
+      "type": "blob",
+      "sha": "98bf6be6916e58e0b26bc43efd0c7cda66475716"
+    },
+    {
+      "path": "scripts/tests/test_publish_release.py",
+      "type": "blob",
+      "sha": "ddd604885fbd1aa9b32aaabbb1f48da34b93788b"
+    },
+    {
+      "path": "scripts/tests/test_recheck_broken_links.py",
+      "type": "blob",
+      "sha": "040d425934631fee849c6b87012cae81a6732cd3"
+    },
+    {
+      "path": "scripts/tests/test_release.py",
+      "type": "blob",
+      "sha": "a35aa6c8fbd60dd36ade3cc2b781869d891c9bb5"
+    },
+    {
+      "path": "scripts/tests/test_rename_project.py",
+      "type": "blob",
+      "sha": "4b991f2c75e81b0c4810ca4afb23fcc44df353b1"
+    },
+    {
+      "path": "scripts/tests/test_run_with_budget_warning.py",
+      "type": "blob",
+      "sha": "6a36abf681cf034154440dd9470a2f24094882ea"
+    },
+    {
+      "path": "scripts/tests/test_simulate_fresh_merge.py",
+      "type": "blob",
+      "sha": "8d67e2b5cad5ff6b8c5b6c60e4167b8166f1dbf0"
+    },
+    {
+      "path": "scripts/tests/test_unacquired_jobs.py",
+      "type": "blob",
+      "sha": "45cd4e0a50877397692974aa55330dd10b8a9185"
+    },
+    {
+      "path": "scripts/tests/test_versioning.py",
+      "type": "blob",
+      "sha": "2068926a9609e73dfad9f7dab4c87e27383dc2c1"
+    },
+    {
+      "path": "scripts/tests/test_workflows.py",
+      "type": "blob",
+      "sha": "73390025c3730c2b51cc411c15a1e8adbf593d72"
+    },
+    {
+      "path": "scripts/unacquired_jobs.py",
+      "type": "blob",
+      "sha": "109cba8d0ed9b788f3ac0313dff3d08eb672b006"
+    },
+    {
+      "path": "scripts/version_and_commit.py",
+      "type": "blob",
+      "sha": "78c4d5d471a84a9672c504e791103a95963e5b02"
+    },
+    {
+      "path": "test_package",
+      "type": "tree",
+      "sha": "3a1ab0482f033a3243243667bd4b19f34fdbcf64"
+    },
+    {
+      "path": "test_package/CMakeLists.txt",
+      "type": "blob",
+      "sha": "5abac85dffda630cc16b5d7ce3482bb4f7812824"
+    },
+    {
+      "path": "test_package/conanfile.py",
+      "type": "blob",
+      "sha": "edbdea3b5a87618d83b3b6fecd6422cdf67480d0"
+    },
+    {
+      "path": "test_package/test_package.cpp",
+      "type": "blob",
+      "sha": "2538a1fbf5f70aa445870776b9242ca252908a17"
+    },
+    {
+      "path": "tests",
+      "type": "tree",
+      "sha": "66da1fc1320bd4ee8f0f8787f58c65b880a1fde2"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "type": "blob",
+      "sha": "144110ff97b58897eb24f2d3441afc3936a38aca"
+    },
+    {
+      "path": "tests/my_package_tests.cpp",
+      "type": "blob",
+      "sha": "016c3c44983ea1cc9905aaa4387eb7c79b32936d"
+    },
+    {
+      "path": "vcpkg-configuration.json",
+      "type": "blob",
+      "sha": "4241d26ee0b72eaca7749e4ef3e2f8fb91ce27a2"
+    },
+    {
+      "path": "vcpkg.json",
+      "type": "blob",
+      "sha": "5bcca5c97cba31c50833b3db4b7d86c8887bbb40"
+    }
+  ]
+}

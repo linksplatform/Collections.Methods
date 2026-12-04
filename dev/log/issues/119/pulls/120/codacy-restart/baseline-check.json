@@ -1,0 +1,14 @@
+{
+  "conclusion": "action_required",
+  "details_url": "https://app.codacy.com/gh/linksplatform/Collections.Methods/pull-requests/120",
+  "head_sha": "45956a37e6e78369ce20b1df00405fcca76be5f9",
+  "id": 141688062441,
+  "name": "Codacy Static Code Analysis",
+  "output": {
+    "annotations_count": 0,
+    "annotations_url": "https://api.github.com/repos/linksplatform/Collections.Methods/check-runs/141688062441/annotations",
+    "summary": "",
+    "text": null,
+    "title": "24 new issues (0 max.) of at least minor severity."
+  }
+}
