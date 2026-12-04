@@ -31,6 +31,20 @@ namespace Platform.Collections.Methods.Tests
         }
 
         /// <summary>
+        /// <para>Every static member of the forwarder of <see cref="SizedBinaryTreeMethodsBase{TElement}"/> calls the override of the recursionless size balanced tree, whose attach and detach replace those of the size balanced tree, and every accessor reads and writes its nodes.</para>
+        /// <para>Каждый статический член перенаправителя <see cref="SizedBinaryTreeMethodsBase{TElement}"/> вызывает переопределение дерева, сбалансированного по размеру, без рекурсии, присоединение и отсоединение которого заменяют присоединение и отсоединение дерева, сбалансированного по размеру, а каждый метод доступа читает и пишет его узлы.</para>
+        /// </summary>
+        [Fact]
+        public static void RecursionlessForwarderCallsEveryOverride()
+        {
+            var tree = new RecordingRecursionlessSizeBalancedTree(8);
+            var forwarder = new SizedBinaryTreeMethodsBase<uint>.Forwarder(tree);
+            var root = CallEveryMember(ref forwarder);
+            AssertEveryOverrideWasCalled(tree.Calls);
+            tree.ValidateTree(root);
+        }
+
+        /// <summary>
         /// <para>Every static member of the forwarder of <see cref="SizedAndThreadedAVLBalancedTreeMethods{TElement}"/> calls the override of the AVL tree, and every accessor, including the balances and the threads, reads and writes its nodes.</para>
         /// <para>Каждый статический член перенаправителя <see cref="SizedAndThreadedAVLBalancedTreeMethods{TElement}"/> вызывает переопределение AVL-дерева, а каждый метод доступа, включая балансы и нити, читает и пишет его узлы.</para>
         /// </summary>
@@ -57,15 +71,18 @@ namespace Platform.Collections.Methods.Tests
         public static void AttachAndDetachOfClassesCallTheirOverrides()
         {
             var sizeBalanced = new RecordingSizeBalancedTree(8);
+            var recursionless = new RecordingRecursionlessSizeBalancedTree(8);
             var avl = new RecordingSizedAndThreadedAVLBalancedTree(8);
             for (uint node = 1; node < 8; node++)
             {
                 sizeBalanced.Attach(ref sizeBalanced.Root, node);
+                recursionless.Attach(ref recursionless.Root, node);
                 avl.Attach(ref avl.Root, node);
             }
             sizeBalanced.Detach(ref sizeBalanced.Root, 4);
+            recursionless.Detach(ref recursionless.Root, 4);
             avl.Detach(ref avl.Root, 4);
-            foreach (var calls in new[] { sizeBalanced.Calls, avl.Calls })
+            foreach (var calls in new[] { sizeBalanced.Calls, recursionless.Calls, avl.Calls })
             {
                 Assert.Contains("BeforeAttach", calls);
                 Assert.Contains("AttachCore", calls);
@@ -74,6 +91,7 @@ namespace Platform.Collections.Methods.Tests
                 Assert.Contains("ClearNode", calls);
             }
             Assert.Equal(6u, sizeBalanced.Count);
+            Assert.Equal(6u, recursionless.Count);
             Assert.Equal(6u, avl.Count);
         }
 
