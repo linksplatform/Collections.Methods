@@ -971,6 +971,35 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 </tbody>
 </table>
 <!-- benchmarks:end -->
+<h2 id="credits">Credits</h2>
+<p>The structures implement ideas and algorithms of these authors:</p>
+<ul>
+<li>Size balanced tree: Chen Qifeng (陈启峰),
+<a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">&quot;Size Balanced Tree&quot;</a>, Zhongshan Memorial Middle School, Guangdong,
+China, December 29, 2006. <code>SizeBalancedTreeMethods</code> and
+<code>RecursionlessSizeBalancedTreeMethods</code> follow its properties, rotations and
+<em>Maintain</em>; the recursionless tree refines its <code>Maintain(t, flag)</code>.</li>
+<li>AVL tree: Georgy Adelson-Velsky and Evgenii Landis,
+<a href="https://en.wikipedia.org/wiki/AVL_tree">&quot;An algorithm for the organization of information&quot;</a>, Doklady Akademii
+Nauk SSSR 146, 263–266 (1962). The height bound of all trees is theirs.</li>
+<li>Threaded binary tree: Alan J. Perlis and Charles Thornton,
+<a href="https://doi.org/10.1145/367177.367202">&quot;Symbol manipulation by threaded lists&quot;</a>, Communications of the
+ACM 3(4), 195–204 (1960).</li>
+<li><code>SizedAndThreadedAVLBalancedTreeMethods</code> is based on
+<a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a> by Thomas R. Lawrence, which is adapted from
+<a href="https://github.com/GNOME/glib/blob/main/glib/gtree.c">GLib's GTree</a> by Peter Mattis, Spencer Kimball, Josh MacDonald and
+the GLib Team; TreeLib attributes that threaded AVL tree to Maurizio Monge.</li>
+<li>Rebuilding a tree in linear time: the Day–Stout–Warren algorithm by
+Quentin F. Stout and Bette L. Warren, <a href="https://doi.org/10.1145/6592.6599">&quot;Tree rebalancing in optimal time and
+space&quot;</a>, Communications of the ACM 29(9), 902–908 (1986), based on
+A. Colin Day, <a href="https://doi.org/10.1093/comjnl/19.4.360">&quot;Balancing a binary tree&quot;</a>, The Computer Journal 19(4),
+360–361 (1976).</li>
+<li>Linked lists: Allen Newell, Cliff Shaw and Herbert A. Simon, who developed
+them in 1955–1956 for their Information Processing Language
+(<a href="https://doi.org/10.1145/1455567.1455606">Newell and Shaw, 1957</a>).</li>
+<li>The library itself is forked from
+<a href="https://github.com/Konard/LinksPlatform">Konard/LinksPlatform</a> by Konard.</li>
+</ul>
 <h2 id="releasing">Releasing</h2>
 <p>A version bump in
 <code>csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj</code> or
@@ -997,8 +1026,9 @@ also builds that consumer from nuget.org. If both credentials fail on <code>main
 correct the policy or replace the key in the repository settings. Then rerun
 the failed jobs or dispatch the workflow with <strong>Retry publication from main</strong>
 selected. Dependabot pull requests are merged
-automatically with the <code>DEPENDABOT_AUTO_MERGE_TOKEN</code> secret once &quot;Allow
-auto-merge&quot; is enabled.</p>
+automatically once &quot;Allow auto-merge&quot; is enabled and <code>DEPENDABOT_AUTO_MERGE_TOKEN</code>
+is a Dependabot secret, since Dependabot pull requests do not receive Actions
+secrets.</p>
 
 </article>
 
