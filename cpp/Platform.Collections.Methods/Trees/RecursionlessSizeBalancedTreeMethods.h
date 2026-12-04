@@ -1,6 +1,15 @@
 ﻿namespace Platform::Collections::Methods::Trees
 {
     template <typename TSelf, typename ...> class RecursionlessSizeBalancedTreeMethods;
+
+    /// <summary>
+    /// <para>Represents the size balanced tree methods that do not use recursion.</para>
+    /// <para>Представляет методы дерева, сбалансированного по размеру, не использующие рекурсию.</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>Based on: Chen Qifeng (陈启峰), "Size Balanced Tree", Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006, https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf. Remembering the side that may become too heavy refines Maintain(t, flag) from section 3.2 of the paper.</para>
+    /// <para>Основано на: статье Чэнь Цифэна (陈启峰) «Size Balanced Tree» (29 декабря 2006); запоминание стороны, которая может стать слишком тяжёлой, уточняет Maintain(t, flag) из раздела 3.2 статьи.</para>
+    /// </remarks>
     template <typename TSelf, typename TElement> class RecursionlessSizeBalancedTreeMethods<TSelf, TElement> : public SizedBinaryTreeMethodsBase<TSelf, TElement>
     {
     public:
