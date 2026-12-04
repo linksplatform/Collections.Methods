@@ -18,7 +18,7 @@ const jobs = getJobs(workflow);
 test("checks the content and the coverage of the XML documentation", () => {
   const check = jobs.get("check");
   assert.match(check, /if: \$\{\{ needs\.plan\.outputs\.xmlDocs == 'true' \}\}/);
-  assert.match(check, /node --test .*check-xml-docs\.test\.mjs .*validate-cpp-docs\.test\.mjs .*publish-docs\.test\.mjs/);
+  assert.match(check, /node --test .*check-xml-docs\.test\.mjs .*doxygen-para-filter\.test\.mjs .*validate-cpp-docs\.test\.mjs .*publish-docs\.test\.mjs/);
   assert.match(check, /node \.github\/scripts\/check-xml-docs\.mjs\n/);
   assert.match(check, /sha256sum --check --strict/);
   assert.match(check, /check-doxygen-coverage\.sh/);

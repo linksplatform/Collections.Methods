@@ -28,6 +28,7 @@ test("checks the XML documentation of every source and of its own tooling", () =
   assert.deepEqual(selectChecks([".github/workflows/xml-docs.yml"]), { ...none, workflows: true, badges: true, xmlDocs: true });
   assert.deepEqual(selectChecks([".github/scripts/build-cpp-docs.sh"]), { ...none, workflows: true, badges: true, xmlDocs: true });
   assert.deepEqual(selectChecks([".github/scripts/validate-cpp-docs.sh"]), { ...none, workflows: true, badges: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/scripts/doxygen-para-filter.mjs"]), { ...none, workflows: true, badges: true, xmlDocs: true });
   assert.deepEqual(selectChecks([".github/scripts/publish-docs.sh"]), { ...none, documentation: true, workflows: true, badges: true, xmlDocs: true });
 });
 

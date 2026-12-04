@@ -57,8 +57,11 @@ keeps it so:
   [`Doxyfile`](https://github.com/linksplatform/Collections.Methods/blob/main/Doxyfile)
   and fails on any undocumented element, parameter or return value;
 * `.github/scripts/build-cpp-docs.sh` builds the C++ API documentation, failing
-  on any Doxygen warning, and `.github/scripts/validate-cpp-docs.sh` checks its
-  pages before they are uploaded and again before they are published.
+  on any Doxygen warning, with `.github/scripts/doxygen-para-filter.mjs` keeping
+  the English and the Russian descriptions of parameters and return values on
+  separate lines, and `.github/scripts/validate-cpp-docs.sh` checks its pages,
+  including those descriptions, before they are uploaded and again before they
+  are published.
 
 Every C# project also sets `GenerateDocumentationFile`, so
 `dotnet build -warnaserror` fails on a missing comment (CS1591).

@@ -52,7 +52,7 @@ jobs:
         with:
           node-version: '24'
       - name: Test the XML documentation check and the C++ documentation scripts
-        run: node --test .github/scripts/check-xml-docs.test.mjs .github/scripts/validate-cpp-docs.test.mjs .github/scripts/publish-docs.test.mjs
+        run: node --test .github/scripts/check-xml-docs.test.mjs .github/scripts/doxygen-para-filter.test.mjs .github/scripts/validate-cpp-docs.test.mjs .github/scripts/publish-docs.test.mjs
       - name: Check that every XML documentation comment is complete and bilingual
         run: node .github/scripts/check-xml-docs.mjs
       - name: Install the pinned Doxygen release

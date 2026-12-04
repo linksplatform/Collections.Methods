@@ -37,7 +37,7 @@ export const selectChecks = (paths) => {
       shared(path) || path === "Doxyfile" ||
       path.startsWith("csharp/") || path.startsWith("cpp/") || path.startsWith("examples/") ||
       path === ".github/workflows/xml-docs.yml" ||
-      /^\.github\/scripts\/(?:check-(?:xml-docs|doxygen-coverage)|(?:build|validate)-cpp-docs|publish-docs)/.test(path)),
+      /^\.github\/scripts\/(?:check-(?:xml-docs|doxygen-coverage)|(?:build|validate)-cpp-docs|doxygen-para-filter|publish-docs)/.test(path)),
   };
 };
 

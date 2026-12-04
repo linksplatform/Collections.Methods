@@ -4,7 +4,9 @@
 # The repository Doxyfile is the base, so the site documents exactly the
 # elements that check-doxygen-coverage.sh requires to be documented, and the
 # README is the main page as on the C# DocFX site. Any Doxygen warning fails
-# the build.
+# the build. doxygen-para-filter.mjs keeps the English and the Russian
+# descriptions of parameters and return values on separate lines, because
+# Doxygen joins their <para> paragraphs.
 #
 # Usage: .github/scripts/build-cpp-docs.sh [SITE_DIRECTORY]   (default: _site-cpp)
 # DOXYGEN selects the Doxygen binary (default: doxygen).
@@ -28,6 +30,7 @@ cd "$repository"
   echo "INPUT = cpp/Platform.Collections.Methods README.md"
   echo "USE_MDFILE_AS_MAINPAGE = README.md"
   echo "STRIP_FROM_PATH = cpp"
+  echo "INPUT_FILTER = \"node $repository/.github/scripts/doxygen-para-filter.mjs\""
   echo "GENERATE_HTML = YES"
   echo "HTML_OUTPUT = html"
   echo "GENERATE_TREEVIEW = YES"

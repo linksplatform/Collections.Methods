@@ -38,4 +38,32 @@ if ! grep -Fq 'size balanced tree' "$page" || ! grep -Fq 'сбалансиров
   exit 1
 fi
 
+# Every parameter and return value description must show the English line and
+# then the Russian line. Without doxygen-para-filter.mjs Doxygen joins the two
+# paragraphs without a space and moves the Russian return description out of
+# the Returns section.
+shopt -s nullglob
+pages=("$site"/class*.html)
+# shellcheck disable=SC2016 # The single-quoted program is Perl, not shell.
+perl -CSD -0777 -ne '
+  my @descriptions = (
+    /<td class="paramname">[^<]*<\/td><td>(.*?)<\/td>/gs,
+    /<dl class="section return"><dt>Returns<\/dt><dd>(.*?)<\/dd>/gs,
+  );
+  for my $description (@descriptions) {
+    next if $description =~ /\S.*?<br\b[^>]*>.*?\p{Cyrillic}/s;
+    (my $text = $description) =~ s/\s+/ /g;
+    print STDERR "Documentation description in $ARGV does not show an English and then a Russian line: $text\n";
+    $failed = 1;
+  }
+  $count += @descriptions;
+  END {
+    if (!$failed && !$count) {
+      print STDERR "Documentation class pages show no parameter or return value descriptions.\n";
+      $failed = 1;
+    }
+    exit($failed ? 1 : 0);
+  }
+' "${pages[@]}" /dev/null
+
 echo "Validated the Doxygen home page and the C++ class pages."

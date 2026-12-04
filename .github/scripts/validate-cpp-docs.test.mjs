@@ -31,9 +31,14 @@ const requiredFiles = [
   `${prefix}_1_1Trees_1_1SizedAndThreadedAVLBalancedTreeMethods${template}`,
 ];
 
+const description = "<p>Implements a size balanced tree.</p><p>Реализует дерево, сбалансированное по размеру.</p>";
+const parameter = (text) => `<tr><td class="paramname">root</td><td>${text}</td></tr>`;
+const returns = (text) => `<dl class="section return"><dt>Returns</dt><dd>${text}</dd></dl>`;
+const bilingualDetails = parameter("The root. <br  />\nКорень.") + returns("The node. <br  />\nУзел.");
+
 const defaultContent = {
   "index.html": "<title>Platform.Collections.Methods</title>",
-  [sizeBalancedTree]: "<p>Implements a size balanced tree.</p><p>Реализует дерево, сбалансированное по размеру.</p>",
+  [sizeBalancedTree]: description + bilingualDetails,
 };
 
 const withSite = (files, check, contents = {}) => {
@@ -76,6 +81,28 @@ test("rejects class pages without the English or the Russian description", () =>
     withSite(requiredFiles, ({ status, stderr }) => {
       assert.notEqual(status, 0);
       assert.match(stderr, /lacks its English or Russian description/);
-    }, { [sizeBalancedTree]: content });
+    }, { [sizeBalancedTree]: content + bilingualDetails });
   }
+});
+
+test("rejects parameter and return value descriptions that do not show an English and then a Russian line", () => {
+  for (const details of [
+    parameter("The root.Корень."),
+    parameter("The root. <br  />\nThe root again."),
+    parameter("<br  />\nКорень."),
+    returns("The node.") + "<p>Узел.</p>",
+  ]) {
+    withSite(requiredFiles, ({ status, stderr }) => {
+      assert.notEqual(status, 0);
+      assert.match(stderr, /does not show an English and then a Russian line/);
+      assert.ok(stderr.includes(sizeBalancedTree), stderr);
+    }, { [sizeBalancedTree]: description + details });
+  }
+});
+
+test("rejects class pages without any parameter or return value description", () => {
+  withSite(requiredFiles, ({ status, stderr }) => {
+    assert.notEqual(status, 0);
+    assert.match(stderr, /show no parameter or return value descriptions/);
+  }, { [sizeBalancedTree]: description });
 });
