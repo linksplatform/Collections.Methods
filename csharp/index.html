@@ -489,6 +489,10 @@ stay non-virtual in C#, and in C++ the test trees shadow them through CRTP,
 which compiles to direct calls. The validation mode is a compile-time switch,
 so it costs nothing when it is off.</p>
 <h2 id="benchmarks">Benchmarks</h2>
+<p>The <a href="https://github.com/linksplatform/Collections.Methods/blob/main/PERFORMANCE_ANALYSIS.md">unchecked performance comparison</a>
+checks the current C# sources with and without explicit <code>unchecked</code> blocks.
+Both variants emit identical IL under the default overflow settings. The
+earlier claim of a 2–9% speedup is withdrawn; the existing blocks remain.</p>
 <p>The benchmarks compare the three trees with each other and the four lists with
 each other, in C# (<a href="https://benchmarkdotnet.org">BenchmarkDotNet</a>) and C++
 (<a href="https://github.com/google/benchmark">Google Benchmark</a>), with the same
