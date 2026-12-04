@@ -24,6 +24,7 @@ export const selectChecks = (paths) => {
       /^\.github\/scripts\/(?:cpp-|[^/]*cpp-nuget)/.test(path)),
     documentation: paths.some((path) =>
       path === "README.md" || path === ".github/workflows/csharp.yml" ||
+      path === ".github/scripts/publish-docs.sh" ||
       /^\.github\/scripts\/[^/]*csharp/.test(path) ||
       /^(?:csharp\/[^/]+\.ya?ml|csharp\/docfx\.json|csharp\/[\s\S]*\.cs(?:proj)?)$/.test(path)),
     workflows: paths.some((path) => workflow(path) || path.endsWith(".sh") ||
@@ -36,7 +37,7 @@ export const selectChecks = (paths) => {
       shared(path) || path === "Doxyfile" ||
       path.startsWith("csharp/") || path.startsWith("cpp/") || path.startsWith("examples/") ||
       path === ".github/workflows/xml-docs.yml" ||
-      /^\.github\/scripts\/check-(?:xml-docs|doxygen-coverage)/.test(path)),
+      /^\.github\/scripts\/(?:check-(?:xml-docs|doxygen-coverage)|(?:build|validate)-cpp-docs|publish-docs)/.test(path)),
   };
 };
 

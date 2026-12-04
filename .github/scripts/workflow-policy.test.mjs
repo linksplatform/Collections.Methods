@@ -133,8 +133,13 @@ test("lets every workflow supersede stale runs without cancelling a writer", () 
 
 test("keeps pending release and documentation writers queued", () => {
   const csharp = getJobs(workflows.find(({ name }) => name === "csharp.yml").source);
-  for (const job of ["pushNuGetPackageToGitHubPackageRegistry", "pushToNuget", "publishRelease", "deployDocumentation"]) {
+  for (const job of ["pushNuGetPackageToGitHubPackageRegistry", "pushToNuget", "publishRelease"]) {
     assert.match(csharp.get(job), /\n    concurrency:\n      group: csharp-[a-z-]+\n      queue: max\n/);
+  }
+  // Both documentation sites are pushed to gh-pages, so their deployments share one queue.
+  const xmlDocs = getJobs(workflows.find(({ name }) => name === "xml-docs.yml").source);
+  for (const deploy of [csharp.get("deployDocumentation"), xmlDocs.get("deployCppDocumentation")]) {
+    assert.match(deploy, /\n    concurrency:\n      group: gh-pages\n      queue: max\n/);
   }
   const cpp = workflows.find(({ name }) => name === "deploy-cpp.yml").source;
   assert.match(cpp, /\nconcurrency:\n  group: deploy-cpp-.*\n  queue: max\n/);

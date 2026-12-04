@@ -391,7 +391,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: csharp-gh-pages
+      group: gh-pages
       queue: max
     permissions:
       actions: read
@@ -417,7 +417,7 @@ jobs:
         if: ${{ steps.publication.outputs.documentation == 'false' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ../.github/scripts/publish-csharp-docs.sh _site
+        run: ../.github/scripts/publish-docs.sh _site csharp
 
   pipelineStatus:
     name: C# pipeline status

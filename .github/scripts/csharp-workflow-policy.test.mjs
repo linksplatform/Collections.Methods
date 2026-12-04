@@ -149,7 +149,7 @@ test("builds PDF and API documentation in parallel before publishing both", () =
   const deploy = jobs.get("deployDocumentation");
   assert.match(deploy, /needs: \[findChangedCsFiles, publishDocumentation\]/);
   assert.match(deploy, /github\.event_name == 'push'/);
-  assert.match(deploy, /publish-csharp-docs\.sh/);
+  assert.match(deploy, /publish-docs\.sh _site csharp/);
   assert.match(deploy, /fetch-depth: 0/);
   assert.match(deploy, /GITHUB_SHA=refs\/remotes\/origin\/main node .*plan-ci\.mjs/);
   assert.match(deploy, /name: Publish documentation to gh-pages\n *if: .*steps\.publication\.outputs\.documentation == 'false'/);

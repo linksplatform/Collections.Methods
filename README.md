@@ -36,6 +36,12 @@ builds the DocFX site on every pull request and publishes it from `main`,
 including the
 [API documentation PDF](https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.Documentation.pdf).
 
+The
+[C++ API documentation](https://linksplatform.github.io/Collections.Methods/cpp/)
+is generated from the same comments by Doxygen. The
+[XML documentation workflow](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml)
+builds and validates it on every pull request and publishes it from `main`.
+
 Every public and protected C# and C++ type and member, in the libraries, tests,
 benchmarks and examples, has XML documentation comments with an English and a
 Russian `<para>`. The
@@ -49,7 +55,10 @@ keeps it so:
 * `.github/scripts/check-doxygen-coverage.sh` runs the pinned Doxygen release
   with the repository
   [`Doxyfile`](https://github.com/linksplatform/Collections.Methods/blob/main/Doxyfile)
-  and fails on any undocumented element, parameter or return value.
+  and fails on any undocumented element, parameter or return value;
+* `.github/scripts/build-cpp-docs.sh` builds the C++ API documentation, failing
+  on any Doxygen warning, and `.github/scripts/validate-cpp-docs.sh` checks its
+  pages before they are uploaded and again before they are published.
 
 Every C# project also sets `GenerateDocumentationFile`, so
 `dotnet build -warnaserror` fails on a missing comment (CS1591).
