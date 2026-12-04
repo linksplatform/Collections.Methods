@@ -18,8 +18,6 @@ namespace Platform.Collections.Methods.Trees
     /// </typeparam>
     internal static class AtomicElement<TElement> where TElement : IUnsignedNumber<TElement>
     {
-        private static readonly object _fallbackLock = new();
-
         /// <summary>
         /// <para>Gets a value indicating whether the operations are lock-free for <typeparamref name="TElement"/>.</para>
         /// <para></para>
@@ -43,7 +41,7 @@ namespace Platform.Collections.Methods.Trees
                 var value = Volatile.Read(ref Unsafe.As<TElement, ulong>(ref location));
                 return Unsafe.As<ulong, TElement>(ref value);
             }
-            lock (_fallbackLock)
+            lock (AtomicElementFallbackLock.Instance)
             {
                 return location;
             }
@@ -70,7 +68,7 @@ namespace Platform.Collections.Methods.Trees
                 var original = Interlocked.CompareExchange(ref Unsafe.As<TElement, ulong>(ref location), Unsafe.As<TElement, ulong>(ref value), Unsafe.As<TElement, ulong>(ref comparand));
                 return Unsafe.As<ulong, TElement>(ref original);
             }
-            lock (_fallbackLock)
+            lock (AtomicElementFallbackLock.Instance)
             {
                 var original = location;
                 if (original == comparand)
@@ -80,5 +78,17 @@ namespace Platform.Collections.Methods.Trees
                 return original;
             }
         }
+    }
+
+    /// <summary>
+    /// <para>
+    /// The lock of the <see cref="AtomicElement{TElement}"/> fallback. It is declared outside of the generic class,
+    /// so a single lock is shared by all the element types.
+    /// </para>
+    /// <para></para>
+    /// </summary>
+    internal static class AtomicElementFallbackLock
+    {
+        internal static readonly object Instance = new();
     }
 }

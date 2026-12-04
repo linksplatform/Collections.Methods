@@ -9,7 +9,7 @@ using Platform.Collections.Methods.Trees;
 
 class Tree : PartiallyLockFreeSizeBalancedTreeMethods<uint>
 {
-    public struct E { public uint Size, Left, Right; }
+    public record struct E { public uint Size, Left, Right; }
     public readonly E[] Elements;
     public uint Root;
     public Tree(int capacity, int threshold) : base(threshold) => Elements = new E[capacity];
@@ -24,11 +24,23 @@ class Tree : PartiallyLockFreeSizeBalancedTreeMethods<uint>
     protected override bool FirstIsToTheLeftOfSecond(uint first, uint second) => first < second;
     protected override bool FirstIsToTheRightOfSecond(uint first, uint second) => first > second;
     protected override void PrintNodeValue(uint node, StringBuilder sb) => sb.Append(node);
-    protected override void PerformDelayedBalancing() { if (Root != 0) ApplyDelayedBalancing(ref Root); }
+    protected override void PerformDelayedBalancing()
+    {
+        if (Root != 0)
+        {
+            ApplyDelayedBalancing(ref Root);
+        }
+    }
     public int CountReachable(uint node, int depth = 0)
     {
-        if (node == 0) return 0;
-        if (depth > Elements.Length) throw new InvalidOperationException("Cycle detected");
+        if (node == 0)
+        {
+            return 0;
+        }
+        if (depth > Elements.Length)
+        {
+            throw new InvalidOperationException("Cycle detected");
+        }
         return 1 + CountReachable(Elements[node].Left, depth + 1) + CountReachable(Elements[node].Right, depth + 1);
     }
 }
@@ -72,8 +84,15 @@ static class Program
             {
                 error = ex.GetType().Name + ": " + ex.Message.Split('\n')[0];
             }
-            if (error != null) { failures++; Console.WriteLine($"round {round}: BROKEN - {error}"); }
-            else Console.WriteLine($"round {round}: ok");
+            if (error != null)
+            {
+                failures++;
+                Console.WriteLine($"round {round}: BROKEN - {error}");
+            }
+            else
+            {
+                Console.WriteLine($"round {round}: ok");
+            }
         }
         Console.WriteLine($"{failures}/{rounds} rounds produced a broken tree");
         return failures == 0 ? 0 : 1;

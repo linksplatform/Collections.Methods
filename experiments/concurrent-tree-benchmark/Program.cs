@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading;
 using Platform.Collections.Methods.Trees;
 
-struct Element { public uint Size, Left, Right; }
+record struct Element { public uint Size, Left, Right; }
 
 sealed class Sbt : SizeBalancedTreeMethods<uint>
 {
@@ -93,8 +93,14 @@ static class Program
     {
         using var barrier = new Barrier(threads);
         var ts = Enumerable.Range(0, threads).Select(i => new Thread(() => { barrier.SignalAndWait(); body(i); })).ToArray();
-        foreach (var t in ts) t.Start();
-        foreach (var t in ts) t.Join();
+        foreach (var t in ts)
+        {
+            t.Start();
+        }
+        foreach (var t in ts)
+        {
+            t.Join();
+        }
     }
 
     // All nodes are attached by `threads` threads, each attaches its own slice of a random permutation.
@@ -106,11 +112,17 @@ static class Program
         Run(threads, t =>
         {
             var end = t == threads - 1 ? keys.Length : (t + 1) * perThread;
-            for (var i = t * perThread; i < end; i++) target.Attach(keys[i]);
+            for (var i = t * perThread; i < end; i++)
+            {
+                target.Attach(keys[i]);
+            }
         });
         target.Finish();
         sw.Stop();
-        if (target.Count != keys.Length) throw new Exception($"Lost nodes: {target.Count} != {keys.Length}");
+        if (target.Count != keys.Length)
+        {
+            throw new InvalidOperationException($"Lost nodes: {target.Count} != {keys.Length}");
+        }
         return keys.Length / sw.Elapsed.TotalSeconds;
     }
 
@@ -120,7 +132,10 @@ static class Program
     {
         var target = create();
         var half = keys.Length / 2;
-        for (var i = 0; i < half; i++) target.Attach(keys[i]);
+        for (var i = 0; i < half; i++)
+        {
+            target.Attach(keys[i]);
+        }
         target.Finish();
         var next = half - 1;
         var perThread = operations / threads;
@@ -133,7 +148,10 @@ static class Program
                 if (random.Next(10) == 0)
                 {
                     var index = Interlocked.Increment(ref next);
-                    if (index < keys.Length) target.Attach(keys[index]);
+                    if (index < keys.Length)
+                    {
+                        target.Attach(keys[index]);
+                    }
                 }
                 else
                 {
@@ -159,13 +177,19 @@ static class Program
         {
             var end = Math.Min(keys.Length, start + threshold - 1);
             attach.Start();
-            for (var i = start; i < end; i++) tree.Attach(ref tree.Root, keys[i]);
+            for (var i = start; i < end; i++)
+            {
+                tree.Attach(ref tree.Root, keys[i]);
+            }
             attach.Stop();
             balance.Start();
             tree.Balance(ref tree.Root);
             balance.Stop();
         }
-        if (tree.E[tree.Root].Size != keys.Length) throw new Exception("Lost nodes");
+        if (tree.E[tree.Root].Size != keys.Length)
+        {
+            throw new InvalidOperationException("Lost nodes");
+        }
         Console.WriteLine($"| {threshold} | {attach.Elapsed.TotalMilliseconds * 1000 / n:0.00} | {balance.Elapsed.TotalMilliseconds * 1000 / n:0.00} |");
     }
 
@@ -179,8 +203,11 @@ static class Program
             Console.WriteLine($"{count} nodes, one thread, microseconds per node");
             Console.WriteLine();
             Console.WriteLine("| Threshold | Lock-free attaches | Balancing |");
-            Console.WriteLine("|---:|---:|---:|");
-            foreach (var threshold in new[] { 64, 1024, 4096 }) Split(count, threshold, nodes);
+            Console.WriteLine("| ---: | ---: | ---: |");
+            foreach (var threshold in new[] { 64, 1024, 4096 })
+            {
+                Split(count, threshold, nodes);
+            }
             return;
         }
         var n = args.Length > 0 ? int.Parse(args[0]) : 1_000_000;
@@ -197,7 +224,9 @@ static class Program
             ("Partially lock-free SBT, threshold 1024", () => new PlfTarget(n, 1024), false),
             ("Partially lock-free SBT, threshold 4096", () => new PlfTarget(n, 4096), false),
         };
-        Console.WriteLine($"{n} nodes, {Environment.ProcessorCount} logical processors, .NET {Environment.Version}, best of 3 runs, million operations per second");
+        // Two lines, so the recorded Markdown results stay within 80 columns.
+        Console.WriteLine($"{n} nodes, {Environment.ProcessorCount} logical processors, .NET {Environment.Version},");
+        Console.WriteLine("best of 3 runs, million operations per second");
         foreach (var (workload, measure) in new (string, Func<Func<ITarget>, int, double>)[]
         {
             ("Insert only", (create, threads) => InsertOnly(create, keys, threads)),
@@ -208,7 +237,7 @@ static class Program
             Console.WriteLine($"## {workload}");
             Console.WriteLine();
             Console.WriteLine("| Tree | " + string.Join(" | ", threadCounts.Select(t => $"{t} thread{(t > 1 ? "s" : "")}")) + " |");
-            Console.WriteLine("|---|" + string.Concat(threadCounts.Select(_ => "---:|")));
+            Console.WriteLine("| --- |" + string.Concat(threadCounts.Select(_ => " ---: |")));
             foreach (var (name, create, singleThreadOnly) in targets)
             {
                 var cells = threadCounts.Select(t => singleThreadOnly && t > 1 ? "-" : (Best(() => measure(create, t)) / 1e6).ToString("0.00"));

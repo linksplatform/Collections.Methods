@@ -8,43 +8,60 @@ namespace Platform.Collections.Methods.Tests
     public class PartiallyLockFreeSizeBalancedTree<TElement> : PartiallyLockFreeSizeBalancedTreeMethods<TElement> 
         where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
-        private struct TreeElement
+        private record struct TreeElement
         {
             public TElement Size;
             public TElement Left;
             public TElement Right;
         }
-        
+
         private readonly TreeElement[] _elements;
         private TElement _allocated;
 
         private readonly Func<TElement, TElement> _getKey;
 
-        public TElement Root = TElement.Zero;
+        // A one-element array: the field stays readonly while the root it holds changes.
+        private readonly TElement[] _root = { TElement.Zero };
+
+        /// <summary>
+        /// The root of the tree, by reference, so the tree methods can replace it.
+        /// </summary>
+        public ref TElement Root => ref _root[0];
 
         /// <summary>
         /// Called on each comparison of two nodes, allows tests to pause a thread inside a tree operation.
         /// </summary>
-        public Action<TElement, TElement>? OnCompare;
+        public Action<TElement, TElement>? OnCompare { get; set; }
+
+        /// <summary>
+        /// When true, reading the size of the null node (0) throws, to prove that the tree never reads node 0:
+        /// a storage that has no element 0 would fail there.
+        /// </summary>
+        public bool ForbidNullNodeSize { get; set; }
 
         /// <summary>
         /// The count of attached nodes. Sizes of the ancestors of nodes waiting for balancing are not updated yet,
         /// so when there are such nodes the reachable nodes are counted. Exact only when no other operation is in flight.
         /// </summary>
-        /// <summary>
-        /// When true, reading the size of the null node (0) throws, to prove that the tree never reads node 0:
-        /// a storage that has no element 0 would fail there.
-        /// </summary>
-        public bool ForbidNullNodeSize;
-
         public TElement Count => PendingBalancingCount == 0 ? GetSizeOrZero(Root) : TElement.CreateTruncating(CountNodes(Root));
 
-        public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold = DefaultBalancingThreshold, Func<TElement, TElement>? getKey = null) 
+        public PartiallyLockFreeSizeBalancedTree(int capacity) : this(capacity, DefaultBalancingThreshold)
+        {
+        }
+
+        public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold) : this(capacity, balancingThreshold, node => node)
+        {
+        }
+
+        /// <summary>
+        /// Creates a tree that orders the nodes by the keys <paramref name="getKey"/> returns, so different nodes can have equal keys.
+        /// </summary>
+        public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold, Func<TElement, TElement> getKey)
             : base(balancingThreshold)
         {
             _elements = new TreeElement[capacity];
             _allocated = TElement.One;
-            _getKey = getKey ?? (node => node);
+            _getKey = getKey;
         }
 
         public TElement Allocate()

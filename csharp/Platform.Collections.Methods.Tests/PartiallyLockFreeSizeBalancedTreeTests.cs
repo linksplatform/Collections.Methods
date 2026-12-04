@@ -159,10 +159,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(50, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
+        public static TheoryData<int> InvalidBalancingThresholds => new() { 0, -1, PartiallyLockFreeSizeBalancedTreeMethods<uint>.MaximumBalancingThreshold + 1 };
+
         [Theory]
-        [InlineData(0)]
-        [InlineData(-1)]
-        [InlineData(PartiallyLockFreeSizeBalancedTreeMethods<uint>.MaximumBalancingThreshold + 1)]
+        [MemberData(nameof(InvalidBalancingThresholds))]
         public static void InvalidBalancingThresholdTest(int balancingThreshold)
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new PartiallyLockFreeSizeBalancedTree<uint>(10, balancingThreshold));

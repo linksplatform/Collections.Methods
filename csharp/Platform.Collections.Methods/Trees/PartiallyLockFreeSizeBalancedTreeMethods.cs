@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Threading;
 
@@ -61,7 +62,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The default number of attaches performed without balancing.</para>
         /// <para></para>
         /// </summary>
-        public const int DefaultBalancingThreshold = 64;
+        public static int DefaultBalancingThreshold => 64;
 
         /// <summary>
         /// <para>
@@ -70,7 +71,7 @@ namespace Platform.Collections.Methods.Trees
         /// </para>
         /// <para></para>
         /// </summary>
-        public const int MaximumBalancingThreshold = 4096;
+        public static int MaximumBalancingThreshold => 4096;
 
         private const int MaximumReaderCountersCount = 64;
 
@@ -102,6 +103,17 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>
+        /// Initializes a new instance of the <see cref="PartiallyLockFreeSizeBalancedTreeMethods{TElement}"/> class
+        /// with the <see cref="DefaultBalancingThreshold"/>.
+        /// </para>
+        /// <para></para>
+        /// </summary>
+        protected PartiallyLockFreeSizeBalancedTreeMethods() : this(DefaultBalancingThreshold)
+        {
+        }
+
+        /// <summary>
+        /// <para>
         /// Initializes a new instance of the <see cref="PartiallyLockFreeSizeBalancedTreeMethods{TElement}"/> class.
         /// </para>
         /// <para></para>
@@ -110,7 +122,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The number of attaches that are performed without balancing before balancing is triggered, from 1 to <see cref="MaximumBalancingThreshold"/>.</para>
         /// <para></para>
         /// </param>
-        protected PartiallyLockFreeSizeBalancedTreeMethods(int balancingThreshold = DefaultBalancingThreshold)
+        protected PartiallyLockFreeSizeBalancedTreeMethods(int balancingThreshold)
         {
             if (balancingThreshold < 1 || balancingThreshold > MaximumBalancingThreshold)
             {
@@ -246,6 +258,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The reference to the root of the tree.</para>
         /// <para></para>
         /// </param>
+        [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The root is stored by the inheritor and the balancing replaces it in place, while no other operation can read it.")]
         public void Balance(ref TElement root)
         {
             EnterExclusive();
@@ -407,6 +420,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The bool.</para>
         /// <para></para>
         /// </returns>
+        [SuppressMessage("Major Code Smell", "S3874:\"out\" and \"ref\" parameters should not be used", Justification = "The root is read only after other operations are excluded, so a root replaced by a concurrent balancing is never used.")]
         public bool Contains(TElement node, ref TElement root)
         {
             var readers = EnterShared(reservePendingSlot: false, out _);
