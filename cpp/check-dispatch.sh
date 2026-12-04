@@ -217,13 +217,13 @@ for dispatch in static dynamic; do
           if (current in unresolved) {
             delete holds; k = split(vtables[current], registers, " ")
             for (c = 1; c <= k; c++) holds[registers[c]] = 1
-            k = split(loaded[current], candidates, " ")
+            loadedCount = split(loaded[current], candidates, " ")
             found = m
-            for (c = 1; c <= k; c++) { split(candidates[c], pair, ":"); if (pair[1] in holds) called[++m] = pair[2] }
+            for (c = 1; c <= loadedCount; c++) { split(candidates[c], pair, ":"); if (pair[1] in holds) called[++m] = pair[2] }
             k = split(added[current], registers, " ")
             for (c = 1; c <= k; c++) if (registers[c] in holds) for (o = 1; o <= l; o++) if (offsets[o] > 0 && offsets[o] % 8 == 0) called[++m] = offsets[o]
             # Without a slot loaded from a vtable pointer, any loaded slot.
-            if (m == found) for (c = 1; c <= k; c++) { split(candidates[c], pair, ":"); called[++m] = pair[2] }
+            if (m == found) for (c = 1; c <= loadedCount; c++) { split(candidates[c], pair, ":"); called[++m] = pair[2] }
             if (m == found) print "warning: no slot found for the calls through a register in " current > "/dev/stderr"
           }
           for (v in tables) for (c = 1; c <= m; c++) if ((v, called[c] + 16) in entry) targets[++n] = entry[v, called[c] + 16]

@@ -20,9 +20,9 @@ dispatch, reproducible proof, documentation, release metadata and passing CI.
   and document actual performance limits without claiming unsupported speedups.
 - [x] Verify and fix the Codacy findings and both CodeQL review threads.
 - [x] Check package versions and release notes for both languages.
-- [ ] Run focused local checks and the manual equivalents of pre-commit hooks;
+- [x] Run focused local checks and the manual equivalents of pre-commit hooks;
   use existing CI for full suites, coverage and compiler/platform matrices.
-- [ ] Rewrite the PR title/body for its final scope, reproduction, tests,
+- [x] Rewrite the PR title/body for its final scope, reproduction, tests,
   measurements and hook substitution; retain `Resolves #79`.
 - [ ] Push only `issue-79-48a49142`, verify checks on the final SHA, mark ready,
   wait for review applications and address any findings.
@@ -50,7 +50,7 @@ Fast-forwarded to the two useful recovery commits, retaining their history.
 Merged main `7baee7d` in `f73394e`; no conflicts. The final recovery commit's
 six diagnostic files contain no additional source changes and remain outside
 the PR. Both CodeQL threads were already resolved, and the current CodeQL
-check passes. Codacy will verify its restored fixes on the next push.
+check passes. Codacy verified its restored fixes on `249f5a2` and passes.
 
 The completed [Benchmarks run 47346614151][benchmarks] measured the fixed C#
 forwarder sites at `ca7433d`, but its results had not been committed. Copied
@@ -73,5 +73,23 @@ Local checks: all 210 script tests pass (including actual C++ NuGet package
 restoration and compilation); XML documentation checks all 110 source files;
 Python compilation and both changed JavaScript syntax checks pass; README
 rendering matches the results. Full source suites remain covered by CI.
+
+## Dispatch fallback regression found in the final review
+
+The parser reused `k` for the number of loaded slots and then for the number
+of added offsets. If no vtable-pointer rule matched, its fallback iterated over
+the latter count and could omit loaded slots. Two objdump fixtures in
+`experiments/check-dispatch-wide/fallback.test.mjs` reproduce it: an operation
+with two loaded slots and zero or one added offsets reached only one or two
+functions before the fix, instead of all three. Keeping `loadedCount` separate
+makes both tests pass. They run in the existing C++ package CI job, without
+compiling anything. All 18 focused dispatch/build/workflow tests pass locally.
+The existing real GCC and Clang probes also run in CI on the corrected parser.
+
+The PR was marked ready after its title and description were rewritten. On
+`249f5a2`, Codacy, CodeQL, C# tests/validation/coverage, all documentation and
+workflow checks, C++ coverage/package checks and GCC/Clang/MSVC tests pass.
+AppleClang and sanitizer validation were still running when the fallback fix
+was prepared; final-SHA verification and the review window remain open.
 
 [benchmarks]: https://github.com/linksplatform/Collections.Methods/actions/runs/47346614151
