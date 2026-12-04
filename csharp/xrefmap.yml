@@ -801,6 +801,23 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods(Of TElement).DetachCore
   nameWithType: RecursionlessSizeBalancedTreeMethods<TElement>.DetachCore
   nameWithType.vb: RecursionlessSizeBalancedTreeMethods(Of TElement).DetachCore
+- uid: Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.ValidateTree(`0)
+  name: ValidateTree(TElement)
+  href: api/Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_ValidateTree__0_
+  commentId: M:Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.ValidateTree(`0)
+  fullName: Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods<TElement>.ValidateTree(TElement)
+  fullName.vb: Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods(Of TElement).ValidateTree(TElement)
+  nameWithType: RecursionlessSizeBalancedTreeMethods<TElement>.ValidateTree(TElement)
+  nameWithType.vb: RecursionlessSizeBalancedTreeMethods(Of TElement).ValidateTree(TElement)
+- uid: Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.ValidateTree*
+  name: ValidateTree
+  href: api/Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_ValidateTree_
+  commentId: Overload:Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.ValidateTree
+  isSpec: "True"
+  fullName: Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods<TElement>.ValidateTree
+  fullName.vb: Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods(Of TElement).ValidateTree
+  nameWithType: RecursionlessSizeBalancedTreeMethods<TElement>.ValidateTree
+  nameWithType.vb: RecursionlessSizeBalancedTreeMethods(Of TElement).ValidateTree
 - uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1
   name: SizeBalancedTreeMethods<TElement>
   href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html
@@ -880,6 +897,23 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).DetachCore
   nameWithType: SizeBalancedTreeMethods<TElement>.DetachCore
   nameWithType.vb: SizeBalancedTreeMethods(Of TElement).DetachCore
+- uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.ValidateTree(`0)
+  name: ValidateTree(TElement)
+  href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_ValidateTree__0_
+  commentId: M:Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.ValidateTree(`0)
+  fullName: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods<TElement>.ValidateTree(TElement)
+  fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).ValidateTree(TElement)
+  nameWithType: SizeBalancedTreeMethods<TElement>.ValidateTree(TElement)
+  nameWithType.vb: SizeBalancedTreeMethods(Of TElement).ValidateTree(TElement)
+- uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.ValidateTree*
+  name: ValidateTree
+  href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_ValidateTree_
+  commentId: Overload:Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.ValidateTree
+  isSpec: "True"
+  fullName: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods<TElement>.ValidateTree
+  fullName.vb: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods(Of TElement).ValidateTree
+  nameWithType: SizeBalancedTreeMethods<TElement>.ValidateTree
+  nameWithType.vb: SizeBalancedTreeMethods(Of TElement).ValidateTree
 - uid: Platform.Collections.Methods.Trees.SizeBalancedTreeMethods`1.attachCount
   name: attachCount
   href: api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizeBalancedTreeMethods_1_attachCount
@@ -1260,6 +1294,23 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods(Of TElement).SetRightIsChild
   nameWithType: SizedAndThreadedAVLBalancedTreeMethods<TElement>.SetRightIsChild
   nameWithType.vb: SizedAndThreadedAVLBalancedTreeMethods(Of TElement).SetRightIsChild
+- uid: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.ValidateTree(`0)
+  name: ValidateTree(TElement)
+  href: api/Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_ValidateTree__0_
+  commentId: M:Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.ValidateTree(`0)
+  fullName: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods<TElement>.ValidateTree(TElement)
+  fullName.vb: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods(Of TElement).ValidateTree(TElement)
+  nameWithType: SizedAndThreadedAVLBalancedTreeMethods<TElement>.ValidateTree(TElement)
+  nameWithType.vb: SizedAndThreadedAVLBalancedTreeMethods(Of TElement).ValidateTree(TElement)
+- uid: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.ValidateTree*
+  name: ValidateTree
+  href: api/Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.html#Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeMethods_1_ValidateTree_
+  commentId: Overload:Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods`1.ValidateTree
+  isSpec: "True"
+  fullName: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods<TElement>.ValidateTree
+  fullName.vb: Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods(Of TElement).ValidateTree
+  nameWithType: SizedAndThreadedAVLBalancedTreeMethods<TElement>.ValidateTree
+  nameWithType.vb: SizedAndThreadedAVLBalancedTreeMethods(Of TElement).ValidateTree
 - uid: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1
   name: SizedBinaryTreeMethodsBase<TElement>
   href: api/Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html
@@ -1988,6 +2039,23 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase(Of TElement).ValidateSize
   nameWithType: SizedBinaryTreeMethodsBase<TElement>.ValidateSize
   nameWithType.vb: SizedBinaryTreeMethodsBase(Of TElement).ValidateSize
+- uid: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateSizeBalance(`0)
+  name: ValidateSizeBalance(TElement)
+  href: api/Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSizeBalance__0_
+  commentId: M:Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateSizeBalance(`0)
+  fullName: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase<TElement>.ValidateSizeBalance(TElement)
+  fullName.vb: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase(Of TElement).ValidateSizeBalance(TElement)
+  nameWithType: SizedBinaryTreeMethodsBase<TElement>.ValidateSizeBalance(TElement)
+  nameWithType.vb: SizedBinaryTreeMethodsBase(Of TElement).ValidateSizeBalance(TElement)
+- uid: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateSizeBalance*
+  name: ValidateSizeBalance
+  href: api/Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSizeBalance_
+  commentId: Overload:Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateSizeBalance
+  isSpec: "True"
+  fullName: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase<TElement>.ValidateSizeBalance
+  fullName.vb: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase(Of TElement).ValidateSizeBalance
+  nameWithType: SizedBinaryTreeMethodsBase<TElement>.ValidateSizeBalance
+  nameWithType.vb: SizedBinaryTreeMethodsBase(Of TElement).ValidateSizeBalance
 - uid: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateSizes(`0)
   name: ValidateSizes(TElement)
   href: api/Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSizes__0_
@@ -2005,3 +2073,20 @@ references:
   fullName.vb: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase(Of TElement).ValidateSizes
   nameWithType: SizedBinaryTreeMethodsBase<TElement>.ValidateSizes
   nameWithType.vb: SizedBinaryTreeMethodsBase(Of TElement).ValidateSizes
+- uid: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateTree(`0)
+  name: ValidateTree(TElement)
+  href: api/Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateTree__0_
+  commentId: M:Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateTree(`0)
+  fullName: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase<TElement>.ValidateTree(TElement)
+  fullName.vb: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase(Of TElement).ValidateTree(TElement)
+  nameWithType: SizedBinaryTreeMethodsBase<TElement>.ValidateTree(TElement)
+  nameWithType.vb: SizedBinaryTreeMethodsBase(Of TElement).ValidateTree(TElement)
+- uid: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateTree*
+  name: ValidateTree
+  href: api/Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateTree_
+  commentId: Overload:Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase`1.ValidateTree
+  isSpec: "True"
+  fullName: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase<TElement>.ValidateTree
+  fullName.vb: Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase(Of TElement).ValidateTree
+  nameWithType: SizedBinaryTreeMethodsBase<TElement>.ValidateTree
+  nameWithType.vb: SizedBinaryTreeMethodsBase(Of TElement).ValidateTree

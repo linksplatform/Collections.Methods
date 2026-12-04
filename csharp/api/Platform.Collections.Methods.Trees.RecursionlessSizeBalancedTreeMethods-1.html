@@ -232,6 +232,9 @@ Represents the size balanced tree methods that do not use recursion.
       <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSize__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.ValidateSize(TElement)</a>
     </div>
     <div>
+      <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_ValidateSizeBalance__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.ValidateSizeBalance(TElement)</a>
+    </div>
+    <div>
       <a class="xref" href="Platform.Collections.Methods.Trees.SizedBinaryTreeMethodsBase-1.html#Platform_Collections_Methods_Trees_SizedBinaryTreeMethodsBase_1_PrintNodes__0_">SizedBinaryTreeMethodsBase&lt;TElement&gt;.PrintNodes(TElement)</a>
     </div>
     <div>
@@ -331,7 +334,7 @@ The stacks belong to the instance, so one instance must not be used by several t
 
   <h3 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_AttachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.AttachCore(`0@,`0)">
   AttachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L126"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -374,7 +377,7 @@ Attaches the node to the subtree with the specified root and restores the size b
 
   <h3 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_DetachCore__0___0_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.DetachCore(`0@,`0)">
   DetachCore(ref TElement, TElement)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L170"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>
@@ -415,6 +418,52 @@ Detaches the node from the subtree with the specified root and restores the size
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
     <dd><p>The node is not in the tree, or another node has the same key.</p>
 <p>Узла нет в дереве, или другой узел имеет такой же ключ.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_ValidateTree_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.ValidateTree*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_RecursionlessSizeBalancedTreeMethods_1_ValidateTree__0_" data-uid="Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods`1.ValidateTree(`0)">
+  ValidateTree(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Validates the whole tree: the size of every node, the order of the nodes and the size balanced tree properties.
+</p>
+<p>
+Проверяет всё дерево: размер каждого узла, порядок узлов и свойства дерева, сбалансированного по размеру.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void ValidateTree(TElement root)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the tree, or zero for an empty tree.</p>
+<p>Корень дерева или ноль для пустого дерева.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The tree breaks one of its rules. The message names the node and the rule.</p>
+<p>Дерево нарушает одно из своих правил. Сообщение называет узел и правило.</p>
 </dd>
   </dl>
 
