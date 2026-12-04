@@ -9,7 +9,7 @@
     <TargetFramework>net8</TargetFramework>
     <AssemblyName>Platform.Collections.Methods</AssemblyName>
     <PackageId>Platform.Collections.Methods</PackageId>
-    <PackageTags>LinksPlatform;Collections.Methods;CircularDoublyLinkedListMethods;DoublyLinkedListMethodsBase;OpenDoublyLinkedListMethods;RecursionlessSizeBalancedTreeMethods;SizeBalancedTreeMethods;SizedAndThreadedAVLBalancedTreeMethods;SizedBinaryTreeMethodsBase</PackageTags>
+    <PackageTags>LinksPlatform;Collections.Methods;CircularDoublyLinkedListMethods;DoublyLinkedListMethodsBase;OpenDoublyLinkedListMethods;RecursionlessSizeBalancedTreeMethods;SizeBalancedTreeMethods;SizedAndThreadedAVLBalancedTreeMethods;SizedBinaryTreeMethodsBase;StaticPolymorphism;StaticAbstractInterfaceMembers</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <PackageProjectUrl>https://linksplatform.github.io/Collections.Methods</PackageProjectUrl>
@@ -23,7 +23,7 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <DebugType>embedded</DebugType>
     <LangVersion>latest</LangVersion>
-    <PackageReleaseNotes>Restores the Platform.Collections.Methods.Trees and Platform.Collections.Methods.Lists APIs after the legacy 1.0.0 package. Targets .NET 8 and later. Size balanced trees keep Chen's size balanced property on every attach and detach, so their height never exceeds the AVL bound. The recursionless variant builds the same trees as the recursive one. Trees built by older versions are rebuilt once in linear time. ValidateTree checks sizes, order, the size balanced property and the balances and threads of the AVL tree, like g_tree_node_check of GLib. Every public and protected type and member has XML documentation in English and Russian.</PackageReleaseNotes>
+    <PackageReleaseNotes>Restores the Platform.Collections.Methods.Trees and Platform.Collections.Methods.Lists APIs after the legacy 1.0.0 package. Targets .NET 8 and later. Size balanced trees keep Chen's size balanced property on every attach and detach, so their height never exceeds the AVL bound. The recursionless variant builds the same trees as the recursive one. Trees built by older versions are rebuilt once in linear time. ValidateTree checks sizes, order, the size balanced property and the balances and threads of the AVL tree, like g_tree_node_check of GLib. Every public and protected type and member has XML documentation in English and Russian. Every tree and list also has a version with static polymorphism: a struct that implements ISizeBalancedTreeMethods&lt;TSelf, TElement&gt;, IRecursionlessSizeBalancedTreeMethods&lt;TSelf, TElement&gt;, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; or one of the I*DoublyLinkedListMethods&lt;TElement&gt; interfaces gets the same algorithms as extension methods without virtual calls, and the abstract classes run the same algorithms.</PackageReleaseNotes>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
