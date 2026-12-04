@@ -86,6 +86,7 @@ jobs:
             tree-validation: '1'
           - name: macos-appleclang
             os: xcode-27
+            developer-dir: /Applications/Xcode_27.2.app/Contents/Developer
           - name: windows-msvc
             os: windows-2025
     defaults:
@@ -118,6 +119,7 @@ jobs:
           SANITIZERS: ${{ matrix.sanitizers }}
           TREE_VALIDATION: ${{ matrix.tree-validation }}
           BENCHMARKS: ${{ matrix.benchmarks }}
+          DEVELOPER_DIR: ${{ matrix.developer-dir }}
         run: |
           # macOS and Windows use the platform compiler that CMake detects.
           if [ -n "$MATRIX_CXX" ]; then
