@@ -178,6 +178,20 @@
         protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return first > second; }
 
         /// <summary>
+        /// <para>Appends the value of the node to the text that PrintNode builds; the value of a node of this storage is its index, as in the C# tests.</para>
+        /// <para>Добавляет значение узла к тексту, который строит PrintNode; значение узла этого хранилища — его индекс, как в тестах C#.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node.</para>
+        /// <para>Индекс узла.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The text to append the value to.</para>
+        /// <para>Текст, к которому добавляется значение.</para>
+        /// </param>
+        protected: void PrintNodeValue(TElement node, std::string& sb) { sb.append(std::to_string(node)); }
+
+        /// <summary>
         /// <para>Returns a pointer to the field that holds the left child of the node, so that the library can relink it in place.</para>
         /// <para>Возвращает указатель на поле, которое хранит левого потомка узла, чтобы библиотека могла перепривязать его на месте.</para>
         /// </summary>

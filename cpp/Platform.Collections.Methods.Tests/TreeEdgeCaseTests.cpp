@@ -393,6 +393,105 @@
         /// <para>Тестируемое нерекурсивное дерево, сбалансированное по размеру, со 130 ячейками для узлов.</para>
         /// </summary>
         using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<130, std::uint32_t>;
+
+        /// <summary>
+        /// <para>A tree that also prints a node into a given string with the protected PrintNode(node, sb), as PrintNodeTo of the C# tests does.</para>
+        /// <para>Дерево, которое также выводит узел в заданную строку защищённым PrintNode(node, sb), как PrintNodeTo тестов C#.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The tree storage, on the static or the dynamic methods.</para>
+        /// <para>Хранилище дерева на статических или динамических методах.</para>
+        /// </typeparam>
+        template <typename TTree> class PrintingTree : public TTree
+        {
+            /// <summary>
+            /// <para>Appends the text of the node to the string and returns the string.</para>
+            /// <para>Добавляет текст узла к строке и возвращает строку.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <param name="sb">
+            /// <para>The text to append to.</para>
+            /// <para>Текст, к которому выполняется добавление.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The text with the node appended.</para>
+            /// <para>Текст с добавленным узлом.</para>
+            /// </returns>
+            public: std::string PrintNodeTo(std::uint32_t node, std::string sb)
+            {
+                this->PrintNode(node, sb);
+                return sb;
+            }
+        };
+
+        /// <summary>
+        /// <para>Attaches the nodes 1, 2 and 3, which makes the node 2 the root, and checks the text of the nodes and of the tree, as the NodesArePrinted and NodesOfTheAVLTreeArePrinted tests of C# do; the text of the nodes of the tree in key order is the expected one without its last line break.</para>
+        /// <para>Присоединяет узлы 1, 2 и 3, после чего корнем становится узел 2, и проверяет текст узлов и дерева, как тесты C# NodesArePrinted и NodesOfTheAVLTreeArePrinted; текст узлов дерева в порядке ключей — ожидаемый без последнего перевода строки.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The tree storage with at least four node slots, on the static or the dynamic methods.</para>
+        /// <para>Хранилище дерева не менее чем с четырьмя ячейками для узлов на статических или динамических методах.</para>
+        /// </typeparam>
+        /// <param name="first">
+        /// <para>The expected text of the node 1.</para>
+        /// <para>Ожидаемый текст узла 1.</para>
+        /// </param>
+        /// <param name="second">
+        /// <para>The expected text of the node 2, the root.</para>
+        /// <para>Ожидаемый текст узла 2, корня.</para>
+        /// </param>
+        /// <param name="third">
+        /// <para>The expected text of the node 3.</para>
+        /// <para>Ожидаемый текст узла 3.</para>
+        /// </param>
+        template <typename TTree> void NodesArePrinted(const std::string& first, const std::string& second, const std::string& third)
+        {
+            auto tree = std::make_unique<PrintingTree<TTree>>();
+            ASSERT_EQ("", tree->PrintNodes(tree->Root));
+            for (std::uint32_t node = 1; node <= 3; node++)
+            {
+                tree->Attach(&tree->Root, node);
+            }
+            ASSERT_EQ(2u, tree->Root);
+            ASSERT_EQ(first, tree->PrintNode(1));
+            ASSERT_EQ(second, tree->PrintNode(2));
+            ASSERT_EQ(third, tree->PrintNode(3));
+            ASSERT_EQ("\t" + first + "\n" + second + "\n\t" + third + "\n", tree->PrintNodes(tree->Root));
+            ASSERT_EQ(third, tree->PrintNodeTo(3, ""));
+            ASSERT_EQ("text " + third, tree->PrintNodeTo(3, "text "));
+            std::string sb = "tree:\n";
+            tree->PrintNodes(tree->Root, sb);
+            ASSERT_EQ("tree:\n\t" + first + "\n" + second + "\n\t" + third + "\n", sb);
+            sb.clear();
+            tree->PrintNodes(tree->Root, sb, 1);
+            ASSERT_EQ("\t\t" + first + "\n\t" + second + "\n\t\t" + third + "\n", sb);
+            tree->PrintNodes(0, sb);
+            ASSERT_EQ("\t\t" + first + "\n\t" + second + "\n\t\t" + third + "\n", sb);
+            ASSERT_EQ("", tree->PrintNodes(0));
+        }
+
+        /// <summary>
+        /// <para>Checks the text of the nodes of a size balanced tree: the index, the key and the size, such as "22 s3".</para>
+        /// <para>Проверяет текст узлов дерева, сбалансированного по размеру: индекс, ключ и размер, например "22 s3".</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The size balanced tree storage, on the static or the dynamic methods.</para>
+        /// <para>Хранилище дерева, сбалансированного по размеру, на статических или динамических методах.</para>
+        /// </typeparam>
+        template <typename TTree> void NodesOfTheSizeBalancedTreeArePrinted() { NodesArePrinted<TTree>("11 s1", "22 s3", "33 s1"); }
+
+        /// <summary>
+        /// <para>Checks the text of the nodes of the AVL tree: also whether the left and right links are children (l, r) or threads (L, R), the balance and, like g_tree_node_dump of GLib, the nodes that the threads point to.</para>
+        /// <para>Проверяет текст узлов АВЛ-дерева: также являются ли левая и правая ссылки потомками (l, r) или нитями (L, R), показатель баланса и, как g_tree_node_dump из GLib, узлы, на которые указывают нити.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The AVL tree storage, on the static or the dynamic methods.</para>
+        /// <para>Хранилище АВЛ-дерева на статических или динамических методах.</para>
+        /// </typeparam>
+        template <typename TTree> void NodesOfTheAVLTreeArePrinted() { NodesArePrinted<TTree>("11 s1 LR 0 >2", "22 s3 lr 0", "33 s1 LR 0 <2"); }
     }
 
     /// <summary>
@@ -630,5 +729,27 @@
         }
         // Every sign of the balance of the child was met with every sign of the balance of the root, in both directions.
         ASSERT_EQ(2u * 3 * 3, branches.size());
+    }
+
+    /// <summary>
+    /// <para>Checks the text of the nodes of the recursive and the recursionless size balanced trees on the static and the dynamic methods.</para>
+    /// <para>Проверяет текст узлов рекурсивного и нерекурсивного деревьев, сбалансированных по размеру, на статических и динамических методах.</para>
+    /// </summary>
+    TEST(TreeEdgeCaseTests, NodesOfTheSizeBalancedTreesArePrinted)
+    {
+        TreeEdgeCase::NodesOfTheSizeBalancedTreeArePrinted<SizeBalancedTree<4, std::uint32_t>>();
+        TreeEdgeCase::NodesOfTheSizeBalancedTreeArePrinted<DynamicSizeBalancedTree<4, std::uint32_t>>();
+        TreeEdgeCase::NodesOfTheSizeBalancedTreeArePrinted<RecursionlessSizeBalancedTree<4, std::uint32_t>>();
+        TreeEdgeCase::NodesOfTheSizeBalancedTreeArePrinted<DynamicRecursionlessSizeBalancedTree<4, std::uint32_t>>();
+    }
+
+    /// <summary>
+    /// <para>Checks the text of the nodes of the AVL tree on the static and the dynamic methods.</para>
+    /// <para>Проверяет текст узлов АВЛ-дерева на статических и динамических методах.</para>
+    /// </summary>
+    TEST(TreeEdgeCaseTests, NodesOfTheAVLTreeArePrinted)
+    {
+        TreeEdgeCase::NodesOfTheAVLTreeArePrinted<SizedAndThreadedAVLBalancedTree<4, std::uint32_t>>();
+        TreeEdgeCase::NodesOfTheAVLTreeArePrinted<DynamicSizedAndThreadedAVLBalancedTree<4, std::uint32_t>>();
     }
 }

@@ -187,6 +187,20 @@
 
             protected: bool FirstIsToTheRightOfSecond(std::uint32_t first, std::uint32_t second) override { return first > second; }
 
+            /// <summary>
+            /// <para>Appends the value of the node to the text that PrintNode builds; the value of a node of this storage is its index, as in the C# tests.</para>
+            /// <para>Добавляет значение узла к тексту, который строит PrintNode; значение узла этого хранилища — его индекс, как в тестах C#.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The index of the node.</para>
+            /// <para>Индекс узла.</para>
+            /// </param>
+            /// <param name="sb">
+            /// <para>The text to append the value to.</para>
+            /// <para>Текст, к которому добавляется значение.</para>
+            /// </param>
+            protected: void PrintNodeValue(std::uint32_t node, std::string& sb) override { sb.append(std::to_string(node)); }
+
             protected: std::uint32_t* GetLeftReference(std::uint32_t node) override { return &At(node).Left; }
 
             protected: std::uint32_t GetLeft(std::uint32_t node) override { return At(node).Left; }
@@ -232,6 +246,319 @@
                 return std::make_unique<DynamicSizeBalancedTree<TreeCapacity, std::uint32_t>>();
             }
             return std::make_unique<DequeSizeBalancedTree>();
+        }
+
+        /// <summary>
+        /// <para>A tree on the dynamic methods that overrides every virtual member that a derived class of the C# trees can also override, records the name of each call and then calls the library version.</para>
+        /// <para>Дерево на динамических методах, которое переопределяет каждый виртуальный член, который может переопределить и наследник деревьев C#, записывает имя каждого вызова и затем вызывает версию библиотеки.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The tree storage on the dynamic (virtual) methods.</para>
+        /// <para>Хранилище дерева на динамических (виртуальных) методах.</para>
+        /// </typeparam>
+        template <typename TTree> class RecordingTree : public TTree
+        {
+            /// <summary>
+            /// <para>The names of the overridden members in the order of their calls.</para>
+            /// <para>Имена переопределённых членов в порядке их вызовов.</para>
+            /// </summary>
+            public: std::vector<std::string> Calls;
+
+            /// <summary>
+            /// <para>Whether the overridden member was called since Calls was last cleared.</para>
+            /// <para>Вызывался ли переопределённый член с момента последней очистки Calls.</para>
+            /// </summary>
+            /// <param name="name">
+            /// <para>The name of the member.</para>
+            /// <para>Имя члена.</para>
+            /// </param>
+            /// <returns>
+            /// <para>true if the member was called; otherwise, false.</para>
+            /// <para>true, если член вызывался; иначе false.</para>
+            /// </returns>
+            public: bool Called(const std::string& name) const { return std::find(Calls.begin(), Calls.end(), name) != Calls.end(); }
+
+            /// <summary>
+            /// <para>Returns the next node in key order through the virtual GetNext.</para>
+            /// <para>Возвращает следующий по ключу узел через виртуальный GetNext.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The next node.</para>
+            /// <para>Следующий узел.</para>
+            /// </returns>
+            public: std::uint32_t NextOf(std::uint32_t node) { return this->GetNext(node); }
+
+            /// <summary>
+            /// <para>Returns the previous node in key order through the virtual GetPrevious.</para>
+            /// <para>Возвращает предыдущий по ключу узел через виртуальный GetPrevious.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The previous node.</para>
+            /// <para>Предыдущий узел.</para>
+            /// </returns>
+            public: std::uint32_t PreviousOf(std::uint32_t node) { return this->GetPrevious(node); }
+
+            /// <summary>
+            /// <para>Records the call and returns the left child of the node or zero.</para>
+            /// <para>Записывает вызов и возвращает левого потомка узла или ноль.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The left child or zero.</para>
+            /// <para>Левый потомок или ноль.</para>
+            /// </returns>
+            protected: std::uint32_t GetLeftOrDefault(std::uint32_t node) override { Calls.push_back("GetLeftOrDefault"); return TTree::GetLeftOrDefault(node); }
+
+            /// <summary>
+            /// <para>Records the call and returns the right child of the node or zero.</para>
+            /// <para>Записывает вызов и возвращает правого потомка узла или ноль.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The right child or zero.</para>
+            /// <para>Правый потомок или ноль.</para>
+            /// </returns>
+            protected: std::uint32_t GetRightOrDefault(std::uint32_t node) override { Calls.push_back("GetRightOrDefault"); return TTree::GetRightOrDefault(node); }
+
+            /// <summary>
+            /// <para>Records the call and returns the rightest node of the subtree.</para>
+            /// <para>Записывает вызов и возвращает самый правый узел поддерева.</para>
+            /// </summary>
+            /// <param name="current">
+            /// <para>The root of the subtree.</para>
+            /// <para>Корень поддерева.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The rightest node.</para>
+            /// <para>Самый правый узел.</para>
+            /// </returns>
+            protected: std::uint32_t GetRightest(std::uint32_t current) override { Calls.push_back("GetRightest"); return TTree::GetRightest(current); }
+
+            /// <summary>
+            /// <para>Records the call and returns the leftest node of the subtree.</para>
+            /// <para>Записывает вызов и возвращает самый левый узел поддерева.</para>
+            /// </summary>
+            /// <param name="current">
+            /// <para>The root of the subtree.</para>
+            /// <para>Корень поддерева.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The leftest node.</para>
+            /// <para>Самый левый узел.</para>
+            /// </returns>
+            protected: std::uint32_t GetLeftest(std::uint32_t current) override { Calls.push_back("GetLeftest"); return TTree::GetLeftest(current); }
+
+            /// <summary>
+            /// <para>Records the call and returns the next node in key order.</para>
+            /// <para>Записывает вызов и возвращает следующий по ключу узел.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The next node.</para>
+            /// <para>Следующий узел.</para>
+            /// </returns>
+            protected: std::uint32_t GetNext(std::uint32_t node) override { Calls.push_back("GetNext"); return TTree::GetNext(node); }
+
+            /// <summary>
+            /// <para>Records the call and returns the previous node in key order.</para>
+            /// <para>Записывает вызов и возвращает предыдущий по ключу узел.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <returns>
+            /// <para>The previous node.</para>
+            /// <para>Предыдущий узел.</para>
+            /// </returns>
+            protected: std::uint32_t GetPrevious(std::uint32_t node) override { Calls.push_back("GetPrevious"); return TTree::GetPrevious(node); }
+
+            /// <summary>
+            /// <para>Records the call and checks whether the tree contains the node.</para>
+            /// <para>Записывает вызов и проверяет, содержит ли дерево узел.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <param name="root">
+            /// <para>The root of the tree.</para>
+            /// <para>Корень дерева.</para>
+            /// </param>
+            /// <returns>
+            /// <para>true if the tree contains the node; otherwise, false.</para>
+            /// <para>true, если дерево содержит узел; иначе false.</para>
+            /// </returns>
+            public: bool Contains(std::uint32_t node, std::uint32_t root) override { Calls.push_back("Contains"); return TTree::Contains(node, root); }
+
+            /// <summary>
+            /// <para>Records the call and clears the links and the size of the detached node.</para>
+            /// <para>Записывает вызов и очищает связи и размер отсоединённого узла.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            protected: void ClearNode(std::uint32_t node) override { Calls.push_back("ClearNode"); TTree::ClearNode(node); }
+
+            /// <summary>
+            /// <para>Records the call that starts an attach.</para>
+            /// <para>Записывает вызов, с которого начинается присоединение.</para>
+            /// </summary>
+            protected: void BeforeAttach() override { Calls.push_back("BeforeAttach"); TTree::BeforeAttach(); }
+
+            /// <summary>
+            /// <para>Records the call and attaches the node to the non-empty tree.</para>
+            /// <para>Записывает вызов и присоединяет узел к непустому дереву.</para>
+            /// </summary>
+            /// <param name="root">
+            /// <para>The reference to the root of the tree.</para>
+            /// <para>Ссылка на корень дерева.</para>
+            /// </param>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            protected: void AttachCore(std::uint32_t* root, std::uint32_t node) override { Calls.push_back("AttachCore"); TTree::AttachCore(root, node); }
+
+            /// <summary>
+            /// <para>Records the call that ends an attach.</para>
+            /// <para>Записывает вызов, которым заканчивается присоединение.</para>
+            /// </summary>
+            protected: void AfterAttach() override { Calls.push_back("AfterAttach"); TTree::AfterAttach(); }
+
+            /// <summary>
+            /// <para>Records the call and detaches the node from the tree.</para>
+            /// <para>Записывает вызов и отсоединяет узел от дерева.</para>
+            /// </summary>
+            /// <param name="root">
+            /// <para>The reference to the root of the tree.</para>
+            /// <para>Ссылка на корень дерева.</para>
+            /// </param>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            protected: void DetachCore(std::uint32_t* root, std::uint32_t node) override { Calls.push_back("DetachCore"); TTree::DetachCore(root, node); }
+
+            /// <summary>
+            /// <para>Records the call and validates the tree.</para>
+            /// <para>Записывает вызов и проверяет дерево.</para>
+            /// </summary>
+            /// <param name="root">
+            /// <para>The root of the tree.</para>
+            /// <para>Корень дерева.</para>
+            /// </param>
+            public: void ValidateTree(std::uint32_t root) override { Calls.push_back("ValidateTree"); TTree::ValidateTree(root); }
+
+            /// <summary>
+            /// <para>Keeps the overloads of PrintNode that this class does not override visible.</para>
+            /// <para>Оставляет видимыми перегрузки PrintNode, которые этот класс не переопределяет.</para>
+            /// </summary>
+            public: using TTree::PrintNode;
+
+            /// <summary>
+            /// <para>Records the call and appends the text of the node to the string.</para>
+            /// <para>Записывает вызов и добавляет текст узла к строке.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <param name="sb">
+            /// <para>The string to append the text to.</para>
+            /// <para>Строка, к которой добавляется текст.</para>
+            /// </param>
+            /// <param name="level">
+            /// <para>The depth of the node, the number of tabs before it.</para>
+            /// <para>Глубина узла, число табуляций перед ним.</para>
+            /// </param>
+            protected: void PrintNode(std::uint32_t node, std::string& sb, int level) override { Calls.push_back("PrintNode"); TTree::PrintNode(node, sb, level); }
+
+            /// <summary>
+            /// <para>Records the call and appends the value of the node, here in brackets, to the string.</para>
+            /// <para>Записывает вызов и добавляет значение узла, здесь в квадратных скобках, к строке.</para>
+            /// </summary>
+            /// <param name="node">
+            /// <para>The node.</para>
+            /// <para>Узел.</para>
+            /// </param>
+            /// <param name="sb">
+            /// <para>The string to append the value to.</para>
+            /// <para>Строка, к которой добавляется значение.</para>
+            /// </param>
+            protected: void PrintNodeValue(std::uint32_t node, std::string& sb) override { Calls.push_back("PrintNodeValue"); sb.append("[" + std::to_string(node) + "]"); }
+        };
+
+        /// <summary>
+        /// <para>Calls every public operation of a dynamic tree through its dynamic methods and expects each of them to reach the members that a derived class overrides, as the virtual members of the C# trees do.</para>
+        /// <para>Вызывает каждую открытую операцию динамического дерева через его динамические методы и ожидает, что каждая из них дойдёт до членов, которые переопределяет наследник, как и виртуальные члены деревьев C#.</para>
+        /// </summary>
+        /// <typeparam name="TDynamicTree">
+        /// <para>The tree storage on the dynamic (virtual) methods.</para>
+        /// <para>Хранилище дерева на динамических (виртуальных) методах.</para>
+        /// </typeparam>
+        /// <typeparam name="TMethods">
+        /// <para>The dynamic methods of the tree, through which the operations run.</para>
+        /// <para>Динамические методы дерева, через которые выполняются операции.</para>
+        /// </typeparam>
+        template <typename TDynamicTree, typename TMethods> void DerivedTreeOverridesTheVirtualMembers()
+        {
+            auto storage = std::make_unique<RecordingTree<TDynamicTree>>();
+            TMethods& tree = *storage;
+            for (std::uint32_t node = 1; node <= 7; node++)
+            {
+                tree.Attach(&storage->Root, node);
+            }
+            ASSERT_EQ(4u, storage->Root);
+            for (auto name : { "BeforeAttach", "AttachCore", "AfterAttach" })
+            {
+                ASSERT_TRUE(storage->Called(name)) << name;
+            }
+            storage->Calls.clear();
+            ASSERT_TRUE(tree.Contains(5, storage->Root));
+            ASSERT_TRUE(storage->Called("Contains"));
+            ASSERT_NO_THROW(tree.ValidateTree(storage->Root));
+            ASSERT_TRUE(storage->Called("ValidateTree"));
+            storage->Calls.clear();
+            auto text = tree.PrintNodes(storage->Root);
+            ASSERT_EQ(0u, text.find("\t\t1[1] s1"));
+            ASSERT_NE(std::string::npos, text.find("\n4[4] s7"));
+            ASSERT_EQ("4[4] s7", tree.PrintNode(4).substr(0, 7));
+            for (auto name : { "PrintNode", "PrintNodeValue", "GetLeftOrDefault", "GetRightOrDefault" })
+            {
+                ASSERT_TRUE(storage->Called(name)) << name;
+            }
+            storage->Calls.clear();
+            ASSERT_EQ(5u, storage->NextOf(4));
+            ASSERT_EQ(3u, storage->PreviousOf(4));
+            for (auto name : { "GetNext", "GetPrevious", "GetLeftest", "GetRightest" })
+            {
+                ASSERT_TRUE(storage->Called(name)) << name;
+            }
+            storage->Calls.clear();
+            tree.Detach(&storage->Root, 4);
+            ASSERT_TRUE(storage->Called("DetachCore"));
+            ASSERT_TRUE(storage->Called("ClearNode"));
+            ASSERT_FALSE(tree.Contains(4, storage->Root));
+            ASSERT_EQ(6u, storage->Count());
         }
     }
 
@@ -330,5 +657,17 @@
         std::uint32_t root = 0;
         deque.Attach(&root, 7);
         ASSERT_EQ(8u, deque.Capacity());
+    }
+
+    /// <summary>
+    /// <para>A class derived from a dynamic tree overrides the same members as a class derived from a C# tree, and every operation called through the dynamic methods reaches the overrides.</para>
+    /// <para>Наследник динамического дерева переопределяет те же члены, что и наследник дерева C#, и каждая операция, вызванная через динамические методы, доходит до переопределений.</para>
+    /// </summary>
+    TEST(PolymorphismTests, DerivedDynamicTreesOverrideTheVirtualMembers)
+    {
+        using namespace Polymorphism;
+        DerivedTreeOverridesTheVirtualMembers<DynamicSizeBalancedTree<TreeCapacity, std::uint32_t>, DynamicSizeBalancedTreeMethods<std::uint32_t>>();
+        DerivedTreeOverridesTheVirtualMembers<DynamicRecursionlessSizeBalancedTree<TreeCapacity, std::uint32_t>, DynamicRecursionlessSizeBalancedTreeMethods<std::uint32_t>>();
+        DerivedTreeOverridesTheVirtualMembers<DynamicSizedAndThreadedAVLBalancedTree<TreeCapacity, std::uint32_t>, DynamicSizedAndThreadedAVLBalancedTreeMethods<std::uint32_t>>();
     }
 }

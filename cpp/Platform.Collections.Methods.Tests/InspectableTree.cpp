@@ -508,6 +508,20 @@
         protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return (first >> KeyShift) > (second >> KeyShift); }
 
         /// <summary>
+        /// <para>Appends the value of the node to the text that PrintNode builds; the value of a node of this storage is its index, as in the C# tests.</para>
+        /// <para>Добавляет значение узла к тексту, который строит PrintNode; значение узла этого хранилища — его индекс, как в тестах C#.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node.</para>
+        /// <para>Индекс узла.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The text to append the value to.</para>
+        /// <para>Текст, к которому добавляется значение.</para>
+        /// </param>
+        protected: void PrintNodeValue(TElement node, std::string& sb) { sb.append(std::to_string(node)); }
+
+        /// <summary>
         /// <para>Counts a size read in SizeReads and returns the size of the node.</para>
         /// <para>Учитывает чтение размера в SizeReads и возвращает размер узла.</para>
         /// </summary>
