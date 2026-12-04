@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SizedAndThreadedAVLBalancedTreeAlgorithms | LinksPlatform&#39;s Platform.Collections.Methods Library </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SizedAndThreadedAVLBalancedTreeAlgorithms | LinksPlatform&#39;s Platform.Collections.Methods Library ">
+      
+      <meta name="description" content="Provides the algorithms of the threaded AVL tree that keeps the sizes of its subtrees for a structure that implements ; the structure gets them through the static members that  implements. Предоставляет алгоритмы прошитого АВЛ-дерева, хранящего размеры своих поддеревьев, для структуры, реализующей ; структура получает их через статические члены, которые реализует .">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/linksplatform/Collections.Methods/new/main/apiSpec/new?filename=Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms.md&amp;value=---%0Auid%3A%20Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms">
+
+
+
+  <h1 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms" class="text-break">
+Class SizedAndThreadedAVLBalancedTreeAlgorithms  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Platform.html">Platform</a>.<a class="xref" href="Platform.Collections.html">Collections</a>.<a class="xref" href="Platform.Collections.Methods.html">Methods</a>.<a class="xref" href="Platform.Collections.Methods.Trees.html">Trees</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides the algorithms of the threaded AVL tree that keeps the sizes of its subtrees for a structure that implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; the structure gets them through the static members that <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a> implements.</p>
+<p>Предоставляет алгоритмы прошитого АВЛ-дерева, хранящего размеры своих поддеревьев, для структуры, реализующей <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; структура получает их через статические члены, которые реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[SuppressMessage(&quot;Major Code Smell&quot;, &quot;S3874:\&quot;out\&quot; and \&quot;ref\&quot; parameters should not be used&quot;, Justification = &quot;The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.&quot;)]
+public static class SizedAndThreadedAVLBalancedTreeAlgorithms</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SizedAndThreadedAVLBalancedTreeAlgorithms</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The abstract class <a class="xref" href="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.html">SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;</a> calls the same methods through a structure that forwards to its abstract and virtual members, so both kinds of polymorphism share one implementation.</p>
+<p>Абстрактный класс <a class="xref" href="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.html">SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;</a> вызывает эти же методы через структуру, которая перенаправляет вызовы его абстрактным и виртуальным членам, поэтому оба вида полиморфизма используют одну реализацию.</p>
+<p>The path buffer of the operations of the structures belongs to the current thread and is reused, so the operations allocate nothing.</p>
+<p>Буфер пути операций структур принадлежит текущему потоку и используется повторно, поэтому операции ничего не выделяют.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_AttachCore_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.AttachCore*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_AttachCore__2___0____1____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.AttachCore``2(``0@,``1@,``1)">
+  AttachCore&lt;TSelf, TElement&gt;(ref TSelf, ref TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L503"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Inserts the node into the non-empty tree as a leaf: walks down from the root by the keys, increases the sizes on the path,
+puts the node in place of the thread where it belongs and gives it threads to its previous and next nodes.
+Then updates the balances back up the path until a subtree keeps its height, rotating the subtree that became unbalanced.
+</p>
+<p>
+Вставляет узел в непустое дерево как лист: спускается от корня по ключам, увеличивает размеры на пути,
+ставит узел на место нити, где он должен находиться, и даёт ему нити к предыдущему и следующему узлам.
+Затем обновляет балансы обратно вверх по пути, пока поддерево не сохранит свою высоту, поворачивая поддерево, которое стало несбалансированным.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AttachCore&lt;TSelf, TElement&gt;(ref TSelf tree, ref TElement root, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The reference to the root of the tree, which is not zero; it changes when the root changes.</p>
+<p>Ссылка на корень дерева, который не равен нулю; она меняется, когда меняется корень.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node to attach; its links, size, flags and balance must be zero, as <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html#Platform_Collections_Methods_Trees_ISizedBinaryTreeMethods_2_ClearNode__0___1_">ClearNode(ref TSelf, TElement)</a> leaves them.</p>
+<p>Присоединяемый узел; его ссылки, размер, флаги и баланс должны быть нулевыми, как их оставляет <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html#Platform_Collections_Methods_Trees_ISizedBinaryTreeMethods_2_ClearNode__0___1_">ClearNode(ref TSelf, TElement)</a>.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>A node with the same key is already in the tree; the sizes changed by the search are restored before the exception is thrown.</p>
+<p>Узел с таким же ключом уже находится в дереве; размеры, изменённые поиском, восстанавливаются до выбрасывания исключения.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_ClearNode_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.ClearNode*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_ClearNode__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.ClearNode``2(``0@,``1)">
+  ClearNode&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L1290"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Resets the links, the size, the child flags and the balance of the node to zero, so that the node no longer refers to the tree and can be attached again.
+</p>
+<p>
+Сбрасывает ссылки, размер, флаги потомков и баланс узла в ноль, чтобы узел больше не ссылался на дерево и мог быть присоединён снова.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ClearNode&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_Contains_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.Contains*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_Contains__2___0____1___1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.Contains``2(``0@,``1,``1)">
+  Contains&lt;TSelf, TElement&gt;(ref TSelf, TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Determines whether the tree contains a node with the same key as the specified node, by a binary search from the root that follows only the links to children.
+</p>
+<p>
+Определяет, содержит ли дерево узел с тем же ключом, что и указанный узел, с помощью двоичного поиска от корня, который переходит только по ссылкам на потомков.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Contains&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node, TElement root) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node whose key is searched for; the node itself does not have to be in the tree.</p>
+<p>Индекс узла, ключ которого ищется; сам узел не обязан находиться в дереве.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the tree, or zero for an empty tree.</p>
+<p>Корень дерева или ноль для пустого дерева.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if a node with an equal key is in the tree; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если в дереве есть узел с равным ключом; иначе <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_DecrementBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.DecrementBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_DecrementBalance__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.DecrementBalance``2(``0@,``1)">
+  DecrementBalance&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L393"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Decreases the balance of the node by one, because its left subtree became higher or its right subtree became lower.
+</p>
+<p>
+Уменьшает баланс узла на единицу, потому что его левое поддерево стало выше или его правое поддерево стало ниже.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DecrementBalance&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_DetachCore_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.DetachCore*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_DetachCore__2___0____1____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.DetachCore``2(``0@,``1@,``1)">
+  DetachCore&lt;TSelf, TElement&gt;(ref TSelf, ref TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L1004"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Removes the node from the tree: walks down from the root by the keys, decreases the sizes on the path, unlinks the node and fixes the threads of its neighbours;
+a node with two children is replaced with the next node in key order.
+Then updates the balances back up the path until a subtree keeps its height, rotating the subtrees that became unbalanced, and clears the node.
+</p>
+<p>
+Удаляет узел из дерева: спускается от корня по ключам, уменьшает размеры на пути, отцепляет узел и исправляет нити его соседей;
+узел с двумя потомками заменяется следующим в порядке ключей узлом.
+Затем обновляет балансы обратно вверх по пути, пока поддерево не сохранит свою высоту, поворачивая поддеревья, которые стали несбалансированными, и очищает узел.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DetachCore&lt;TSelf, TElement&gt;(ref TSelf tree, ref TElement root, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The reference to the root of the tree; it changes when the root changes and becomes zero when the last node is detached.</p>
+<p>Ссылка на корень дерева; она меняется, когда меняется корень, и становится нулём, когда отсоединяется последний узел.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The node to detach; it must be in the tree.</p>
+<p>Отсоединяемый узел; он должен находиться в дереве.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>No node with the key of the node is in the tree; the sizes changed by the search are restored before the exception is thrown.</p>
+<p>В дереве нет узла с ключом этого узла; размеры, изменённые поиском, восстанавливаются до выбрасывания исключения.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetLeftOrDefault_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftOrDefault*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetLeftOrDefault__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftOrDefault``2(``0@,``1)">
+  GetLeftOrDefault&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L427"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the left child of the node, or zero if the left link of the node is a thread or zero.
+</p>
+<p>
+Возвращает левого потомка узла или ноль, если левая ссылка узла является нитью или равна нулю.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetLeftOrDefault&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node.</p>
+<p>Индекс узла.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The left child of the node, or zero.</p>
+<p>Левый потомок узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetLeftest_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftest*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetLeftest__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftest``2(``0@,``1)">
+  GetLeftest&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the leftmost node of the subtree, that is, the node with the smallest key in it, following only the links that point to children and not the threads.
+</p>
+<p>
+Возвращает самый левый узел поддерева, то есть узел с наименьшим ключом в нём, переходя только по ссылкам на потомков, а не по нитям.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetLeftest&lt;TSelf, TElement&gt;(ref TSelf tree, TElement current) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>current</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The leftmost node of the subtree, which is the root itself if it has no left child.</p>
+<p>Самый левый узел поддерева; это сам корень, если у него нет левого потомка.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetLeftest__2___0____1__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Not marked to inline aggressively, as no algorithm with a loop is: inlined into the method of the abstract class, whose tier-0 code has no loop and so no profile, the loop would lose the dynamic PGO data, and the JIT would not inline the accessors of the tree into it.</p>
+<p>Не помечен для агрессивного встраивания, как и все алгоритмы с циклом: встроенный в метод абстрактного класса, код уровня 0 которого не содержит цикла и поэтому профиля, цикл потерял бы данные динамической PGO, и JIT не встраивал бы в него методы доступа дерева.</p>
+</div>
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetNext_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetNext*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetNext__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetNext``2(``0@,``1)">
+  GetNext&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L881"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the next node in key order: the leftmost node of the right subtree if the node has a right child, otherwise the node that its right thread points to.
+</p>
+<p>
+Возвращает следующий в порядке ключей узел: самый левый узел правого поддерева, если у узла есть правый потомок, иначе узел, на который указывает его правая нить.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetNext&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The next node, or zero if the node is the last one in the tree.</p>
+<p>Следующий узел или ноль, если узел — последний в дереве.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetPrevious_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetPrevious*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetPrevious__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetPrevious``2(``0@,``1)">
+  GetPrevious&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L922"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the previous node in key order: the rightmost node of the left subtree if the node has a left child, otherwise the node that its left thread points to.
+</p>
+<p>
+Возвращает предыдущий в порядке ключей узел: самый правый узел левого поддерева, если у узла есть левый потомок, иначе узел, на который указывает его левая нить.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetPrevious&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The previous node, or zero if the node is the first one in the tree.</p>
+<p>Предыдущий узел или ноль, если узел — первый в дереве.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetRightOrDefault_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightOrDefault*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetRightOrDefault__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightOrDefault``2(``0@,``1)">
+  GetRightOrDefault&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L461"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the right child of the node, or zero if the right link of the node is a thread or zero.
+</p>
+<p>
+Возвращает правого потомка узла или ноль, если правая ссылка узла является нитью или равна нулю.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetRightOrDefault&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node.</p>
+<p>Индекс узла.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The right child of the node, or zero.</p>
+<p>Правый потомок узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetRightest_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightest*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetRightest__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightest``2(``0@,``1)">
+  GetRightest&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the rightmost node of the subtree, that is, the node with the largest key in it, following only the links that point to children and not the threads.
+</p>
+<p>
+Возвращает самый правый узел поддерева, то есть узел с наибольшим ключом в нём, переходя только по ссылкам на потомков, а не по нитям.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetRightest&lt;TSelf, TElement&gt;(ref TSelf tree, TElement current) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>current</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The rightmost node of the subtree, which is the root itself if it has no right child.</p>
+<p>Самый правый узел поддерева; это сам корень, если у него нет правого потомка.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_GetRightest__2___0____1__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Not marked to inline aggressively, as no algorithm with a loop is: inlined into the method of the abstract class, whose tier-0 code has no loop and so no profile, the loop would lose the dynamic PGO data, and the JIT would not inline the accessors of the tree into it.</p>
+<p>Не помечен для агрессивного встраивания, как и все алгоритмы с циклом: встроенный в метод абстрактного класса, код уровня 0 которого не содержит цикла и поэтому профиля, цикл потерял бы данные динамической PGO, и JIT не встраивал бы в него методы доступа дерева.</p>
+</div>
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_IncrementBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.IncrementBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_IncrementBalance__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.IncrementBalance``2(``0@,``1)">
+  IncrementBalance&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L363"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Increases the balance of the node by one, because its right subtree became higher or its left subtree became lower.
+</p>
+<p>
+Увеличивает баланс узла на единицу, потому что его правое поддерево стало выше или его левое поддерево стало ниже.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void IncrementBalance&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_LeftRotateWithBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.LeftRotateWithBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_LeftRotateWithBalance__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.LeftRotateWithBalance``2(``0@,``1)">
+  LeftRotateWithBalance&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L719"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rotates the subtree to the left and updates the sizes, the balances and the child flags: the right child becomes the root of the subtree.
+If the right child had no left child, the right link of the old root becomes a thread to the new root.
+The caller must store the returned node in place of the old root.
+</p>
+<p>
+Поворачивает поддерево влево и обновляет размеры, балансы и флаги потомков: правый потомок становится корнем поддерева.
+Если у правого потомка не было левого потомка, правая ссылка старого корня становится нитью к новому корню.
+Вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement LeftRotateWithBalance&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; its right link must point to a child.</p>
+<p>Корень поддерева; его правая ссылка должна указывать на потомка.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The new root of the subtree, which is the former right child.</p>
+<p>Новый корень поддерева, то есть бывший правый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_PrintNode_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.PrintNode*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_PrintNode__2___0____1_System_Text_StringBuilder_System_Int32_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.PrintNode``2(``0@,``1,System.Text.StringBuilder,System.Int32)">
+  PrintNode&lt;TSelf, TElement&gt;(ref TSelf, TElement, StringBuilder, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L201"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Appends one node to the string builder as the base method does, and then a space, <code>l</code> if the left link is a child or <code>L</code> if it is a thread,
+<code>r</code> or <code>R</code> for the right link in the same way, another space and the balance of the node.
+</p>
+<p>
+Добавляет один узел в построитель строк так же, как базовый метод, а затем пробел, <code>l</code>, если левая ссылка — потомок, или <code>L</code>, если она — нить,
+<code>r</code> или <code>R</code> для правой ссылки таким же образом, ещё один пробел и баланс узла.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void PrintNode&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node, StringBuilder sb, int level) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
+</dd>
+    <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The number of tabs to write before the node.</p>
+<p>Число табуляций, записываемых перед узлом.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_RightRotateWithBalance_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.RightRotateWithBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_RightRotateWithBalance__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.RightRotateWithBalance``2(``0@,``1)">
+  RightRotateWithBalance&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L802"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rotates the subtree to the right and updates the sizes, the balances and the child flags: the left child becomes the root of the subtree.
+If the left child had no right child, the left link of the old root becomes a thread to the new root.
+The caller must store the returned node in place of the old root.
+</p>
+<p>
+Поворачивает поддерево вправо и обновляет размеры, балансы и флаги потомков: левый потомок становится корнем поддерева.
+Если у левого потомка не было правого потомка, левая ссылка старого корня становится нитью к новому корню.
+Вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement RightRotateWithBalance&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; its left link must point to a child.</p>
+<p>Корень поддерева; его левая ссылка должна указывать на потомка.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The new root of the subtree, which is the former left child.</p>
+<p>Новый корень поддерева, то есть бывший левый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_ValidateTree_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.ValidateTree*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_ValidateTree__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.ValidateTree``2(``0@,``1)">
+  ValidateTree&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L262"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Validates the whole tree like g_tree_node_check of GLib: the size and the balance of every node, the AVL property, the threads and the strict order of the nodes.
+</p>
+<p>
+Проверяет всё дерево подобно g_tree_node_check из GLib: размер и баланс каждого узла, свойство АВЛ-дерева, нити и строгий порядок узлов.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ValidateTree&lt;TSelf, TElement&gt;(ref TSelf tree, TElement root) where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the tree, or zero for an empty tree.</p>
+<p>Корень дерева или ноль для пустого дерева.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html">ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedAndThreadedAVLBalancedTreeAlgorithms_ValidateTree__2___0____1__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Based on <a href="https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388">g_tree_node_check</a> of GLib.
+A node without a left child keeps its previous node in the left link, and a node without a right child keeps its next node in the right link (zero at both ends).
+</p>
+<p>
+Основано на <a href="https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388">g_tree_node_check</a> из GLib.
+Узел без левого потомка хранит в левой ссылке предыдущий узел, а узел без правого потомка хранит в правой ссылке следующий узел (ноль на обоих концах).
+</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The tree breaks one of its rules. The message names the node and the rule.</p>
+<p>Дерево нарушает одно из своих правил. Сообщение называет узел и правило.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs/#L20" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

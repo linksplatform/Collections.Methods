@@ -104,6 +104,9 @@
 namespaces used in <code>0.7.3</code>. The old <code>1.0.0</code> package is unlisted. Exact version
 references can still restore it, so update those references explicitly. Pin
 <code>0.7.3</code> while waiting for <code>1.0.1</code> to appear on NuGet or if you target .NET 7.</p>
+<p>Version <code>1.1.0</code> adds the C# struct interfaces for static polymorphism while
+keeping the abstract class API. The C++ package version <code>0.5.0</code> adds the
+dynamic counterparts of all CRTP tree and list methods.</p>
 <h2 id="documentation"><a href="https://linksplatform.github.io/Collections.Methods">Documentation</a></h2>
 <p><a href="https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.pdf">PDF file</a>
 with code for e-readers.</p>
@@ -182,26 +185,207 @@ lists end with 0 on both sides.</li>
 below measure these trade-offs:</p>
 <ul>
 <li>Use <code>SizedAndThreadedAVLBalancedTreeMethods</code> when nodes are attached and
-detached more often than searched: it attaches and detaches in 0.4–0.75 of
+detached more often than searched: it attaches and detaches in 0.43–0.77 of
 the time of the size balanced tree. Its threads also give the inheritor the
 next and previous node (<code>GetNext</code>, <code>GetPrevious</code>) without a stack. The price
 is 16 instead of 12 bytes per <code>uint</code> node (a balance factor and two thread
-flags) and searches that take 1.06–2.1 times as long, because every step checks
+flags) and searches that take 1.11–1.73 times as long, because every step checks
 a thread flag.</li>
 <li>Use <code>SizeBalancedTreeMethods</code> when searches dominate or memory matters: it
 searches as fast as the recursionless tree and faster than the AVL tree,
-stores only left, right and size, and attaches and detaches in 0.68–0.91 of
+stores only left, right and size, and attaches and detaches in 0.68–0.87 of
 the time of the recursionless tree.</li>
 <li>Use <code>RecursionlessSizeBalancedTreeMethods</code> when the stack is limited or the
 tree comes from data that other code may have linked badly: it builds the
 same trees as <code>SizeBalancedTreeMethods</code> and searches as fast, but its stack
-use does not depend on the tree, for 1.1–1.46 times the attach and detach
+use does not depend on the tree, for 1.14–1.47 times the attach and detach
 time.</li>
 <li>Use a list when the order of the elements is the order they were added in
-and no search by key is needed: its attach and detach are O(1), 24 to 145 times
+and no search by key is needed: its attach and detach are O(1), 21 to 199 times
 faster than those of a tree with 1000 elements. The
 <code>*Open*</code> lists are about 0.8 of the time of the <code>*Circular*</code> ones.</li>
 </ul>
+<h2 id="static-and-dynamic-versions">Static and dynamic versions</h2>
+<p>Both languages offer every tree and list in two versions that run one
+implementation of the algorithm: a static version, whose accessor calls the
+compiler resolves at compile time and usually inlines, and a dynamic version,
+whose accessors are virtual so that one compiled algorithm serves storages
+chosen at run time.</p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>C++ static (CRTP)</th>
+<th>C++ dynamic (virtual)</th>
+<th>C# static (struct)</th>
+<th>C# dynamic (abstract class)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size balanced tree</td>
+<td><code>SizeBalancedTreeMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>DynamicSizeBalancedTreeMethods&lt;TElement&gt;</code></td>
+<td><code>ISizeBalancedTreeMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>SizeBalancedTreeMethods&lt;TElement&gt;</code></td>
+</tr>
+<tr>
+<td>Recursionless size balanced tree</td>
+<td><code>RecursionlessSizeBalancedTreeMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>DynamicRecursionlessSizeBalancedTreeMethods&lt;TElement&gt;</code></td>
+<td><code>IRecursionlessSizeBalancedTreeMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>RecursionlessSizeBalancedTreeMethods&lt;TElement&gt;</code></td>
+</tr>
+<tr>
+<td>AVL tree</td>
+<td><code>SizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>DynamicSizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;</code></td>
+<td><code>ISizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>SizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;</code></td>
+</tr>
+<tr>
+<td>Absolute circular list</td>
+<td><code>AbsoluteCircularDoublyLinkedListMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>DynamicAbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>IAbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>AbsoluteCircularDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+</tr>
+<tr>
+<td>Absolute open list</td>
+<td><code>AbsoluteOpenDoublyLinkedListMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>DynamicAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>AbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+</tr>
+<tr>
+<td>Relative circular list</td>
+<td><code>RelativeCircularDoublyLinkedListMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>DynamicRelativeCircularDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>IRelativeCircularDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>RelativeCircularDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+</tr>
+<tr>
+<td>Relative open list</td>
+<td><code>RelativeOpenDoublyLinkedListMethods&lt;TSelf, TElement&gt;</code></td>
+<td><code>DynamicRelativeOpenDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>IRelativeOpenDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+<td><code>RelativeOpenDoublyLinkedListMethods&lt;TElement&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-c-versions">The C++ versions</h3>
+<p>Every C++ methods class is a CRTP template: <code>SizeBalancedTreeMethods&lt;TSelf, TElement&gt;</code> reaches the storage of the nodes through
+<code>Platform::Interfaces::Polymorph&lt;TSelf&gt;</code>, so the compiler resolves every
+accessor (<code>GetLeft</code>, <code>SetSize</code>, ...) at compile time and usually inlines it.
+Each class also has a dynamic version that instantiates the same template with
+itself as <code>TSelf</code> and declares the accessors pure virtual. A storage chooses by
+its base class, and the accessors stay the same; a storage that takes the base
+as a template parameter, as the test trees do, offers both:</p>
+<pre><code class="lang-cpp">using namespace Platform::Collections::Methods::Trees;
+
+// Static: no virtual table, every accessor call is a direct (inlined) call.
+class Tree : public SizeBalancedTreeMethods&lt;Tree, std::uint32_t&gt; { /* accessors */ };
+
+// Dynamic: one compiled algorithm for storages chosen at run time.
+class AnyTree : public DynamicSizeBalancedTreeMethods&lt;std::uint32_t&gt; { /* accessors and PrintNodeValue with override */ };
+std::unique_ptr&lt;DynamicSizeBalancedTreeMethods&lt;std::uint32_t&gt;&gt; tree = std::make_unique&lt;AnyTree&gt;();
+</code></pre>
+<p>The dynamic trees also make virtual the members that are virtual in C#
+(<code>GetLeftOrDefault</code>, <code>GetRightOrDefault</code>, <code>GetLeftest</code>, <code>GetRightest</code>,
+<code>GetNext</code>, <code>GetPrevious</code>, <code>Contains</code>, <code>ClearNode</code>, <code>BeforeAttach</code>,
+<code>AttachCore</code>, <code>AfterAttach</code>, <code>DetachCore</code>, <code>ValidateTree</code> and <code>PrintNode</code>), so
+an inheritor overrides them as in C#, and declare <code>PrintNodeValue</code> pure
+virtual, as it is abstract in C#. A static tree replaces the same members by
+declaring them in <code>TSelf</code>, because the algorithm calls all of them through
+<code>this-&gt;object()</code>; it implements <code>PrintNodeValue</code> only if it prints its nodes,
+because a member of a template is compiled only when it is used.</p>
+<h3 id="the-c-versions-1">The C# versions</h3>
+<p>The abstract classes stay as they were, so the Links Platform packages that
+inherit from them need no change. The static version is a <code>struct</code> that
+implements an interface with C# 11 static abstract and static virtual members,
+the C# counterpart of CRTP: the struct passes itself as <code>TSelf</code>, and the
+generic methods of <code>SizedBinaryTreeExtensions</code> and of the
+<code>*DoublyLinkedListExtensions</code> classes, which take the struct by reference, are
+compiled for that struct, so the JIT calls its accessors directly and can
+inline them. The abstract classes call the same generic methods through an
+internal struct that forwards to their abstract and virtual members, so both
+versions share one implementation of every algorithm:</p>
+<pre><code class="lang-csharp">using Platform.Collections.Methods.Trees;
+
+// Static: the accessors are public instance methods of the struct.
+struct Tree : ISizeBalancedTreeMethods&lt;Tree, uint&gt; { /* accessors */ }
+
+var tree = new Tree(/* storage */);
+uint root = 0;
+tree.Attach(ref root, 1u); // SizedBinaryTreeExtensions.Attach, no virtual calls
+
+// Dynamic: the abstract class, as before.
+class AnyTree : SizeBalancedTreeMethods&lt;uint&gt; { /* accessors with override */ }
+</code></pre>
+<p>The members that a C# class overrides (<code>GetLeftOrDefault</code>, ..., <code>BeforeAttach</code>,
+<code>AttachCore</code>, <code>AfterAttach</code>, <code>DetachCore</code>, <code>ValidateTree</code> and <code>PrintNode</code>) are
+static virtual members of the tree interfaces, so a struct replaces one by
+declaring a public static method with the same signature that takes the tree by
+reference, as <code>StructSizeBalancedTree</code> in the tests does with <code>BeforeAttach</code> and
+<code>AfterAttach</code> to count its attaches like <code>attachCount</code>. A list struct
+implements the accessors of <code>IAbsoluteDoublyLinkedListMethods&lt;TElement&gt;</code> or
+<code>IRelativeDoublyLinkedListMethods&lt;TElement&gt;</code>; the interface of the list kind
+adds no members and chooses its extension methods, <code>AttachBefore</code>,
+<code>AttachAfter</code>, <code>AttachAsFirst</code>, <code>AttachAsLast</code> and <code>Detach</code>.</p>
+<p>The tree classes search, attach and detach through separate instantiations of
+the internal struct, so .NET dynamic PGO profiles the virtual calls of these
+operations of each class apart, as it did when every class had its own methods;
+with one shared instantiation, a process that used two tree classes optimized
+the calls of one class for the other and ran up to about twice as long.</p>
+<h3 id="parity">Parity</h3>
+<p>C++ has every feature of the C# trees: <code>PrintNodes</code> and <code>PrintNode</code> print a
+tree in the same format (a node per line in key order, a tab per level,
+<code>22 s3</code> for node 22 of size 3, and the balance and threads of the AVL tree),
+and <code>BeforeAttach</code> and <code>AfterAttach</code> are called at the start and the end of
+every attach. Two differences remain on purpose:</p>
+<ul>
+<li>The C# tree class counts its attaches in the protected field <code>attachCount</code>;
+the C++ tree and the C# tree struct add no field, so that a tree stays as
+small as its accessors (the C++ tests check its size with <code>static_assert</code>).
+A tree that needs the counter keeps it in the hooks, as <code>TreeWithAttachCounter</code>
+in the C++ tests and <code>StructSizeBalancedTree</code> in the C# tests do.</li>
+<li>The C# validation mode also writes the tree before and after each change with
+<code>Debug.WriteLine</code>, which a debugger shows. The C++ validation mode only
+validates, so a storage need not implement <code>PrintNodeValue</code> for it; call
+<code>PrintNodes</code> to see a tree.</li>
+</ul>
+<h3 id="which-to-choose">Which to choose</h3>
+<p>Prefer the static versions: they make no virtual calls and need no virtual
+table pointer (C++) or object (C#). Choose a dynamic version only when the
+storage is chosen at run time or has to be used through a reference to a base
+class. The difference is checked:</p>
+<ul>
+<li><code>cpp/check-dispatch.sh</code> compiles every tree and list operation on both
+versions and counts the indirect calls in the disassembly of each operation
+and of every function that it reaches through direct calls and through the
+called slots of its virtual tables. CI (gcc and clang, <code>-O2</code>) fails if a
+static operation reaches one. The dynamic operations reach 7 (search) to 175
+(AVL detach) virtual call sites each, 808 in all, with g++ 13.3, and 4 to
+146, 620 in all, with clang 18.1; the static ones reach none.</li>
+<li>The tests of both languages run the same tree and list tests on both
+versions and check that both build the same trees, and the C++ tests run one
+compiled dynamic algorithm on storages chosen at run time. They also derive
+from each dynamic tree, override every virtual member and check that the
+algorithm calls the overrides; the C# tests also replace <code>BeforeAttach</code> and
+<code>AfterAttach</code> in a struct.</li>
+<li>The <a href="https://github.com/linksplatform/Collections.Methods#static-and-dynamic-polymorphism">static and dynamic polymorphism
+benchmarks</a>
+run the same workload on both versions in both languages. The C# dynamic
+benchmark structures are classes that keep the static benchmark struct in a
+field and forward every accessor to it, so both versions use the same
+storage and comparisons and differ only in the dispatch.</li>
+</ul>
+<p>Static dispatch is not a promise of faster C# code: the JIT can devirtualize
+class calls, and passing a struct by reference can limit other optimizations.
+In the recorded run the C# dynamic absolute circular list at N = 100000 was
+faster (dynamic/static = 0.70); all other C# cases favored static dispatch.
+All measured C++ cases favored static dispatch. Compare the versions on the
+intended runtime and workload.</p>
 <h2 id="memory">Memory</h2>
 <p>The methods store nothing per node: the inheritor decides where the fields of
 a node live (an array, memory mapped file and so on) and the methods read and
@@ -296,10 +480,11 @@ itself after each change:</p>
 <pre><code class="lang-sh">cd csharp &amp;&amp; dotnet test -c Release -p:TreeValidation=true
 TREE_VALIDATION=1 BUILD_TYPE=Debug SANITIZERS='address;undefined' cpp/build-and-test.sh
 </code></pre>
-<p>The trees pay nothing for being inspected. The library has no counters, logs
-or hooks for tests: the test trees inherit from the library trees and count
-rotations and size reads in the node accessors (<code>GetSize</code>, <code>SetLeft</code>,
-<code>SetRight</code>) that every tree implements anyway. <code>LeftRotate</code> and <code>RightRotate</code>
+<p>The trees pay nothing for being inspected. The library has no counters or logs
+for tests, and its attach hooks do nothing unless a tree replaces them: the
+test trees inherit from the library trees and count rotations and size reads
+in the node accessors (<code>GetSize</code>, <code>SetLeft</code>, <code>SetRight</code>) that every tree
+implements anyway. <code>LeftRotate</code> and <code>RightRotate</code>
 stay non-virtual in C#, and in C++ the test trees shadow them through CRTP,
 which compiles to direct calls. The validation mode is a compile-time switch,
 so it costs nothing when it is off.</p>
@@ -332,13 +517,13 @@ workflow</a>
 with commit-results to update these results, which come from:</p>
 <ul>
 <li>C#: .NET 8.0.34 (8.0.3426.52217), BenchmarkDotNet 0.14.0, Ubuntu 24.04.5 LTS
-(Noble Numbat), Intel Xeon 6975P-C, 4 logical cores (<a href="https://github.com/linksplatform/Collections.Methods/actions/runs/46286800162">Benchmarks workflow
+(Noble Numbat), AMD EPYC 9V45, 4 logical cores (<a href="https://github.com/linksplatform/Collections.Methods/actions/runs/47346614151">Benchmarks workflow
 run</a>
-of commit <code>47bd4ee</code> on 2026-11-29).</li>
+of commit <code>ca7433d</code> on 2026-12-04).</li>
 <li>C++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, Google Benchmark v1.9.1, 4
-CPUs at 3241 MHz (<a href="https://github.com/linksplatform/Collections.Methods/actions/runs/46286800162">Benchmarks workflow
+CPUs at 3705 MHz (<a href="https://github.com/linksplatform/Collections.Methods/actions/runs/47325919529">Benchmarks workflow
 run</a>
-of commit <code>47bd4ee</code> on 2026-11-29).</li>
+of commit <code>8b89d49</code> on 2026-12-04).</li>
 </ul>
 <p>Mean is the time of one invocation, which handles all N nodes; ratio compares it
 with the first structure of the same table, language and parameters; allocated
@@ -367,10 +552,10 @@ of them (in another random order for Random).</p>
 <td>1000</td>
 <td>Ascending</td>
 <td>SizeBalancedTree</td>
-<td style="text-align: right;">363 μs</td>
+<td style="text-align: right;">324 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">127 μs</td>
+<td style="text-align: right;">91.4 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -378,98 +563,98 @@ of them (in another random order for Random).</p>
 <td>1000</td>
 <td>Ascending</td>
 <td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">412 μs</td>
-<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">381 μs</td>
+<td style="text-align: right;">1.18</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">159 μs</td>
-<td style="text-align: right;">1.25</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Ascending</td>
-<td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">209 μs</td>
-<td style="text-align: right;">0.58</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">73.4 μs</td>
-<td style="text-align: right;">0.58</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Descending</td>
-<td>SizeBalancedTree</td>
-<td style="text-align: right;">380 μs</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">118 μs</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Descending</td>
-<td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">427 μs</td>
-<td style="text-align: right;">1.12</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">161 μs</td>
-<td style="text-align: right;">1.36</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Descending</td>
-<td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">209 μs</td>
-<td style="text-align: right;">0.55</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">74.9 μs</td>
-<td style="text-align: right;">0.63</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Random</td>
-<td>SizeBalancedTree</td>
-<td style="text-align: right;">441 μs</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">170 μs</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Random</td>
-<td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">595 μs</td>
+<td style="text-align: right;">124 μs</td>
 <td style="text-align: right;">1.35</td>
-<td style="text-align: right;">1 B</td>
-<td style="text-align: right;">248 μs</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Ascending</td>
+<td>SizedAndThreadedAVLBalancedTree</td>
+<td style="text-align: right;">201 μs</td>
+<td style="text-align: right;">0.62</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">59.2 μs</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Descending</td>
+<td>SizeBalancedTree</td>
+<td style="text-align: right;">330 μs</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">90.3 μs</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Descending</td>
+<td>RecursionlessSizeBalancedTree</td>
+<td style="text-align: right;">384 μs</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">120 μs</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Descending</td>
+<td>SizedAndThreadedAVLBalancedTree</td>
+<td style="text-align: right;">203 μs</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">58.5 μs</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Random</td>
+<td>SizeBalancedTree</td>
+<td style="text-align: right;">389 μs</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">96.2 μs</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Random</td>
+<td>RecursionlessSizeBalancedTree</td>
+<td style="text-align: right;">569 μs</td>
 <td style="text-align: right;">1.46</td>
+<td style="text-align: right;">1 B</td>
+<td style="text-align: right;">114 μs</td>
+<td style="text-align: right;">1.18</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>1000</td>
 <td>Random</td>
 <td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">323 μs</td>
-<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">301 μs</td>
+<td style="text-align: right;">0.77</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">81.3 μs</td>
-<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">63.1 μs</td>
+<td style="text-align: right;">0.66</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>Ascending</td>
 <td>SizeBalancedTree</td>
-<td style="text-align: right;">56.6 ms</td>
+<td style="text-align: right;">54.3 ms</td>
 <td style="text-align: right;">1.00</td>
-<td style="text-align: right;">82 B</td>
-<td style="text-align: right;">26.4 ms</td>
+<td style="text-align: right;">74 B</td>
+<td style="text-align: right;">20.5 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -477,65 +662,65 @@ of them (in another random order for Random).</p>
 <td>100000</td>
 <td>Ascending</td>
 <td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">67.8 ms</td>
-<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">63.9 ms</td>
+<td style="text-align: right;">1.18</td>
 <td style="text-align: right;">92 B</td>
-<td style="text-align: right;">29.1 ms</td>
-<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">23.9 ms</td>
+<td style="text-align: right;">1.17</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>Ascending</td>
 <td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">28.8 ms</td>
+<td style="text-align: right;">29 ms</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">23 B</td>
+<td style="text-align: right;">8.74 ms</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>Descending</td>
+<td>SizeBalancedTree</td>
+<td style="text-align: right;">54.4 ms</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">74 B</td>
+<td style="text-align: right;">21.4 ms</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>Descending</td>
+<td>RecursionlessSizeBalancedTree</td>
+<td style="text-align: right;">62.3 ms</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">82 B</td>
+<td style="text-align: right;">24.6 ms</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>Descending</td>
+<td>SizedAndThreadedAVLBalancedTree</td>
+<td style="text-align: right;">27.7 ms</td>
 <td style="text-align: right;">0.51</td>
 <td style="text-align: right;">23 B</td>
-<td style="text-align: right;">10.5 ms</td>
-<td style="text-align: right;">0.40</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>100000</td>
-<td>Descending</td>
-<td>SizeBalancedTree</td>
-<td style="text-align: right;">59.4 ms</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">82 B</td>
-<td style="text-align: right;">27.4 ms</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>100000</td>
-<td>Descending</td>
-<td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">68.1 ms</td>
-<td style="text-align: right;">1.15</td>
-<td style="text-align: right;">92 B</td>
-<td style="text-align: right;">30.2 ms</td>
-<td style="text-align: right;">1.10</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>100000</td>
-<td>Descending</td>
-<td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">28.1 ms</td>
+<td style="text-align: right;">10 ms</td>
 <td style="text-align: right;">0.47</td>
-<td style="text-align: right;">23 B</td>
-<td style="text-align: right;">11.2 ms</td>
-<td style="text-align: right;">0.41</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>Random</td>
 <td>SizeBalancedTree</td>
-<td style="text-align: right;">75.7 ms</td>
+<td style="text-align: right;">71 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">105 B</td>
-<td style="text-align: right;">43.5 ms</td>
+<td style="text-align: right;">34.1 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -544,20 +729,20 @@ of them (in another random order for Random).</p>
 <td>Random</td>
 <td>RecursionlessSizeBalancedTree</td>
 <td style="text-align: right;">104 ms</td>
-<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">1.47</td>
 <td style="text-align: right;">147 B</td>
-<td style="text-align: right;">54.1 ms</td>
-<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">44.6 ms</td>
+<td style="text-align: right;">1.31</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>Random</td>
 <td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">49.2 ms</td>
-<td style="text-align: right;">0.65</td>
-<td style="text-align: right;">67 B</td>
-<td style="text-align: right;">32.1 ms</td>
+<td style="text-align: right;">50.9 ms</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">74 B</td>
+<td style="text-align: right;">25.3 ms</td>
 <td style="text-align: right;">0.74</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -585,10 +770,10 @@ in the given order.</p>
 <td>1000</td>
 <td>Ascending</td>
 <td>SizeBalancedTree</td>
-<td style="text-align: right;">29.3 μs</td>
+<td style="text-align: right;">11.1 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">8.43 μs</td>
+<td style="text-align: right;">6.2 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -596,10 +781,10 @@ in the given order.</p>
 <td>1000</td>
 <td>Ascending</td>
 <td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">28.8 μs</td>
-<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">11 μs</td>
+<td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">8.37 μs</td>
+<td style="text-align: right;">6.13 μs</td>
 <td style="text-align: right;">0.99</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -607,120 +792,120 @@ in the given order.</p>
 <td>1000</td>
 <td>Ascending</td>
 <td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">48.1 μs</td>
-<td style="text-align: right;">1.64</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">10.4 μs</td>
-<td style="text-align: right;">1.24</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Descending</td>
-<td>SizeBalancedTree</td>
-<td style="text-align: right;">28.2 μs</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">8.06 μs</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Descending</td>
-<td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">28.2 μs</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">7.97 μs</td>
-<td style="text-align: right;">0.99</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>1000</td>
-<td>Descending</td>
-<td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">48 μs</td>
+<td style="text-align: right;">18.9 μs</td>
 <td style="text-align: right;">1.70</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">9.77 μs</td>
-<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">7.98 μs</td>
+<td style="text-align: right;">1.29</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>1000</td>
-<td>Random</td>
+<td>Descending</td>
 <td>SizeBalancedTree</td>
-<td style="text-align: right;">25.1 μs</td>
+<td style="text-align: right;">11.6 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">10.7 μs</td>
+<td style="text-align: right;">5.85 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>1000</td>
-<td>Random</td>
+<td>Descending</td>
 <td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">25.2 μs</td>
-<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">11.2 μs</td>
+<td style="text-align: right;">0.96</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">10.8 μs</td>
-<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">5.8 μs</td>
+<td style="text-align: right;">0.99</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>1000</td>
-<td>Random</td>
+<td>Descending</td>
 <td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">52.1 μs</td>
-<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">19.4 μs</td>
+<td style="text-align: right;">1.67</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">12.4 μs</td>
-<td style="text-align: right;">1.15</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>100000</td>
-<td>Ascending</td>
-<td>SizeBalancedTree</td>
-<td style="text-align: right;">4.92 ms</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">6 B</td>
-<td style="text-align: right;">4.16 ms</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>100000</td>
-<td>Ascending</td>
-<td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">4.79 ms</td>
-<td style="text-align: right;">0.97</td>
-<td style="text-align: right;">6 B</td>
-<td style="text-align: right;">4.16 ms</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0 B</td>
-</tr>
-<tr>
-<td>100000</td>
-<td>Ascending</td>
-<td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">6.88 ms</td>
-<td style="text-align: right;">1.40</td>
-<td style="text-align: right;">6 B</td>
-<td style="text-align: right;">5.34 ms</td>
+<td style="text-align: right;">7.46 μs</td>
 <td style="text-align: right;">1.28</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
+<td>1000</td>
+<td>Random</td>
+<td>SizeBalancedTree</td>
+<td style="text-align: right;">11.3 μs</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">8.21 μs</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Random</td>
+<td>RecursionlessSizeBalancedTree</td>
+<td style="text-align: right;">11.4 μs</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">8.22 μs</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Random</td>
+<td>SizedAndThreadedAVLBalancedTree</td>
+<td style="text-align: right;">19.5 μs</td>
+<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">0 B</td>
+<td style="text-align: right;">9.6 μs</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>Ascending</td>
+<td>SizeBalancedTree</td>
+<td style="text-align: right;">4.35 ms</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">6 B</td>
+<td style="text-align: right;">3.48 ms</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>Ascending</td>
+<td>RecursionlessSizeBalancedTree</td>
+<td style="text-align: right;">4.16 ms</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">6 B</td>
+<td style="text-align: right;">3.44 ms</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>Ascending</td>
+<td>SizedAndThreadedAVLBalancedTree</td>
+<td style="text-align: right;">5.62 ms</td>
+<td style="text-align: right;">1.29</td>
+<td style="text-align: right;">6 B</td>
+<td style="text-align: right;">5.52 ms</td>
+<td style="text-align: right;">1.59</td>
+<td style="text-align: right;">0 B</td>
+</tr>
+<tr>
 <td>100000</td>
 <td>Descending</td>
 <td>SizeBalancedTree</td>
-<td style="text-align: right;">4.95 ms</td>
+<td style="text-align: right;">4.11 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">6 B</td>
-<td style="text-align: right;">4.22 ms</td>
+<td style="text-align: right;">3.43 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -728,10 +913,10 @@ in the given order.</p>
 <td>100000</td>
 <td>Descending</td>
 <td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">4.88 ms</td>
+<td style="text-align: right;">4.07 ms</td>
 <td style="text-align: right;">0.99</td>
 <td style="text-align: right;">6 B</td>
-<td style="text-align: right;">4.23 ms</td>
+<td style="text-align: right;">3.42 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -739,21 +924,21 @@ in the given order.</p>
 <td>100000</td>
 <td>Descending</td>
 <td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">6.52 ms</td>
-<td style="text-align: right;">1.32</td>
+<td style="text-align: right;">5.71 ms</td>
+<td style="text-align: right;">1.39</td>
 <td style="text-align: right;">6 B</td>
-<td style="text-align: right;">5.34 ms</td>
-<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">5.09 ms</td>
+<td style="text-align: right;">1.49</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>Random</td>
 <td>SizeBalancedTree</td>
-<td style="text-align: right;">10.5 ms</td>
+<td style="text-align: right;">9.83 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">12 B</td>
-<td style="text-align: right;">10.7 ms</td>
+<td style="text-align: right;">8.44 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -761,10 +946,10 @@ in the given order.</p>
 <td>100000</td>
 <td>Random</td>
 <td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">10.6 ms</td>
-<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">9.55 ms</td>
+<td style="text-align: right;">0.97</td>
 <td style="text-align: right;">12 B</td>
-<td style="text-align: right;">10.8 ms</td>
+<td style="text-align: right;">8.4 ms</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
@@ -772,11 +957,11 @@ in the given order.</p>
 <td>100000</td>
 <td>Random</td>
 <td>SizedAndThreadedAVLBalancedTree</td>
-<td style="text-align: right;">12.5 ms</td>
+<td style="text-align: right;">11.7 ms</td>
 <td style="text-align: right;">1.19</td>
 <td style="text-align: right;">12 B</td>
-<td style="text-align: right;">11.4 ms</td>
-<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">9.34 ms</td>
+<td style="text-align: right;">1.11</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 </tbody>
@@ -801,81 +986,81 @@ them from the first one.</p>
 <tr>
 <td>1000</td>
 <td>AbsoluteCircularDoublyLinkedList</td>
-<td style="text-align: right;">3.59 μs</td>
+<td style="text-align: right;">3.51 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">3.12 μs</td>
+<td style="text-align: right;">2.73 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>1000</td>
 <td>AbsoluteOpenDoublyLinkedList</td>
-<td style="text-align: right;">3.05 μs</td>
-<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">2.86 μs</td>
+<td style="text-align: right;">0.81</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">2.5 μs</td>
-<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">2.2 μs</td>
+<td style="text-align: right;">0.81</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>1000</td>
 <td>RelativeCircularDoublyLinkedList</td>
-<td style="text-align: right;">5.53 μs</td>
-<td style="text-align: right;">1.54</td>
+<td style="text-align: right;">5.27 μs</td>
+<td style="text-align: right;">1.50</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">3.12 μs</td>
+<td style="text-align: right;">2.73 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>1000</td>
 <td>RelativeOpenDoublyLinkedList</td>
-<td style="text-align: right;">4.38 μs</td>
-<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">4.08 μs</td>
+<td style="text-align: right;">1.16</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">2.49 μs</td>
+<td style="text-align: right;">2.19 μs</td>
 <td style="text-align: right;">0.80</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>AbsoluteCircularDoublyLinkedList</td>
-<td style="text-align: right;">372 μs</td>
+<td style="text-align: right;">342 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">320 μs</td>
+<td style="text-align: right;">274 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>AbsoluteOpenDoublyLinkedList</td>
-<td style="text-align: right;">308 μs</td>
-<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">292 μs</td>
+<td style="text-align: right;">0.85</td>
 <td style="text-align: right;">0 B</td>
-<td style="text-align: right;">253 μs</td>
-<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">219 μs</td>
+<td style="text-align: right;">0.80</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>RelativeCircularDoublyLinkedList</td>
-<td style="text-align: right;">548 μs</td>
-<td style="text-align: right;">1.47</td>
+<td style="text-align: right;">643 μs</td>
+<td style="text-align: right;">1.88</td>
 <td style="text-align: right;">1 B</td>
-<td style="text-align: right;">319 μs</td>
+<td style="text-align: right;">274 μs</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 <tr>
 <td>100000</td>
 <td>RelativeOpenDoublyLinkedList</td>
-<td style="text-align: right;">451 μs</td>
-<td style="text-align: right;">1.21</td>
-<td style="text-align: right;">0 B</td>
-<td style="text-align: right;">252 μs</td>
-<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">506 μs</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">1 B</td>
+<td style="text-align: right;">219 μs</td>
+<td style="text-align: right;">0.80</td>
 <td style="text-align: right;">0 B</td>
 </tr>
 </tbody>
@@ -906,8 +1091,8 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 <tr>
 <td>1000</td>
 <td>RecursionlessSizeBalancedTree</td>
-<td style="text-align: right;">12.45 KB</td>
-<td style="text-align: right;">12.7</td>
+<td style="text-align: right;">12.48 KB</td>
+<td style="text-align: right;">12.8</td>
 <td style="text-align: right;">11.79 KB</td>
 <td style="text-align: right;">12.1</td>
 </tr>
@@ -978,7 +1163,7 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 <tr>
 <td>100000</td>
 <td>AbsoluteCircularDoublyLinkedList</td>
-<td style="text-align: right;">781.51 KB</td>
+<td style="text-align: right;">781.52 KB</td>
 <td style="text-align: right;">8.0</td>
 <td style="text-align: right;">781.27 KB</td>
 <td style="text-align: right;">8.0</td>
@@ -994,7 +1179,7 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 <tr>
 <td>100000</td>
 <td>RelativeCircularDoublyLinkedList</td>
-<td style="text-align: right;">781.63 KB</td>
+<td style="text-align: right;">781.62 KB</td>
 <td style="text-align: right;">8.0</td>
 <td style="text-align: right;">781.27 KB</td>
 <td style="text-align: right;">8.0</td>
@@ -1002,10 +1187,173 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 <tr>
 <td>100000</td>
 <td>RelativeOpenDoublyLinkedList</td>
-<td style="text-align: right;">781.62 KB</td>
+<td style="text-align: right;">781.63 KB</td>
 <td style="text-align: right;">8.0</td>
 <td style="text-align: right;">781.27 KB</td>
 <td style="text-align: right;">8.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="static-and-dynamic-polymorphism">Static and dynamic polymorphism</h3>
+<p>Runs the attach and detach of the tables above (in random order for the trees)
+with static and with dynamic polymorphism over the same algorithms: in C++ the
+static methods use CRTP and their dynamic versions virtual methods, in C# a
+structure implements the static abstract members of its interface and a class
+with virtual methods forwards to the same structure. The ratio divides the
+dynamic mean by the static one.</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>Structure</th>
+<th style="text-align: right;">C# static mean</th>
+<th style="text-align: right;">C# dynamic mean</th>
+<th style="text-align: right;">C# dynamic / static</th>
+<th style="text-align: right;">C++ static mean</th>
+<th style="text-align: right;">C++ dynamic mean</th>
+<th style="text-align: right;">C++ dynamic / static</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000</td>
+<td>SizeBalancedTree</td>
+<td style="text-align: right;">92.4 μs</td>
+<td style="text-align: right;">143 μs</td>
+<td style="text-align: right;">1.54</td>
+<td style="text-align: right;">96.2 μs</td>
+<td style="text-align: right;">137 μs</td>
+<td style="text-align: right;">1.43</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>RecursionlessSizeBalancedTree</td>
+<td style="text-align: right;">185 μs</td>
+<td style="text-align: right;">245 μs</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">114 μs</td>
+<td style="text-align: right;">182 μs</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>SizedAndThreadedAVLBalancedTree</td>
+<td style="text-align: right;">51.3 μs</td>
+<td style="text-align: right;">72.5 μs</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">63.2 μs</td>
+<td style="text-align: right;">94.3 μs</td>
+<td style="text-align: right;">1.49</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>AbsoluteCircularDoublyLinkedList</td>
+<td style="text-align: right;">2.93 μs</td>
+<td style="text-align: right;">3.34 μs</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">2.73 μs</td>
+<td style="text-align: right;">6.84 μs</td>
+<td style="text-align: right;">2.50</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>AbsoluteOpenDoublyLinkedList</td>
+<td style="text-align: right;">2.39 μs</td>
+<td style="text-align: right;">2.74 μs</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">2.19 μs</td>
+<td style="text-align: right;">5.53 μs</td>
+<td style="text-align: right;">2.52</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>RelativeCircularDoublyLinkedList</td>
+<td style="text-align: right;">4.29 μs</td>
+<td style="text-align: right;">5.21 μs</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">2.73 μs</td>
+<td style="text-align: right;">7.08 μs</td>
+<td style="text-align: right;">2.59</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>RelativeOpenDoublyLinkedList</td>
+<td style="text-align: right;">3.26 μs</td>
+<td style="text-align: right;">3.95 μs</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">2.19 μs</td>
+<td style="text-align: right;">5.54 μs</td>
+<td style="text-align: right;">2.53</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>SizeBalancedTree</td>
+<td style="text-align: right;">36.8 ms</td>
+<td style="text-align: right;">44.7 ms</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">33.9 ms</td>
+<td style="text-align: right;">41 ms</td>
+<td style="text-align: right;">1.21</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>RecursionlessSizeBalancedTree</td>
+<td style="text-align: right;">52.1 ms</td>
+<td style="text-align: right;">63.8 ms</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">44.6 ms</td>
+<td style="text-align: right;">59.7 ms</td>
+<td style="text-align: right;">1.34</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>SizedAndThreadedAVLBalancedTree</td>
+<td style="text-align: right;">28.5 ms</td>
+<td style="text-align: right;">31.6 ms</td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">25.4 ms</td>
+<td style="text-align: right;">30.4 ms</td>
+<td style="text-align: right;">1.20</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>AbsoluteCircularDoublyLinkedList</td>
+<td style="text-align: right;">468 μs</td>
+<td style="text-align: right;">327 μs</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">276 μs</td>
+<td style="text-align: right;">694 μs</td>
+<td style="text-align: right;">2.52</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>AbsoluteOpenDoublyLinkedList</td>
+<td style="text-align: right;">235 μs</td>
+<td style="text-align: right;">280 μs</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">219 μs</td>
+<td style="text-align: right;">562 μs</td>
+<td style="text-align: right;">2.56</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>RelativeCircularDoublyLinkedList</td>
+<td style="text-align: right;">394 μs</td>
+<td style="text-align: right;">627 μs</td>
+<td style="text-align: right;">1.59</td>
+<td style="text-align: right;">274 μs</td>
+<td style="text-align: right;">713 μs</td>
+<td style="text-align: right;">2.60</td>
+</tr>
+<tr>
+<td>100000</td>
+<td>RelativeOpenDoublyLinkedList</td>
+<td style="text-align: right;">341 μs</td>
+<td style="text-align: right;">495 μs</td>
+<td style="text-align: right;">1.45</td>
+<td style="text-align: right;">220 μs</td>
+<td style="text-align: right;">564 μs</td>
+<td style="text-align: right;">2.57</td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RelativeDoublyLinkedListExtensions | LinksPlatform&#39;s Platform.Collections.Methods Library </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RelativeDoublyLinkedListExtensions | LinksPlatform&#39;s Platform.Collections.Methods Library ">
+      
+      <meta name="description" content="Provides the helper methods that every kind of a relative doubly linked list stored by a structure uses, as  provides them to its derived classes. Предоставляет вспомогательные методы, которые использует любой вид относительного двусвязного списка, хранимого структурой, как  предоставляет их своим производным классам.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/linksplatform/Collections.Methods/new/main/apiSpec/new?filename=Platform_Collections_Methods_Lists_RelativeDoublyLinkedListExtensions.md&amp;value=---%0Auid%3A%20Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions">
+
+
+
+  <h1 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListExtensions" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions" class="text-break">
+Class RelativeDoublyLinkedListExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListExtensions.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Platform.html">Platform</a>.<a class="xref" href="Platform.Collections.html">Collections</a>.<a class="xref" href="Platform.Collections.Methods.html">Methods</a>.<a class="xref" href="Platform.Collections.Methods.Lists.html">Lists</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides the helper methods that every kind of a relative doubly linked list stored by a structure uses, as <a class="xref" href="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase-1.html">RelativeDoublyLinkedListMethodsBase&lt;TElement&gt;</a> provides them to its derived classes.</p>
+<p>Предоставляет вспомогательные методы, которые использует любой вид относительного двусвязного списка, хранимого структурой, как <a class="xref" href="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase-1.html">RelativeDoublyLinkedListMethodsBase&lt;TElement&gt;</a> предоставляет их своим производным классам.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[SuppressMessage(&quot;Major Code Smell&quot;, &quot;S3874:\&quot;out\&quot; and \&quot;ref\&quot; parameters should not be used&quot;, Justification = &quot;The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.&quot;)]
+public static class RelativeDoublyLinkedListExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">RelativeDoublyLinkedListExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListExtensions_DecrementSize_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions.DecrementSize*"></a>
+
+  <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListExtensions_DecrementSize__2___0____1_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions.DecrementSize``2(``0@,``1)">
+  DecrementSize&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListExtensions.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Decreases the stored size of the list of the head element by one.</p>
+<p>Уменьшает сохранённый размер списка головного элемента на единицу.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DecrementSize&lt;TSelf, TElement&gt;(this ref TSelf list, TElement headElement) where TSelf : struct, IRelativeDoublyLinkedListMethods&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the list; it is passed by reference, so a structure that keeps the size in its own field sees the change.</p>
+<p>Структура списка; она передаётся по ссылке, поэтому структура, хранящая размер в своём поле, видит изменение.</p>
+</dd>
+    <dt><code>headElement</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the list and implements <a class="xref" href="Platform.Collections.Methods.Lists.IRelativeDoublyLinkedListMethods-1.html">IRelativeDoublyLinkedListMethods&lt;TElement&gt;</a>.</p>
+<p>Структура, которая хранит список и реализует <a class="xref" href="Platform.Collections.Methods.Lists.IRelativeDoublyLinkedListMethods-1.html">IRelativeDoublyLinkedListMethods&lt;TElement&gt;</a>.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the element indices and of the list size.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListExtensions_IncrementSize_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions.IncrementSize*"></a>
+
+  <h3 id="Platform_Collections_Methods_Lists_RelativeDoublyLinkedListExtensions_IncrementSize__2___0____1_" data-uid="Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions.IncrementSize``2(``0@,``1)">
+  IncrementSize&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListExtensions.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Increases the stored size of the list of the head element by one.</p>
+<p>Увеличивает сохранённый размер списка головного элемента на единицу.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void IncrementSize&lt;TSelf, TElement&gt;(this ref TSelf list, TElement headElement) where TSelf : struct, IRelativeDoublyLinkedListMethods&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the list; it is passed by reference, so a structure that keeps the size in its own field sees the change.</p>
+<p>Структура списка; она передаётся по ссылке, поэтому структура, хранящая размер в своём поле, видит изменение.</p>
+</dd>
+    <dt><code>headElement</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the head element that identifies the list.</p>
+<p>Индекс головного элемента, обозначающего список.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the list and implements <a class="xref" href="Platform.Collections.Methods.Lists.IRelativeDoublyLinkedListMethods-1.html">IRelativeDoublyLinkedListMethods&lt;TElement&gt;</a>.</p>
+<p>Структура, которая хранит список и реализует <a class="xref" href="Platform.Collections.Methods.Lists.IRelativeDoublyLinkedListMethods-1.html">IRelativeDoublyLinkedListMethods&lt;TElement&gt;</a>.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the element indices and of the list size.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/RelativeDoublyLinkedListExtensions.cs/#L11" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

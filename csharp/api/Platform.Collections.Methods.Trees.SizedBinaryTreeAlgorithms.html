@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SizedBinaryTreeAlgorithms | LinksPlatform&#39;s Platform.Collections.Methods Library </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SizedBinaryTreeAlgorithms | LinksPlatform&#39;s Platform.Collections.Methods Library ">
+      
+      <meta name="description" content="Provides the algorithms of the binary search trees whose nodes keep the sizes of their subtrees for a structure that implements : the default implementations of its static virtual members and the steps that balancing algorithms share, such as the rotations. Предоставляет алгоритмы двоичных деревьев поиска, узлы которых хранят размеры своих поддеревьев, для структуры, реализующей : реализации её статических виртуальных членов по умолчанию и шаги, общие для алгоритмов балансировки, например повороты.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/linksplatform/Collections.Methods/new/main/apiSpec/new?filename=Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms.md&amp;value=---%0Auid%3A%20Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms">
+
+
+
+  <h1 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms" class="text-break">
+Class SizedBinaryTreeAlgorithms  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Platform.html">Platform</a>.<a class="xref" href="Platform.Collections.html">Collections</a>.<a class="xref" href="Platform.Collections.Methods.html">Methods</a>.<a class="xref" href="Platform.Collections.Methods.Trees.html">Trees</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides the algorithms of the binary search trees whose nodes keep the sizes of their subtrees for a structure that implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>: the default implementations of its static virtual members and the steps that balancing algorithms share, such as the rotations.</p>
+<p>Предоставляет алгоритмы двоичных деревьев поиска, узлы которых хранят размеры своих поддеревьев, для структуры, реализующей <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>: реализации её статических виртуальных членов по умолчанию и шаги, общие для алгоритмов балансировки, например повороты.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[SuppressMessage(&quot;Major Code Smell&quot;, &quot;S3874:\&quot;out\&quot; and \&quot;ref\&quot; parameters should not be used&quot;, Justification = &quot;The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.&quot;)]
+public static class SizedBinaryTreeAlgorithms</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SizedBinaryTreeAlgorithms</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The methods are not extension methods, so that an override of a static virtual member cannot be bypassed by accident: an algorithm calls a step through <code>TSelf</code>, and only the default implementation is here.</p>
+<p>Методы не являются методами расширения, чтобы переопределение статического виртуального члена нельзя было случайно обойти: алгоритм вызывает шаг через <code>TSelf</code>, а здесь находится только реализация по умолчанию.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_ClearNode_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.ClearNode*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_ClearNode__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.ClearNode``2(``0@,``1)">
+  ClearNode&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L334"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Resets the links and the size of the node to zero, so that the node no longer refers to the tree and can be attached again.
+</p>
+<p>
+Сбрасывает ссылки и размер узла в ноль, чтобы узел больше не ссылался на дерево и мог быть присоединён снова.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ClearNode&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_Contains_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.Contains*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_Contains__2___0____1___1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.Contains``2(``0@,``1,``1)">
+  Contains&lt;TSelf, TElement&gt;(ref TSelf, TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L288"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Determines whether the tree contains a node with the same key as the specified node, by a binary search from the root.
+</p>
+<p>
+Определяет, содержит ли дерево узел с тем же ключом, что и указанный узел, с помощью двоичного поиска от корня.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Contains&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node, TElement root) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node whose key is searched for; the node itself does not have to be in the tree.</p>
+<p>Индекс узла, ключ которого ищется; сам узел не обязан находиться в дереве.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the tree, or zero for an empty tree.</p>
+<p>Корень дерева или ноль для пустого дерева.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if a node with an equal key is in the tree; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>, если в дереве есть узел с равным ключом; иначе <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_Contains__2___0____1___1__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Not marked to inline aggressively, as no algorithm with a loop is: inlined into the method of the abstract class, whose tier-0 code has no loop and so no profile, the loop would lose the dynamic PGO data, and the JIT would not inline the accessors of the tree into it.</p>
+<p>Не помечен для агрессивного встраивания, как и все алгоритмы с циклом: встроенный в метод абстрактного класса, код уровня 0 которого не содержит цикла и поэтому профиля, цикл потерял бы данные динамической PGO, и JIT не встраивал бы в него методы доступа дерева.</p>
+</div>
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_DecrementSize_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.DecrementSize*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_DecrementSize__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.DecrementSize``2(``0@,``1)">
+  DecrementSize&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L484"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Decreases the stored size of the node by one.
+</p>
+<p>
+Уменьшает сохранённый размер узла на единицу.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DecrementSize&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_FixSize_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.FixSize*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_FixSize__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.FixSize``2(``0@,``1)">
+  FixSize&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L616"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Recalculates the size of the node from the sizes of its children: the left size plus the right size plus one.
+</p>
+<p>
+Пересчитывает размер узла по размерам его потомков: левый размер плюс правый размер плюс один.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void FixSize&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero, and the sizes of its children must be correct.</p>
+<p>Индекс узла; он не должен быть нулём, а размеры его потомков должны быть верными.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetLeftOrDefault_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetLeftOrDefault*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetLeftOrDefault__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetLeftOrDefault``2(``0@,``1)">
+  GetLeftOrDefault&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the left child of the node, or zero if the node is zero or has no left child.
+</p>
+<p>
+Возвращает левого потомка узла или ноль, если узел равен нулю или у него нет левого потомка.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetLeftOrDefault&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The left child of the node, or zero.</p>
+<p>Левый потомок узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetLeftSize_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetLeftSize*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetLeftSize__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetLeftSize``2(``0@,``1)">
+  GetLeftSize&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L518"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the size of the left subtree of the node.
+</p>
+<p>
+Возвращает размер левого поддерева узла.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetLeftSize&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The size of the left child, or zero if there is no left child.</p>
+<p>Размер левого потомка или ноль, если левого потомка нет.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetLeftest_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetLeftest*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetLeftest__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetLeftest``2(``0@,``1)">
+  GetLeftest&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the leftmost node of the subtree, that is, the node with the smallest key in it.
+</p>
+<p>
+Возвращает самый левый узел поддерева, то есть узел с наименьшим ключом в нём.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetLeftest&lt;TSelf, TElement&gt;(ref TSelf tree, TElement current) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>current</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The leftmost node of the subtree, which is the root itself if it has no left child.</p>
+<p>Самый левый узел поддерева; это сам корень, если у него нет левого потомка.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetLeftest__2___0____1__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Not marked to inline aggressively, as no algorithm with a loop is: inlined into the method of the abstract class, whose tier-0 code has no loop and so no profile, the loop would lose the dynamic PGO data, and the JIT would not inline the accessors of the tree into it.</p>
+<p>Не помечен для агрессивного встраивания, как и все алгоритмы с циклом: встроенный в метод абстрактного класса, код уровня 0 которого не содержит цикла и поэтому профиля, цикл потерял бы данные динамической PGO, и JIT не встраивал бы в него методы доступа дерева.</p>
+</div>
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetMaximumBalancedHeight_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetMaximumBalancedHeight*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetMaximumBalancedHeight__1___0_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetMaximumBalancedHeight``1(``0)">
+  GetMaximumBalancedHeight&lt;TElement&gt;(TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L970"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the largest number of levels that a size balanced tree or an AVL tree with the specified number of nodes can have.
+</p>
+<p>
+Возвращает наибольшее число уровней, которое может иметь дерево, сбалансированное по размеру, или АВЛ-дерево с указанным числом узлов.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int GetMaximumBalancedHeight&lt;TElement&gt;(TElement size) where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>size</code> <span class="xref">TElement</span></dt>
+    <dd><p>The number of nodes.</p>
+<p>Число узлов.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The largest height, about <code>1.44 · log2(size)</code>.</p>
+<p>Наибольшая высота, примерно <code>1.44 · log2(size)</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetMaximumBalancedHeight__1___0__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+The bound was proved for the AVL tree by Georgy Adelson-Velsky and Evgenii Landis, <a href="https://en.wikipedia.org/wiki/AVL_tree">"An algorithm for the organization of information"</a> (1962),
+and for the size balanced tree by Chen Qifeng in section 6.1 of "Size Balanced Tree" (2006).
+</p>
+<p>
+The sparsest tree of either kind with <code>h</code> levels has <code>m(h) = m(h - 1) + m(h - 2) + 1</code> nodes, where <code>m(0) = 0</code> and <code>m(1) = 1</code>.
+</p>
+<p>
+Самое разреженное дерево любого из этих видов с <code>h</code> уровнями имеет <code>m(h) = m(h - 1) + m(h - 2) + 1</code> узлов, где <code>m(0) = 0</code> и <code>m(1) = 1</code>.
+</p>
+</div>
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetNext_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetNext*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetNext__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetNext``2(``0@,``1)">
+  GetNext&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L210"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the next node in key order from the right subtree of the node: its leftmost node.
+Nodes do not know their parents, so this method does not look for the next node among the ancestors.
+</p>
+<p>
+Возвращает следующий в порядке ключей узел из правого поддерева узла: его самый левый узел.
+Узлы не знают своих родителей, поэтому этот метод не ищет следующий узел среди предков.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetNext&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must have a right child.</p>
+<p>Индекс узла; у него должен быть правый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The leftmost node of the right subtree of the node.</p>
+<p>Самый левый узел правого поддерева узла.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetPrevious_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetPrevious*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetPrevious__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetPrevious``2(``0@,``1)">
+  GetPrevious&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L246"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the previous node in key order from the left subtree of the node: its rightmost node.
+Nodes do not know their parents, so this method does not look for the previous node among the ancestors.
+</p>
+<p>
+Возвращает предыдущий в порядке ключей узел из левого поддерева узла: его самый правый узел.
+Узлы не знают своих родителей, поэтому этот метод не ищет предыдущий узел среди предков.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetPrevious&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must have a left child.</p>
+<p>Индекс узла; у него должен быть левый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The rightmost node of the left subtree of the node.</p>
+<p>Самый правый узел левого поддерева узла.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetRightOrDefault_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetRightOrDefault*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetRightOrDefault__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetRightOrDefault``2(``0@,``1)">
+  GetRightOrDefault&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the right child of the node, or zero if the node is zero or has no right child.
+</p>
+<p>
+Возвращает правого потомка узла или ноль, если узел равен нулю или у него нет правого потомка.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetRightOrDefault&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The right child of the node, or zero.</p>
+<p>Правый потомок узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetRightSize_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetRightSize*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetRightSize__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetRightSize``2(``0@,``1)">
+  GetRightSize&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L552"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the size of the right subtree of the node.
+</p>
+<p>
+Возвращает размер правого поддерева узла.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetRightSize&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node, or zero.</p>
+<p>Индекс узла или ноль.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The size of the right child, or zero if there is no right child.</p>
+<p>Размер правого потомка или ноль, если правого потомка нет.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetRightest_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetRightest*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetRightest__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetRightest``2(``0@,``1)">
+  GetRightest&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the rightmost node of the subtree, that is, the node with the largest key in it.
+</p>
+<p>
+Возвращает самый правый узел поддерева, то есть узел с наибольшим ключом в нём.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetRightest&lt;TSelf, TElement&gt;(ref TSelf tree, TElement current) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>current</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; it must not be zero.</p>
+<p>Корень поддерева; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The rightmost node of the subtree, which is the root itself if it has no right child.</p>
+<p>Самый правый узел поддерева; это сам корень, если у него нет правого потомка.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetRightest__2___0____1__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Not marked to inline aggressively, as no algorithm with a loop is: inlined into the method of the abstract class, whose tier-0 code has no loop and so no profile, the loop would lose the dynamic PGO data, and the JIT would not inline the accessors of the tree into it.</p>
+<p>Не помечен для агрессивного встраивания, как и все алгоритмы с циклом: встроенный в метод абстрактного класса, код уровня 0 которого не содержит цикла и поэтому профиля, цикл потерял бы данные динамической PGO, и JIT не встраивал бы в него методы доступа дерева.</p>
+</div>
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetSizeOrZero_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetSizeOrZero*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_GetSizeOrZero__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.GetSizeOrZero``2(``0@,``1)">
+  GetSizeOrZero&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L586"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Returns the stored size of the node, or zero for an empty subtree.
+</p>
+<p>
+Возвращает сохранённый размер узла или ноль для пустого поддерева.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement GetSizeOrZero&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node, or zero for an empty subtree.</p>
+<p>Индекс узла или ноль для пустого поддерева.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The size of the subtree that starts at the node, or zero if the node is zero.</p>
+<p>Размер поддерева, которое начинается с узла, или ноль, если узел равен нулю.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_IncrementSize_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.IncrementSize*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_IncrementSize__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.IncrementSize``2(``0@,``1)">
+  IncrementSize&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L454"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Increases the stored size of the node by one.
+</p>
+<p>
+Увеличивает сохранённый размер узла на единицу.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void IncrementSize&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_LeftRotate_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.LeftRotate*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_LeftRotate__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.LeftRotate``2(``0@,``1)">
+  LeftRotate&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L652"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rotates the subtree to the left: the right child becomes the root of the subtree and the old root becomes its left child.
+The sizes of both nodes are updated; the caller must store the returned node in place of the old root.
+</p>
+<p>
+Поворачивает поддерево влево: правый потомок становится корнем поддерева, а старый корень — его левым потомком.
+Размеры обоих узлов обновляются; вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement LeftRotate&lt;TSelf, TElement&gt;(ref TSelf tree, TElement root) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; it must have a right child.</p>
+<p>Корень поддерева; у него должен быть правый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The new root of the subtree, which is the former right child.</p>
+<p>Новый корень поддерева, то есть бывший правый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_LeftRotate_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.LeftRotate*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_LeftRotate__2___0____1__" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.LeftRotate``2(``0@,``1@)">
+  LeftRotate&lt;TSelf, TElement&gt;(ref TSelf, ref TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L902"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rotates the subtree to the left: the right child becomes the root of the subtree, and the reference is updated to it.
+</p>
+<p>
+Поворачивает поддерево влево: правый потомок становится корнем поддерева, и ссылка обновляется на него.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void LeftRotate&lt;TSelf, TElement&gt;(ref TSelf tree, ref TElement root) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The reference to the root of the subtree; the root must have a right child.</p>
+<p>Ссылка на корень поддерева; у корня должен быть правый потомок.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_PrintNode_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.PrintNode*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_PrintNode__2___0____1_System_Text_StringBuilder_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.PrintNode``2(``0@,``1,System.Text.StringBuilder)">
+  PrintNode&lt;TSelf, TElement&gt;(ref TSelf, TElement, StringBuilder)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L872"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Appends one node without indentation to the string builder: its index, its value and its size.
+</p>
+<p>
+Добавляет один узел без отступа в построитель строк: его индекс, значение и размер.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void PrintNode&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node, StringBuilder sb) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_PrintNode_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.PrintNode*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_PrintNode__2___0____1_System_Text_StringBuilder_System_Int32_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.PrintNode``2(``0@,``1,System.Text.StringBuilder,System.Int32)">
+  PrintNode&lt;TSelf, TElement&gt;(ref TSelf, TElement, StringBuilder, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L418"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Appends one node to the string builder: the indentation, the index of the node, its value from <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html#Platform_Collections_Methods_Trees_ISizedBinaryTreeMethods_2_PrintNodeValue__1_System_Text_StringBuilder_">PrintNodeValue(TElement, StringBuilder)</a>,
+and then a space, the letter <code>s</code> and the size of the node.
+</p>
+<p>
+Добавляет один узел в построитель строк: отступ, индекс узла, его значение из <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html#Platform_Collections_Methods_Trees_ISizedBinaryTreeMethods_2_PrintNodeValue__1_System_Text_StringBuilder_">PrintNodeValue(TElement, StringBuilder)</a>,
+а затем пробел, букву <code>s</code> и размер узла.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void PrintNode&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node, StringBuilder sb, int level) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the node; it must not be zero.</p>
+<p>Индекс узла; он не должен быть нулём.</p>
+</dd>
+    <dt><code>sb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+    <dd><p>The string builder that receives the text.</p>
+<p>Построитель строк, который получает текст.</p>
+</dd>
+    <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The number of tabs to write before the node.</p>
+<p>Число табуляций, записываемых перед узлом.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_RebuildComplete_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.RebuildComplete*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_RebuildComplete__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.RebuildComplete``2(``0@,``1)">
+  RebuildComplete&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L762"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rebuilds the subtree into a complete binary tree with rotations only (Day–Stout–Warren), in linear time and without extra memory.
+</p>
+<p>
+Перестраивает поддерево в полное двоичное дерево только поворотами (Дэй–Стаут–Уоррен) за линейное время и без дополнительной памяти.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement RebuildComplete&lt;TSelf, TElement&gt;(ref TSelf tree, TElement root) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree.</p>
+<p>Корень поддерева.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The new root of the subtree.</p>
+<p>Новый корень поддерева.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_RebuildComplete__2___0____1__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+The algorithm was published by Quentin F. Stout and Bette L. Warren, <a href="https://doi.org/10.1145/6592.6599">"Tree rebalancing in optimal time and space"</a>, Communications of the ACM 29(9), 902–908 (1986),
+based on the work of A. Colin Day, <a href="https://doi.org/10.1093/comjnl/19.4.360">"Balancing a binary tree"</a>, The Computer Journal 19(4), 360–361 (1976).
+</p>
+<p>
+The last level is filled from the left, so the result is also a size balanced tree.
+Only for trees whose nodes keep just the left child, the right child and the size (not for threaded trees).
+</p>
+<p>
+Последний уровень заполняется слева, поэтому результат также является деревом, сбалансированным по размеру.
+Только для деревьев, узлы которых хранят лишь левого потомка, правого потомка и размер (не для прошитых деревьев).
+</p>
+</div>
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_RightRotate_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.RightRotate*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_RightRotate__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.RightRotate``2(``0@,``1)">
+  RightRotate&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L701"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rotates the subtree to the right: the left child becomes the root of the subtree and the old root becomes its right child.
+The sizes of both nodes are updated; the caller must store the returned node in place of the old root.
+</p>
+<p>
+Поворачивает поддерево вправо: левый потомок становится корнем поддерева, а старый корень — его правым потомком.
+Размеры обоих узлов обновляются; вызывающий код должен сохранить возвращённый узел вместо старого корня.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TElement RightRotate&lt;TSelf, TElement&gt;(ref TSelf tree, TElement root) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree; it must have a left child.</p>
+<p>Корень поддерева; у него должен быть левый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TElement</span></dt>
+    <dd><p>The new root of the subtree, which is the former left child.</p>
+<p>Новый корень поддерева, то есть бывший левый потомок.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_RightRotate_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.RightRotate*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_RightRotate__2___0____1__" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.RightRotate``2(``0@,``1@)">
+  RightRotate&lt;TSelf, TElement&gt;(ref TSelf, ref TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L932"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Rotates the subtree to the right: the left child becomes the root of the subtree, and the reference is updated to it.
+</p>
+<p>
+Поворачивает поддерево вправо: левый потомок становится корнем поддерева, и ссылка обновляется на него.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RightRotate&lt;TSelf, TElement&gt;(ref TSelf tree, ref TElement root) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The reference to the root of the subtree; the root must have a left child.</p>
+<p>Ссылка на корень поддерева; у корня должен быть левый потомок.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_ValidateSizeBalance_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.ValidateSizeBalance*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_ValidateSizeBalance__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.ValidateSizeBalance``2(``0@,``1)">
+  ValidateSizeBalance&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L824"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Validates the size balanced tree properties (Chen Qifeng, "Size Balanced Tree", 2006): each subtree is at least as large as both subtrees of its sibling.
+</p>
+<p>
+Проверяет свойства дерева, сбалансированного по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006): каждое поддерево не меньше обоих поддеревьев своего соседа.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ValidateSizeBalance&lt;TSelf, TElement&gt;(ref TSelf tree, TElement node) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>node</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the subtree with valid sizes.</p>
+<p>Корень поддерева с верными размерами.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Node {node} is not size balanced.</p>
+<p>Узел {node} не сбалансирован по размеру.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_ValidateTree_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.ValidateTree*"></a>
+
+  <h3 id="Platform_Collections_Methods_Trees_SizedBinaryTreeAlgorithms_ValidateTree__2___0____1_" data-uid="Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.ValidateTree``2(``0@,``1)">
+  ValidateTree&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L374"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Validates the whole tree: the size of every node and the order of the nodes.
+Trees with more rules (the size balanced tree, the AVL tree) also validate those rules.
+</p>
+<p>
+Проверяет всё дерево: размер каждого узла и порядок узлов.
+Деревья с дополнительными правилами (дерево, сбалансированное по размеру, АВЛ-дерево) проверяют и эти правила.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ValidateTree&lt;TSelf, TElement&gt;(ref TSelf tree, TElement root) where TSelf : struct, ISizedBinaryTreeMethods&lt;TSelf, TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tree</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</p>
+<p>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>root</code> <span class="xref">TElement</span></dt>
+    <dd><p>The root of the tree, or zero for an empty tree.</p>
+<p>Корень дерева или ноль для пустого дерева.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the tree and implements <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; its accessors and static members are called directly and can be inlined.</p>
+<p>Структура, которая хранит дерево и реализует <a class="xref" href="Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html">ISizedBinaryTreeMethods&lt;TSelf, TElement&gt;</a>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the node indices; zero means no node.</p>
+<p>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The tree breaks one of its rules. The message names the node and the rule.</p>
+<p>Дерево нарушает одно из своих правил. Сообщение называет узел и правило.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeAlgorithms.cs/#L19" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

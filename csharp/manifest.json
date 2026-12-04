@@ -22,6 +22,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListExtensions",
+      "Summary": "<p>Provides the methods that attach and detach elements of an absolute circular doubly linked list stored by a structure that implements <xref href=\"Platform.Collections.Methods.Lists.IAbsoluteCircularDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. This is static polymorphism: every method is compiled for the structure, so the calls of its accessors are direct and can be inlined, without virtual calls.</p>\n<p>Предоставляет методы присоединения и отсоединения элементов абсолютного кольцевого двусвязного списка, который хранит структура, реализующая <xref href=\"Platform.Collections.Methods.Lists.IAbsoluteCircularDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. Это статический полиморфизм: каждый метод компилируется для структуры, поэтому вызовы её методов доступа прямые и могут быть встроены, без виртуальных вызовов.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListMethods-1.yml",
       "output": {
         ".html": {
@@ -36,6 +50,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListExtensions",
+      "Summary": "<p>Provides the helper methods that every kind of an absolute doubly linked list stored by a structure uses, as <xref href=\"Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase%601\" data-throw-if-not-resolved=\"false\"></xref> provides them to its derived classes.</p>\n<p>Предоставляет вспомогательные методы, которые использует любой вид абсолютного двусвязного списка, хранимого структурой, как <xref href=\"Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase%601\" data-throw-if-not-resolved=\"false\"></xref> предоставляет их своим производным классам.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase-1.yml",
       "output": {
         ".html": {
@@ -47,6 +75,20 @@
       "IsMRef": true,
       "Title": "Platform.Collections.Methods.Lists.AbsoluteDoublyLinkedListMethodsBase<TElement>",
       "Summary": "<p>Provides the base for the methods of an absolute doubly linked list: a single list whose first element, last element and size are stored by the derived class itself (for example, in its fields or in a storage header) rather than by any element.</p>\n<p>Предоставляет основу для методов абсолютного двусвязного списка: единственного списка, первый элемент, последний элемент и размер которого хранит сам производный класс (например, в своих полях или в заголовке хранилища), а не какой-либо элемент.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions",
+      "Summary": "<p>Provides the methods that attach and detach elements of an absolute open doubly linked list stored by a structure that implements <xref href=\"Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. This is static polymorphism: every method is compiled for the structure, so the calls of its accessors are direct and can be inlined, without virtual calls.</p>\n<p>Предоставляет методы присоединения и отсоединения элементов абсолютного незамкнутого двусвязного списка, который хранит структура, реализующая <xref href=\"Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. Это статический полиморфизм: каждый метод компилируется для структуры, поэтому вызовы её методов доступа прямые и могут быть встроены, без виртуальных вызовов.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -78,6 +120,118 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.IAbsoluteCircularDoublyLinkedListMethods-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.IAbsoluteCircularDoublyLinkedListMethods-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.IAbsoluteCircularDoublyLinkedListMethods<TElement>",
+      "Summary": "<p>Marks a structure that stores an absolute circular doubly linked list, where the last element links forward to the first one and the first element links back to the last one; the methods of <xref href=\"Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> attach and detach its elements.</p>\n<p>Отмечает структуру, которая хранит элементы абсолютного кольцевого двусвязного списка, где последний элемент ссылается вперёд на первый, а первый — назад на последний; методы <xref href=\"Platform.Collections.Methods.Lists.AbsoluteCircularDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> присоединяют и отсоединяют его элементы.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.IAbsoluteDoublyLinkedListMethods-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.IAbsoluteDoublyLinkedListMethods-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.IAbsoluteDoublyLinkedListMethods<TElement>",
+      "Summary": "<p>Defines the accessors of a single list whose first element, last element and size are stored by the structure itself, for the methods of the lists with static polymorphism.</p>\n<p>Определяет методы доступа единственного списка, первый элемент, последний элемент и размер которого хранит сама структура, для методов списков со статическим полиморфизмом.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods<TElement>",
+      "Summary": "<p>Marks a structure that stores an absolute open doubly linked list, where the first element has no previous element and the last element has no next one; the methods of <xref href=\"Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> attach and detach its elements.</p>\n<p>Отмечает структуру, которая хранит элементы абсолютного незамкнутого двусвязного списка, где у первого элемента нет предыдущего, а у последнего — следующего; методы <xref href=\"Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> присоединяют и отсоединяют его элементы.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.IDoublyLinkedListMethods-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.IDoublyLinkedListMethods-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.IDoublyLinkedListMethods<TElement>",
+      "Summary": "<p>Defines the accessors of the links of a doubly linked list stored by a structure, for the methods of the lists with static polymorphism.</p>\n<p>Определяет методы доступа к ссылкам двусвязного списка, который хранит структура, для методов списков со статическим полиморфизмом.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.IRelativeCircularDoublyLinkedListMethods-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.IRelativeCircularDoublyLinkedListMethods-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.IRelativeCircularDoublyLinkedListMethods<TElement>",
+      "Summary": "<p>Marks a structure that stores a relative circular doubly linked list, where the last element of each list links forward to its first one and the first element links back to the last one; the methods of <xref href=\"Platform.Collections.Methods.Lists.RelativeCircularDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> attach and detach its elements.</p>\n<p>Отмечает структуру, которая хранит элементы относительного кольцевого двусвязного списка, где последний элемент каждого списка ссылается вперёд на его первый, а первый — назад на последний; методы <xref href=\"Platform.Collections.Methods.Lists.RelativeCircularDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> присоединяют и отсоединяют его элементы.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.IRelativeDoublyLinkedListMethods-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.IRelativeDoublyLinkedListMethods-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.IRelativeDoublyLinkedListMethods<TElement>",
+      "Summary": "<p>Defines the accessors of many lists in one storage, each of which keeps its first element, last element and size at its head element, for the methods of the lists with static polymorphism.</p>\n<p>Определяет методы доступа множества списков в одном хранилище, каждый из которых хранит свой первый элемент, последний элемент и размер в своём головном элементе, для методов списков со статическим полиморфизмом.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.IRelativeOpenDoublyLinkedListMethods-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.IRelativeOpenDoublyLinkedListMethods-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.IRelativeOpenDoublyLinkedListMethods<TElement>",
+      "Summary": "<p>Marks a structure that stores a relative open doubly linked list, where the first element of each list has no previous element and the last element has no next one; the methods of <xref href=\"Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> attach and detach its elements.</p>\n<p>Отмечает структуру, которая хранит элементы относительного незамкнутого двусвязного списка, где у первого элемента каждого списка нет предыдущего, а у последнего — следующего; методы <xref href=\"Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListExtensions\" data-throw-if-not-resolved=\"false\"></xref> присоединяют и отсоединяют его элементы.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.RelativeCircularDoublyLinkedListExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.RelativeCircularDoublyLinkedListExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.RelativeCircularDoublyLinkedListExtensions",
+      "Summary": "<p>Provides the methods that attach and detach elements of a relative circular doubly linked list stored by a structure that implements <xref href=\"Platform.Collections.Methods.Lists.IRelativeCircularDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. This is static polymorphism: every method is compiled for the structure, so the calls of its accessors are direct and can be inlined, without virtual calls.</p>\n<p>Предоставляет методы присоединения и отсоединения элементов относительного кольцевого двусвязного списка, который хранит структура, реализующая <xref href=\"Platform.Collections.Methods.Lists.IRelativeCircularDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. Это статический полиморфизм: каждый метод компилируется для структуры, поэтому вызовы её методов доступа прямые и могут быть встроены, без виртуальных вызовов.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.RelativeCircularDoublyLinkedListMethods-1.yml",
       "output": {
         ".html": {
@@ -92,6 +246,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.RelativeDoublyLinkedListExtensions",
+      "Summary": "<p>Provides the helper methods that every kind of a relative doubly linked list stored by a structure uses, as <xref href=\"Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase%601\" data-throw-if-not-resolved=\"false\"></xref> provides them to its derived classes.</p>\n<p>Предоставляет вспомогательные методы, которые использует любой вид относительного двусвязного списка, хранимого структурой, как <xref href=\"Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase%601\" data-throw-if-not-resolved=\"false\"></xref> предоставляет их своим производным классам.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase-1.yml",
       "output": {
         ".html": {
@@ -103,6 +271,20 @@
       "IsMRef": true,
       "Title": "Platform.Collections.Methods.Lists.RelativeDoublyLinkedListMethodsBase<TElement>",
       "Summary": "<p>Provides the base for the methods of relative doubly linked lists: many lists share one storage of elements, and each list keeps its first element, last element and size at its head element (for example, the record that owns the list), so every operation takes the head that identifies the list.</p>\n<p>Предоставляет основу для методов относительных двусвязных списков: множество списков используют одно хранилище элементов, и каждый список хранит свой первый элемент, последний элемент и размер в своём головном элементе (например, в записи, которой принадлежит список), поэтому каждая операция принимает головной элемент, обозначающий список.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Lists.RelativeOpenDoublyLinkedListExtensions",
+      "Summary": "<p>Provides the methods that attach and detach elements of a relative open doubly linked list stored by a structure that implements <xref href=\"Platform.Collections.Methods.Lists.IRelativeOpenDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. This is static polymorphism: every method is compiled for the structure, so the calls of its accessors are direct and can be inlined, without virtual calls.</p>\n<p>Предоставляет методы присоединения и отсоединения элементов относительного незамкнутого двусвязного списка, который хранит структура, реализующая <xref href=\"Platform.Collections.Methods.Lists.IRelativeOpenDoublyLinkedListMethods%601\" data-throw-if-not-resolved=\"false\"></xref>. Это статический полиморфизм: каждый метод компилируется для структуры, поэтому вызовы её методов доступа прямые и могут быть встроены, без виртуальных вызовов.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -134,6 +316,76 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.IRecursionlessSizeBalancedTreeMethods-2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.IRecursionlessSizeBalancedTreeMethods-2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.IRecursionlessSizeBalancedTreeMethods<TSelf, TElement>",
+      "Summary": "<p>Marks a structure that stores a size balanced tree whose operations do not use recursion and gives access to the storage of its nodes; the methods of <xref href=\"Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions\" data-throw-if-not-resolved=\"false\"></xref> attach and detach the nodes with <xref href=\"Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeAlgorithms\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n<p>Отмечает структуру, которая хранит дерево, сбалансированное по размеру, операции которого не используют рекурсию, и предоставляет доступ к хранилищу его узлов; методы <xref href=\"Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions\" data-throw-if-not-resolved=\"false\"></xref> присоединяют и отсоединяют узлы с помощью <xref href=\"Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeAlgorithms\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.ISizeBalancedTreeMethods-2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.ISizeBalancedTreeMethods-2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.ISizeBalancedTreeMethods<TSelf, TElement>",
+      "Summary": "<p>Marks a structure that stores a size balanced tree (Chen Qifeng, \"Size Balanced Tree\", 2006) and gives access to the storage of its nodes; the methods of <xref href=\"Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions\" data-throw-if-not-resolved=\"false\"></xref> attach and detach the nodes with <xref href=\"Platform.Collections.Methods.Trees.SizeBalancedTreeAlgorithms\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n<p>Отмечает структуру, которая хранит дерево, сбалансированное по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006), и предоставляет доступ к хранилищу его узлов; методы <xref href=\"Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions\" data-throw-if-not-resolved=\"false\"></xref> присоединяют и отсоединяют узлы с помощью <xref href=\"Platform.Collections.Methods.Trees.SizeBalancedTreeAlgorithms\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods-2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>",
+      "Summary": "<p>Marks a structure that stores a threaded AVL tree that keeps the sizes of its subtrees, and gives access to the storage of its nodes, including the balances and the flags that tell children from threads; the methods of <xref href=\"Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions\" data-throw-if-not-resolved=\"false\"></xref> attach and detach the nodes with <xref href=\"Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n<p>Отмечает структуру, которая хранит прошитое АВЛ-дерево, хранящее размеры своих поддеревьев, и предоставляет доступ к хранилищу его узлов, включая балансы и флаги, отличающие потомков от нитей; методы <xref href=\"Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions\" data-throw-if-not-resolved=\"false\"></xref> присоединяют и отсоединяют узлы с помощью <xref href=\"Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods-2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods<TSelf, TElement>",
+      "Summary": "<p>Marks a structure that stores a binary search tree whose nodes are identified by indices and keep the sizes of their subtrees: the structure gives access to the storage of the nodes, and the static members are the steps of the algorithms that a tree can replace.</p>\n<p>Отмечает структуру, которая хранит двоичное дерево поиска, узлы которого обозначаются индексами и хранят размеры своих поддеревьев: структура предоставляет доступ к хранилищу узлов, а статические члены — это шаги алгоритмов, которые дерево может заменить.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeAlgorithms.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeAlgorithms.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeAlgorithms",
+      "Summary": "<p>Provides the attach, detach and validation of the size balanced tree without recursion for a structure that implements <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>; the structure gets them through the static members that <xref href=\"Platform.Collections.Methods.Trees.IRecursionlessSizeBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref> implements.</p>\n<p>Предоставляет присоединение, отсоединение и проверку дерева, сбалансированного по размеру, без рекурсии для структуры, реализующей <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>; структура получает их через статические члены, которые реализует <xref href=\"Platform.Collections.Methods.Trees.IRecursionlessSizeBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods-1.yml",
       "output": {
         ".html": {
@@ -145,6 +397,20 @@
       "IsMRef": true,
       "Title": "Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods<TElement>",
       "Summary": "<p>\nRepresents the size balanced tree methods that do not use recursion.\n</p>\n<p>\nПредставляет методы дерева, сбалансированного по размеру, не использующие рекурсию.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.SizeBalancedTreeAlgorithms.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.SizeBalancedTreeAlgorithms.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.SizeBalancedTreeAlgorithms",
+      "Summary": "<p>Provides the attach, detach and validation of the size balanced tree (Chen Qifeng, \"Size Balanced Tree\", 2006) for a structure that implements <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>; the structure gets them through the static members that <xref href=\"Platform.Collections.Methods.Trees.ISizeBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref> implements.</p>\n<p>Предоставляет присоединение, отсоединение и проверку дерева, сбалансированного по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006), для структуры, реализующей <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>; структура получает их через статические члены, которые реализует <xref href=\"Platform.Collections.Methods.Trees.ISizeBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -162,6 +428,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeAlgorithms",
+      "Summary": "<p>Provides the algorithms of the threaded AVL tree that keeps the sizes of its subtrees for a structure that implements <xref href=\"Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>; the structure gets them through the static members that <xref href=\"Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref> implements.</p>\n<p>Предоставляет алгоритмы прошитого АВЛ-дерева, хранящего размеры своих поддеревьев, для структуры, реализующей <xref href=\"Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>; структура получает их через статические члены, которые реализует <xref href=\"Platform.Collections.Methods.Trees.ISizedAndThreadedAVLBalancedTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods-1.yml",
       "output": {
         ".html": {
@@ -173,6 +453,34 @@
       "IsMRef": true,
       "Title": "Platform.Collections.Methods.Trees.SizedAndThreadedAVLBalancedTreeMethods<TElement>",
       "Summary": "<p>\nRepresents the methods of a threaded binary search tree that is balanced by the heights of its subtrees (AVL) and keeps the sizes of its subtrees.\n</p>\n<p>\nПредставляет методы прошитого двоичного дерева поиска, которое сбалансировано по высотам своих поддеревьев (АВЛ) и хранит размеры своих поддеревьев.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.SizedBinaryTreeAlgorithms",
+      "Summary": "<p>Provides the algorithms of the binary search trees whose nodes keep the sizes of their subtrees for a structure that implements <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>: the default implementations of its static virtual members and the steps that balancing algorithms share, such as the rotations.</p>\n<p>Предоставляет алгоритмы двоичных деревьев поиска, узлы которых хранят размеры своих поддеревьев, для структуры, реализующей <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>: реализации её статических виртуальных членов по умолчанию и шаги, общие для алгоритмов балансировки, например повороты.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Platform.Collections.Methods.Trees.SizedBinaryTreeExtensions",
+      "Summary": "<p>Provides the operations of a binary search tree stored by a structure that implements <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>: attach, detach, validation and printing. This is static polymorphism: every method is compiled for the structure, so the calls of its accessors and static members are direct and can be inlined, without virtual calls.</p>\n<p>Предоставляет операции двоичного дерева поиска, которое хранит структура, реализующая <xref href=\"Platform.Collections.Methods.Trees.ISizedBinaryTreeMethods%602\" data-throw-if-not-resolved=\"false\"></xref>: присоединение, отсоединение, проверку и печать. Это статический полиморфизм: каждый метод компилируется для структуры, поэтому вызовы её методов доступа и статических членов прямые и могут быть встроены, без виртуальных вызовов.</p>\n"
     },
     {
       "type": "ManagedReference",

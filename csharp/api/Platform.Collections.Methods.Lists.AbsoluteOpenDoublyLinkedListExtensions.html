@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class AbsoluteOpenDoublyLinkedListExtensions | LinksPlatform&#39;s Platform.Collections.Methods Library </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class AbsoluteOpenDoublyLinkedListExtensions | LinksPlatform&#39;s Platform.Collections.Methods Library ">
+      
+      <meta name="description" content="Provides the methods that attach and detach elements of an absolute open doubly linked list stored by a structure that implements . This is static polymorphism: every method is compiled for the structure, so the calls of its accessors are direct and can be inlined, without virtual calls. Предоставляет методы присоединения и отсоединения элементов абсолютного незамкнутого двусвязного списка, который хранит структура, реализующая . Это статический полиморфизм: каждый метод компилируется для структуры, поэтому вызовы её методов доступа прямые и могут быть встроены, без виртуальных вызовов.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/linksplatform/Collections.Methods/new/main/apiSpec/new?filename=Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions.md&amp;value=---%0Auid%3A%20Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions">
+
+
+
+  <h1 id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions" class="text-break">
+Class AbsoluteOpenDoublyLinkedListExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteOpenDoublyLinkedListExtensions.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Platform.html">Platform</a>.<a class="xref" href="Platform.Collections.html">Collections</a>.<a class="xref" href="Platform.Collections.Methods.html">Methods</a>.<a class="xref" href="Platform.Collections.Methods.Lists.html">Lists</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Platform.Collections.Methods.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides the methods that attach and detach elements of an absolute open doubly linked list stored by a structure that implements <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>. This is static polymorphism: every method is compiled for the structure, so the calls of its accessors are direct and can be inlined, without virtual calls.</p>
+<p>Предоставляет методы присоединения и отсоединения элементов абсолютного незамкнутого двусвязного списка, который хранит структура, реализующая <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>. Это статический полиморфизм: каждый метод компилируется для структуры, поэтому вызовы её методов доступа прямые и могут быть встроены, без виртуальных вызовов.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[SuppressMessage(&quot;Major Code Smell&quot;, &quot;S3874:\&quot;out\&quot; and \&quot;ref\&quot; parameters should not be used&quot;, Justification = &quot;The trees and the lists are updated in place: a structure that stores one is passed by reference to keep the changes to its fields, and a root by reference to wherever its owner keeps it.&quot;)]
+public static class AbsoluteOpenDoublyLinkedListExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">AbsoluteOpenDoublyLinkedListExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The abstract class <a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListMethods-1.html">AbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a> calls the same methods through a structure that forwards to its abstract members, so both kinds of polymorphism share one implementation.</p>
+<p>Абстрактный класс <a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListMethods-1.html">AbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a> вызывает эти же методы через структуру, которая перенаправляет вызовы его абстрактным членам, поэтому оба вида полиморфизма используют одну реализацию.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAfter_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachAfter*"></a>
+
+  <h3 id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAfter__2___0____1___1_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachAfter``2(``0@,``1,``1)">
+  AttachAfter&lt;TSelf, TElement&gt;(ref TSelf, TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteOpenDoublyLinkedListExtensions.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inserts a new element into the list immediately after the base element and increases the size by one. If the base element has no next element, the new element becomes the last element of the list.</p>
+<p>Вставляет новый элемент в список сразу после базового элемента и увеличивает размер на единицу. Если у базового элемента нет следующего, новый элемент становится последним элементом списка.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AttachAfter&lt;TSelf, TElement&gt;(this ref TSelf list, TElement baseElement, TElement newElement) where TSelf : struct, IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the absolute open doubly linked list; it is passed by reference, so a structure that keeps the first element, the last element or the size in its own fields sees the changes.</p>
+<p>Структура абсолютного незамкнутого двусвязного списка; она передаётся по ссылке, поэтому структура, хранящая первый элемент, последний элемент или размер в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>baseElement</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of an element that is already in the list.</p>
+<p>Индекс элемента, который уже находится в списке.</p>
+</dd>
+    <dt><code>newElement</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the list and implements <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; its accessors are called directly and can be inlined.</p>
+<p>Структура, которая хранит список и реализует <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; её методы доступа вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the element indices and of the list size; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка; ноль означает, что элемента нет.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAsFirst_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachAsFirst*"></a>
+
+  <h3 id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAsFirst__2___0____1_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachAsFirst``2(``0@,``1)">
+  AttachAsFirst&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteOpenDoublyLinkedListExtensions.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inserts the element at the beginning of the list and increases the size by one. If the list is empty, the element becomes both its first and last element, and its previous and next links are set to zero.</p>
+<p>Вставляет элемент в начало списка и увеличивает размер на единицу. Если список пуст, элемент становится одновременно его первым и последним элементом, а его ссылки на предыдущий и следующий элементы обнуляются.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AttachAsFirst&lt;TSelf, TElement&gt;(this ref TSelf list, TElement element) where TSelf : struct, IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the absolute open doubly linked list; it is passed by reference, so a structure that keeps the first element, the last element or the size in its own fields sees the changes.</p>
+<p>Структура абсолютного незамкнутого двусвязного списка; она передаётся по ссылке, поэтому структура, хранящая первый элемент, последний элемент или размер в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>element</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the list and implements <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; its accessors are called directly and can be inlined.</p>
+<p>Структура, которая хранит список и реализует <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; её методы доступа вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the element indices and of the list size; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка; ноль означает, что элемента нет.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAsLast_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachAsLast*"></a>
+
+  <h3 id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAsLast__2___0____1_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachAsLast``2(``0@,``1)">
+  AttachAsLast&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteOpenDoublyLinkedListExtensions.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inserts the element at the end of the list and increases the size by one. If the list is empty, the element is attached as its only element by <a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.html#Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAsFirst__2___0____1_">AttachAsFirst&lt;TSelf, TElement&gt;(ref TSelf, TElement)</a>.</p>
+<p>Вставляет элемент в конец списка и увеличивает размер на единицу. Если список пуст, элемент присоединяется как единственный с помощью <a class="xref" href="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.html#Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachAsFirst__2___0____1_">AttachAsFirst&lt;TSelf, TElement&gt;(ref TSelf, TElement)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AttachAsLast&lt;TSelf, TElement&gt;(this ref TSelf list, TElement element) where TSelf : struct, IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the absolute open doubly linked list; it is passed by reference, so a structure that keeps the first element, the last element or the size in its own fields sees the changes.</p>
+<p>Структура абсолютного незамкнутого двусвязного списка; она передаётся по ссылке, поэтому структура, хранящая первый элемент, последний элемент или размер в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>element</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the list and implements <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; its accessors are called directly and can be inlined.</p>
+<p>Структура, которая хранит список и реализует <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; её методы доступа вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the element indices and of the list size; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка; ноль означает, что элемента нет.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachBefore_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachBefore*"></a>
+
+  <h3 id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_AttachBefore__2___0____1___1_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.AttachBefore``2(``0@,``1,``1)">
+  AttachBefore&lt;TSelf, TElement&gt;(ref TSelf, TElement, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteOpenDoublyLinkedListExtensions.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inserts a new element into the list immediately before the base element and increases the size by one. If the base element has no previous element, the new element becomes the first element of the list.</p>
+<p>Вставляет новый элемент в список непосредственно перед базовым элементом и увеличивает размер на единицу. Если у базового элемента нет предыдущего, новый элемент становится первым элементом списка.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AttachBefore&lt;TSelf, TElement&gt;(this ref TSelf list, TElement baseElement, TElement newElement) where TSelf : struct, IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the absolute open doubly linked list; it is passed by reference, so a structure that keeps the first element, the last element or the size in its own fields sees the changes.</p>
+<p>Структура абсолютного незамкнутого двусвязного списка; она передаётся по ссылке, поэтому структура, хранящая первый элемент, последний элемент или размер в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>baseElement</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of an element that is already in the list.</p>
+<p>Индекс элемента, который уже находится в списке.</p>
+</dd>
+    <dt><code>newElement</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of the element to insert; it must not belong to any list.</p>
+<p>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the list and implements <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; its accessors are called directly and can be inlined.</p>
+<p>Структура, которая хранит список и реализует <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; её методы доступа вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the element indices and of the list size; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка; ноль означает, что элемента нет.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_Detach_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.Detach*"></a>
+
+  <h3 id="Platform_Collections_Methods_Lists_AbsoluteOpenDoublyLinkedListExtensions_Detach__2___0____1_" data-uid="Platform.Collections.Methods.Lists.AbsoluteOpenDoublyLinkedListExtensions.Detach``2(``0@,``1)">
+  Detach&lt;TSelf, TElement&gt;(ref TSelf, TElement)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteOpenDoublyLinkedListExtensions.cs/#L202"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes the element from the list: links its previous and next elements to each other, makes the next element the first one if the removed element had no previous element, makes the previous element the last one if it had no next element, resets the links of the removed element to zero and decreases the size by one.</p>
+<p>Удаляет элемент из списка: связывает друг с другом его предыдущий и следующий элементы, делает следующий элемент первым, если у удаляемого элемента не было предыдущего, делает предыдущий элемент последним, если у него не было следующего, обнуляет ссылки удалённого элемента и уменьшает размер на единицу.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Detach&lt;TSelf, TElement&gt;(this ref TSelf list, TElement element) where TSelf : struct, IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt; where TElement : IUnsignedNumber&lt;TElement&gt;, IComparisonOperators&lt;TElement, TElement, bool&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <span class="xref">TSelf</span></dt>
+    <dd><p>The structure of the absolute open doubly linked list; it is passed by reference, so a structure that keeps the first element, the last element or the size in its own fields sees the changes.</p>
+<p>Структура абсолютного незамкнутого двусвязного списка; она передаётся по ссылке, поэтому структура, хранящая первый элемент, последний элемент или размер в своих полях, видит изменения.</p>
+</dd>
+    <dt><code>element</code> <span class="xref">TElement</span></dt>
+    <dd><p>The index of an element that is in the list.</p>
+<p>Индекс элемента, который находится в списке.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TSelf</code></dt>
+    <dd><p>The structure that stores the list and implements <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; its accessors are called directly and can be inlined.</p>
+<p>Структура, которая хранит список и реализует <a class="xref" href="Platform.Collections.Methods.Lists.IAbsoluteOpenDoublyLinkedListMethods-1.html">IAbsoluteOpenDoublyLinkedListMethods&lt;TElement&gt;</a>; её методы доступа вызываются напрямую и могут быть встроены.</p>
+</dd>
+    <dt><code>TElement</code></dt>
+    <dd><p>The unsigned integer type of the element indices and of the list size; zero means that there is no element.</p>
+<p>Беззнаковый целочисленный тип индексов элементов и размера списка; ноль означает, что элемента нет.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/linksplatform/Collections.Methods/blob/main/csharp/Platform.Collections.Methods/Lists/AbsoluteOpenDoublyLinkedListExtensions.cs/#L15" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
