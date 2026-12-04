@@ -312,6 +312,46 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 
 <!-- benchmarks:end -->
 
+## Credits
+
+The structures implement ideas and algorithms of these authors:
+
+* Size balanced tree: Chen Qifeng (陈启峰),
+  ["Size Balanced Tree"][sbt], Zhongshan Memorial Middle School, Guangdong,
+  China, December 29, 2006. `SizeBalancedTreeMethods` and
+  `RecursionlessSizeBalancedTreeMethods` follow its properties, rotations and
+  *Maintain*; the recursionless tree refines its `Maintain(t, flag)`.
+* AVL tree: Georgy Adelson-Velsky and Evgenii Landis,
+  ["An algorithm for the organization of information"][avl], Doklady Akademii
+  Nauk SSSR 146, 263–266 (1962). The height bound of all trees is theirs.
+* Threaded binary tree: Alan J. Perlis and Charles Thornton,
+  ["Symbol manipulation by threaded lists"][threads], Communications of the
+  ACM 3(4), 195–204 (1960).
+* `SizedAndThreadedAVLBalancedTreeMethods` is based on
+  [TreeLib.AVLTreeList][treelib] by Thomas R. Lawrence, which is adapted from
+  [GLib's GTree][gtree] by Peter Mattis, Spencer Kimball, Josh MacDonald and
+  the GLib Team; TreeLib attributes that threaded AVL tree to Maurizio Monge.
+* Rebuilding a tree in linear time: the Day–Stout–Warren algorithm by
+  Quentin F. Stout and Bette L. Warren, ["Tree rebalancing in optimal time and
+  space"][dsw], Communications of the ACM 29(9), 902–908 (1986), based on
+  A. Colin Day, ["Balancing a binary tree"][day], The Computer Journal 19(4),
+  360–361 (1976).
+* Linked lists: Allen Newell, Cliff Shaw and Herbert A. Simon, who developed
+  them in 1955–1956 for their Information Processing Language
+  ([Newell and Shaw, 1957][ipl]).
+* The library itself is forked from
+  [Konard/LinksPlatform][linksplatform] by Konard.
+
+[sbt]: https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf
+[avl]: https://en.wikipedia.org/wiki/AVL_tree
+[threads]: https://doi.org/10.1145/367177.367202
+[treelib]: https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs
+[gtree]: https://github.com/GNOME/glib/blob/main/glib/gtree.c
+[dsw]: https://doi.org/10.1145/6592.6599
+[day]: https://doi.org/10.1093/comjnl/19.4.360
+[ipl]: https://doi.org/10.1145/1455567.1455606
+[linksplatform]: https://github.com/Konard/LinksPlatform
+
 ## Releasing
 
 A version bump in
