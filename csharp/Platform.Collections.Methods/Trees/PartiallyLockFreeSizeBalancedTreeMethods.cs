@@ -520,6 +520,12 @@ namespace Platform.Collections.Methods.Trees
             // The size of the node was exact before these attaches (or was set to 1 when the node itself was attached),
             // and its subtree has got exactly the pending nodes of its range. Unlike FixSize, this does not read the child
             // that is not on any of the pending paths (most likely a cache miss).
+            if (leftAttaches == 0 && rightAttaches == 0)
+            {
+                // The node is a pending leaf: its size is already 1 and it has no children to balance
+                // (any node attached below it would be pending too).
+                return;
+            }
             var size = GetSize(node) + TElement.CreateTruncating(leftAttaches + rightAttaches);
             SetSize(node, size);
             MaintainAfterAttaches(ref root, size, leftAttaches > 0, rightAttaches > 0);

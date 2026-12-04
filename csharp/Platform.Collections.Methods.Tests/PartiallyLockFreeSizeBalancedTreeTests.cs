@@ -81,6 +81,29 @@ namespace Platform.Collections.Methods.Tests
             Assert.False(tree.Contains(1000u, ref tree.Root));
         }
 
+        [Theory]
+        [InlineData(1)]
+        [InlineData(37)]
+        [InlineData(4096)]
+        public static void BalancingNeverReadsSizeOfNullNodeTest(int balancingThreshold)
+        {
+            const int n = 3000;
+            var random = new System.Random(2);
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(n + 1, balancingThreshold) { ForbidNullNodeSize = true };
+            var nodes = Enumerable.Range(1, n).Select(i => (uint)i).OrderBy(_ => random.Next()).ToArray();
+            foreach (var node in nodes)
+            {
+                tree.Attach(ref tree.Root, node);
+            }
+            tree.Balance(ref tree.Root);
+            Assert.Equal(n, tree.Validate(tree.Root, requireSizeBalance: true));
+            foreach (var node in nodes.Take(n / 2))
+            {
+                tree.Detach(ref tree.Root, node);
+            }
+            Assert.Equal(n - n / 2, tree.Validate(tree.Root, requireSizeBalance: true));
+        }
+
         [Fact]
         public static void DetachKeepsTreeSizeBalancedTest()
         {

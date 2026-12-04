@@ -31,6 +31,12 @@ namespace Platform.Collections.Methods.Tests
         /// The count of attached nodes. Sizes of the ancestors of nodes waiting for balancing are not updated yet,
         /// so when there are such nodes the reachable nodes are counted. Exact only when no other operation is in flight.
         /// </summary>
+        /// <summary>
+        /// When true, reading the size of the null node (0) throws, to prove that the tree never reads node 0:
+        /// a storage that has no element 0 would fail there.
+        /// </summary>
+        public bool ForbidNullNodeSize;
+
         public TElement Count => PendingBalancingCount == 0 ? GetSizeOrZero(Root) : TElement.CreateTruncating(CountNodes(Root));
 
         public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold = DefaultBalancingThreshold, Func<TElement, TElement>? getKey = null) 
@@ -76,7 +82,14 @@ namespace Platform.Collections.Methods.Tests
         protected override ref TElement GetRightReference(TElement node) => ref _elements[int.CreateTruncating(node)].Right;
         protected override TElement GetLeft(TElement node) => _elements[int.CreateTruncating(node)].Left;
         protected override TElement GetRight(TElement node) => _elements[int.CreateTruncating(node)].Right;
-        protected override TElement GetSize(TElement node) => _elements[int.CreateTruncating(node)].Size;
+        protected override TElement GetSize(TElement node)
+        {
+            if (ForbidNullNodeSize && node == TElement.Zero)
+            {
+                throw new InvalidOperationException("The size of the null node is read.");
+            }
+            return _elements[int.CreateTruncating(node)].Size;
+        }
         protected override void SetLeft(TElement node, TElement left) => _elements[int.CreateTruncating(node)].Left = left;
         protected override void SetRight(TElement node, TElement right) => _elements[int.CreateTruncating(node)].Right = right;
         protected override void SetSize(TElement node, TElement size) => _elements[int.CreateTruncating(node)].Size = size;
