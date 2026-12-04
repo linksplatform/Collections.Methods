@@ -1,13 +1,50 @@
 ﻿namespace Platform::Collections::Methods::Trees
 {
     template <typename ...> class SizedAndThreadedAVLBalancedTreeMethods;
+
+    /// <summary>
+    /// <para>Provides the methods of a threaded AVL tree whose nodes also keep the size of their subtrees, so the tree combines size, height balance (AVL) and threads.</para>
+    /// <para>Предоставляет методы прошитого AVL-дерева, узлы которого также хранят размер своих поддеревьев, поэтому дерево сочетает размер, балансировку по высоте (AVL) и прошивку.</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>Based on <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>, which itself is based on <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>. Every node keeps a balance, the height of its right subtree minus the height of its left subtree, and two flags that tell whether its left and right links point to children. A link that does not point to a child is a thread: the left one points to the previous node in key order and the right one to the next node (zero at the ends), so GetNext and GetPrevious need no stack. Besides the accessors described in SizedBinaryTreeMethodsBase, the derived class <typeparamref name="TSelf"/> implements GetBalance(node), SetBalance(node, value), GetLeftIsChild(node), SetLeftIsChild(node, value), GetRightIsChild(node) and SetRightIsChild(node, value). The path of an operation is kept in a fixed array on the stack, so the methods allocate nothing.</para>
+    /// <para>Основано на <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>, которое, в свою очередь, основано на <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>. Каждый узел хранит баланс, то есть высоту своего правого поддерева минус высоту левого поддерева, и два флага, которые показывают, указывают ли его левая и правая ссылки на потомков. Ссылка, которая не указывает на потомка, является нитью: левая указывает на предыдущий узел по порядку ключей, а правая — на следующий узел (ноль на концах), поэтому GetNext и GetPrevious не нуждаются в стеке. Помимо методов доступа, описанных в SizedBinaryTreeMethodsBase, производный класс <typeparamref name="TSelf"/> реализует GetBalance(node), SetBalance(node, value), GetLeftIsChild(node), SetLeftIsChild(node, value), GetRightIsChild(node) и SetRightIsChild(node, value). Путь операции хранится в массиве фиксированного размера на стеке, поэтому методы ничего не выделяют.</para>
+    /// </remarks>
+    /// <typeparam name="TSelf">
+    /// <para>The most derived class, which stores the nodes and implements their accessors and key comparison.</para>
+    /// <para>Самый производный класс, который хранит узлы и реализует методы доступа к ним и сравнение ключей.</para>
+    /// </typeparam>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices and of the subtree sizes; zero means that there is no node.</para>
+    /// <para>Беззнаковый целочисленный тип индексов узлов и размеров поддеревьев; ноль означает, что узла нет.</para>
+    /// </typeparam>
     template <typename TSelf, typename TElement> class SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement> : public SizedBinaryTreeMethodsBase<TSelf, TElement>
     {
+        /// <summary>
+        /// <para>The base class of these methods, SizedBinaryTreeMethodsBase&lt;TSelf, TElement&gt;; derived classes can name it as base::base, for example to befriend it.</para>
+        /// <para>Базовый класс этих методов, SizedBinaryTreeMethodsBase&lt;TSelf, TElement&gt;; производные классы могут обращаться к нему как к base::base, например чтобы объявить его другом.</para>
+        /// </summary>
         public: using base = SizedBinaryTreeMethodsBase<TSelf, TElement>;
+        /// <summary>
+        /// <para>Lets the base class call the protected members of these methods, such as AttachCore, DetachCore and the thread-aware GetLeftOrDefault and GetRightOrDefault, through this->object().</para>
+        /// <para>Позволяет базовому классу вызывать защищённые члены этих методов, такие как AttachCore, DetachCore и учитывающие нити GetLeftOrDefault и GetRightOrDefault, через this->object().</para>
+        /// </summary>
         friend base;
 
         private: inline static const std::int32_t _maxPath = 11 * sizeof(TElement) + 4;
 
+        /// <summary>
+        /// <para>Returns the rightmost node of the subtree, that is the node with the largest key, following only child links and not threads.</para>
+        /// <para>Возвращает самый правый узел поддерева, то есть узел с наибольшим ключом, проходя только по ссылкам на потомков, а не по нитям.</para>
+        /// </summary>
+        /// <param name="current">
+        /// <para>The root of the subtree; it must not be zero.</para>
+        /// <para>Корень поддерева; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The rightmost node of the subtree; the root itself if it has no right child.</para>
+        /// <para>Самый правый узел поддерева; сам корень, если у него нет правого потомка.</para>
+        /// </returns>
         protected: TElement GetRightest(TElement current)
         {
             auto currentRight = this->object().GetRightOrDefault(current);
@@ -19,6 +56,18 @@
             return current;
         }
 
+        /// <summary>
+        /// <para>Returns the leftmost node of the subtree, that is the node with the smallest key, following only child links and not threads.</para>
+        /// <para>Возвращает самый левый узел поддерева, то есть узел с наименьшим ключом, проходя только по ссылкам на потомков, а не по нитям.</para>
+        /// </summary>
+        /// <param name="current">
+        /// <para>The root of the subtree; it must not be zero.</para>
+        /// <para>Корень поддерева; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The leftmost node of the subtree; the root itself if it has no left child.</para>
+        /// <para>Самый левый узел поддерева; сам корень, если у него нет левого потомка.</para>
+        /// </returns>
         protected: TElement GetLeftest(TElement current)
         {
             auto currentLeft = this->object().GetLeftOrDefault(current);
@@ -30,6 +79,22 @@
             return current;
         }
 
+        /// <summary>
+        /// <para>Determines whether the tree contains a node with the same key as the specified node, searching down from the root along child links only.</para>
+        /// <para>Определяет, содержит ли дерево узел с тем же ключом, что и указанный узел, выполняя поиск вниз от корня только по ссылкам на потомков.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node whose key is searched for.</para>
+        /// <para>Узел, ключ которого ищется.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>true if the tree has a node that is neither to the left nor to the right of the specified node; otherwise false.</para>
+        /// <para>true, если в дереве есть узел, который не находится ни левее, ни правее указанного узла; иначе false.</para>
+        /// </returns>
         public: bool Contains(TElement node, TElement root)
         {
             while (root != 0)
@@ -50,14 +115,74 @@
             return false;
         }
 
+        /// <summary>
+        /// <para>Increases the balance of the node by one, which means that its right subtree became one level higher relative to the left one.</para>
+        /// <para>Увеличивает баланс узла на единицу, что означает, что его правое поддерево стало на один уровень выше относительно левого.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node; it must not be zero.</para>
+        /// <para>Узел; он не должен быть равен нулю.</para>
+        /// </param>
         protected: void IncrementBalance(TElement node) { this->object().SetBalance(node, (std::int8_t)(this->object().GetBalance(node) + 1)); }
 
+        /// <summary>
+        /// <para>Decreases the balance of the node by one, which means that its left subtree became one level higher relative to the right one.</para>
+        /// <para>Уменьшает баланс узла на единицу, что означает, что его левое поддерево стало на один уровень выше относительно правого.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node; it must not be zero.</para>
+        /// <para>Узел; он не должен быть равен нулю.</para>
+        /// </param>
         protected: void DecrementBalance(TElement node) { this->object().SetBalance(node, (std::int8_t)(this->object().GetBalance(node) - 1)); }
 
+        /// <summary>
+        /// <para>Returns the left child of the node, or zero if the left link of the node is a thread.</para>
+        /// <para>Возвращает левого потомка узла или ноль, если левая ссылка узла является нитью.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node; it must not be zero.</para>
+        /// <para>Узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The left child of the node; zero if the node has no left child.</para>
+        /// <para>Левый потомок узла; ноль, если у узла нет левого потомка.</para>
+        /// </returns>
         protected: TElement GetLeftOrDefault(TElement node) { return this->object().GetLeftIsChild(node) ? this->object().GetLeft(node) : 0; }
 
+        /// <summary>
+        /// <para>Returns the right child of the node, or zero if the right link of the node is a thread.</para>
+        /// <para>Возвращает правого потомка узла или ноль, если правая ссылка узла является нитью.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node; it must not be zero.</para>
+        /// <para>Узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The right child of the node; zero if the node has no right child.</para>
+        /// <para>Правый потомок узла; ноль, если у узла нет правого потомка.</para>
+        /// </returns>
         protected: TElement GetRightOrDefault(TElement node) { return this->object().GetRightIsChild(node) ? this->object().GetRight(node) : 0; }
 
+        /// <summary>
+        /// <para>Inserts the node into the non-empty tree as a leaf: increases the sizes on the path, links the node with threads to its neighbours in key order, and then updates the balances from the bottom up, rotating where a balance reaches -2 or 2, until the height of a subtree stops changing.</para>
+        /// <para>Вставляет узел в непустое дерево как лист: увеличивает размеры на пути, связывает узел нитями с его соседями по порядку ключей, а затем обновляет балансы снизу вверх, выполняя повороты там, где баланс достигает -2 или 2, пока высота поддерева не перестанет меняться.</para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The pointer to the root of the tree, which must not be empty; it receives the new root when the root changes.</para>
+        /// <para>Указатель на корень дерева, которое не должно быть пустым; в него записывается новый корень, когда корень меняется.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node to attach; it must not be in the tree, and its links, size, balance and flags must be zero (see ClearNode).</para>
+        /// <para>Присоединяемый узел; он не должен быть в дереве, а его ссылки, размер, баланс и флаги должны быть нулевыми (см. ClearNode).</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When the tree already has a node with the same key; the sizes changed by the search are restored first.</para>
+        /// <para>Если в дереве уже есть узел с тем же ключом; сначала восстанавливаются размеры, изменённые поиском.</para>
+        /// </exception>
+        /// <exception cref="std::out_of_range">
+        /// <para>When the tree is deeper than any AVL tree with nodes of this index type, which only other code can build.</para>
+        /// <para>Если дерево глубже любого AVL-дерева с узлами этого типа индексов, что может построить только другой код.</para>
+        /// </exception>
         protected: void AttachCore(TElement* root, TElement node)
         {
             {
@@ -183,6 +308,18 @@
             }
         }
 
+        /// <summary>
+        /// <para>Rotates the subtree to the left, keeping the threads: the right child becomes the root of the subtree and the former root becomes its left child. The sizes and the balances of both nodes are updated.</para>
+        /// <para>Поворачивает поддерево влево, сохраняя нити: правый потомок становится корнем поддерева, а бывший корень — его левым потомком. Размеры и балансы обоих узлов обновляются.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree; it must have a right child.</para>
+        /// <para>Корень поддерева; у него должен быть правый потомок.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The new root of the subtree, that is the former right child; the caller stores it in the parent or the root.</para>
+        /// <para>Новый корень поддерева, то есть бывший правый потомок; вызывающий код сохраняет его в родителе или корне.</para>
+        /// </returns>
         protected: TElement LeftRotateWithBalance(TElement node)
         {
             {
@@ -229,6 +366,18 @@
             }
         }
 
+        /// <summary>
+        /// <para>Rotates the subtree to the right, keeping the threads: the left child becomes the root of the subtree and the former root becomes its right child. The sizes and the balances of both nodes are updated.</para>
+        /// <para>Поворачивает поддерево вправо, сохраняя нити: левый потомок становится корнем поддерева, а бывший корень — его правым потомком. Размеры и балансы обоих узлов обновляются.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree; it must have a left child.</para>
+        /// <para>Корень поддерева; у него должен быть левый потомок.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The new root of the subtree, that is the former left child; the caller stores it in the parent or the root.</para>
+        /// <para>Новый корень поддерева, то есть бывший левый потомок; вызывающий код сохраняет его в родителе или корне.</para>
+        /// </returns>
         protected: TElement RightRotateWithBalance(TElement node)
         {
             {
@@ -275,6 +424,18 @@
             }
         }
 
+        /// <summary>
+        /// <para>Returns the next node in key order: the leftmost node of the right subtree, or the node that the right thread points to.</para>
+        /// <para>Возвращает следующий узел по порядку ключей: самый левый узел правого поддерева или узел, на который указывает правая нить.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node of the tree.</para>
+        /// <para>Узел дерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The next node in key order; zero if the node has the largest key.</para>
+        /// <para>Следующий узел по порядку ключей; ноль, если у узла наибольший ключ.</para>
+        /// </returns>
         protected: TElement GetNext(TElement node)
         {
             auto current = this->object().GetRight(node);
@@ -285,6 +446,18 @@
             return current;
         }
 
+        /// <summary>
+        /// <para>Returns the previous node in key order: the rightmost node of the left subtree, or the node that the left thread points to.</para>
+        /// <para>Возвращает предыдущий узел по порядку ключей: самый правый узел левого поддерева или узел, на который указывает левая нить.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node of the tree.</para>
+        /// <para>Узел дерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The previous node in key order; zero if the node has the smallest key.</para>
+        /// <para>Предыдущий узел по порядку ключей; ноль, если у узла наименьший ключ.</para>
+        /// </returns>
         protected: TElement GetPrevious(TElement node)
         {
             auto current = this->object().GetLeft(node);
@@ -311,6 +484,26 @@
             }
         }
 
+        /// <summary>
+        /// <para>Detaches the node from the tree: decreases the sizes on the path, replaces a node that has two children by its next node in key order, repairs the threads of the neighbours, updates the balances from the bottom up with rotations where needed, and clears the node.</para>
+        /// <para>Отсоединяет узел от дерева: уменьшает размеры на пути, заменяет узел с двумя потомками следующим за ним по порядку ключей узлом, исправляет нити соседей, обновляет балансы снизу вверх с поворотами там, где это нужно, и обнуляет узел.</para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The pointer to the root of the tree; it receives the new root when the root changes, and zero when the tree becomes empty.</para>
+        /// <para>Указатель на корень дерева; в него записывается новый корень, когда корень меняется, и ноль, когда дерево становится пустым.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node to detach; it must be in the tree.</para>
+        /// <para>Отсоединяемый узел; он должен быть в дереве.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When the tree has no node with the key of the node; the sizes changed by the search are restored first.</para>
+        /// <para>Если в дереве нет узла с ключом этого узла; сначала восстанавливаются размеры, изменённые поиском.</para>
+        /// </exception>
+        /// <exception cref="std::out_of_range">
+        /// <para>When the tree is deeper than any AVL tree with nodes of this index type, which only other code can build.</para>
+        /// <para>Если дерево глубже любого AVL-дерева с узлами этого типа индексов, что может построить только другой код.</para>
+        /// </exception>
         protected: void DetachCore(TElement* root, TElement node)
         {
             {
@@ -522,6 +715,14 @@
             }
         }
 
+        /// <summary>
+        /// <para>Resets the left and right links, the size, the balance and both child flags of the node to zero, so that the node is not linked to any tree.</para>
+        /// <para>Обнуляет левую и правую ссылки, размер, баланс и оба флага потомков узла, чтобы узел не был связан ни с каким деревом.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node; it must not be zero.</para>
+        /// <para>Узел; он не должен быть равен нулю.</para>
+        /// </param>
         protected: void ClearNode(TElement node)
         {
             this->object().SetLeft(node, 0);
