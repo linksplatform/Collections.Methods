@@ -359,3 +359,6 @@ org.kde.konsole.desktop
 *.[0-9][0-9].rule.txt
 *.[0-9][0-9][0-9].rule.txt
 *.[0-9][0-9][0-9][0-9].rule.txt
+# Doxygen documentation coverage check output
+doxygen-warnings.log
+doxygen-output/

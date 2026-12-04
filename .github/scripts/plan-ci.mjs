@@ -32,10 +32,15 @@ export const selectChecks = (paths) => {
       path === "README.md" || path === ".markdownlint.json" ||
       (path.startsWith("dev/log/") && path.endsWith(".md")) ||
       path.startsWith("benchmarks/") || workflow(path)),
+    xmlDocs: paths.some((path) =>
+      shared(path) || path === "Doxyfile" ||
+      path.startsWith("csharp/") || path.startsWith("cpp/") || path.startsWith("examples/") ||
+      path === ".github/workflows/xml-docs.yml" ||
+      /^\.github\/scripts\/check-(?:xml-docs|doxygen-coverage)/.test(path)),
   };
 };
 
-const allChecks = { csharp: true, cpp: true, documentation: true, workflows: true, badges: true };
+const allChecks = { csharp: true, cpp: true, documentation: true, workflows: true, badges: true, xmlDocs: true };
 
 export const plan = ({ base, head, git = execFileSync }) => {
   if (!base || !head || /^0+$/.test(base)) {
