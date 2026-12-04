@@ -2,134 +2,457 @@ name: csharp
 
 on:
   push:
-    branches: main 
-    paths:
-      - 'csharp/**'
-      - '.github/workflows/csharp.yml'
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Retry publication from main
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  # Keep every main commit eligible. The jobs that publish share queues.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 env:
-  NUGETTOKEN: ${{ secrets.NUGET_TOKEN }}
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  SCRIPTS_BASE_URL: https://raw.githubusercontent.com/linksplatform/Scripts/main/MultiProjectRepository
-  
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
 defaults:
   run:
     working-directory: csharp
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v1
-        with:
-          submodules: true
-      - name: Test
-        run: |
-          dotnet test -c Release -f net8
-  pushNuGetPackageToGitHubPackageRegistry:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v1
-        with:
-          submodules: true
-      - uses: nuget/setup-nuget@v1
-      - name: Publish NuGet package to GitHub Package Registry
-        run: |
-          dotnet build -c Release
-          dotnet pack -c Release
-          nuget source Add -Name "GitHub" -Source "https://nuget.pkg.github.com/linksplatform/index.json" -UserName linksplatform -Password ${{ secrets.GITHUB_TOKEN }}
-          nuget push **/*.nupkg -Source "GitHub" -SkipDuplicate
-  pusnToNuget:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-    - uses: actions/checkout@v1
-      with:
-        submodules: true
-    - name: Read project information
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/read_csharp_package_info.sh"
-        bash ./read_csharp_package_info.sh
-    - name: Publish NuGet package
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/push-csharp-nuget.sh"
-        bash ./push-csharp-nuget.sh
-  publiseRelease:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - uses: actions/checkout@v1
-        with:
-          submodules: true
-      - name: Read project information
-        if: ${{ github.event_name == 'push' }}
-        run: |
-          export REPOSITORY_NAME=$(basename ${{ github.repository }})
-          wget "$SCRIPTS_BASE_URL/read_csharp_package_info.sh"
-          bash ./read_csharp_package_info.sh
-      - name: Publish release
-        run: |
-          export REPOSITORY_NAME=$(basename ${{ github.repository }})
-          wget "$SCRIPTS_BASE_URL/publish-release.sh"
-          chmod +x ./publish-release.sh
-          wget "$SCRIPTS_BASE_URL/publish-csharp-release.sh"
-          bash ./publish-csharp-release.sh
   findChangedCsFiles:
-    runs-on: ubuntu-latest
-    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
-      isCsFilesChanged: ${{ steps.setIsCsFilesChangedOutput.outputs.isCsFilesChanged }}
+      csharpChanged: ${{ steps.select.outputs.csharp }}
+      documentationChanged: ${{ steps.select.outputs.documentation }}
+      release: ${{ steps.select.outputs.csharp == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
     steps:
-    - uses: actions/checkout@v3
-      with:
-       fetch-depth: 0
-    - name: Get changed files using defaults
-      id: changed-files
-      uses: tj-actions/changed-files@v21
-    - name: Set output isCsFilesChanged
-      id: setIsCsFilesChangedOutput
-      run: |
-        isCsFilesChanged='false'
-        echo "Changed files: ${{ steps.changed-files.outputs.all_changed_files }}"
-        for changedFile in ${{ steps.changed-files.outputs.all_changed_files }}; do
-          if [[ $changedFile == *.cs ]]
-          then
-            echo "isCsFilesChanged='true'"
-            isCsFilesChanged='true'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+      - name: Explain why release jobs are skipped
+        if: ${{ steps.select.outputs.csharp == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
+        run: echo "::notice::C# packages are validated here. Publishing and its credential checks run only on main."
+
+  test:
+    needs: findChangedCsFiles
+    if: ${{ needs.findChangedCsFiles.outputs.csharpChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Validate tests and NuGet package
+        run: ../.github/scripts/validate-csharp-package.sh "$RUNNER_TEMP/csharp-package"
+
+      - name: Test C# workflow safeguards
+        run: node --test ../.github/scripts/*csharp*.test.mjs ../.github/scripts/*nuget-*.test.mjs
+
+      - name: Upload the validated package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: csharp-nuget-package
+          path: ${{ runner.temp }}/csharp-package/*.nupkg
+          if-no-files-found: error
+          retention-days: 7
+
+  # Every line of the library has to be executed by the tests, so a change
+  # cannot leave a rotation, a rebuild or an error path untested.
+  coverage:
+    needs: findChangedCsFiles
+    if: ${{ needs.findChangedCsFiles.outputs.csharpChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run the tests with coverage
+        run: >-
+          dotnet test Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj
+          --configuration Release --framework net8 --nologo
+          --collect "XPlat Code Coverage"
+          --results-directory "$RUNNER_TEMP/coverage"
+
+      - name: Require full line coverage of the library
+        run: |
+          shopt -s globstar
+          node ../.github/scripts/check-csharp-coverage.mjs "$RUNNER_TEMP"/coverage/**/coverage.cobertura.xml
+
+  # ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION makes every attach and detach check
+  # the whole tree (sizes, order, balance and, for the AVL tree, threads), so
+  # the tests also prove that no operation leaves a broken tree behind, even
+  # for a moment the tests do not inspect.
+  # Release keeps the Debug.WriteLine tree dumps compiled out.
+  treeValidation:
+    needs: findChangedCsFiles
+    if: ${{ needs.findChangedCsFiles.outputs.csharpChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run the tests with self-validating trees
+        run: >-
+          dotnet test Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj
+          --configuration Release --framework net8 --nologo -warnaserror
+          -p:TreeValidation=true
+
+  releasePreflight:
+    needs: findChangedCsFiles
+    if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      publishRequired: ${{ steps.preflight.outputs.publish_required }}
+      auth: ${{ steps.preflight.outputs.auth }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check public package version
+        id: version
+        env:
+          CSPROJ: Platform.Collections.Methods/Platform.Collections.Methods.csproj
+        run: node ../.github/scripts/preflight-nuget-release.mjs check-version
+
+      - name: Log in to NuGet for release preflight
+        id: nuget-login
+        if: ${{ steps.version.outputs.published_state != 'true' && vars.NUGET_USER != '' }}
+        continue-on-error: true
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Check release credentials
+        id: preflight
+        env:
+          CSPROJ: Platform.Collections.Methods/Platform.Collections.Methods.csproj
+          PUBLISHED_STATE: ${{ steps.version.outputs.published_state }}
+          PUBLISHED_VERSION: ${{ steps.version.outputs.published_version }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: node ../.github/scripts/preflight-nuget-release.mjs
+
+  pushNuGetPackageToGitHubPackageRegistry:
+    needs: [findChangedCsFiles, test, coverage, treeValidation]
+    if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: csharp-github-packages
+      queue: max
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download the validated NuGet package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: csharp-nuget-package
+          path: ${{ runner.temp }}/github-packages
+
+      - name: Add GitHub NuGet source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dotnet nuget add source https://nuget.pkg.github.com/linksplatform/index.json --name GitHub --username linksplatform --password "$GITHUB_TOKEN" --store-password-in-clear-text
+
+      # GitHub Packages authenticates with GITHUB_TOKEN; trusted publishing is
+      # a nuget.org feature, so zizmor's suggestion does not apply here.
+      - name: Push NuGet package to GitHub Package Registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dotnet nuget push "$RUNNER_TEMP/github-packages"/*.nupkg --source GitHub --api-key "$GITHUB_TOKEN" --skip-duplicate # zizmor: ignore[use-trusted-publishing]
+
+  pushToNuget:
+    needs: [findChangedCsFiles, test, coverage, treeValidation, releasePreflight]
+    if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: csharp-nuget
+      queue: max
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download the validated NuGet package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: csharp-nuget-package
+          path: ${{ runner.temp }}/nuget-packages
+
+      - name: Log in to NuGet with trusted publishing
+        id: nuget-login
+        if: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && needs.releasePreflight.outputs.publishRequired == 'true' }}
+        continue-on-error: true
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push NuGet package to NuGet.org
+        env:
+          NUGET_USER: ${{ needs.releasePreflight.outputs.auth == 'trusted-publishing' && vars.NUGET_USER || '' }}
+          PUBLISH_REQUIRED: ${{ needs.releasePreflight.outputs.publishRequired }}
+          NUGET_OIDC_KEY: ${{ steps.nuget-login.outcome == 'success' && steps.nuget-login.outputs.NUGET_API_KEY || '' }}
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+        run: ../.github/scripts/push-nuget-package.sh "$RUNNER_TEMP/nuget-packages"/*.nupkg
+
+      - name: Verify the public NuGet package
+        env:
+          CSPROJ: Platform.Collections.Methods/Platform.Collections.Methods.csproj
+        run: node ../.github/scripts/preflight-nuget-release.mjs wait-for-package
+
+      - name: Build a consumer of the public NuGet package
+        run: |
+          version=$(dotnet msbuild Platform.Collections.Methods/Platform.Collections.Methods.csproj -nologo -getProperty:PackageVersion)
+          ../.github/scripts/check-csharp-nuget-consumer.sh "$version"
+
+  publishRelease:
+    needs: [findChangedCsFiles, pushToNuget]
+    if: ${{ needs.findChangedCsFiles.outputs.release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: csharp-github-release
+      queue: max
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          project=Platform.Collections.Methods/Platform.Collections.Methods.csproj
+          version=$(dotnet msbuild "$project" -nologo -getProperty:VersionPrefix)
+          release_notes=$(dotnet msbuild "$project" -nologo -getProperty:PackageReleaseNotes)
+          tag="csharp_${version}"
+          title="[C#] ${version}"
+          package_url="https://www.nuget.org/packages/Platform.Collections.Methods/${version}"
+          notes="${package_url}"$'\n\n'"${release_notes}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release ${tag} already exists."
+          else
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" --notes "$notes"
           fi
-        done
-        echo "::set-output name=isCsFilesChanged::${isCsFilesChanged}"
-        echo "isCsFilesChanged: ${isCsFilesChanged}"
+
   generatePdfWithCode:
-    runs-on: ubuntu-latest
     needs: [findChangedCsFiles]
-    if: ${{ needs.findChangedCsFiles.outputs.isCsFilesChanged == 'true' }}
+    if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-    - uses: actions/checkout@v1
-      with:
-        submodules: true
-    - name: Generate PDF with code
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/format-csharp-files.py"
-        wget "$SCRIPTS_BASE_URL/format-csharp-document.sh"
-        wget "$SCRIPTS_BASE_URL/generate-csharp-pdf.sh"
-        bash ./generate-csharp-pdf.sh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Generate PDF with code
+        run: ../.github/scripts/generate-csharp-pdf.sh
+
+      - name: Upload generated PDF
+        timeout-minutes: 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: csharp-pdf
+          path: csharp/_site/Platform.Collections.Methods.pdf
+          if-no-files-found: error
+          retention-days: 1
+
+  buildDocumentation:
+    needs: [findChangedCsFiles]
+    if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build API documentation
+        env:
+          # DocFX waits for every PDF page to stop loading, 30 s by default. The
+          # README page loads external badge images, and one slow badge would
+          # time out that wait, which --warningsAsErrors turns into a failure.
+          DOCFX_PDF_TIMEOUT: '120000'
+        run: |
+          dotnet tool install docfx --tool-path "$RUNNER_TEMP/docfx" --version 2.80.1
+          "$RUNNER_TEMP/docfx/docfx" docfx.json --warningsAsErrors
+          cp _site/README.html _site/index.html
+
+      - name: Validate documentation output
+        run: ../.github/scripts/validate-csharp-docs.sh _site
+
+      - name: Upload documentation site
+        timeout-minutes: 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: csharp-documentation
+          path: csharp/_site
+          if-no-files-found: error
+          retention-days: 1
+
   publishDocumentation:
-    runs-on: ubuntu-latest
-    needs: [findChangedCsFiles]
-    if: ${{ needs.findChangedCsFiles.outputs.isCsFilesChanged == 'true' }}
+    needs: [findChangedCsFiles, generatePdfWithCode, buildDocumentation]
+    if: ${{ needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
     steps:
-    - uses: actions/checkout@v1
-      with:
-        submodules: true
-    - name: Publish documentation to gh-pages branch
-      run: |
-        export REPOSITORY_NAME=$(basename ${{ github.repository }})
-        wget "$SCRIPTS_BASE_URL/docfx.json"
-        wget "$SCRIPTS_BASE_URL/filter.yml"
-        wget "$SCRIPTS_BASE_URL/toc.yml"
-        wget "$SCRIPTS_BASE_URL/publish-csharp-docs.sh"
-        bash ./publish-csharp-docs.sh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Download documentation artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name csharp-documentation --dir _site
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name csharp-pdf --dir _site
+
+      - name: Validate documentation site
+        run: |
+          ../.github/scripts/validate-csharp-docs.sh _site
+          test -s _site/Platform.Collections.Methods.pdf
+
+  deployDocumentation:
+    needs: [findChangedCsFiles, publishDocumentation]
+    if: ${{ github.event_name == 'push' && needs.findChangedCsFiles.outputs.documentationChanged == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: gh-pages
+      queue: max
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check whether a newer main commit will generate documentation
+        id: publication
+        env:
+          BASE_SHA: ${{ github.sha }}
+        run: GITHUB_SHA=refs/remotes/origin/main node ../.github/scripts/plan-ci.mjs
+      - name: Download verified documentation artifacts
+        if: ${{ steps.publication.outputs.documentation == 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name csharp-documentation --dir _site
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name csharp-pdf --dir _site
+      - name: Publish documentation to gh-pages
+        if: ${{ steps.publication.outputs.documentation == 'false' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ../.github/scripts/publish-docs.sh _site csharp
+
+  pipelineStatus:
+    name: C# pipeline status
+    needs:
+      - test
+      - coverage
+      - treeValidation
+      - releasePreflight
+      - pushNuGetPackageToGitHubPackageRegistry
+      - pushToNuget
+      - publishRelease
+      - findChangedCsFiles
+      - generatePdfWithCode
+      - buildDocumentation
+      - publishDocumentation
+      - deployDocumentation
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check aggregate pipeline status
+        env:
+          CSHARP_CHANGED: ${{ needs.findChangedCsFiles.outputs.csharpChanged }}
+          DOCUMENTATION_CHANGED: ${{ needs.findChangedCsFiles.outputs.documentationChanged }}
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_EXPECTED: ${{ needs.findChangedCsFiles.outputs.release }}
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node ../.github/scripts/check-csharp-pipeline-status.mjs

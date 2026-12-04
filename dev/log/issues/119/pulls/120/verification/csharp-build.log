@@ -1,0 +1,10 @@
+  Platform.Collections.Methods -> /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods/bin/Release/net8/Platform.Collections.Methods.dll
+  Platform.Collections.Methods.Tests -> /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods.Tests/bin/Release/net8/Platform.Collections.Methods.Tests.dll
+  Platform.Collections.Methods.Tests.Console -> /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods.Tests.Console/bin/Release/net8/Platform.Collections.Methods.Tests.Console.dll
+  Platform.Collections.Methods.Benchmarks -> /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods.Benchmarks/bin/Release/net8/Platform.Collections.Methods.Benchmarks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:25.70

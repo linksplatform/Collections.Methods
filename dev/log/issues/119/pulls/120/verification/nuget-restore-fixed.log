@@ -1,0 +1,5 @@
+  Determining projects to restore...
+  Restored /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj (in 1.35 sec).
+  Restored /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods.Tests/Platform.Collections.Methods.Tests.csproj (in 3.32 sec).
+  Restored /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods.Tests.Console/Platform.Collections.Methods.Tests.Console.csproj (in 3.32 sec).
+  Restored /tmp/gh-issue-solver-1796018519839/csharp/Platform.Collections.Methods.Benchmarks/Platform.Collections.Methods.Benchmarks.csproj (in 3.33 sec).

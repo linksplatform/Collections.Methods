@@ -1,0 +1,30 @@
+name: Select CI checks
+description: Select checks from the full Git diff of the commit or merge result
+outputs:
+  csharp:
+    description: Run C# validation
+    value: ${{ steps.plan.outputs.csharp }}
+  cpp:
+    description: Run C++ validation
+    value: ${{ steps.plan.outputs.cpp }}
+  documentation:
+    description: Build API documentation
+    value: ${{ steps.plan.outputs.documentation }}
+  workflows:
+    description: Run workflow and script lint
+    value: ${{ steps.plan.outputs.workflows }}
+  badges:
+    description: Validate README, evidence Markdown and benchmark results
+    value: ${{ steps.plan.outputs.badges }}
+  xmlDocs:
+    description: Check the XML documentation of the C# and C++ sources
+    value: ${{ steps.plan.outputs.xmlDocs }}
+runs:
+  using: composite
+  steps:
+    - name: Compare the checked out merge or push commit against its base
+      id: plan
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+      run: node "$GITHUB_ACTION_PATH/../../scripts/plan-ci.mjs"

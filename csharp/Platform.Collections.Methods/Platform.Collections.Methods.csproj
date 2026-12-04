@@ -1,16 +1,17 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Description>LinksPlatform's Platform.Collections.Methods Class Library</Description>
+    <Description>LinksPlatform's Platform.Collections.Methods Class Library: methods of size balanced, recursionless size balanced and AVL trees and of four doubly linked lists over storage you provide. README.md compares them by speed, memory and limits, with C# and C++ benchmark results.</Description>
     <Copyright>Konstantin Diachenko</Copyright>
     <AssemblyTitle>Platform.Collections.Methods</AssemblyTitle>
-    <VersionPrefix>0.7.3</VersionPrefix>
+    <VersionPrefix>1.0.1</VersionPrefix>
     <Authors>Konstantin Diachenko</Authors>
     <TargetFramework>net8</TargetFramework>
     <AssemblyName>Platform.Collections.Methods</AssemblyName>
     <PackageId>Platform.Collections.Methods</PackageId>
-    <PackageTags>LinksPlatform;Collections.Methods;CircularDoublyLinkedListMethods;DoublyLinkedListMethodsBase;OpenDoublyLinkedListMethods;RecursionlessSizeBalancedTreeMethods;SizeBalancedTreeMethods;SizedAndThreadedAVLBalancedTreeMethods;SizedBinaryTreeMethodsBase;GenericCollectionMethodsBase</PackageTags>
-    <PackageIconUrl>https://raw.githubusercontent.com/linksplatform/Documentation/18469f4d033ee9a5b7b84caab9c585acab2ac519/doc/Avatar-rainbow-icon-64x64.png</PackageIconUrl>
+    <PackageTags>LinksPlatform;Collections.Methods;CircularDoublyLinkedListMethods;DoublyLinkedListMethodsBase;OpenDoublyLinkedListMethods;RecursionlessSizeBalancedTreeMethods;SizeBalancedTreeMethods;SizedAndThreadedAVLBalancedTreeMethods;SizedBinaryTreeMethodsBase</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageProjectUrl>https://linksplatform.github.io/Collections.Methods</PackageProjectUrl>
     <PackageLicenseExpression>Unlicense</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>
@@ -20,24 +21,24 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <DebugType>embedded</DebugType>
     <LangVersion>latest</LangVersion>
-    <PackageReleaseNotes>Update target framework from net7 to net8.</PackageReleaseNotes>
+    <PackageReleaseNotes>Restores the Platform.Collections.Methods.Trees and Platform.Collections.Methods.Lists APIs after the legacy 1.0.0 package. Targets .NET 8 and later. Size balanced trees keep Chen's size balanced property on every attach and detach, so their height never exceeds the AVL bound. The recursionless variant builds the same trees as the recursive one. Trees built by older versions are rebuilt once in linear time. ValidateTree checks sizes, order, the size balanced property and the balances and threads of the AVL tree, like g_tree_node_check of GLib. Every public and protected type and member has XML documentation in English and Russian.</PackageReleaseNotes>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.1.1" PrivateAssets="All" />
-  </ItemGroup>
+  <!-- dotnet test -p:TreeValidation=true makes every tree validate itself after each attach and detach. -->
+  <PropertyGroup Condition="'$(TreeValidation)' == 'true'">
+    <DefineConstants>$(DefineConstants);ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION</DefineConstants>
+  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Platform.Numbers" Version="0.9.0" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(OS)' == 'Windows_NT' AND $(TargetFramework) == 'netstandard2.1'">
-    <CSharpFiles Include="**\*.cs" />
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
-
 
 </Project>
