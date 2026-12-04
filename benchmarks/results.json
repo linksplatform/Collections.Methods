@@ -6,19 +6,19 @@
       "os": "Ubuntu 24.04.5 LTS (Noble Numbat)",
       "processor": "Intel Xeon 6975P-C",
       "logicalCores": 4,
-      "date": "2026-11-29T17:25:34.142Z",
-      "commit": "47bd4ee1d377cd4402755a17caba5ce62642dd84",
-      "runUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/46286800162"
+      "date": "2026-12-04T10:51:32.305Z",
+      "commit": "c73739c1e5a948a5b4223862c84021225ae16eed",
+      "runUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/47313973178"
     },
     "C++": {
       "googleBenchmark": "v1.9.1",
       "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
       "cpus": 4,
-      "mhzPerCpu": 3661,
+      "mhzPerCpu": 4287,
       "buildType": "release",
-      "date": "2026-12-04T00:32:27.133Z",
-      "commit": "059a21c93ebe546555f4d2a5687e62f98ff82520",
-      "runUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/47236150581"
+      "date": "2026-12-04T10:51:32.305Z",
+      "commit": "c73739c1e5a948a5b4223862c84021225ae16eed",
+      "runUrl": "https://github.com/linksplatform/Collections.Methods/actions/runs/47313973178"
     }
   },
   "records": [
@@ -30,7 +30,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 363317.80126953125,
+      "meanNanoseconds": 385879.1465541295,
       "allocatedBytes": 0
     },
     {
@@ -41,7 +41,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 412011.76341145835,
+      "meanNanoseconds": 477563.0280761719,
       "allocatedBytes": 0
     },
     {
@@ -52,7 +52,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 209401.92294921874,
+      "meanNanoseconds": 232971.86307779947,
       "allocatedBytes": 0
     },
     {
@@ -63,7 +63,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 380453.4845052083,
+      "meanNanoseconds": 386406.6082682292,
       "allocatedBytes": 0
     },
     {
@@ -74,7 +74,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 427362.70060221356,
+      "meanNanoseconds": 472063.2434082031,
       "allocatedBytes": 0
     },
     {
@@ -85,7 +85,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 209287.59957682292,
+      "meanNanoseconds": 215033.24138997396,
       "allocatedBytes": 0
     },
     {
@@ -96,7 +96,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 440625.84221540176,
+      "meanNanoseconds": 486612.9118652344,
       "allocatedBytes": 0
     },
     {
@@ -107,7 +107,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 594744.0941080729,
+      "meanNanoseconds": 713640.427311198,
       "allocatedBytes": 1
     },
     {
@@ -118,7 +118,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 322593.4829752604,
+      "meanNanoseconds": 351743.3224748884,
       "allocatedBytes": 0
     },
     {
@@ -129,7 +129,7 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 56568440.97435899,
+      "meanNanoseconds": 60298950.761904754,
       "allocatedBytes": 82
     },
     {
@@ -140,8 +140,8 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 67839631.14166667,
-      "allocatedBytes": 92
+      "meanNanoseconds": 74934686.98979594,
+      "allocatedBytes": 105
     },
     {
       "language": "C#",
@@ -151,7 +151,7 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 28805639.776785713,
+      "meanNanoseconds": 30067734.651442308,
       "allocatedBytes": 23
     },
     {
@@ -162,8 +162,8 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 59400689.79259259,
-      "allocatedBytes": 82
+      "meanNanoseconds": 62338380.77884615,
+      "allocatedBytes": 92
     },
     {
       "language": "C#",
@@ -173,8 +173,8 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 68115761.75833334,
-      "allocatedBytes": 92
+      "meanNanoseconds": 74031626.65306123,
+      "allocatedBytes": 105
     },
     {
       "language": "C#",
@@ -184,7 +184,7 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 28074291.472916666,
+      "meanNanoseconds": 29519987.54375,
       "allocatedBytes": 23
     },
     {
@@ -195,7 +195,7 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 75704818.00000001,
+      "meanNanoseconds": 81811189.18681318,
       "allocatedBytes": 105
     },
     {
@@ -206,8 +206,8 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 104174083.94285715,
-      "allocatedBytes": 147
+      "meanNanoseconds": 125565176.91666667,
+      "allocatedBytes": 184
     },
     {
       "language": "C#",
@@ -217,8 +217,8 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 49242937.35151515,
-      "allocatedBytes": 67
+      "meanNanoseconds": 52306528.81333334,
+      "allocatedBytes": 74
     },
     {
       "language": "C#",
@@ -228,7 +228,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 29347.542177327476,
+      "meanNanoseconds": 30397.323896135604,
       "allocatedBytes": 0
     },
     {
@@ -239,7 +239,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 28778.515207926434,
+      "meanNanoseconds": 29136.561549886068,
       "allocatedBytes": 0
     },
     {
@@ -250,7 +250,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 48078.106457519534,
+      "meanNanoseconds": 48756.310038248695,
       "allocatedBytes": 0
     },
     {
@@ -261,7 +261,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 28234.031848144532,
+      "meanNanoseconds": 33814.90129394531,
       "allocatedBytes": 0
     },
     {
@@ -272,7 +272,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 28181.16096394857,
+      "meanNanoseconds": 33775.75149739583,
       "allocatedBytes": 0
     },
     {
@@ -283,7 +283,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 48018.272937011716,
+      "meanNanoseconds": 44886.20875244141,
       "allocatedBytes": 0
     },
     {
@@ -294,7 +294,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 25120.0672068278,
+      "meanNanoseconds": 35653.67892659505,
       "allocatedBytes": 0
     },
     {
@@ -305,7 +305,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 25195.275268554688,
+      "meanNanoseconds": 35535.09841715495,
       "allocatedBytes": 0
     },
     {
@@ -316,7 +316,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 52065.06161295573,
+      "meanNanoseconds": 49487.00467122396,
       "allocatedBytes": 0
     },
     {
@@ -327,8 +327,8 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 4916176.770647322,
-      "allocatedBytes": 6
+      "meanNanoseconds": 10590364.8875,
+      "allocatedBytes": 12
     },
     {
       "language": "C#",
@@ -338,7 +338,7 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 4791781.259375,
+      "meanNanoseconds": 5080529.63671875,
       "allocatedBytes": 6
     },
     {
@@ -349,7 +349,7 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 6875503.228385417,
+      "meanNanoseconds": 6977040.4234375,
       "allocatedBytes": 6
     },
     {
@@ -360,8 +360,8 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 4945318.399553572,
-      "allocatedBytes": 6
+      "meanNanoseconds": 10308250.672916668,
+      "allocatedBytes": 12
     },
     {
       "language": "C#",
@@ -371,7 +371,7 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 4877948.364583333,
+      "meanNanoseconds": 4951606.856026785,
       "allocatedBytes": 6
     },
     {
@@ -382,7 +382,7 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 6520326.137760417,
+      "meanNanoseconds": 5693932.7625,
       "allocatedBytes": 6
     },
     {
@@ -393,7 +393,7 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 10487123.496875,
+      "meanNanoseconds": 10907336.602083333,
       "allocatedBytes": 12
     },
     {
@@ -404,7 +404,7 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 10565199.287259616,
+      "meanNanoseconds": 10499068.3984375,
       "allocatedBytes": 12
     },
     {
@@ -415,7 +415,7 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 12467705.072916666,
+      "meanNanoseconds": 11893582.80048077,
       "allocatedBytes": 12
     },
     {
@@ -425,7 +425,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 3586.3363156636556,
+      "meanNanoseconds": 9136.448928833008,
       "allocatedBytes": 0
     },
     {
@@ -435,7 +435,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 3050.9036158243816,
+      "meanNanoseconds": 7431.676646931966,
       "allocatedBytes": 0
     },
     {
@@ -445,7 +445,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 5526.893932596842,
+      "meanNanoseconds": 11045.932373046875,
       "allocatedBytes": 0
     },
     {
@@ -455,7 +455,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 4378.115559895833,
+      "meanNanoseconds": 8618.6273630778,
       "allocatedBytes": 0
     },
     {
@@ -465,8 +465,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 372178.96330915176,
-      "allocatedBytes": 0
+      "meanNanoseconds": 929483.9451497396,
+      "allocatedBytes": 1
     },
     {
       "language": "C#",
@@ -475,8 +475,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 308229.0709798177,
-      "allocatedBytes": 0
+      "meanNanoseconds": 747650.386858259,
+      "allocatedBytes": 1
     },
     {
       "language": "C#",
@@ -485,7 +485,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 547717.7956705729,
+      "meanNanoseconds": 1083976.13125,
       "allocatedBytes": 1
     },
     {
@@ -495,8 +495,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 450694.0397135417,
-      "allocatedBytes": 0
+      "meanNanoseconds": 853293.6565104167,
+      "allocatedBytes": 1
     },
     {
       "language": "C#",
@@ -505,7 +505,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 723.2520366001129,
+      "meanNanoseconds": 833.249607629776,
       "allocatedBytes": 12112
     },
     {
@@ -515,8 +515,8 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 813.1326993370056,
-      "allocatedBytes": 12752
+      "meanNanoseconds": 632.7458668457834,
+      "allocatedBytes": 12784
     },
     {
       "language": "C#",
@@ -525,7 +525,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 1059.2832892990111,
+      "meanNanoseconds": 735.9450856251503,
       "allocatedBytes": 16336
     },
     {
@@ -535,7 +535,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 593.0442112350464,
+      "meanNanoseconds": 414.9325867229038,
       "allocatedBytes": 8112
     },
     {
@@ -545,7 +545,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 577.8065072631836,
+      "meanNanoseconds": 367.20484556092157,
       "allocatedBytes": 8112
     },
     {
@@ -555,7 +555,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 535.490009431839,
+      "meanNanoseconds": 424.1816281665455,
       "allocatedBytes": 8216
     },
     {
@@ -565,7 +565,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 591.6601769828796,
+      "meanNanoseconds": 545.4809187602997,
       "allocatedBytes": 8216
     },
     {
@@ -575,8 +575,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 28621.566881965187,
-      "allocatedBytes": 1200223
+      "meanNanoseconds": 28568.79919230143,
+      "allocatedBytes": 1200209
     },
     {
       "language": "C#",
@@ -585,8 +585,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 28561.97294108073,
-      "allocatedBytes": 1200822
+      "meanNanoseconds": 28756.770434570313,
+      "allocatedBytes": 1200946
     },
     {
       "language": "C#",
@@ -595,8 +595,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 37639.34317220052,
-      "allocatedBytes": 1600408
+      "meanNanoseconds": 37875.063695571,
+      "allocatedBytes": 1600458
     },
     {
       "language": "C#",
@@ -605,8 +605,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 22920.729197184246,
-      "allocatedBytes": 800269
+      "meanNanoseconds": 23046.358387538367,
+      "allocatedBytes": 800273
     },
     {
       "language": "C#",
@@ -615,8 +615,8 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 22949.32341512044,
-      "allocatedBytes": 800280
+      "meanNanoseconds": 23155.56645856585,
+      "allocatedBytes": 800279
     },
     {
       "language": "C#",
@@ -625,18 +625,326 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 22874.326881917317,
+      "meanNanoseconds": 22865.69413248698,
+      "allocatedBytes": 800377
+    },
+    {
+      "language": "C#",
+      "group": "StorageBenchmarks",
+      "structure": "RelativeOpenDoublyLinkedList",
+      "parameters": {
+        "N": 100000
+      },
+      "meanNanoseconds": 22879.839762369793,
       "allocatedBytes": 800384
     },
     {
       "language": "C#",
-      "group": "StorageBenchmarks",
+      "group": "DispatchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 200437.37351771764,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 238934.8894856771,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 330686.7071289063,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 404542.49466378347,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 132842.750008138,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 170992.70546875,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteCircularDoublyLinkedList",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 4116.74495900472,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteCircularDoublyLinkedList",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 9111.23255666097,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteOpenDoublyLinkedList",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 2997.814928181966,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteOpenDoublyLinkedList",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 7445.380492655436,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RelativeCircularDoublyLinkedList",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 4576.953779954177,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RelativeCircularDoublyLinkedList",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 10998.8324412028,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
       "structure": "RelativeOpenDoublyLinkedList",
       "parameters": {
-        "N": 100000
+        "N": 1000,
+        "Dispatch": "Static"
       },
-      "meanNanoseconds": 22908.447760009767,
-      "allocatedBytes": 800380
+      "meanNanoseconds": 3827.9048802693683,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RelativeOpenDoublyLinkedList",
+      "parameters": {
+        "N": 1000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 8636.913390096028,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 43261766.48888889,
+      "allocatedBytes": 61
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 52188325.56666667,
+      "allocatedBytes": 74
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 66178781.446428575,
+      "allocatedBytes": 92
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 79384934.19999999,
+      "allocatedBytes": 105
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 30915019.40625,
+      "allocatedBytes": 23
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 36171608.47619047,
+      "allocatedBytes": 53
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteCircularDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 426300.8458170573,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteCircularDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 914856.8656901042,
+      "allocatedBytes": 1
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteOpenDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 323702.81959635415,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "AbsoluteOpenDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 747982.6825358073,
+      "allocatedBytes": 1
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RelativeCircularDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 471892.49873046874,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RelativeCircularDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 1074351.8537760417,
+      "allocatedBytes": 1
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RelativeOpenDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Static"
+      },
+      "meanNanoseconds": 391293.81295340403,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C#",
+      "group": "DispatchBenchmarks",
+      "structure": "RelativeOpenDoublyLinkedList",
+      "parameters": {
+        "N": 100000,
+        "Dispatch": "Dynamic"
+      },
+      "meanNanoseconds": 848974.1977213542,
+      "allocatedBytes": 1
     },
     {
       "language": "C++",
@@ -646,7 +954,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 91967.08748366861,
+      "meanNanoseconds": 77368.10980995274,
       "allocatedBytes": 0
     },
     {
@@ -657,7 +965,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 118788.1597012387,
+      "meanNanoseconds": 93896.41953072025,
       "allocatedBytes": 0
     },
     {
@@ -668,7 +976,7 @@
         "N": 1000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 59049.80718241325,
+      "meanNanoseconds": 52899.2972199323,
       "allocatedBytes": 0
     },
     {
@@ -679,7 +987,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 96434.93524096385,
+      "meanNanoseconds": 77580.36336079105,
       "allocatedBytes": 0
     },
     {
@@ -690,7 +998,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 120246.37733652866,
+      "meanNanoseconds": 92896.42403922536,
       "allocatedBytes": 0
     },
     {
@@ -701,7 +1009,7 @@
         "N": 1000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 58273.12440327221,
+      "meanNanoseconds": 49186.29325740035,
       "allocatedBytes": 0
     },
     {
@@ -712,7 +1020,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 99659.81344201369,
+      "meanNanoseconds": 68339.18278622911,
       "allocatedBytes": 0
     },
     {
@@ -723,7 +1031,7 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 114696.19601659749,
+      "meanNanoseconds": 118267.1219353537,
       "allocatedBytes": 0
     },
     {
@@ -734,216 +1042,216 @@
         "N": 1000,
         "Order": "Random"
       },
-      "meanNanoseconds": 63451.937206337636,
+      "meanNanoseconds": 52062.95996736918,
       "allocatedBytes": 0
     },
     {
       "language": "C++",
       "group": "TreeBenchmarks",
-      "structure": "SizeBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Ascending"
-      },
-      "meanNanoseconds": 20808532.247058846,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "RecursionlessSizeBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Ascending"
-      },
-      "meanNanoseconds": 24586042.928571727,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "SizedAndThreadedAVLBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Ascending"
-      },
-      "meanNanoseconds": 8935910.81538461,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "SizeBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Descending"
-      },
-      "meanNanoseconds": 23135503.820000168,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "RecursionlessSizeBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Descending"
-      },
-      "meanNanoseconds": 25507075.807407398,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "SizedAndThreadedAVLBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Descending"
-      },
-      "meanNanoseconds": 9996898.252173912,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "SizeBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Random"
-      },
-      "meanNanoseconds": 34601181.08000018,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "RecursionlessSizeBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Random"
-      },
-      "meanNanoseconds": 45129351.975000635,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeBenchmarks",
-      "structure": "SizedAndThreadedAVLBalancedTree",
-      "parameters": {
-        "N": 100000,
-        "Order": "Random"
-      },
-      "meanNanoseconds": 25673391.755555242,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "SizeBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Ascending"
-      },
-      "meanNanoseconds": 5969.041200064713,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "RecursionlessSizeBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Ascending"
-      },
-      "meanNanoseconds": 5925.708128886969,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "SizedAndThreadedAVLBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Ascending"
-      },
-      "meanNanoseconds": 7893.530591398601,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "SizeBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Descending"
-      },
-      "meanNanoseconds": 5751.436418823915,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "RecursionlessSizeBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Descending"
-      },
-      "meanNanoseconds": 5821.045671832423,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "SizedAndThreadedAVLBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Descending"
-      },
-      "meanNanoseconds": 7348.608620418483,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "SizeBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Random"
-      },
-      "meanNanoseconds": 8132.118258270767,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "RecursionlessSizeBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Random"
-      },
-      "meanNanoseconds": 8116.473344640037,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
-      "structure": "SizedAndThreadedAVLBalancedTree",
-      "parameters": {
-        "N": 1000,
-        "Order": "Random"
-      },
-      "meanNanoseconds": 9756.513690128297,
-      "allocatedBytes": 0
-    },
-    {
-      "language": "C++",
-      "group": "TreeSearchBenchmarks",
       "structure": "SizeBalancedTree",
       "parameters": {
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 3500885.6876847437,
+      "meanNanoseconds": 16506845.525581341,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Ascending"
+      },
+      "meanNanoseconds": 17679369.03000006,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Ascending"
+      },
+      "meanNanoseconds": 7170796.190654216,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Descending"
+      },
+      "meanNanoseconds": 17301863.625000067,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Descending"
+      },
+      "meanNanoseconds": 17733878.51999999,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Descending"
+      },
+      "meanNanoseconds": 6867170.43962265,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Random"
+      },
+      "meanNanoseconds": 30053596.947825998,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Random"
+      },
+      "meanNanoseconds": 42063514.47500012,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Random"
+      },
+      "meanNanoseconds": 23517687.0827586,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Ascending"
+      },
+      "meanNanoseconds": 4132.126084120739,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Ascending"
+      },
+      "meanNanoseconds": 4007.790241678585,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Ascending"
+      },
+      "meanNanoseconds": 5322.568793692919,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Descending"
+      },
+      "meanNanoseconds": 4083.4516022156517,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Descending"
+      },
+      "meanNanoseconds": 3775.9299090880836,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Descending"
+      },
+      "meanNanoseconds": 5171.378732441577,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Random"
+      },
+      "meanNanoseconds": 4367.105850064819,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "RecursionlessSizeBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Random"
+      },
+      "meanNanoseconds": 3932.026073404412,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "SizedAndThreadedAVLBalancedTree",
+      "parameters": {
+        "N": 1000,
+        "Order": "Random"
+      },
+      "meanNanoseconds": 5465.044371224569,
+      "allocatedBytes": 0
+    },
+    {
+      "language": "C++",
+      "group": "TreeSearchBenchmarks",
+      "structure": "SizeBalancedTree",
+      "parameters": {
+        "N": 100000,
+        "Order": "Ascending"
+      },
+      "meanNanoseconds": 3651848.3000000017,
       "allocatedBytes": 0
     },
     {
@@ -954,7 +1262,7 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 3542806.836065598,
+      "meanNanoseconds": 3673182.492227984,
       "allocatedBytes": 0
     },
     {
@@ -965,7 +1273,7 @@
         "N": 100000,
         "Order": "Ascending"
       },
-      "meanNanoseconds": 5277385.467226857,
+      "meanNanoseconds": 3954334.2101123966,
       "allocatedBytes": 0
     },
     {
@@ -976,7 +1284,7 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 3402851.397115388,
+      "meanNanoseconds": 3652821.424742291,
       "allocatedBytes": 0
     },
     {
@@ -987,7 +1295,7 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 3421197.2736317827,
+      "meanNanoseconds": 3684712.667010351,
       "allocatedBytes": 0
     },
     {
@@ -998,7 +1306,7 @@
         "N": 100000,
         "Order": "Descending"
       },
-      "meanNanoseconds": 5036378.881751787,
+      "meanNanoseconds": 4158465.5096385283,
       "allocatedBytes": 0
     },
     {
@@ -1009,7 +1317,7 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 8449585.124390207,
+      "meanNanoseconds": 8052400.678160889,
       "allocatedBytes": 0
     },
     {
@@ -1020,7 +1328,7 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 8494703.45853651,
+      "meanNanoseconds": 8214293.423529519,
       "allocatedBytes": 0
     },
     {
@@ -1031,7 +1339,7 @@
         "N": 100000,
         "Order": "Random"
       },
-      "meanNanoseconds": 9535653.64324326,
+      "meanNanoseconds": 8848097.830000157,
       "allocatedBytes": 0
     },
     {
@@ -1041,7 +1349,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 2730.1049149669598,
+      "meanNanoseconds": 1291.1688542091185,
       "allocatedBytes": 0
     },
     {
@@ -1051,7 +1359,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 2187.787146315676,
+      "meanNanoseconds": 1724.3109506517642,
       "allocatedBytes": 0
     },
     {
@@ -1061,7 +1369,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 2728.4140107763205,
+      "meanNanoseconds": 1681.2692837500467,
       "allocatedBytes": 0
     },
     {
@@ -1071,7 +1379,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 2191.0786717249002,
+      "meanNanoseconds": 1057.3638500915326,
       "allocatedBytes": 0
     },
     {
@@ -1081,7 +1389,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 274534.8304194417,
+      "meanNanoseconds": 128878.34612259762,
       "allocatedBytes": 0
     },
     {
@@ -1091,7 +1399,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 219287.96333437925,
+      "meanNanoseconds": 173178.76884494734,
       "allocatedBytes": 0
     },
     {
@@ -1101,7 +1409,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 274385.518352935,
+      "meanNanoseconds": 163741.267388163,
       "allocatedBytes": 0
     },
     {
@@ -1111,7 +1419,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 219580.7157795884,
+      "meanNanoseconds": 100289.70511483346,
       "allocatedBytes": 0
     },
     {
@@ -1121,7 +1429,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 122.97608483173101,
+      "meanNanoseconds": 88.2714156832659,
       "allocatedBytes": 12020
     },
     {
@@ -1131,7 +1439,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 123.44169699469887,
+      "meanNanoseconds": 96.81942425219292,
       "allocatedBytes": 12072
     },
     {
@@ -1141,7 +1449,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 157.6400937301858,
+      "meanNanoseconds": 114.73345137848519,
       "allocatedBytes": 16024
     },
     {
@@ -1151,7 +1459,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 90.49960830211901,
+      "meanNanoseconds": 65.49384627227404,
       "allocatedBytes": 8020
     },
     {
@@ -1161,7 +1469,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 90.54198471862557,
+      "meanNanoseconds": 64.97135691347633,
       "allocatedBytes": 8020
     },
     {
@@ -1171,7 +1479,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 90.5053136690826,
+      "meanNanoseconds": 65.45062270087986,
       "allocatedBytes": 8020
     },
     {
@@ -1181,7 +1489,7 @@
       "parameters": {
         "N": 1000
       },
-      "meanNanoseconds": 90.43294391926061,
+      "meanNanoseconds": 65.44987487386929,
       "allocatedBytes": 8020
     },
     {
@@ -1191,7 +1499,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 13054.211808214608,
+      "meanNanoseconds": 7191.38164825656,
       "allocatedBytes": 1200020
     },
     {
@@ -1201,7 +1509,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 26050.079389374707,
+      "meanNanoseconds": 14582.289731799208,
       "allocatedBytes": 1200072
     },
     {
@@ -1211,7 +1519,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 17132.996039458543,
+      "meanNanoseconds": 11722.788753900264,
       "allocatedBytes": 1600024
     },
     {
@@ -1221,7 +1529,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 8144.236126330421,
+      "meanNanoseconds": 4862.411524792074,
       "allocatedBytes": 800020
     },
     {
@@ -1231,7 +1539,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 8146.537197730691,
+      "meanNanoseconds": 4755.426609252776,
       "allocatedBytes": 800020
     },
     {
@@ -1241,7 +1549,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 8147.129651000474,
+      "meanNanoseconds": 4823.15124000013,
       "allocatedBytes": 800020
     },
     {
@@ -1251,7 +1559,7 @@
       "parameters": {
         "N": 100000
       },
-      "meanNanoseconds": 8145.831228021127,
+      "meanNanoseconds": 4794.640842017454,
       "allocatedBytes": 800020
     },
     {
@@ -1262,7 +1570,7 @@
         "N": 1000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 2770.0046206266347,
+      "meanNanoseconds": 1268.1679496395766,
       "allocatedBytes": 0
     },
     {
@@ -1273,7 +1581,7 @@
         "N": 1000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 7071.088943094308,
+      "meanNanoseconds": 4744.831629612973,
       "allocatedBytes": 0
     },
     {
@@ -1284,7 +1592,7 @@
         "N": 1000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 2188.943372952222,
+      "meanNanoseconds": 1678.5760380498116,
       "allocatedBytes": 0
     },
     {
@@ -1295,7 +1603,7 @@
         "N": 1000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 5800.133902477382,
+      "meanNanoseconds": 3494.7741656216203,
       "allocatedBytes": 0
     },
     {
@@ -1306,7 +1614,7 @@
         "N": 1000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 2730.3623572511424,
+      "meanNanoseconds": 1651.527368798476,
       "allocatedBytes": 0
     },
     {
@@ -1317,7 +1625,7 @@
         "N": 1000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 7135.867212447854,
+      "meanNanoseconds": 4686.851631688204,
       "allocatedBytes": 0
     },
     {
@@ -1328,7 +1636,7 @@
         "N": 1000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 2195.1976885164977,
+      "meanNanoseconds": 1023.5930522352946,
       "allocatedBytes": 0
     },
     {
@@ -1339,7 +1647,7 @@
         "N": 1000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 5789.042083071557,
+      "meanNanoseconds": 3650.294361014284,
       "allocatedBytes": 0
     },
     {
@@ -1351,7 +1659,7 @@
         "Order": "Random",
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 99655.18458231828,
+      "meanNanoseconds": 68016.77199919721,
       "allocatedBytes": 0
     },
     {
@@ -1363,7 +1671,7 @@
         "Order": "Random",
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 137085.53143976553,
+      "meanNanoseconds": 100550.65400711654,
       "allocatedBytes": 0
     },
     {
@@ -1375,7 +1683,7 @@
         "Order": "Random",
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 115401.10995527457,
+      "meanNanoseconds": 116404.47271241943,
       "allocatedBytes": 0
     },
     {
@@ -1387,7 +1695,7 @@
         "Order": "Random",
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 176221.41916965682,
+      "meanNanoseconds": 195460.1068559348,
       "allocatedBytes": 0
     },
     {
@@ -1399,7 +1707,7 @@
         "Order": "Random",
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 63447.61495106999,
+      "meanNanoseconds": 52151.624266260274,
       "allocatedBytes": 0
     },
     {
@@ -1411,7 +1719,7 @@
         "Order": "Random",
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 92398.81536434634,
+      "meanNanoseconds": 78604.19889577545,
       "allocatedBytes": 0
     },
     {
@@ -1422,7 +1730,7 @@
         "N": 100000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 274471.47805260995,
+      "meanNanoseconds": 127785.30019055531,
       "allocatedBytes": 0
     },
     {
@@ -1433,7 +1741,7 @@
         "N": 100000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 687238.0215686328,
+      "meanNanoseconds": 481062.6027434757,
       "allocatedBytes": 0
     },
     {
@@ -1444,7 +1752,7 @@
         "N": 100000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 222890.60782962697,
+      "meanNanoseconds": 163815.61846953706,
       "allocatedBytes": 0
     },
     {
@@ -1455,7 +1763,7 @@
         "N": 100000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 564972.9661316274,
+      "meanNanoseconds": 364140.21108571434,
       "allocatedBytes": 0
     },
     {
@@ -1466,7 +1774,7 @@
         "N": 100000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 275015.66258342547,
+      "meanNanoseconds": 157546.66565723147,
       "allocatedBytes": 0
     },
     {
@@ -1477,7 +1785,7 @@
         "N": 100000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 701693.53,
+      "meanNanoseconds": 467563.16094056173,
       "allocatedBytes": 0
     },
     {
@@ -1488,7 +1796,7 @@
         "N": 100000,
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 219500.78402255283,
+      "meanNanoseconds": 98563.11549769006,
       "allocatedBytes": 0
     },
     {
@@ -1499,7 +1807,7 @@
         "N": 100000,
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 559759.6173982464,
+      "meanNanoseconds": 364084.82150981785,
       "allocatedBytes": 0
     },
     {
@@ -1511,7 +1819,7 @@
         "Order": "Random",
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 34444752.01999979,
+      "meanNanoseconds": 30626982.991304893,
       "allocatedBytes": 0
     },
     {
@@ -1523,7 +1831,7 @@
         "Order": "Random",
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 41141350.69411773,
+      "meanNanoseconds": 34231014.22857122,
       "allocatedBytes": 0
     },
     {
@@ -1535,7 +1843,7 @@
         "Order": "Random",
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 45158385.200000644,
+      "meanNanoseconds": 41506688.35294081,
       "allocatedBytes": 0
     },
     {
@@ -1547,7 +1855,7 @@
         "Order": "Random",
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 58701830.73333428,
+      "meanNanoseconds": 53724582.39999981,
       "allocatedBytes": 0
     },
     {
@@ -1559,7 +1867,7 @@
         "Order": "Random",
         "Dispatch": "Static"
       },
-      "meanNanoseconds": 25726105.481481697,
+      "meanNanoseconds": 23811139.746666566,
       "allocatedBytes": 0
     },
     {
@@ -1571,7 +1879,7 @@
         "Order": "Random",
         "Dispatch": "Dynamic"
       },
-      "meanNanoseconds": 30898258.16521763,
+      "meanNanoseconds": 28711197.616667055,
       "allocatedBytes": 0
     }
   ]
