@@ -50,7 +50,7 @@ test("runs the tests instead of only compiling them", () => {
 
 test("tests every compiler that consumes the headers, with sanitizers and tree validation", () => {
   const job = testJobs.get("test");
-  for (const os of ["ubuntu-26.04", "macos-26", "windows-2025-vs2026"]) {
+  for (const os of ["ubuntu-26.04", "xcode-27", "windows-2025"]) {
     assert.match(job, new RegExp(`os: ${os}\\n`));
   }
   assert.match(job, /cxx: g\+\+/);

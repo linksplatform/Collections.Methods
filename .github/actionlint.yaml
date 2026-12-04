@@ -1,7 +1,7 @@
 # actionlint 1.7.12 predates this hosted image. Remove once its bundled labels
 # include actions/runner-images/images/ubuntu/Ubuntu2604-Readme.md.
 self-hosted-runner:
-  labels: [ubuntu-26.04]
+  labels: [ubuntu-26.04, xcode-27]
 paths:
   .github/workflows/*.{yml,yaml}:
     ignore:

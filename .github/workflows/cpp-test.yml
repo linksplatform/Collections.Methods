@@ -85,9 +85,9 @@ jobs:
             sanitizers: address;undefined
             tree-validation: '1'
           - name: macos-appleclang
-            os: macos-26
+            os: xcode-27
           - name: windows-msvc
-            os: windows-2025-vs2026
+            os: windows-2025
     defaults:
       run:
         shell: bash
