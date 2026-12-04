@@ -1,8 +1,6 @@
 using System;
 using System.Numerics;
 
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-
 namespace Platform.Collections.Methods.Trees
 {
     /// <summary>
@@ -13,6 +11,10 @@ namespace Platform.Collections.Methods.Trees
     /// Представляет методы дерева, сбалансированного по размеру, не использующие рекурсию.
     /// </para>
     /// </summary>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices; zero means no node.</para>
+    /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
+    /// </typeparam>
     /// <remarks>
     /// <para>
     /// Based on: <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">Chen Qifeng, "Size Balanced Tree", Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006</a>.
@@ -28,15 +30,32 @@ namespace Platform.Collections.Methods.Trees
     /// until a rotation changes the children (see <c>MaintainAttachPath</c>).
     /// </para>
     /// <para>
+    /// Алгоритм тот же, что и в <see cref="SizeBalancedTreeMethods{TElement}"/>, и строит те же деревья.
+    /// Путь от корня и отложенные шаги <c>Maintain</c> хранятся в явных стеках вместо стека вызовов.
+    /// Присоединение также запоминает направление, которое оно выбрало в каждом узле пути, поэтому на обратном пути сравнивает только размер выросшего внука,
+    /// пока поворот не изменит потомков (см. <c>MaintainAttachPath</c>).
+    /// </para>
+    /// <para>
     /// A position in the tree is stored as its parent and the side of the parent, because a rotation replaces the node at a position but not the position itself.
     /// The root position has no parent.
+    /// </para>
+    /// <para>
+    /// Позиция в дереве хранится как её родитель и сторона родителя, потому что поворот заменяет узел в позиции, но не саму позицию.
+    /// У позиции корня нет родителя.
     /// </para>
     /// <para>
     /// A tree built by other code, for example by older versions of this class, is rebuilt once when an operation finds a path
     /// longer than <see cref="SizedBinaryTreeMethodsBase{TElement}.GetMaximumBalancedHeight"/> allows.
     /// </para>
     /// <para>
+    /// Дерево, построенное другим кодом, например старыми версиями этого класса, перестраивается один раз, когда операция находит путь
+    /// длиннее, чем допускает <see cref="SizedBinaryTreeMethodsBase{TElement}.GetMaximumBalancedHeight"/>.
+    /// </para>
+    /// <para>
     /// The stacks belong to the instance, so one instance must not be used by several threads at once.
+    /// </para>
+    /// <para>
+    /// Стеки принадлежат экземпляру, поэтому один экземпляр нельзя использовать из нескольких потоков одновременно.
     /// </para>
     /// </remarks>
     /// <seealso cref="SizedBinaryTreeMethodsBase{TElement}"/>

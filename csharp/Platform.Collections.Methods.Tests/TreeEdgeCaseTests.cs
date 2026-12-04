@@ -14,8 +14,24 @@ namespace Platform.Collections.Methods.Tests
     /// </summary>
     public static class TreeEdgeCaseTests
     {
+        /// <summary>
+        /// <para>The two kinds of size balanced trees that the theories check: the recursive one and the recursionless one.</para>
+        /// <para>Два вида деревьев, сбалансированных по размеру, которые проверяют теории: рекурсивное и безрекурсивное.</para>
+        /// </summary>
+        /// <value>
+        /// <para>One row with <see langword="false"/> for the recursive tree and one row with <see langword="true"/> for the recursionless tree.</para>
+        /// <para>Одна строка со значением <see langword="false"/> для рекурсивного дерева и одна строка со значением <see langword="true"/> для безрекурсивного дерева.</para>
+        /// </value>
         public static IEnumerable<object[]> SizeBalancedTrees => new[] { new object[] { false }, new object[] { true } };
 
+        /// <summary>
+        /// <para>Detaching a node that is not in the tree, from an empty or a filled tree, throws <see cref="InvalidOperationException"/> with the message "The node N is not in the tree." and does not change the tree.</para>
+        /// <para>Отсоединение узла, которого нет в дереве, от пустого или заполненного дерева выбрасывает <see cref="InvalidOperationException"/> с сообщением "The node N is not in the tree." и не меняет дерево.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void DetachOfAMissingNodeLeavesTheTreeIntact(bool recursionless)
@@ -37,6 +53,14 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>When two nodes share one key, detaching the node that the search does not reach first throws <see cref="InvalidOperationException"/> with the message "Duplicate link found in the tree." and does not change the tree; both nodes can still be detached in the other order.</para>
+        /// <para>Когда два узла имеют один ключ, отсоединение узла, до которого поиск доходит не первым, выбрасывает <see cref="InvalidOperationException"/> с сообщением "Duplicate link found in the tree." и не меняет дерево; оба узла всё ещё можно отсоединить в другом порядке.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void DetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact(bool recursionless)
@@ -58,6 +82,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(0u, root);
         }
 
+        /// <summary>
+        /// <para>In the AVL tree, attaching a node that is already attached throws "Node with the same key already attached to a tree." and detaching a missing node throws "Cannot find a node."; in both cases the links, threads, sizes and balances of the tree stay the same.</para>
+        /// <para>В АВЛ-дереве присоединение уже присоединённого узла выбрасывает "Node with the same key already attached to a tree.", а отсоединение отсутствующего узла выбрасывает "Cannot find a node."; в обоих случаях ссылки, нити, размеры и показатели баланса дерева остаются прежними.</para>
+        /// </summary>
         [Fact]
         public static void FailedAttachAndDetachOfTheAVLTreeLeaveTheTreeIntact()
         {
@@ -81,6 +109,10 @@ namespace Platform.Collections.Methods.Tests
             tree.ValidateSizes(tree.Root);
         }
 
+        /// <summary>
+        /// <para><see cref="SizedBinaryTreeMethodsBase{TElement}.GetMaximumBalancedHeight(TElement)"/> returns the height of the sparsest AVL tree with the given number of nodes, for small counts and for the largest counts of <see cref="byte"/>, <see cref="uint"/> and <see cref="ulong"/>, without overflowing.</para>
+        /// <para><see cref="SizedBinaryTreeMethodsBase{TElement}.GetMaximumBalancedHeight(TElement)"/> возвращает высоту самого разреженного АВЛ-дерева с заданным числом узлов как для малых количеств, так и для наибольших количеств типов <see cref="byte"/>, <see cref="uint"/> и <see cref="ulong"/>, не переполняясь.</para>
+        /// </summary>
         [Fact]
         public static void MaximumBalancedHeightMatchesTheSparsestTrees()
         {
@@ -112,6 +144,10 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>Every tree with <see cref="byte"/> nodes can hold all 255 nodes, so that the size of its root is <see cref="byte.MaxValue"/>, stays balanced and becomes empty again after all the nodes are detached.</para>
+        /// <para>Каждое дерево с узлами типа <see cref="byte"/> может вместить все 255 узлов, так что размер его корня равен <see cref="byte.MaxValue"/>, остаётся сбалансированным и снова становится пустым после отсоединения всех узлов.</para>
+        /// </summary>
         [Fact]
         public static void TreesHoldAsManyNodesAsTheirElementTypeCanCount()
         {
@@ -143,6 +179,10 @@ namespace Platform.Collections.Methods.Tests
 
         private delegate ref byte RootOf<TTree>(TTree tree);
 
+        /// <summary>
+        /// <para>When other code links the nodes of the AVL tree into a chain deeper than any AVL tree of <see cref="byte"/> nodes can be, attach and detach throw <see cref="IndexOutOfRangeException"/> instead of writing past the end of their path buffer.</para>
+        /// <para>Когда другой код связывает узлы АВЛ-дерева в цепочку глубже, чем может быть любое АВЛ-дерево из узлов типа <see cref="byte"/>, присоединение и отсоединение выбрасывают <see cref="IndexOutOfRangeException"/> вместо записи за конец своего буфера пути.</para>
+        /// </summary>
         [Fact]
         public static void AVLTreeDeeperThanAnyAVLTreeThrowsInsteadOfOverflowingItsPath()
         {
@@ -180,6 +220,14 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>Rebuilding a path of 1 to 128 left children makes a valid size balanced tree whose height is the smallest possible one, the binary logarithm of the count plus one; rebuilding an empty tree returns 0.</para>
+        /// <para>Перестроение пути из 1–128 левых потомков создаёт правильное дерево, сбалансированное по размеру, высота которого наименьшая возможная — двоичный логарифм количества плюс один; перестроение пустого дерева возвращает 0.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void RebuildMakesACompleteTree(bool recursionless)
@@ -199,6 +247,14 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>The validation of sizes accepts right sizes and an empty tree, reports a wrong size with the node, the expected size and the actual size, and fixing the sizes makes them right again; validating one node finds only its own wrong size, while validating the subtree finds wrong sizes below too.</para>
+        /// <para>Проверка размеров принимает правильные размеры и пустое дерево, сообщает о неправильном размере с указанием узла, ожидаемого и фактического размера, а исправление размеров снова делает их правильными; проверка одного узла находит только его собственный неправильный размер, а проверка поддерева находит и неправильные размеры ниже.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void SizesAreValidatedAndFixed(bool recursionless)
@@ -228,6 +284,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(7u, tree.SizeOf(root));
         }
 
+        /// <summary>
+        /// <para>Fixing the sizes of a valid AVL tree keeps them valid and keeps the size of the root equal to the number of nodes.</para>
+        /// <para>Исправление размеров правильного АВЛ-дерева сохраняет их правильными, а размер корня — равным числу узлов.</para>
+        /// </summary>
         [Fact]
         public static void SizesOfTheAVLTreeAreValidatedAndFixed()
         {
@@ -241,6 +301,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(7u, tree.SizeOf(tree.Root));
         }
 
+        /// <summary>
+        /// <para>A node of a size balanced tree is printed as its index, its key and its size, such as "22 s3", and a tree is printed with one line for each node in key order, indented by its depth; an empty tree is printed as an empty string.</para>
+        /// <para>Узел дерева, сбалансированного по размеру, выводится как его индекс, ключ и размер, например "22 s3", а дерево выводится по одной строке на узел в порядке ключей с отступом по его глубине; пустое дерево выводится как пустая строка.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void NodesArePrinted(bool recursionless)
@@ -258,6 +326,10 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(string.Empty, tree.PrintNodes(0));
         }
 
+        /// <summary>
+        /// <para>A node of the AVL tree is printed with its size, whether its left and right links are children (l, r) or threads (L, R), and its balance, such as "22 s3 lr 0".</para>
+        /// <para>Узел АВЛ-дерева выводится с его размером, признаками того, являются ли его левая и правая ссылки потомками (l, r) или нитями (L, R), и показателем баланса, например "22 s3 lr 0".</para>
+        /// </summary>
         [Fact]
         public static void NodesOfTheAVLTreeArePrinted()
         {
@@ -273,6 +345,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal($"\t11 s1 LR 0 >2{Environment.NewLine}22 s3 lr 0{Environment.NewLine}\t33 s1 LR 0 <2{Environment.NewLine}", tree.PrintNodes(tree.Root));
         }
 
+        /// <summary>
+        /// <para>In a size balanced tree the leftest and the rightest nodes are the smallest and the largest keys, and the next and the previous nodes are found for every node that has a right or a left subtree respectively.</para>
+        /// <para>В дереве, сбалансированном по размеру, самый левый и самый правый узлы — это наименьший и наибольший ключи, а следующий и предыдущий узлы находятся для каждого узла, у которого есть соответственно правое или левое поддерево.</para>
+        /// </summary>
+        /// <param name="recursionless">
+        /// <para><see langword="true"/> to check the recursionless size balanced tree; <see langword="false"/> to check the recursive one.</para>
+        /// <para><see langword="true"/>, чтобы проверить безрекурсивное дерево, сбалансированное по размеру; <see langword="false"/>, чтобы проверить рекурсивное.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTrees))]
         public static void NeighboursAreFound(bool recursionless)
@@ -300,6 +380,10 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>In the AVL tree the threads lead from every node to its next and previous nodes in key order, and to 0 after the last node and before the first one.</para>
+        /// <para>В АВЛ-дереве нити ведут от каждого узла к следующему и предыдущему узлам в порядке ключей и к 0 после последнего узла и перед первым.</para>
+        /// </summary>
         [Fact]
         public static void NeighboursAreFoundInTheAVLTree()
         {

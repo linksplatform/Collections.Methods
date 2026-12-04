@@ -344,6 +344,11 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build API documentation
+        env:
+          # DocFX waits for every PDF page to stop loading, 30 s by default. The
+          # README page loads external badge images, and one slow badge would
+          # time out that wait, which --warningsAsErrors turns into a failure.
+          DOCFX_PDF_TIMEOUT: '120000'
         run: |
           dotnet tool install docfx --tool-path "$RUNNER_TEMP/docfx" --version 2.80.1
           "$RUNNER_TEMP/docfx/docfx" docfx.json --warningsAsErrors
@@ -392,7 +397,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: csharp-gh-pages
+      group: gh-pages
       queue: max
     permissions:
       actions: read
@@ -418,7 +423,7 @@ jobs:
         if: ${{ steps.publication.outputs.documentation == 'false' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ../.github/scripts/publish-csharp-docs.sh _site
+        run: ../.github/scripts/publish-docs.sh _site csharp
 
   pipelineStatus:
     name: C# pipeline status

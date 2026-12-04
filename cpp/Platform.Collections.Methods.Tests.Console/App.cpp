@@ -4,9 +4,37 @@
 #include <iostream>
 #include <chrono>
 
+/// <summary>
+/// <para>The assertions that TestExtensions uses outside of GoogleTest.</para>
+/// <para>Проверки, которые TestExtensions использует вне GoogleTest.</para>
+/// </summary>
 class Assert
 {
 public:
+    /// <summary>
+    /// <para>Checks that two values are equal.</para>
+    /// <para>Проверяет, что два значения равны.</para>
+    /// </summary>
+    /// <typeparam name="T1">
+    /// <para>The type of the first value.</para>
+    /// <para>Тип первого значения.</para>
+    /// </typeparam>
+    /// <typeparam name="T2">
+    /// <para>The type of the second value.</para>
+    /// <para>Тип второго значения.</para>
+    /// </typeparam>
+    /// <param name="a">
+    /// <para>The first value.</para>
+    /// <para>Первое значение.</para>
+    /// </param>
+    /// <param name="b">
+    /// <para>The second value.</para>
+    /// <para>Второе значение.</para>
+    /// </param>
+    /// <exception cref="std::runtime_error">
+    /// <para>The values are not equal.</para>
+    /// <para>Значения не равны.</para>
+    /// </exception>
     template<typename T1, typename T2>
     static void AreEqual(T1 a, T2 b)
     {
@@ -22,6 +50,14 @@ public:
 
 using namespace Platform::Collections::Methods::Tests;
 
+/// <summary>
+/// <para>Measures how long the trees take to create and delete their nodes in order and in random order, and prints the times.</para>
+/// <para>Измеряет, сколько времени деревьям требуется на создание и удаление узлов по порядку и в случайном порядке, и выводит это время.</para>
+/// </summary>
+/// <returns>
+/// <para>Always 0, which reports success.</para>
+/// <para>Всегда 0, что означает успешное завершение.</para>
+/// </returns>
 int main()
 {
     static const int _n = 2000;

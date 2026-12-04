@@ -3,17 +3,35 @@
     template <typename TSelf, typename ...> class RecursionlessSizeBalancedTreeMethods;
 
     /// <summary>
-    /// <para>Represents the size balanced tree methods that do not use recursion.</para>
-    /// <para>Представляет методы дерева, сбалансированного по размеру, не использующие рекурсию.</para>
+    /// <para>Provides the methods of the size balanced tree (Chen's SBT) that attach and detach nodes without recursion, using explicit stacks.</para>
+    /// <para>Предоставляет методы дерева, сбалансированного по размеру (SBT Чена), которые присоединяют и отсоединяют узлы без рекурсии, используя явные стеки.</para>
     /// </summary>
     /// <remarks>
-    /// <para>Based on: Chen Qifeng (陈启峰), "Size Balanced Tree", Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006, https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf. Remembering the side that may become too heavy refines Maintain(t, flag) from section 3.2 of the paper.</para>
-    /// <para>Основано на: статье Чэнь Цифэна (陈启峰) «Size Balanced Tree» (29 декабря 2006); запоминание стороны, которая может стать слишком тяжёлой, уточняет Maintain(t, flag) из раздела 3.2 статьи.</para>
+    /// <para>Based on: Chen Qifeng (陈启峰), <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">"Size Balanced Tree"</a>, Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006. Remembering the side that may become too heavy refines Maintain(t, flag) from section 3.2 of the paper.</para>
+    /// <para>Основано на: статье Чэнь Цифэна (陈启峰) <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">«Size Balanced Tree»</a> (29 декабря 2006); запоминание стороны, которая может стать слишком тяжёлой, уточняет Maintain(t, flag) из раздела 3.2 статьи.</para>
+    /// <para>The rotations are the same as in SizeBalancedTreeMethods, so both build trees of identical shape, but the depth of the call stack does not depend on the height of the tree. The stacks are reused between operations, so they allocate memory only while they grow. The derived class <typeparamref name="TSelf"/> implements the accessors described in SizedBinaryTreeMethodsBase.</para>
+    /// <para>Повороты те же, что и в SizeBalancedTreeMethods, поэтому оба строят деревья одинаковой формы, но глубина стека вызовов не зависит от высоты дерева. Стеки повторно используются между операциями, поэтому выделяют память, только пока растут. Производный класс <typeparamref name="TSelf"/> реализует методы доступа, описанные в SizedBinaryTreeMethodsBase.</para>
     /// </remarks>
+    /// <typeparam name="TSelf">
+    /// <para>The most derived class, which stores the nodes and implements their accessors and key comparison.</para>
+    /// <para>Самый производный класс, который хранит узлы и реализует методы доступа к ним и сравнение ключей.</para>
+    /// </typeparam>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices and of the subtree sizes; zero means that there is no node.</para>
+    /// <para>Беззнаковый целочисленный тип индексов узлов и размеров поддеревьев; ноль означает, что узла нет.</para>
+    /// </typeparam>
     template <typename TSelf, typename TElement> class RecursionlessSizeBalancedTreeMethods<TSelf, TElement> : public SizedBinaryTreeMethodsBase<TSelf, TElement>
     {
     public:
+        /// <summary>
+        /// <para>The base class of these methods, SizedBinaryTreeMethodsBase&lt;TSelf, TElement&gt;; derived classes can name it as base::base, for example to befriend it.</para>
+        /// <para>Базовый класс этих методов, SizedBinaryTreeMethodsBase&lt;TSelf, TElement&gt;; производные классы могут обращаться к нему как к base::base, например чтобы объявить его другом.</para>
+        /// </summary>
         using base = SizedBinaryTreeMethodsBase<TSelf, TElement>;
+        /// <summary>
+        /// <para>Lets the base class call the protected members of these methods, such as AttachCore and DetachCore, through this->object().</para>
+        /// <para>Позволяет базовому классу вызывать защищённые члены этих методов, такие как AttachCore и DetachCore, через this->object().</para>
+        /// </summary>
         friend base;
 
         /// <summary>
@@ -40,10 +58,22 @@
         private: std::vector<Step> _path;
         private: std::vector<Step> _maintenance;
 
+        /// <summary>
+        /// <para>Inserts the node into the non-empty tree without recursion: increases the sizes on the path, remembers the path in a stack, links the node as a leaf and restores the size balanced property along the path from the bottom up. A tree that is deeper than any size balanced tree is rebuilt once in linear time.</para>
+        /// <para>Вставляет узел в непустое дерево без рекурсии: увеличивает размеры на пути, запоминает путь в стеке, присоединяет узел как лист и восстанавливает свойство баланса по размеру вдоль пути снизу вверх. Дерево, которое глубже любого дерева, сбалансированного по размеру, один раз перестраивается за линейное время.</para>
+        /// </summary>
         /// <remarks>
         /// <para>The same algorithm as SizeBalancedTreeMethods, with explicit stacks instead of recursion, so both build trees of identical shape. The attach also remembers the direction it took at every node of the path, so on the way back up it compares only the size of the grandchild that grew, until a rotation changes the children (see MaintainAttachPath).</para>
         /// <para>Тот же алгоритм, что и в SizeBalancedTreeMethods, но с явными стеками вместо рекурсии, поэтому оба строят деревья одинаковой формы. Присоединение также запоминает направление, по которому шло в каждом узле пути, поэтому на обратном пути сравнивает только размер выросшего внука, пока поворот не изменит потомков (см. MaintainAttachPath).</para>
         /// </remarks>
+        /// <param name="root">
+        /// <para>The pointer to the root of the tree, which must not be empty; it receives the new root when the root changes.</para>
+        /// <para>Указатель на корень дерева, которое не должно быть пустым; в него записывается новый корень, когда корень меняется.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node to attach; it must not be in the tree, and its links and size must be zero.</para>
+        /// <para>Присоединяемый узел; он не должен быть в дереве, а его ссылки и размер должны быть равны нулю.</para>
+        /// </param>
         protected: void AttachCore(TElement* root, TElement node)
         {
             auto size = this->object().GetSizeOrZero(*root);
@@ -68,6 +98,22 @@
             this->RebuildIfDeeperThanBalanced(root, passed, size);
         }
 
+        /// <summary>
+        /// <para>Detaches the node from the tree without recursion: finds the path to the node, decreases the sizes on it only after the node is found, replaces a node that has two children by its neighbour in key order from the larger subtree, clears the node and restores the size balanced property along the path from the bottom up. A tree that is deeper than any size balanced tree is rebuilt once in linear time.</para>
+        /// <para>Отсоединяет узел от дерева без рекурсии: находит путь к узлу, уменьшает размеры на нём только после того, как узел найден, заменяет узел с двумя потомками его соседом по порядку ключей из большего поддерева, обнуляет узел и восстанавливает свойство баланса по размеру вдоль пути снизу вверх. Дерево, которое глубже любого дерева, сбалансированного по размеру, один раз перестраивается за линейное время.</para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The pointer to the root of the tree; it receives the new root when the root changes, and zero when the tree becomes empty.</para>
+        /// <para>Указатель на корень дерева; в него записывается новый корень, когда корень меняется, и ноль, когда дерево становится пустым.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node to detach.</para>
+        /// <para>Отсоединяемый узел.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When the node is not in the tree, or when the tree has another node with the same key; the tree is not changed in both cases.</para>
+        /// <para>Если узла нет в дереве или если в дереве есть другой узел с тем же ключом; в обоих случаях дерево не изменяется.</para>
+        /// </exception>
         protected: void DetachCore(TElement* root, TElement node)
         {
             auto size = this->object().GetSizeOrZero(*root);
