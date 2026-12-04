@@ -1,12 +1,12 @@
 ﻿namespace Platform::Collections::Methods::Tests
 {
     /// <summary>
-    /// <para>A plain sized and threaded AVL tree that stores its N nodes in an array and does nothing but what the tree needs. TSelf is the most derived tree, which the library calls back: SizedAndThreadedAVLBalancedTree for the benchmarks, InspectableTree for the tests.</para>
-    /// <para>Простое АВЛ-дерево с размерами и нитями, которое хранит свои N узлов в массиве и делает только то, что нужно дереву. TSelf — самое производное дерево, которое вызывает библиотека: SizedAndThreadedAVLBalancedTree для бенчмарков, InspectableTree для тестов.</para>
+    /// <para>A plain sized and threaded AVL tree that stores its N nodes in an array and does nothing but what the tree needs. TSelf is the most derived tree, which the library calls back: SizedAndThreadedAVLBalancedTree for the benchmarks, InspectableTree for the tests. TMethods is the static SizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; by default; with DynamicSizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt; the accessors below override its pure virtual ones, so the same storage is reached by virtual calls.</para>
+    /// <para>Простое АВЛ-дерево с размерами и нитями, которое хранит свои N узлов в массиве и делает только то, что нужно дереву. TSelf — самое производное дерево, которое вызывает библиотека: SizedAndThreadedAVLBalancedTree для бенчмарков, InspectableTree для тестов. TMethods по умолчанию — статический SizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt;; с DynamicSizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt; методы доступа ниже переопределяют его чисто виртуальные методы, поэтому к тому же хранилищу обращаются виртуальные вызовы.</para>
     /// </summary>
-    template <typename TSelf, std::size_t N, typename TElement> class SizedAndThreadedAVLBalancedTreeBase : public Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>
+    template <typename TSelf, std::size_t N, typename TElement, typename TMethods = Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>> class SizedAndThreadedAVLBalancedTreeBase : public TMethods
     {
-        protected: using base = Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>;
+        protected: using base = TMethods;
         friend base;
         friend typename base::base;
 
@@ -89,6 +89,14 @@
     /// <para>Простое АВЛ-дерево с размерами и нитями из N узлов, которое измеряют бенчмарки.</para>
     /// </summary>
     template <std::size_t N, typename TElement> class SizedAndThreadedAVLBalancedTree : public SizedAndThreadedAVLBalancedTreeBase<SizedAndThreadedAVLBalancedTree<N, TElement>, N, TElement>
+    {
+    };
+
+    /// <summary>
+    /// <para>The same tree with dynamic polymorphism: the algorithm reaches the same storage through virtual calls of DynamicSizedAndThreadedAVLBalancedTreeMethods.</para>
+    /// <para>То же дерево с динамическим полиморфизмом: алгоритм обращается к тому же хранилищу через виртуальные вызовы DynamicSizedAndThreadedAVLBalancedTreeMethods.</para>
+    /// </summary>
+    template <std::size_t N, typename TElement> class DynamicSizedAndThreadedAVLBalancedTree : public SizedAndThreadedAVLBalancedTreeBase<DynamicSizedAndThreadedAVLBalancedTree<N, TElement>, N, TElement, Platform::Collections::Methods::Trees::DynamicSizedAndThreadedAVLBalancedTreeMethods<TElement>>
     {
     };
 }

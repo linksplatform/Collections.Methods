@@ -8,7 +8,7 @@
     /// <para>CRTP resolves the library calls at compile time, so shadowing GetSize, LeftRotate and RightRotate here counts every call the library makes without any virtual function.</para>
     /// <para>CRTP разрешает вызовы библиотеки во время компиляции, поэтому скрытие GetSize, LeftRotate и RightRotate здесь учитывает каждый вызов библиотеки без виртуальных функций.</para>
     /// </remarks>
-    template <template <typename, std::size_t, typename> typename TTree, std::size_t N, typename TElement> class InspectableTree : public TTree<InspectableTree<TTree, N, TElement>, N, TElement>
+    template <template <typename, std::size_t, typename, typename...> typename TTree, std::size_t N, typename TElement> class InspectableTree : public TTree<InspectableTree<TTree, N, TElement>, N, TElement>
     {
         using base = TTree<InspectableTree<TTree, N, TElement>, N, TElement>;
         using methods = typename base::base;

@@ -2,7 +2,9 @@
 #include <atomic>
 #include <cstdint>
 #include <cstdlib>
+#include <deque>
 #include <new>
+#include <type_traits>
 #include <Platform.Collections.Methods.h>
 #include "Trees.h"
 #include "AllocationCounter.cpp"
@@ -12,3 +14,4 @@
 #include "TreeEdgeCaseTests.cpp"
 #include "DoublyLinkedListTests.cpp"
 #include "TreeAllocationTests.cpp"
+#include "PolymorphismTests.cpp"

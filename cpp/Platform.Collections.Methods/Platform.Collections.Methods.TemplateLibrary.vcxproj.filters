@@ -24,6 +24,18 @@
     <ClInclude Include="Lists\DoublyLinkedListMethodsBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Lists\DynamicAbsoluteDoublyLinkedListMethods.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Lists\DynamicRelativeDoublyLinkedListMethods.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Trees\DynamicSizedBinaryTreeMethods.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Trees\DynamicSizedAndThreadedAVLBalancedTreeMethods.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Trees\RecursionlessSizeBalancedTreeMethods.h">
       <Filter>Header Files</Filter>
     </ClInclude>
