@@ -44,6 +44,28 @@ namespace Platform.Collections.Methods.Trees
     public abstract class RecursionlessSizeBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
+        /// <para>
+        /// Validates the whole tree: the size of every node, the order of the nodes and the size balanced tree properties.
+        /// </para>
+        /// <para>
+        /// Проверяет всё дерево: размер каждого узла, порядок узлов и свойства дерева, сбалансированного по размеру.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="InvalidOperationException">
+        /// <para>The tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
+        public override void ValidateTree(TElement root)
+        {
+            base.ValidateTree(root);
+            ValidateSizeBalance(root);
+        }
+
+        /// <summary>
         /// <para>A position in the tree and the side to check there.</para>
         /// <para>Позиция в дереве и сторона, которую нужно там проверить.</para>
         /// </summary>

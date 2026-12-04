@@ -153,6 +153,101 @@ namespace Platform.Collections.Methods.Trees
             sb.Append(GetRightIsChild(node) ? 'r' : 'R');
             sb.Append(' ');
             sb.Append(GetBalance(node));
+            // Like g_tree_node_dump of GLib: a thread is printed as "<" or ">" followed by the node it points to.
+            if (!GetLeftIsChild(node) && GetLeft(node) != TElement.Zero)
+            {
+                sb.Append(" <");
+                sb.Append(GetLeft(node));
+            }
+            if (!GetRightIsChild(node) && GetRight(node) != TElement.Zero)
+            {
+                sb.Append(" >");
+                sb.Append(GetRight(node));
+            }
+        }
+
+        /// <summary>
+        /// <para>
+        /// Validates the whole tree like g_tree_node_check of GLib: the size and the balance of every node, the AVL property, the threads and the strict order of the nodes.
+        /// </para>
+        /// <para>
+        /// Проверяет всё дерево подобно g_tree_node_check из GLib: размер и баланс каждого узла, свойство АВЛ-дерева, нити и строгий порядок узлов.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="InvalidOperationException">
+        /// <para>The tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
+        /// <remarks>
+        /// <para>
+        /// Based on <a href="https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388">g_tree_node_check</a> of GLib.
+        /// A node without a left child keeps its previous node in the left link, and a node without a right child keeps its next node in the right link (zero at both ends).
+        /// </para>
+        /// <para>
+        /// Основано на <a href="https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388">g_tree_node_check</a> из GLib.
+        /// Узел без левого потомка хранит в левой ссылке предыдущий узел, а узел без правого потомка хранит в правой ссылке следующий узел (ноль на обоих концах).
+        /// </para>
+        /// </remarks>
+        public override void ValidateTree(TElement root)
+        {
+            // Valid sizes also guarantee that the walk below ends: no node is reached twice.
+            ValidateSizes(root);
+            var previous = TElement.Zero;
+            ValidateNodes(root, ref previous);
+            if (previous != TElement.Zero)
+            {
+                ValidateRightThread(previous, TElement.Zero);
+            }
+        }
+
+        /// <summary>
+        /// <para>Validates the subtree in key order and returns its height. The previous node is the last node visited before.</para>
+        /// <para>Проверяет поддерево в порядке ключей и возвращает его высоту. Предыдущий узел — последний посещённый перед ним узел.</para>
+        /// </summary>
+        private int ValidateNodes(TElement node, ref TElement previous)
+        {
+            var leftHeight = 0;
+            if (GetLeftIsChild(node))
+            {
+                leftHeight = ValidateNodes(GetLeft(node), ref previous);
+            }
+            else if (GetLeft(node) != previous)
+            {
+                throw new InvalidOperationException($"Left thread of {node} is not valid. Expected node: {previous}, actual node: {GetLeft(node)}.");
+            }
+            if (previous != TElement.Zero)
+            {
+                if (!FirstIsToTheLeftOfSecond(previous, node))
+                {
+                    throw new InvalidOperationException($"Nodes {previous} and {node} are not in order.");
+                }
+                ValidateRightThread(previous, node);
+            }
+            previous = node;
+            var rightHeight = GetRightIsChild(node) ? ValidateNodes(GetRight(node), ref previous) : 0;
+            var expectedBalance = rightHeight - leftHeight;
+            var balance = GetBalance(node);
+            if (balance != expectedBalance)
+            {
+                throw new InvalidOperationException($"Balance of {node} is not valid. Expected balance: {expectedBalance}, actual balance: {balance}.");
+            }
+            if (balance < -1 || balance > 1)
+            {
+                throw new InvalidOperationException($"Node {node} is not AVL balanced. Balance: {balance}.");
+            }
+            return Math.Max(leftHeight, rightHeight) + 1;
+        }
+
+        private void ValidateRightThread(TElement node, TElement next)
+        {
+            if (!GetRightIsChild(node) && GetRight(node) != next)
+            {
+                throw new InvalidOperationException($"Right thread of {node} is not valid. Expected node: {next}, actual node: {GetRight(node)}.");
+            }
         }
 
         /// <summary>

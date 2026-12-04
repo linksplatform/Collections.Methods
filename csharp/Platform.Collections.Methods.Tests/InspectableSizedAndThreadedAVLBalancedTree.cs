@@ -64,6 +64,28 @@ namespace Platform.Collections.Methods.Tests
         /// </summary>
         public TElement RightLinkOf(TElement node) => GetRight(node);
 
+        /// <summary>
+        /// <para>Writes a node directly, so that tests can build trees that break the rules of the AVL tree.</para>
+        /// <para>Записывает узел напрямую, чтобы тесты могли строить деревья, нарушающие правила АВЛ-дерева.</para>
+        /// </summary>
+        public void SetNode(TElement node, TElement left, bool leftIsChild, TElement right, bool rightIsChild, TElement size, sbyte balance)
+        {
+            SetLeft(node, left);
+            SetLeftIsChild(node, leftIsChild);
+            SetRight(node, right);
+            SetRightIsChild(node, rightIsChild);
+            SetSize(node, size);
+            SetBalance(node, balance);
+        }
+
+        public void SetLeftLinkOf(TElement node, TElement left) => SetLeft(node, left);
+
+        public void SetRightLinkOf(TElement node, TElement right) => SetRight(node, right);
+
+        public void SetBalanceOf(TElement node, sbyte balance) => SetBalance(node, balance);
+
+        public void SetSizeOf(TElement node, TElement size) => SetSize(node, size);
+
         public TElement RotateLeftWithBalance(TElement node)
         {
             CountRotation("L", node);

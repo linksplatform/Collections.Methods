@@ -110,8 +110,9 @@ jobs:
           node ../.github/scripts/check-csharp-coverage.mjs "$RUNNER_TEMP"/coverage/**/coverage.cobertura.xml
 
   # ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION makes every attach and detach check
-  # the sizes of the whole tree, so the tests also prove that no operation
-  # leaves a broken tree behind, even for a moment the tests do not inspect.
+  # the whole tree (sizes, order, balance and, for the AVL tree, threads), so
+  # the tests also prove that no operation leaves a broken tree behind, even
+  # for a moment the tests do not inspect.
   # Release keeps the Debug.WriteLine tree dumps compiled out.
   treeValidation:
     needs: findChangedCsFiles

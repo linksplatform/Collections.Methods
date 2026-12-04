@@ -267,7 +267,10 @@ namespace Platform.Collections.Methods.Tests
                 tree.Attach(ref tree.Root, node);
             }
             Assert.Equal("22 s3 lr 0", tree.PrintNode(2));
-            Assert.Equal($"\t11 s1 LR 0{Environment.NewLine}22 s3 lr 0{Environment.NewLine}\t33 s1 LR 0{Environment.NewLine}", tree.PrintNodes(tree.Root));
+            // Like g_tree_node_dump of GLib, a thread is printed as "<" or ">" followed by the node it points to; the threads at both ends point to no node.
+            Assert.Equal("11 s1 LR 0 >2", tree.PrintNode(1));
+            Assert.Equal("33 s1 LR 0 <2", tree.PrintNode(3));
+            Assert.Equal($"\t11 s1 LR 0 >2{Environment.NewLine}22 s3 lr 0{Environment.NewLine}\t33 s1 LR 0 <2{Environment.NewLine}", tree.PrintNodes(tree.Root));
         }
 
         [Theory]
@@ -458,7 +461,7 @@ namespace Platform.Collections.Methods.Tests
         /// <para>A tree whose key of a node is half of the node, so that two nodes can share one key.</para>
         /// <para>Дерево, в котором ключ узла равен половине узла, поэтому два узла могут иметь один ключ.</para>
         /// </summary>
-        private sealed class HalfKeySizeBalancedTree : InspectableSizeBalancedTree<uint>
+        internal sealed class HalfKeySizeBalancedTree : InspectableSizeBalancedTree<uint>
         {
             public HalfKeySizeBalancedTree() : base(8) { }
 
@@ -467,7 +470,7 @@ namespace Platform.Collections.Methods.Tests
             protected override bool FirstIsToTheRightOfSecond(uint first, uint second) => first / 2 > second / 2;
         }
 
-        private sealed class HalfKeyRecursionlessSizeBalancedTree : InspectableRecursionlessSizeBalancedTree<uint>
+        internal sealed class HalfKeyRecursionlessSizeBalancedTree : InspectableRecursionlessSizeBalancedTree<uint>
         {
             public HalfKeyRecursionlessSizeBalancedTree() : base(8) { }
 

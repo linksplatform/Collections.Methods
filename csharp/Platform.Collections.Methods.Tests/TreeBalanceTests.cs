@@ -225,6 +225,8 @@ namespace Platform.Collections.Methods.Tests
             var height = tree.Height;
             var limit = MaximumHeight(count);
             Assert.True(height <= limit, $"{treeName}: height {height} exceeds {limit} for {count} nodes.");
+            // Sizes, order and, for the AVL tree, balances and threads (like g_tree_node_check of GLib).
+            tree.Validate();
             if (treeName != "SizedAndThreadedAVLBalancedTree")
             {
                 tree.AssertSizeBalanced();
@@ -271,6 +273,8 @@ namespace Platform.Collections.Methods.Tests
 
             void AssertSizeBalanced();
 
+            void Validate();
+
             bool Contains(uint key);
 
             /// <summary>The root followed by the left child, the right child and the size of every node.</summary>
@@ -297,6 +301,8 @@ namespace Platform.Collections.Methods.Tests
             public void AssertSizeBalanced() => AssertSizeBalanced(_root(_tree));
 
             public bool Contains(uint key) => _tree.Contains(key, _root(_tree));
+
+            public void Validate() => _tree.ValidateTree(_root(_tree));
 
             public string Shape()
             {

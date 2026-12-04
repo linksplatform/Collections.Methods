@@ -590,7 +590,9 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine("--AfterAttach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
-            ValidateSizes(root);
+            // Before the operation only the sizes are validated: a tree built by other code may break the
+            // other rules and is rebuilt by the operation. After the operation every rule must hold.
+            ValidateTree(root);
             var sizeAfter = GetSize(root);
             if (sizeBefore + TElement.One != sizeAfter)
             {
@@ -655,7 +657,9 @@ namespace Platform.Collections.Methods.Trees
             Debug.WriteLine("--AfterDetach--");
             Debug.WriteLine(PrintNodes(root));
             Debug.WriteLine("----------------");
-            ValidateSizes(root);
+            // Before the operation only the sizes are validated: a tree built by other code may break the
+            // other rules and is rebuilt by the operation. After the operation every rule must hold.
+            ValidateTree(root);
             var sizeAfter = GetSizeOrZero(root);
             if (sizeBefore - TElement.One != sizeAfter)
             {
@@ -874,6 +878,93 @@ namespace Platform.Collections.Methods.Trees
             {
                 throw new InvalidOperationException($"Size of {node} is not valid. Expected size: {expectedSize}, actual size: {size}.");
             }
+        }
+
+        /// <summary>
+        /// <para>
+        /// Validates the whole tree: the size of every node and the order of the nodes.
+        /// Trees with more rules (the size balanced tree, the AVL tree) also validate those rules.
+        /// </para>
+        /// <para>
+        /// Проверяет всё дерево: размер каждого узла и порядок узлов.
+        /// Деревья с дополнительными правилами (дерево, сбалансированное по размеру, АВЛ-дерево) проверяют и эти правила.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="InvalidOperationException">
+        /// <para>The tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
+        public virtual void ValidateTree(TElement root)
+        {
+            // Valid sizes also guarantee that the walk below ends: no node is reached twice.
+            ValidateSizes(root);
+            var previous = TElement.Zero;
+            ValidateOrder(root, ref previous);
+        }
+
+        private void ValidateOrder(TElement node, ref TElement previous)
+        {
+            if (node == TElement.Zero)
+            {
+                return;
+            }
+            ValidateOrder(GetLeftOrDefault(node), ref previous);
+            // Equal keys are allowed: a tree may keep several nodes with the same key.
+            if (previous != TElement.Zero && FirstIsToTheRightOfSecond(previous, node))
+            {
+                throw new InvalidOperationException($"Nodes {previous} and {node} are not in order.");
+            }
+            previous = node;
+            ValidateOrder(GetRightOrDefault(node), ref previous);
+        }
+
+        /// <summary>
+        /// <para>
+        /// Validates the size balanced tree properties (Chen Qifeng, "Size Balanced Tree", 2006): each subtree is at least as large as both subtrees of its sibling.
+        /// </para>
+        /// <para>
+        /// Проверяет свойства дерева, сбалансированного по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006): каждое поддерево не меньше обоих поддеревьев своего соседа.
+        /// </para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree with valid sizes.</para>
+        /// <para>Корень поддерева с верными размерами.</para>
+        /// </param>
+        /// <exception cref="InvalidOperationException">
+        /// <para>Node {node} is not size balanced.</para>
+        /// <para>Узел {node} не сбалансирован по размеру.</para>
+        /// </exception>
+        protected void ValidateSizeBalance(TElement node)
+        {
+            if (node == TElement.Zero)
+            {
+                return;
+            }
+            var left = GetLeftOrDefault(node);
+            var right = GetRightOrDefault(node);
+            var leftSize = GetSizeOrZero(left);
+            var rightSize = GetSizeOrZero(right);
+            if (leftSize < GetLargestChildSize(right) || rightSize < GetLargestChildSize(left))
+            {
+                throw new InvalidOperationException($"Node {node} is not size balanced.");
+            }
+            ValidateSizeBalance(left);
+            ValidateSizeBalance(right);
+        }
+
+        private TElement GetLargestChildSize(TElement node)
+        {
+            if (node == TElement.Zero)
+            {
+                return TElement.Zero;
+            }
+            var leftSize = GetLeftSize(node);
+            var rightSize = GetRightSize(node);
+            return leftSize > rightSize ? leftSize : rightSize;
         }
 
         /// <summary>
