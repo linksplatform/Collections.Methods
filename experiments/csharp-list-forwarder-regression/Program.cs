@@ -5,7 +5,7 @@ using Platform.Collections.Methods.Lists;
 using Platform.Collections.Methods.Tests;
 using Platform.Collections.Methods.Trees;
 
-// Usage: dotnet run -c Release -- circular|open|relative-circular|relative-open|sbt|recursionless|avl [N] [rounds]
+// Usage: dotnet run -c Release -- circular|open|relative-circular|relative-open|sbt|recursionless|avl|sbt-search|recursionless-search|avl-search [N] [rounds]
 // Prints the median and the minimum time of one attach-and-detach pass over N
 // elements of one list or tree (the trees take the random orders of TreeBenchmarks), after a warm-up long enough for tiered compilation and
 // dynamic PGO to produce the final code. Each process measures one list, as
@@ -23,6 +23,9 @@ IList list = kind switch
     "sbt" => CreateTreeList(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
     "recursionless" => CreateTreeList(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
     "avl" => CreateTreeList(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
+    "sbt-search" => CreateTreeSearch(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
+    "recursionless-search" => CreateTreeSearch(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
+    "avl-search" => CreateTreeSearch(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
     _ => throw new ArgumentException($"Unknown list kind {kind}."),
 };
 Measure(kind, list, n, rounds);
@@ -30,7 +33,7 @@ Measure(kind, list, n, rounds);
 static void Measure(string name, IList list, int n, int rounds)
 {
     // A tree pass takes about a hundred times as long as a list pass.
-    var passes = Math.Max(1, (list is TreeList ? 20_000 : 2_000_000) / n);
+    var passes = Math.Max(1, (list is TreeList or TreeSearch ? 20_000 : 2_000_000) / n);
     var warmup = Stopwatch.StartNew();
     while (warmup.ElapsedMilliseconds < 3000)
     {
@@ -51,6 +54,8 @@ static void Measure(string name, IList list, int n, int rounds)
 }
 
 static TreeList CreateTreeList<TTree>(TTree tree, Func<TTree, Func<uint>> allocate, int n) where TTree : SizedBinaryTreeMethodsBase<uint> => new(tree, allocate(tree), n);
+
+static TreeSearch CreateTreeSearch<TTree>(TTree tree, Func<TTree, Func<uint>> allocate, int n) where TTree : SizedBinaryTreeMethodsBase<uint> => new(tree, allocate(tree), n);
 
 static void Pass(IList list, int n)
 {
@@ -107,6 +112,30 @@ class TreeList : IList
     public uint Size => _root;
     public void AttachAsLast(uint element) => _tree.Attach(ref _root, _attach[element - 1]);
     public void Detach(uint element) => _tree.Detach(ref _root, _detach[element - 1]);
+}
+
+// Adapts the search of TreeSearchBenchmarks to IList: the tree holds the nodes 1
+// to n attached in ascending order, AttachAsLast searches for a node, Detach does
+// nothing and Size returns the number of nodes found.
+class TreeSearch : IList
+{
+    private readonly SizedBinaryTreeMethodsBase<uint> _tree;
+    private readonly uint _root;
+    private uint _found;
+    public TreeSearch(SizedBinaryTreeMethodsBase<uint> tree, Func<uint> allocate, int n)
+    {
+        _tree = tree;
+        for (var i = 0; i < n; i++)
+        {
+            tree.Attach(ref _root, allocate());
+        }
+    }
+    public uint Size => _found;
+    public void AttachAsLast(uint element) => _found += _tree.Contains(element, _root) ? 1u : 0u;
+    public void Detach(uint element)
+    {
+        // The search changes nothing, so there is nothing to undo.
+    }
 }
 
 interface IRelativeList

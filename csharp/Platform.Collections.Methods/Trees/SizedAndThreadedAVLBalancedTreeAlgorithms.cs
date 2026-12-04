@@ -48,7 +48,10 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The rightmost node of the subtree, which is the root itself if it has no right child.</para>
         /// <para>Самый правый узел поддерева; это сам корень, если у него нет правого потомка.</para>
         /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        /// <remarks>
+        /// <para>Not marked to inline aggressively, as no algorithm with a loop is: inlined into the method of the abstract class, whose tier-0 code has no loop and so no profile, the loop would lose the dynamic PGO data, and the JIT would not inline the accessors of the tree into it.</para>
+        /// <para>Не помечен для агрессивного встраивания, как и все алгоритмы с циклом: встроенный в метод абстрактного класса, код уровня 0 которого не содержит цикла и поэтому профиля, цикл потерял бы данные динамической PGO, и JIT не встраивал бы в него методы доступа дерева.</para>
+        /// </remarks>
         public static TElement GetRightest<TSelf, TElement>(ref TSelf tree, TElement current)
             where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
@@ -90,7 +93,10 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The leftmost node of the subtree, which is the root itself if it has no left child.</para>
         /// <para>Самый левый узел поддерева; это сам корень, если у него нет левого потомка.</para>
         /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        /// <remarks>
+        /// <para>Not marked to inline aggressively, as no algorithm with a loop is: inlined into the method of the abstract class, whose tier-0 code has no loop and so no profile, the loop would lose the dynamic PGO data, and the JIT would not inline the accessors of the tree into it.</para>
+        /// <para>Не помечен для агрессивного встраивания, как и все алгоритмы с циклом: встроенный в метод абстрактного класса, код уровня 0 которого не содержит цикла и поэтому профиля, цикл потерял бы данные динамической PGO, и JIT не встраивал бы в него методы доступа дерева.</para>
+        /// </remarks>
         public static TElement GetLeftest<TSelf, TElement>(ref TSelf tree, TElement current)
             where TSelf : struct, ISizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>

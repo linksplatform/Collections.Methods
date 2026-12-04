@@ -129,6 +129,20 @@ passed by value would lose it).
   `main` (the median of 3 to 5 alternating runs at N = 1000 and 100000). This
   is the cost of sharing one implementation with the structs, which have no
   forwarder; it stays unresolved.
+* The Benchmarks run 47325919529 measured the search of the abstract size
+  balanced trees 2.07 to 2.18 times as long as on `main` at N = 100000 in
+  sorted order. `DOTNET_JitDisasm` showed that the `AggressiveInlining` loop
+  of `SizedBinaryTreeAlgorithms.Contains` inlined into the class method
+  `Contains`, whose tier-0 code has no loop and so no profile; its tier-1 code
+  reported "No PGO data" and called the `GetElement` of the test storage
+  instead of inlining it, as `main` does. `GetLeftest` and `GetRightest` of
+  both algorithm classes, the other `AggressiveInlining` algorithms with a
+  loop, had the same problem. None of the four is `AggressiveInlining` any
+  more; the class methods now call algorithms compiled with their own
+  profile, which inline `GetElement`. A search at N = 100000 misses the cache
+  on the local machine, so all versions took the same time within 20% noise
+  there; `experiments/csharp-list-forwarder-regression` describes the
+  disassembly, and the Benchmarks workflow measured the result on its runner.
 * Codacy reported 179 new issues on the PR: 158 SonarC# findings (S3874 `ref`
   parameters, S3898 `IEquatable` on structs, S2933 `readonly` fields, S121
   braces and 6 others), 15 pydocstyle findings in the migration scripts and 1
@@ -160,10 +174,12 @@ passed by value would lose it).
   structs build the same trees as the classes, allocate nothing, keep their
   state through nested operations and failed operations; the recording trees
   check that the forwarders of all three tree classes reach every override.
-* Local results on the final commit: C# tests pass in Release (132 tests,
-  100% line coverage of the library) and with `-p:TreeValidation=true
-  -warnaserror`; the XML documentation and Doxygen coverage checks pass; the
-  node tests of the scripts pass; markdownlint passes.
+* Local results on the final commit: the C# tests pass in Release (132 of
+  132, 100% line coverage of the library) and with `-p:TreeValidation=true
+  -warnaserror` (126 passed and 2 skipped of 128; the 2 measure allocations,
+  which validation adds); the XML documentation and Doxygen coverage checks
+  pass; the 210 node tests of the scripts pass; markdownlint passes; the
+  `codacy/codacy-sonar-csharp` image finds none of the reported rules.
 
 The pre-commit tool is not installed here, so the hooks did not run; instead
 `node .github/scripts/check-file-sizes.mjs` and `git diff --cached --check`
