@@ -23,7 +23,7 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <DebugType>embedded</DebugType>
     <LangVersion>latest</LangVersion>
-    <PackageReleaseNotes>Restores the Platform.Collections.Methods.Trees and Platform.Collections.Methods.Lists APIs after the legacy 1.0.0 package. Targets .NET 8 and later. Size balanced trees keep Chen's size balanced property on every attach and detach, so their height never exceeds the AVL bound. The recursionless variant builds the same trees as the recursive one. Trees built by older versions are rebuilt once in linear time.</PackageReleaseNotes>
+    <PackageReleaseNotes>Restores the Platform.Collections.Methods.Trees and Platform.Collections.Methods.Lists APIs after the legacy 1.0.0 package. Targets .NET 8 and later. Size balanced trees keep Chen's size balanced property on every attach and detach, so their height never exceeds the AVL bound. The recursionless variant builds the same trees as the recursive one. Trees built by older versions are rebuilt once in linear time. Every public and protected type and member has XML documentation in English and Russian.</PackageReleaseNotes>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 

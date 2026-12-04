@@ -6,6 +6,22 @@
     /// </summary>
     namespace TreeEdgeCase
     {
+        /// <summary>
+        /// <para>Runs the action and returns the message of the std::runtime_error it throws.</para>
+        /// <para>Выполняет действие и возвращает сообщение исключения std::runtime_error, которое оно выбрасывает.</para>
+        /// </summary>
+        /// <typeparam name="TAction">
+        /// <para>The type of the action.</para>
+        /// <para>Тип действия.</para>
+        /// </typeparam>
+        /// <param name="action">
+        /// <para>The action to run.</para>
+        /// <para>Выполняемое действие.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The message of the exception, or "no exception" if the action throws nothing.</para>
+        /// <para>Сообщение исключения или "no exception", если действие ничего не выбрасывает.</para>
+        /// </returns>
         template <typename TAction> std::string MessageOf(TAction action)
         {
             try
@@ -19,6 +35,14 @@
             return "no exception";
         }
 
+        /// <summary>
+        /// <para>Checks that detaching a node that is not in the tree, from an empty tree or from a tree of the even nodes 2 to 12, throws "The node … is not in the tree." and leaves the shape of the tree unchanged.</para>
+        /// <para>Проверяет, что отсоединение узла, которого нет в дереве, из пустого дерева или из дерева чётных узлов от 2 до 12, выбрасывает "The node … is not in the tree." и оставляет форму дерева неизменной.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable size balanced tree type to test.</para>
+        /// <para>Тип исследуемого дерева, сбалансированного по размеру, для теста.</para>
+        /// </typeparam>
         template <typename TTree> void DetachOfAMissingNodeLeavesTheTreeIntact()
         {
             auto tree = std::make_unique<TTree>();
@@ -35,6 +59,14 @@
             }
         }
 
+        /// <summary>
+        /// <para>Checks that with KeyShift = 1, so that nodes 2 and 3 share the key 1, detaching node 3 throws "Duplicate link found in the tree." and leaves the tree unchanged, and that both nodes can then be detached in order.</para>
+        /// <para>Проверяет, что при KeyShift = 1, когда узлы 2 и 3 имеют общий ключ 1, отсоединение узла 3 выбрасывает "Duplicate link found in the tree." и оставляет дерево неизменным, а затем оба узла можно отсоединить по порядку.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable size balanced tree type to test.</para>
+        /// <para>Тип исследуемого дерева, сбалансированного по размеру, для теста.</para>
+        /// </typeparam>
         template <typename TTree> void DetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact()
         {
             auto tree = std::make_unique<TTree>();
@@ -52,6 +84,14 @@
             ASSERT_EQ(0u, tree->Root);
         }
 
+        /// <summary>
+        /// <para>Checks that Rebuild of an empty tree returns 0 and that rebuilding a path of 1 to 128 left children makes a valid size balanced tree whose height is the smallest possible, std::bit_width(count).</para>
+        /// <para>Проверяет, что Rebuild пустого дерева возвращает 0 и что перестройка пути из 1–128 левых потомков создаёт корректное дерево, сбалансированное по размеру, высота которого наименьшая возможная, std::bit_width(count).</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable size balanced tree type to test.</para>
+        /// <para>Тип исследуемого дерева, сбалансированного по размеру, для теста.</para>
+        /// </typeparam>
         template <typename TTree> void RebuildMakesACompleteTree()
         {
             auto tree = std::make_unique<TTree>();
@@ -69,6 +109,14 @@
             }
         }
 
+        /// <summary>
+        /// <para>Checks ValidateSizes, ValidateSize and FixSizes: an empty tree passes, a wrong size of the root is reported by both validations with the expected message, a wrong size deeper down is reported only by ValidateSizes, and FixSizes repairs both.</para>
+        /// <para>Проверяет ValidateSizes, ValidateSize и FixSizes: пустое дерево проходит проверку, неверный размер корня обнаруживают обе проверки с ожидаемым сообщением, неверный размер глубже обнаруживает только ValidateSizes, а FixSizes исправляет оба случая.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable size balanced tree type to test.</para>
+        /// <para>Тип исследуемого дерева, сбалансированного по размеру, для теста.</para>
+        /// </typeparam>
         template <typename TTree> void SizesAreValidatedAndFixed()
         {
             auto tree = std::make_unique<TTree>();
@@ -96,6 +144,14 @@
             ASSERT_EQ(7u, tree->SizeOf(root));
         }
 
+        /// <summary>
+        /// <para>Attaches the nodes 1 to 100 in a random order (seed 605) and checks the leftmost and rightmost nodes, and the next and previous nodes of every node that has a right or a left child, since without threads only the neighbours inside the subtree can be found.</para>
+        /// <para>Присоединяет узлы от 1 до 100 в случайном порядке (начальное значение 605) и проверяет самый левый и самый правый узлы, а также следующий и предыдущий узлы каждого узла, у которого есть правый или левый потомок, так как без нитей можно найти только соседей внутри поддерева.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable size balanced tree type to test.</para>
+        /// <para>Тип исследуемого дерева, сбалансированного по размеру, для теста.</para>
+        /// </typeparam>
         template <typename TTree> void NeighboursAreFound()
         {
             const std::uint32_t count = 100;
@@ -124,6 +180,22 @@
             }
         }
 
+        /// <summary>
+        /// <para>Asserts that an AVL tree of the nodes 1 to count has the right balances and sizes, holds the nodes in key order, and that every link that is not a child is the thread to the previous or next node.</para>
+        /// <para>Проверяет, что у АВЛ-дерева из узлов от 1 до count правильные показатели баланса и размеры, узлы расположены в порядке ключей, а каждая ссылка, не являющаяся потомком, — нить к предыдущему или следующему узлу.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable AVL tree type.</para>
+        /// <para>Тип исследуемого АВЛ-дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree.</para>
+        /// <para>Дерево.</para>
+        /// </param>
+        /// <param name="count">
+        /// <para>The number of nodes, which must be the nodes 1 to count.</para>
+        /// <para>Число узлов, которыми должны быть узлы от 1 до count.</para>
+        /// </param>
         template <typename TTree> void AssertAvlLinks(TTree& tree, std::uint32_t count)
         {
             std::vector<std::uint32_t> keys;
@@ -157,6 +229,26 @@
             }
         }
 
+        /// <summary>
+        /// <para>Describes the exact state of an AVL tree whose nodes are 1 to count, including threads and balances, so that it can be compared before and after an operation.</para>
+        /// <para>Описывает точное состояние АВЛ-дерева с узлами от 1 до count, включая нити и показатели баланса, чтобы его можно было сравнить до и после операции.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable AVL tree type.</para>
+        /// <para>Тип исследуемого АВЛ-дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree.</para>
+        /// <para>Дерево.</para>
+        /// </param>
+        /// <param name="count">
+        /// <para>The number of node slots to describe.</para>
+        /// <para>Число описываемых ячеек узлов.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The root followed by the links, child flags, size and balance of each node from 1 to count.</para>
+        /// <para>Корень, за которым следуют ссылки, флаги потомков, размер и показатель баланса каждого узла от 1 до count.</para>
+        /// </returns>
         template <typename TTree> std::string AvlShape(TTree& tree, std::uint32_t count)
         {
             auto shape = std::to_string(tree.Root) + ";";
@@ -173,6 +265,14 @@
         /// <para>The maximum balanced height computed without the overflow check; doubles are exact enough to tell the terms of the sequence near the largest sizes apart.</para>
         /// <para>Наибольшая сбалансированная высота, вычисленная без проверки переполнения; точности double достаточно, чтобы различить члены последовательности около наибольших размеров.</para>
         /// </summary>
+        /// <param name="count">
+        /// <para>The number of nodes.</para>
+        /// <para>Число узлов.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The largest number of levels of an AVL tree or a size balanced tree with count nodes.</para>
+        /// <para>Наибольшее число уровней АВЛ-дерева или дерева, сбалансированного по размеру, с count узлами.</para>
+        /// </returns>
         inline int ReferenceMaximumBalancedHeight(double count)
         {
             auto height = 0;
@@ -188,12 +288,43 @@
             return height;
         }
 
+        /// <summary>
+        /// <para>Counts the levels of the subtree rooted at a node of a byte tree.</para>
+        /// <para>Считает уровни поддерева с корнем в узле дерева с байтовыми узлами.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable tree type with std::uint8_t nodes.</para>
+        /// <para>Тип исследуемого дерева с узлами типа std::uint8_t.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree.</para>
+        /// <para>Дерево.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The root of the subtree, or 0.</para>
+        /// <para>Корень поддерева или 0.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The number of levels, or 0 for the node 0.</para>
+        /// <para>Число уровней или 0 для узла 0.</para>
+        /// </returns>
         template <typename TTree> int HeightOf(TTree& tree, std::uint8_t node)
         {
             return node == 0 ? 0 : 1 + std::max(HeightOf(tree, tree.LeftOf(node)), HeightOf(tree, tree.RightOf(node)));
         }
 
-        // Node 0 is the null node, so byte trees hold the nodes 1..255 and the size of their root reaches UINT8_MAX.
+        /// <summary>
+        /// <para>Attaches all the nodes 1 to 255 of a byte tree in a random order (seed 115) and checks that the size of the root reaches UINT8_MAX, that the height is between 8 and GetMaximumBalancedHeight(UINT8_MAX), that every node is found, and that all nodes can be detached.</para>
+        /// <para>Присоединяет все узлы от 1 до 255 дерева с байтовыми узлами в случайном порядке (начальное значение 115) и проверяет, что размер корня достигает UINT8_MAX, что высота находится между 8 и GetMaximumBalancedHeight(UINT8_MAX), что каждый узел находится и что все узлы можно отсоединить.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>Node 0 is the null node, so byte trees hold the nodes 1..255 and the size of their root reaches UINT8_MAX.</para>
+        /// <para>Узел 0 — нулевой узел, поэтому деревья с байтовыми узлами содержат узлы 1..255, и размер их корня достигает UINT8_MAX.</para>
+        /// </remarks>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable tree type with std::uint8_t nodes and 256 node slots.</para>
+        /// <para>Тип исследуемого дерева с узлами типа std::uint8_t и 256 ячейками для узлов.</para>
+        /// </typeparam>
         template <typename TTree> void TreeHoldsAsManyNodesAsItsElementTypeCanCount()
         {
             auto tree = std::make_unique<TTree>();
@@ -229,6 +360,14 @@
         /// </summary>
         class ChainedAVLTree : public InspectableSizedAndThreadedAVLBalancedTree<UINT8_MAX + 1, std::uint8_t>
         {
+            /// <summary>
+            /// <para>Links the nodes 1 to count into a path of right children with left threads, right sizes and balances of 1, and makes node 1 the root.</para>
+            /// <para>Связывает узлы от 1 до count в путь из правых потомков с левыми нитями, правильными размерами и показателями баланса 1 и делает узел 1 корнем.</para>
+            /// </summary>
+            /// <param name="count">
+            /// <para>The number of nodes in the path.</para>
+            /// <para>Число узлов в пути.</para>
+            /// </param>
             public: void LinkRightChain(std::uint8_t count)
             {
                 for (std::uint8_t node = 1; node <= count; node++)
@@ -244,28 +383,68 @@
             }
         };
 
+        /// <summary>
+        /// <para>The tested recursive size balanced tree with 130 node slots.</para>
+        /// <para>Тестируемое рекурсивное дерево, сбалансированное по размеру, со 130 ячейками для узлов.</para>
+        /// </summary>
         using SizeBalanced = InspectableSizeBalancedTree<130, std::uint32_t>;
+        /// <summary>
+        /// <para>The tested recursionless size balanced tree with 130 node slots.</para>
+        /// <para>Тестируемое нерекурсивное дерево, сбалансированное по размеру, со 130 ячейками для узлов.</para>
+        /// </summary>
         using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<130, std::uint32_t>;
     }
 
+    /// <summary>
+    /// <para>Checks that detaching a missing node from the recursive size balanced tree fails and leaves the tree intact.</para>
+    /// <para>Проверяет, что отсоединение отсутствующего узла от рекурсивного дерева, сбалансированного по размеру, завершается ошибкой и оставляет дерево нетронутым.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, SizeBalancedTreeDetachOfAMissingNodeLeavesTheTreeIntact) { TreeEdgeCase::DetachOfAMissingNodeLeavesTheTreeIntact<TreeEdgeCase::SizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks that detaching a missing node from the recursionless size balanced tree fails and leaves the tree intact.</para>
+    /// <para>Проверяет, что отсоединение отсутствующего узла от нерекурсивного дерева, сбалансированного по размеру, завершается ошибкой и оставляет дерево нетронутым.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeDetachOfAMissingNodeLeavesTheTreeIntact) { TreeEdgeCase::DetachOfAMissingNodeLeavesTheTreeIntact<TreeEdgeCase::RecursionlessSizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks that detaching a node whose key another node shares from the recursive size balanced tree fails and leaves the tree intact.</para>
+    /// <para>Проверяет, что отсоединение узла, ключ которого есть и у другого узла, от рекурсивного дерева, сбалансированного по размеру, завершается ошибкой и оставляет дерево нетронутым.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, SizeBalancedTreeDetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact) { TreeEdgeCase::DetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact<TreeEdgeCase::SizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks that detaching a node whose key another node shares from the recursionless size balanced tree fails and leaves the tree intact.</para>
+    /// <para>Проверяет, что отсоединение узла, ключ которого есть и у другого узла, от нерекурсивного дерева, сбалансированного по размеру, завершается ошибкой и оставляет дерево нетронутым.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeDetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact) { TreeEdgeCase::DetachOfANodeWhoseKeyIsSharedFailsAndLeavesTheTreeIntact<TreeEdgeCase::RecursionlessSizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks that the recursive size balanced tree of byte nodes holds all the 255 nodes that its element type can count.</para>
+    /// <para>Проверяет, что рекурсивное дерево, сбалансированное по размеру, с байтовыми узлами вмещает все 255 узлов, которые может сосчитать тип его элементов.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, SizeBalancedTreeHoldsAsManyNodesAsItsElementTypeCanCount) { TreeEdgeCase::TreeHoldsAsManyNodesAsItsElementTypeCanCount<InspectableSizeBalancedTree<UINT8_MAX + 1, std::uint8_t>>(); }
 
+    /// <summary>
+    /// <para>Checks that the recursionless size balanced tree of byte nodes holds all the 255 nodes that its element type can count.</para>
+    /// <para>Проверяет, что нерекурсивное дерево, сбалансированное по размеру, с байтовыми узлами вмещает все 255 узлов, которые может сосчитать тип его элементов.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeHoldsAsManyNodesAsItsElementTypeCanCount) { TreeEdgeCase::TreeHoldsAsManyNodesAsItsElementTypeCanCount<InspectableRecursionlessSizeBalancedTree<UINT8_MAX + 1, std::uint8_t>>(); }
 
+    /// <summary>
+    /// <para>Checks that the sized and threaded AVL tree of byte nodes holds all the 255 nodes that its element type can count.</para>
+    /// <para>Проверяет, что АВЛ-дерево с размерами и нитями с байтовыми узлами вмещает все 255 узлов, которые может сосчитать тип его элементов.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, AVLTreeHoldsAsManyNodesAsItsElementTypeCanCount) { TreeEdgeCase::TreeHoldsAsManyNodesAsItsElementTypeCanCount<InspectableSizedAndThreadedAVLBalancedTree<UINT8_MAX + 1, std::uint8_t>>(); }
 
-    // No AVL tree of byte nodes is deeper than 15 levels, so the path buffer holds
-    // 15 nodes. A chain of 20 nodes is only possible when other code links the
-    // nodes, and then attach and detach throw instead of writing past the end of
-    // the path.
+    /// <summary>
+    /// <para>Checks that attach and detach throw std::out_of_range on a byte AVL tree linked by other code into a path of 20 right children, instead of writing past the end of their path buffer.</para>
+    /// <para>Проверяет, что присоединение и отсоединение выбрасывают std::out_of_range на АВЛ-дереве с байтовыми узлами, которое другой код связал в путь из 20 правых потомков, вместо записи за конец своего буфера пути.</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>No AVL tree of byte nodes is deeper than 15 levels, so the path buffer holds 15 nodes. A chain of 20 nodes is only possible when other code links the nodes.</para>
+    /// <para>Ни одно АВЛ-дерево с байтовыми узлами не глубже 15 уровней, поэтому буфер пути вмещает 15 узлов. Цепочка из 20 узлов возможна, только если узлы связал другой код.</para>
+    /// </remarks>
     TEST(TreeEdgeCaseTests, AVLTreeDeeperThanAnyAVLTreeThrowsInsteadOfOverflowingItsPath)
     {
         auto tree = std::make_unique<TreeEdgeCase::ChainedAVLTree>();
@@ -275,18 +454,46 @@
         ASSERT_THROW(tree->Detach(&tree->Root, 20), std::out_of_range);
     }
 
+    /// <summary>
+    /// <para>Checks that Rebuild of the recursive size balanced tree makes a complete tree out of a path.</para>
+    /// <para>Проверяет, что Rebuild рекурсивного дерева, сбалансированного по размеру, делает из пути полное дерево.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, SizeBalancedTreeRebuildMakesACompleteTree) { TreeEdgeCase::RebuildMakesACompleteTree<TreeEdgeCase::SizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks that Rebuild of the recursionless size balanced tree makes a complete tree out of a path.</para>
+    /// <para>Проверяет, что Rebuild нерекурсивного дерева, сбалансированного по размеру, делает из пути полное дерево.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeRebuildMakesACompleteTree) { TreeEdgeCase::RebuildMakesACompleteTree<TreeEdgeCase::RecursionlessSizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks the validation and the fixing of the sizes of the recursive size balanced tree.</para>
+    /// <para>Проверяет валидацию и исправление размеров рекурсивного дерева, сбалансированного по размеру.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, SizeBalancedTreeSizesAreValidatedAndFixed) { TreeEdgeCase::SizesAreValidatedAndFixed<TreeEdgeCase::SizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks the validation and the fixing of the sizes of the recursionless size balanced tree.</para>
+    /// <para>Проверяет валидацию и исправление размеров нерекурсивного дерева, сбалансированного по размеру.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeSizesAreValidatedAndFixed) { TreeEdgeCase::SizesAreValidatedAndFixed<TreeEdgeCase::RecursionlessSizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks the leftmost, rightmost, next and previous nodes that the recursive size balanced tree finds.</para>
+    /// <para>Проверяет самый левый, самый правый, следующий и предыдущий узлы, которые находит рекурсивное дерево, сбалансированное по размеру.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, SizeBalancedTreeNeighboursAreFound) { TreeEdgeCase::NeighboursAreFound<TreeEdgeCase::SizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks the leftmost, rightmost, next and previous nodes that the recursionless size balanced tree finds.</para>
+    /// <para>Проверяет самый левый, самый правый, следующий и предыдущий узлы, которые находит нерекурсивное дерево, сбалансированное по размеру.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, RecursionlessSizeBalancedTreeNeighboursAreFound) { TreeEdgeCase::NeighboursAreFound<TreeEdgeCase::RecursionlessSizeBalanced>(); }
 
+    /// <summary>
+    /// <para>Checks that in the AVL tree a detach of a missing node throws "Cannot find a node." and an attach of a present node throws "Node with the same key already attached to a tree.", both leaving the links, threads, sizes and balances unchanged.</para>
+    /// <para>Проверяет, что в АВЛ-дереве отсоединение отсутствующего узла выбрасывает "Cannot find a node.", а присоединение уже присутствующего узла выбрасывает "Node with the same key already attached to a tree.", и оба оставляют ссылки, нити, размеры и показатели баланса неизменными.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, FailedAttachAndDetachOfTheAVLTreeLeaveTheTreeIntact)
     {
         using namespace TreeEdgeCase;
@@ -310,6 +517,10 @@
         tree->ValidateSizes(tree->Root);
     }
 
+    /// <summary>
+    /// <para>Checks that GetMaximumBalancedHeight matches TreeBalance::MaximumHeight for the counts 0 to 5000 and the reference computation for the largest counts of byte, 32-bit and 64-bit trees, where it stops before overflowing.</para>
+    /// <para>Проверяет, что GetMaximumBalancedHeight совпадает с TreeBalance::MaximumHeight для количеств от 0 до 5000 и с эталонным вычислением для наибольших количеств деревьев с 8-, 32- и 64-битными узлами, где вычисление останавливается до переполнения.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, MaximumBalancedHeightMatchesTheSparsestTrees)
     {
         using namespace TreeEdgeCase;
@@ -332,6 +543,10 @@
         ASSERT_EQ(91, LongBase::GetMaximumBalancedHeight(UINT64_MAX));
     }
 
+    /// <summary>
+    /// <para>Checks that FixSizes and ValidateSizes work on the AVL tree and keep its sizes right.</para>
+    /// <para>Проверяет, что FixSizes и ValidateSizes работают на АВЛ-дереве и сохраняют его размеры правильными.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, SizesOfTheAVLTreeAreValidatedAndFixed)
     {
         auto tree = std::make_unique<InspectableSizedAndThreadedAVLBalancedTree<8, std::uint32_t>>();
@@ -344,6 +559,10 @@
         ASSERT_EQ(7u, tree->SizeOf(tree->Root));
     }
 
+    /// <summary>
+    /// <para>Checks that in the AVL tree the threads lead to the next and previous nodes of every node, and that the leftmost and rightmost nodes are found.</para>
+    /// <para>Проверяет, что в АВЛ-дереве нити ведут к следующему и предыдущему узлам каждого узла и что самый левый и самый правый узлы находятся.</para>
+    /// </summary>
     TEST(TreeEdgeCaseTests, NeighboursAreFoundInTheAVLTree)
     {
         const std::uint32_t count = 100;

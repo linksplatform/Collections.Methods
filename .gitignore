@@ -359,3 +359,9 @@ org.kde.konsole.desktop
 *.[0-9][0-9].rule.txt
 *.[0-9][0-9][0-9].rule.txt
 *.[0-9][0-9][0-9][0-9].rule.txt
+# Doxygen documentation coverage check output
+doxygen-warnings.log
+doxygen-output/
+# Generated API documentation sites (DocFX and build-cpp-docs.sh)
+_site/
+_site-cpp/

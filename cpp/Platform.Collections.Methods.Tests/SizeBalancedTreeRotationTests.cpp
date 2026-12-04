@@ -6,7 +6,15 @@
     /// </summary>
     namespace SizeBalancedTreeRotation
     {
+        /// <summary>
+        /// <para>The number of node slots of the tested trees, the same as in the TreeBalance tests.</para>
+        /// <para>Число ячеек для узлов тестируемых деревьев, такое же, как в тестах TreeBalance.</para>
+        /// </summary>
         using TreeBalance::Capacity;
+        /// <summary>
+        /// <para>The number of keys in most workloads, the same as in the TreeBalance tests.</para>
+        /// <para>Число ключей в большинстве нагрузок, такое же, как в тестах TreeBalance.</para>
+        /// </summary>
         using TreeBalance::N;
 
         // The trees pay nothing for being inspected: the library trees have no virtual functions, so no table
@@ -29,9 +37,29 @@
         /// <para>Нарушила бы вставка ключа простой вставкой в двоичное дерево поиска свойство дерева, сбалансированного по размеру.</para>
         /// </summary>
         /// <remarks>
-        /// Only the sizes of the nodes on the path grow, so only the checks of a grandparent g against its child p on the path
-        /// and the sibling of p can fail: the sibling must stay at least as large as the grown child c of p.
+        /// <para>Only the sizes of the nodes on the path grow, so only the checks of a grandparent g against its child p on the path and the sibling of p can fail: the sibling must stay at least as large as the grown child c of p.</para>
+        /// <para>Растут только размеры узлов на пути, поэтому могут нарушиться только проверки деда g по его потомку p на пути и брату p: брат должен оставаться не меньше выросшего потомка c узла p.</para>
         /// </remarks>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable tree type.</para>
+        /// <para>Тип исследуемого дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree.</para>
+        /// <para>Дерево.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The root of the tree.</para>
+        /// <para>Корень дерева.</para>
+        /// </param>
+        /// <param name="key">
+        /// <para>The key to insert, which must not be in the tree.</para>
+        /// <para>Вставляемый ключ, которого не должно быть в дереве.</para>
+        /// </param>
+        /// <returns>
+        /// <para>true if the insertion would break a size balanced tree property; otherwise, false.</para>
+        /// <para>true, если вставка нарушила бы свойство дерева, сбалансированного по размеру; иначе false.</para>
+        /// </returns>
         template <typename TTree> bool InsertionBreaksSizeBalance(TTree& tree, std::uint32_t root, std::uint32_t key)
         {
             std::vector<std::uint32_t> path;
@@ -58,6 +86,26 @@
         /// <para>Checks the sizes, the order of the keys, the height bound and, for size balanced trees, Chen's properties.</para>
         /// <para>Проверяет размеры, порядок ключей, ограничение высоты и, для деревьев, сбалансированных по размеру, свойства Чена.</para>
         /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable tree type.</para>
+        /// <para>Тип исследуемого дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree.</para>
+        /// <para>Дерево.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The root of the tree.</para>
+        /// <para>Корень дерева.</para>
+        /// </param>
+        /// <param name="count">
+        /// <para>The expected number of nodes.</para>
+        /// <para>Ожидаемое число узлов.</para>
+        /// </param>
+        /// <param name="sizeBalanced">
+        /// <para>Whether to also check the size balanced tree properties.</para>
+        /// <para>Проверять ли также свойства дерева, сбалансированного по размеру.</para>
+        /// </param>
         template <typename TTree> void AssertValid(TTree& tree, std::uint32_t root, std::uint32_t count, bool sizeBalanced = true)
         {
             ASSERT_EQ(count, tree.SizeOf(root));
@@ -85,6 +133,30 @@
             ASSERT_TRUE(std::is_sorted(keys.begin(), keys.end()));
         }
 
+        /// <summary>
+        /// <para>Describes the exact shape of a tree whose nodes are 1 to count, so that two trees can be compared.</para>
+        /// <para>Описывает точную форму дерева с узлами от 1 до count, чтобы два дерева можно было сравнить.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The inspectable tree type.</para>
+        /// <para>Тип исследуемого дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree.</para>
+        /// <para>Дерево.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The root of the tree.</para>
+        /// <para>Корень дерева.</para>
+        /// </param>
+        /// <param name="count">
+        /// <para>The number of nodes.</para>
+        /// <para>Число узлов.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The root followed by "left,right,size;" for each node from 1 to count.</para>
+        /// <para>Корень, за которым следует "left,right,size;" для каждого узла от 1 до count.</para>
+        /// </returns>
         template <typename TTree> std::string Shape(TTree& tree, std::uint32_t root, std::uint32_t count)
         {
             auto shape = std::to_string(root) + ";";
@@ -95,9 +167,21 @@
             return shape;
         }
 
+        /// <summary>
+        /// <para>The names of the TreeBalance::Keys workloads that the rotation tests use.</para>
+        /// <para>Имена нагрузок TreeBalance::Keys, которые используют тесты поворотов.</para>
+        /// </summary>
         inline const std::string Workloads[] = { "Ascending", "Descending", "Random", "InterleavedHotAndCold", "AlternatingEnds" };
 
+        /// <summary>
+        /// <para>The tested recursive size balanced tree.</para>
+        /// <para>Тестируемое рекурсивное дерево, сбалансированное по размеру.</para>
+        /// </summary>
         using SizeBalanced = InspectableSizeBalancedTree<Capacity, std::uint32_t>;
+        /// <summary>
+        /// <para>The tested recursionless size balanced tree.</para>
+        /// <para>Тестируемое нерекурсивное дерево, сбалансированное по размеру.</para>
+        /// </summary>
         using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<Capacity, std::uint32_t>;
     }
 

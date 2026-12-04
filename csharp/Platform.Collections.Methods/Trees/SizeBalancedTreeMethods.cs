@@ -1,8 +1,6 @@
 using System;
 using System.Numerics;
 
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-
 namespace Platform.Collections.Methods.Trees
 {
     /// <summary>
@@ -13,6 +11,10 @@ namespace Platform.Collections.Methods.Trees
     /// Представляет методы дерева, сбалансированного по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006).
     /// </para>
     /// </summary>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices; zero means no node.</para>
+    /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
+    /// </typeparam>
     /// <remarks>
     /// <para>
     /// Based on: <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">Chen Qifeng, "Size Balanced Tree", Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006</a>.
@@ -29,9 +31,20 @@ namespace Platform.Collections.Methods.Trees
     /// Only subtree sizes are used for balancing.
     /// </para>
     /// <para>
+    /// Каждый узел <c>t</c> сохраняет свойства дерева, сбалансированного по размеру: каждое дочернее поддерево <c>t</c> не меньше обоих поддеревьев своего брата,
+    /// <c>size(t.left) ≥ size(t.right.left), size(t.right.right)</c> и <c>size(t.right) ≥ size(t.left.left), size(t.left.right)</c>.
+    /// Высота такого дерева с <c>n</c> узлами не превышает примерно <c>1.44 · log2(n)</c> уровней — та же граница, что и у АВЛ-дерева.
+    /// Для балансировки используются только размеры поддеревьев.
+    /// </para>
+    /// <para>
     /// Every attach and every detach restores the properties with <c>Maintain</c> on each node of the changed path, from the bottom up.
     /// <c>Maintain</c> checks one side of a node with two size comparisons and rotates only when that side became too heavy.
     /// The amortized number of rotations per operation is constant.
+    /// </para>
+    /// <para>
+    /// Каждое присоединение и каждое отсоединение восстанавливает свойства с помощью <c>Maintain</c> на каждом узле изменённого пути, снизу вверх.
+    /// <c>Maintain</c> проверяет одну сторону узла двумя сравнениями размеров и выполняет поворот, только когда эта сторона стала слишком тяжёлой.
+    /// Амортизированное число поворотов на операцию постоянно.
     /// </para>
     /// </remarks>
     /// <seealso cref="SizedBinaryTreeMethodsBase{TElement}"/>
@@ -39,15 +52,40 @@ namespace Platform.Collections.Methods.Trees
     public abstract class SizeBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
         /// <summary>
-        /// Counts attachments for compatibility with derived trees. The counter resets after every second attachment.
+        /// <para>
+        /// Counts the attaches; it is kept for derived trees that read it, and the balancing does not use it.
+        /// <see cref="BeforeAttach"/> increases it and <see cref="AfterAttach"/> resets it to zero when it is greater than one,
+        /// so after the attaches it is 1, 0, 1, 0 and so on.
+        /// </para>
+        /// <para>
+        /// Считает присоединения; он сохранён для производных деревьев, которые его читают, а балансировка его не использует.
+        /// <see cref="BeforeAttach"/> увеличивает его, а <see cref="AfterAttach"/> сбрасывает его в ноль, когда он больше единицы,
+        /// поэтому после присоединений он равен 1, 0, 1, 0 и так далее.
+        /// </para>
         /// </summary>
         protected int attachCount;
 
+        /// <summary>
+        /// <para>
+        /// Increases <see cref="attachCount"/> by one at the start of every attach.
+        /// </para>
+        /// <para>
+        /// Увеличивает <see cref="attachCount"/> на единицу в начале каждого присоединения.
+        /// </para>
+        /// </summary>
         protected override void BeforeAttach()
         {
             attachCount++;
         }
 
+        /// <summary>
+        /// <para>
+        /// Resets <see cref="attachCount"/> to zero at the end of an attach when it is greater than one, that is, after every second attach.
+        /// </para>
+        /// <para>
+        /// Сбрасывает <see cref="attachCount"/> в ноль в конце присоединения, когда он больше единицы, то есть после каждого второго присоединения.
+        /// </para>
+        /// </summary>
         protected override void AfterAttach()
         {
             if (attachCount > 1)
@@ -82,7 +120,28 @@ namespace Platform.Collections.Methods.Trees
             }
         }
 
-        /// <returns>The number of nodes of the tree that the path passed before the node was attached.</returns>
+        /// <summary>
+        /// <para>
+        /// Recursively attaches the node to the subtree: increases the sizes on the path, inserts the node as a leaf
+        /// and restores the size balanced tree properties on the way back up.
+        /// </para>
+        /// <para>
+        /// Рекурсивно присоединяет узел к поддереву: увеличивает размеры на пути, вставляет узел как лист
+        /// и восстанавливает свойства дерева, сбалансированного по размеру, на обратном пути.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The reference to the root of the subtree, or to zero where the node is inserted; it changes when the root changes.</para>
+        /// <para>Ссылка на корень поддерева или на ноль там, куда вставляется узел; она меняется, когда меняется корень.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node to attach.</para>
+        /// <para>Присоединяемый узел.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The number of nodes of the tree that the path passed before the node was attached.</para>
+        /// <para>Число узлов дерева, которые прошёл путь до присоединения узла.</para>
+        /// </returns>
         private int AttachCounting(ref TElement root, TElement node)
         {
             if (root == TElement.Zero)
@@ -136,7 +195,34 @@ namespace Platform.Collections.Methods.Trees
             }
         }
 
-        /// <returns>The number of nodes that the paths to the node and to its replacement passed.</returns>
+        /// <summary>
+        /// <para>
+        /// Recursively detaches the node from the subtree: finds it by its key, replaces it with its child or, if it has two children,
+        /// with its neighbour in key order from the larger subtree, decreases the sizes on the path,
+        /// restores the size balanced tree properties on the way back up and clears the node.
+        /// </para>
+        /// <para>
+        /// Рекурсивно отсоединяет узел от поддерева: находит его по ключу, заменяет его потомком или, если у него два потомка,
+        /// соседним в порядке ключей узлом из большего поддерева, уменьшает размеры на пути,
+        /// восстанавливает свойства дерева, сбалансированного по размеру, на обратном пути и очищает узел.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The reference to the root of the subtree; it changes when the root changes.</para>
+        /// <para>Ссылка на корень поддерева; она меняется, когда меняется корень.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The node to detach.</para>
+        /// <para>Отсоединяемый узел.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The number of nodes that the paths to the node and to its replacement passed.</para>
+        /// <para>Число узлов, которые прошли пути к узлу и к его замене.</para>
+        /// </returns>
+        /// <exception cref="InvalidOperationException">
+        /// <para>The node is not in the tree, or another node has the same key.</para>
+        /// <para>Узла нет в дереве, или другой узел имеет такой же ключ.</para>
+        /// </exception>
         private int DetachCounting(ref TElement root, TElement node)
         {
             if (root == TElement.Zero)
