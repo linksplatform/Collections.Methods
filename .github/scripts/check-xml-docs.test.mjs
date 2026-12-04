@@ -96,6 +96,11 @@ test("finds the type parameters of C# and C++ declarations", () => {
   );
   assert.deepEqual(findTypeParameters("template <typename ...> class X"), []);
   assert.deepEqual(findTypeParameters("template <typename TList> void Check(TList& list)"), ["TList"]);
+  assert.deepEqual(
+    findTypeParameters("template <template <std::size_t, typename> typename TTree> void RegisterTree(const std::string& name)"),
+    ["TTree"],
+  );
+  assert.deepEqual(findTypeParameters("public: template <typename impl_t, typename TElement> static void Test(impl_t& tree)"), ["impl_t", "TElement"]);
 });
 
 test("pairs each comment with the declaration after it", () => {

@@ -146,7 +146,7 @@ export const findTypeParameters = (declaration) => {
       .filter((parameter) => !parameter.includes("..."))
       .map((parameter) => /(\w+)$/.exec(parameter)?.[1])
       .filter(Boolean);
-  const template = /^template\s*<(.*?)>\s*(?:class|struct|union|[\w:<>,\s*&]+\()/.exec(declaration);
+  const template = /^(?:(?:public|protected|private)\s*:\s*)?template\s*<((?:[^<>]|<[^<>]*>)*)>\s*(?:class|struct|union|[\w:<>,\s*&]+\()/.exec(declaration);
   if (template) {
     return names(template[1]);
   }
