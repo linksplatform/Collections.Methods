@@ -196,24 +196,25 @@ namespace Platform.Collections.Methods.Trees
         {
             // Valid sizes also guarantee that the walk below ends: no node is reached twice.
             ValidateSizes(root);
-            var previous = TElement.Zero;
-            ValidateNodes(root, ref previous);
-            if (previous != TElement.Zero)
+            if (root == TElement.Zero)
             {
-                ValidateRightThread(previous, TElement.Zero);
+                return;
             }
+            var previous = TElement.Zero;
+            ValidateNodes(root, ref previous, out _);
+            ValidateRightThread(previous, TElement.Zero);
         }
 
         /// <summary>
-        /// <para>Validates the subtree in key order and returns its height. The previous node is the last node visited before.</para>
-        /// <para>Проверяет поддерево в порядке ключей и возвращает его высоту. Предыдущий узел — последний посещённый перед ним узел.</para>
+        /// <para>Validates the subtree in key order and gives its height. The previous node is the last node visited before.</para>
+        /// <para>Проверяет поддерево в порядке ключей и выдаёт его высоту. Предыдущий узел — последний посещённый перед ним узел.</para>
         /// </summary>
-        private int ValidateNodes(TElement node, ref TElement previous)
+        private void ValidateNodes(TElement node, ref TElement previous, out int height)
         {
             var leftHeight = 0;
             if (GetLeftIsChild(node))
             {
-                leftHeight = ValidateNodes(GetLeft(node), ref previous);
+                ValidateNodes(GetLeft(node), ref previous, out leftHeight);
             }
             else if (GetLeft(node) != previous)
             {
@@ -228,7 +229,11 @@ namespace Platform.Collections.Methods.Trees
                 ValidateRightThread(previous, node);
             }
             previous = node;
-            var rightHeight = GetRightIsChild(node) ? ValidateNodes(GetRight(node), ref previous) : 0;
+            var rightHeight = 0;
+            if (GetRightIsChild(node))
+            {
+                ValidateNodes(GetRight(node), ref previous, out rightHeight);
+            }
             var expectedBalance = rightHeight - leftHeight;
             var balance = GetBalance(node);
             if (balance != expectedBalance)
@@ -239,7 +244,7 @@ namespace Platform.Collections.Methods.Trees
             {
                 throw new InvalidOperationException($"Node {node} is not AVL balanced. Balance: {balance}.");
             }
-            return Math.Max(leftHeight, rightHeight) + 1;
+            height = Math.Max(leftHeight, rightHeight) + 1;
         }
 
         private void ValidateRightThread(TElement node, TElement next)
