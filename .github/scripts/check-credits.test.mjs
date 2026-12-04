@@ -44,6 +44,7 @@ test("credits every tree and list implementation in both languages", () => {
   for (const path of [
     "csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs",
     "csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs",
+    "csharp/Platform.Collections.Methods/Trees/PartiallyLockFreeSizeBalancedTreeMethods.cs",
     "csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs",
     "csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs",
     "csharp/Platform.Collections.Methods/Lists/DoublyLinkedListMethodsBase.cs",

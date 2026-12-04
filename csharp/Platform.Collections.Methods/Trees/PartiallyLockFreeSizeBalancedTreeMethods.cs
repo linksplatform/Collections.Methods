@@ -37,6 +37,22 @@ namespace Platform.Collections.Methods.Trees
     /// Lock-free behaviour requires 32-bit or 64-bit <typeparamref name="TElement"/> (see <see cref="IsLockFree"/>).
     /// </para>
     /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Based on: <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">Chen Qifeng, "Size Balanced Tree", Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006</a>
+    /// (the size balanced tree property, rotations and <c>Maintain</c>), and on the relaxed balancing that separates updates from rebalancing:
+    /// <a href="https://doi.org/10.1145/320613.320619">H. T. Kung and Philip L. Lehman, "Concurrent manipulation of binary search trees", ACM Transactions on Database Systems 5(3), 354–382 (1980)</a>
+    /// and <a href="https://doi.org/10.1007/BF03036462">Otto Nurmi and Eljas Soisalon-Soininen, "Chromatic binary search trees: a structure for concurrent rebalancing", Acta Informatica 33(6), 547–557 (1996)</a>.
+    /// </para>
+    /// <para>
+    /// Основано на: статье Чэнь Цифэна «Size Balanced Tree» (29 декабря 2006) и на ослабленной балансировке, которая отделяет изменения от балансировки
+    /// (Кунг и Леман, 1980; Нурми и Сойсалон-Сойнинен, 1996).
+    /// </para>
+    /// <para>
+    /// The surveyed alternatives, the failed attempts and the benchmarks are described in
+    /// <a href="https://github.com/linksplatform/Collections.Methods/blob/main/docs/concurrent-trees.md">docs/concurrent-trees.md</a>.
+    /// </para>
+    /// </remarks>
     /// <seealso cref="SizedBinaryTreeMethodsBase{TElement}"/>
     public abstract class PartiallyLockFreeSizeBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement>
         where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>

@@ -344,6 +344,12 @@ The structures implement ideas and algorithms of these authors:
   space"][dsw], Communications of the ACM 29(9), 902–908 (1986), based on
   A. Colin Day, ["Balancing a binary tree"][day], The Computer Journal 19(4),
   360–361 (1976).
+* Relaxed balancing, which `PartiallyLockFreeSizeBalancedTreeMethods` uses to
+  attach first and balance later: H. T. Kung and Philip L. Lehman,
+  ["Concurrent manipulation of binary search trees"][kung], ACM Transactions
+  on Database Systems 5(3), 354–382 (1980), and Otto Nurmi and
+  Eljas Soisalon-Soininen, ["Chromatic binary search trees"][chromatic],
+  Acta Informatica 33(6), 547–557 (1996).
 * Linked lists: Allen Newell, Cliff Shaw and Herbert A. Simon, who developed
   them in 1955–1956 for their Information Processing Language
   ([Newell and Shaw, 1957][ipl]).
@@ -358,6 +364,8 @@ The structures implement ideas and algorithms of these authors:
 [dsw]: https://doi.org/10.1145/6592.6599
 [day]: https://doi.org/10.1093/comjnl/19.4.360
 [ipl]: https://doi.org/10.1145/1455567.1455606
+[kung]: https://doi.org/10.1145/320613.320619
+[chromatic]: https://doi.org/10.1007/BF03036462
 [linksplatform]: https://github.com/Konard/LinksPlatform
 
 ## Releasing
