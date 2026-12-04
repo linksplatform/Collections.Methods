@@ -131,7 +131,9 @@ namespace Platform.Collections.Methods.Tests
         /// </param>
         public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold, Func<TElement, TElement> getKey)
             : base(balancingThreshold)
-            => (_elements, _allocated, _getKey) = (new TreeElement[capacity], TElement.One, getKey);
+        {
+            (_elements, _allocated, _getKey) = (new TreeElement[capacity], TElement.One, getKey);
+        }
 
         /// <summary>
         /// <para>Allocates the next unused node; nodes are allocated in increasing order starting from 1. Not thread safe.</para>

@@ -805,12 +805,40 @@ namespace Platform.Collections.Methods.Trees
             Monitor.Exit(_exclusiveLock);
         }
 
+        /// <summary>
+        /// <para>Orders the pending nodes by the keys of the tree, so the balancing can find the pending nodes of each subtree as a range.</para>
+        /// <para>Упорядочивает ожидающие узлы по ключам дерева, чтобы балансировка могла найти ожидающие узлы каждого поддерева как диапазон.</para>
+        /// </summary>
         private sealed class PendingNodesComparer : IComparer<TElement>
         {
             private readonly PartiallyLockFreeSizeBalancedTreeMethods<TElement> _tree;
 
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="PendingNodesComparer"/> class.</para>
+            /// <para>Инициализирует новый экземпляр класса <see cref="PendingNodesComparer"/>.</para>
+            /// </summary>
+            /// <param name="tree">
+            /// <para>The tree whose node comparison is used.</para>
+            /// <para>Дерево, сравнение узлов которого используется.</para>
+            /// </param>
             public PendingNodesComparer(PartiallyLockFreeSizeBalancedTreeMethods<TElement> tree) => _tree = tree;
 
+            /// <summary>
+            /// <para>Compares two nodes by their keys.</para>
+            /// <para>Сравнивает два узла по их ключам.</para>
+            /// </summary>
+            /// <param name="x">
+            /// <para>The first node to compare.</para>
+            /// <para>Первый сравниваемый узел.</para>
+            /// </param>
+            /// <param name="y">
+            /// <para>The second node to compare.</para>
+            /// <para>Второй сравниваемый узел.</para>
+            /// </param>
+            /// <returns>
+            /// <para>A negative number if <paramref name="x"/> belongs to the left of <paramref name="y"/>, a positive number if it belongs to the right, and zero if their keys are equal.</para>
+            /// <para>Отрицательное число, если <paramref name="x"/> должен находиться левее <paramref name="y"/>, положительное число, если правее, и ноль, если их ключи равны.</para>
+            /// </returns>
             public int Compare(TElement? x, TElement? y)
             {
                 if (_tree.FirstIsToTheLeftOfSecond(x!, y!))
