@@ -383,8 +383,8 @@ with commit-results to update these results, which come from:
 
 * C#: .NET 8.0.34 (8.0.3426.52217), BenchmarkDotNet 0.14.0, Ubuntu 24.04.5 LTS
   (Noble Numbat), Intel Xeon 6975P-C, 4 logical cores ([Benchmarks workflow
-  run](https://github.com/linksplatform/Collections.Methods/actions/runs/47325919529)
-  of commit `8b89d49` on 2026-12-04).
+  run](https://github.com/linksplatform/Collections.Methods/actions/runs/47335749354)
+  of commit `816a8ee` on 2026-12-04).
 * C++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, Google Benchmark v1.9.1, 4
   CPUs at 3705 MHz ([Benchmarks workflow
   run](https://github.com/linksplatform/Collections.Methods/actions/runs/47325919529)
@@ -403,24 +403,24 @@ of them (in another random order for Random).
 
 | N | Order | Tree | C# mean | C# ratio | C# allocated | C++ mean | C++ ratio | C++ allocated |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1000 | Ascending | SizeBalancedTree | 392 μs | 1.00 | 0 B | 91.4 μs | 1.00 | 0 B |
-| 1000 | Ascending | RecursionlessSizeBalancedTree | 489 μs | 1.25 | 0 B | 124 μs | 1.35 | 0 B |
-| 1000 | Ascending | SizedAndThreadedAVLBalancedTree | 239 μs | 0.61 | 0 B | 59.2 μs | 0.65 | 0 B |
-| 1000 | Descending | SizeBalancedTree | 390 μs | 1.00 | 0 B | 90.3 μs | 1.00 | 0 B |
-| 1000 | Descending | RecursionlessSizeBalancedTree | 478 μs | 1.22 | 0 B | 120 μs | 1.33 | 0 B |
-| 1000 | Descending | SizedAndThreadedAVLBalancedTree | 218 μs | 0.56 | 0 B | 58.5 μs | 0.65 | 0 B |
-| 1000 | Random | SizeBalancedTree | 482 μs | 1.00 | 0 B | 96.2 μs | 1.00 | 0 B |
-| 1000 | Random | RecursionlessSizeBalancedTree | 722 μs | 1.50 | 1 B | 114 μs | 1.18 | 0 B |
-| 1000 | Random | SizedAndThreadedAVLBalancedTree | 355 μs | 0.74 | 0 B | 63.1 μs | 0.66 | 0 B |
-| 100000 | Ascending | SizeBalancedTree | 61.8 ms | 1.00 | 92 B | 20.5 ms | 1.00 | 0 B |
-| 100000 | Ascending | RecursionlessSizeBalancedTree | 73.8 ms | 1.19 | 105 B | 23.9 ms | 1.17 | 0 B |
-| 100000 | Ascending | SizedAndThreadedAVLBalancedTree | 30.5 ms | 0.49 | 23 B | 8.74 ms | 0.43 | 0 B |
-| 100000 | Descending | SizeBalancedTree | 62.9 ms | 1.00 | 92 B | 21.4 ms | 1.00 | 0 B |
-| 100000 | Descending | RecursionlessSizeBalancedTree | 74.4 ms | 1.18 | 105 B | 24.6 ms | 1.15 | 0 B |
-| 100000 | Descending | SizedAndThreadedAVLBalancedTree | 29.5 ms | 0.47 | 23 B | 10 ms | 0.47 | 0 B |
-| 100000 | Random | SizeBalancedTree | 81.3 ms | 1.00 | 105 B | 34.1 ms | 1.00 | 0 B |
-| 100000 | Random | RecursionlessSizeBalancedTree | 125 ms | 1.54 | 184 B | 44.6 ms | 1.31 | 0 B |
-| 100000 | Random | SizedAndThreadedAVLBalancedTree | 51.8 ms | 0.64 | 74 B | 25.3 ms | 0.74 | 0 B |
+| 1000 | Ascending | SizeBalancedTree | 395 μs | 1.00 | 0 B | 91.4 μs | 1.00 | 0 B |
+| 1000 | Ascending | RecursionlessSizeBalancedTree | 467 μs | 1.18 | 0 B | 124 μs | 1.35 | 0 B |
+| 1000 | Ascending | SizedAndThreadedAVLBalancedTree | 225 μs | 0.57 | 0 B | 59.2 μs | 0.65 | 0 B |
+| 1000 | Descending | SizeBalancedTree | 379 μs | 1.00 | 0 B | 90.3 μs | 1.00 | 0 B |
+| 1000 | Descending | RecursionlessSizeBalancedTree | 483 μs | 1.27 | 0 B | 120 μs | 1.33 | 0 B |
+| 1000 | Descending | SizedAndThreadedAVLBalancedTree | 216 μs | 0.57 | 0 B | 58.5 μs | 0.65 | 0 B |
+| 1000 | Random | SizeBalancedTree | 492 μs | 1.00 | 1 B | 96.2 μs | 1.00 | 0 B |
+| 1000 | Random | RecursionlessSizeBalancedTree | 737 μs | 1.50 | 1 B | 114 μs | 1.18 | 0 B |
+| 1000 | Random | SizedAndThreadedAVLBalancedTree | 368 μs | 0.75 | 0 B | 63.1 μs | 0.66 | 0 B |
+| 100000 | Ascending | SizeBalancedTree | 60.5 ms | 1.00 | 82 B | 20.5 ms | 1.00 | 0 B |
+| 100000 | Ascending | RecursionlessSizeBalancedTree | 77 ms | 1.27 | 105 B | 23.9 ms | 1.17 | 0 B |
+| 100000 | Ascending | SizedAndThreadedAVLBalancedTree | 31.1 ms | 0.51 | 23 B | 8.74 ms | 0.43 | 0 B |
+| 100000 | Descending | SizeBalancedTree | 63.2 ms | 1.00 | 92 B | 21.4 ms | 1.00 | 0 B |
+| 100000 | Descending | RecursionlessSizeBalancedTree | 74.5 ms | 1.18 | 105 B | 24.6 ms | 1.15 | 0 B |
+| 100000 | Descending | SizedAndThreadedAVLBalancedTree | 29 ms | 0.46 | 23 B | 10 ms | 0.47 | 0 B |
+| 100000 | Random | SizeBalancedTree | 81.1 ms | 1.00 | 105 B | 34.1 ms | 1.00 | 0 B |
+| 100000 | Random | RecursionlessSizeBalancedTree | 122 ms | 1.51 | 147 B | 44.6 ms | 1.31 | 0 B |
+| 100000 | Random | SizedAndThreadedAVLBalancedTree | 52.5 ms | 0.65 | 74 B | 25.3 ms | 0.74 | 0 B |
 
 ### Trees: search
 
@@ -429,24 +429,24 @@ in the given order.
 
 | N | Order | Tree | C# mean | C# ratio | C# allocated | C++ mean | C++ ratio | C++ allocated |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1000 | Ascending | SizeBalancedTree | 30.3 μs | 1.00 | 0 B | 6.2 μs | 1.00 | 0 B |
-| 1000 | Ascending | RecursionlessSizeBalancedTree | 29 μs | 0.96 | 0 B | 6.13 μs | 0.99 | 0 B |
-| 1000 | Ascending | SizedAndThreadedAVLBalancedTree | 46.6 μs | 1.54 | 0 B | 7.98 μs | 1.29 | 0 B |
-| 1000 | Descending | SizeBalancedTree | 33.3 μs | 1.00 | 0 B | 5.85 μs | 1.00 | 0 B |
-| 1000 | Descending | RecursionlessSizeBalancedTree | 33.2 μs | 1.00 | 0 B | 5.8 μs | 0.99 | 0 B |
-| 1000 | Descending | SizedAndThreadedAVLBalancedTree | 47.2 μs | 1.42 | 0 B | 7.46 μs | 1.28 | 0 B |
-| 1000 | Random | SizeBalancedTree | 35.8 μs | 1.00 | 0 B | 8.21 μs | 1.00 | 0 B |
-| 1000 | Random | RecursionlessSizeBalancedTree | 34.2 μs | 0.96 | 0 B | 8.22 μs | 1.00 | 0 B |
-| 1000 | Random | SizedAndThreadedAVLBalancedTree | 49.4 μs | 1.38 | 0 B | 9.6 μs | 1.17 | 0 B |
-| 100000 | Ascending | SizeBalancedTree | 10.7 ms | 1.00 | 12 B | 3.48 ms | 1.00 | 0 B |
-| 100000 | Ascending | RecursionlessSizeBalancedTree | 5.05 ms | 0.47 | 6 B | 3.44 ms | 0.99 | 0 B |
-| 100000 | Ascending | SizedAndThreadedAVLBalancedTree | 6.43 ms | 0.60 | 6 B | 5.52 ms | 1.59 | 0 B |
-| 100000 | Descending | SizeBalancedTree | 10.3 ms | 1.00 | 12 B | 3.43 ms | 1.00 | 0 B |
-| 100000 | Descending | RecursionlessSizeBalancedTree | 5.03 ms | 0.49 | 6 B | 3.42 ms | 1.00 | 0 B |
-| 100000 | Descending | SizedAndThreadedAVLBalancedTree | 6.5 ms | 0.63 | 6 B | 5.09 ms | 1.49 | 0 B |
-| 100000 | Random | SizeBalancedTree | 10.9 ms | 1.00 | 12 B | 8.44 ms | 1.00 | 0 B |
-| 100000 | Random | RecursionlessSizeBalancedTree | 10.9 ms | 1.00 | 12 B | 8.4 ms | 1.00 | 0 B |
-| 100000 | Random | SizedAndThreadedAVLBalancedTree | 12.2 ms | 1.12 | 12 B | 9.34 ms | 1.11 | 0 B |
+| 1000 | Ascending | SizeBalancedTree | 29.5 μs | 1.00 | 0 B | 6.2 μs | 1.00 | 0 B |
+| 1000 | Ascending | RecursionlessSizeBalancedTree | 29.7 μs | 1.01 | 0 B | 6.13 μs | 0.99 | 0 B |
+| 1000 | Ascending | SizedAndThreadedAVLBalancedTree | 46 μs | 1.56 | 0 B | 7.98 μs | 1.29 | 0 B |
+| 1000 | Descending | SizeBalancedTree | 30.8 μs | 1.00 | 0 B | 5.85 μs | 1.00 | 0 B |
+| 1000 | Descending | RecursionlessSizeBalancedTree | 31.8 μs | 1.03 | 0 B | 5.8 μs | 0.99 | 0 B |
+| 1000 | Descending | SizedAndThreadedAVLBalancedTree | 44.8 μs | 1.45 | 0 B | 7.46 μs | 1.28 | 0 B |
+| 1000 | Random | SizeBalancedTree | 35.6 μs | 1.00 | 0 B | 8.21 μs | 1.00 | 0 B |
+| 1000 | Random | RecursionlessSizeBalancedTree | 35.6 μs | 1.00 | 0 B | 8.22 μs | 1.00 | 0 B |
+| 1000 | Random | SizedAndThreadedAVLBalancedTree | 51.8 μs | 1.46 | 0 B | 9.6 μs | 1.17 | 0 B |
+| 100000 | Ascending | SizeBalancedTree | 10.8 ms | 1.00 | 12 B | 3.48 ms | 1.00 | 0 B |
+| 100000 | Ascending | RecursionlessSizeBalancedTree | 4.99 ms | 0.46 | 6 B | 3.44 ms | 0.99 | 0 B |
+| 100000 | Ascending | SizedAndThreadedAVLBalancedTree | 6.72 ms | 0.63 | 6 B | 5.52 ms | 1.59 | 0 B |
+| 100000 | Descending | SizeBalancedTree | 10.5 ms | 1.00 | 12 B | 3.43 ms | 1.00 | 0 B |
+| 100000 | Descending | RecursionlessSizeBalancedTree | 4.97 ms | 0.47 | 6 B | 3.42 ms | 1.00 | 0 B |
+| 100000 | Descending | SizedAndThreadedAVLBalancedTree | 5.77 ms | 0.55 | 6 B | 5.09 ms | 1.49 | 0 B |
+| 100000 | Random | SizeBalancedTree | 11 ms | 1.00 | 12 B | 8.44 ms | 1.00 | 0 B |
+| 100000 | Random | RecursionlessSizeBalancedTree | 10.6 ms | 0.96 | 12 B | 8.4 ms | 1.00 | 0 B |
+| 100000 | Random | SizedAndThreadedAVLBalancedTree | 12 ms | 1.10 | 12 B | 9.34 ms | 1.11 | 0 B |
 
 ### Lists: attach and detach
 
@@ -455,14 +455,14 @@ them from the first one.
 
 | N | List | C# mean | C# ratio | C# allocated | C++ mean | C++ ratio | C++ allocated |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1000 | AbsoluteCircularDoublyLinkedList | 5.17 μs | 1.00 | 0 B | 2.73 μs | 1.00 | 0 B |
-| 1000 | AbsoluteOpenDoublyLinkedList | 4.38 μs | 0.85 | 0 B | 2.2 μs | 0.81 | 0 B |
-| 1000 | RelativeCircularDoublyLinkedList | 6.44 μs | 1.25 | 0 B | 2.73 μs | 1.00 | 0 B |
-| 1000 | RelativeOpenDoublyLinkedList | 5.25 μs | 1.02 | 0 B | 2.19 μs | 0.80 | 0 B |
-| 100000 | AbsoluteCircularDoublyLinkedList | 536 μs | 1.00 | 1 B | 274 μs | 1.00 | 0 B |
-| 100000 | AbsoluteOpenDoublyLinkedList | 444 μs | 0.83 | 0 B | 219 μs | 0.80 | 0 B |
-| 100000 | RelativeCircularDoublyLinkedList | 803 μs | 1.50 | 1 B | 274 μs | 1.00 | 0 B |
-| 100000 | RelativeOpenDoublyLinkedList | 669 μs | 1.25 | 1 B | 219 μs | 0.80 | 0 B |
+| 1000 | AbsoluteCircularDoublyLinkedList | 5.2 μs | 1.00 | 0 B | 2.73 μs | 1.00 | 0 B |
+| 1000 | AbsoluteOpenDoublyLinkedList | 4.38 μs | 0.84 | 0 B | 2.2 μs | 0.81 | 0 B |
+| 1000 | RelativeCircularDoublyLinkedList | 6.52 μs | 1.25 | 0 B | 2.73 μs | 1.00 | 0 B |
+| 1000 | RelativeOpenDoublyLinkedList | 5.29 μs | 1.02 | 0 B | 2.19 μs | 0.80 | 0 B |
+| 100000 | AbsoluteCircularDoublyLinkedList | 549 μs | 1.00 | 1 B | 274 μs | 1.00 | 0 B |
+| 100000 | AbsoluteOpenDoublyLinkedList | 450 μs | 0.82 | 0 B | 219 μs | 0.80 | 0 B |
+| 100000 | RelativeCircularDoublyLinkedList | 812 μs | 1.48 | 1 B | 274 μs | 1.00 | 0 B |
+| 100000 | RelativeOpenDoublyLinkedList | 690 μs | 1.26 | 1 B | 219 μs | 0.80 | 0 B |
 
 ### Memory: storage of N nodes
 
@@ -497,20 +497,20 @@ dynamic mean by the static one.
 
 | N | Structure | C# static mean | C# dynamic mean | C# dynamic / static | C++ static mean | C++ dynamic mean | C++ dynamic / static |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1000 | SizeBalancedTree | 208 μs | 247 μs | 1.19 | 96.2 μs | 137 μs | 1.43 |
-| 1000 | RecursionlessSizeBalancedTree | 337 μs | 408 μs | 1.21 | 114 μs | 182 μs | 1.60 |
-| 1000 | SizedAndThreadedAVLBalancedTree | 133 μs | 185 μs | 1.40 | 63.2 μs | 94.3 μs | 1.49 |
-| 1000 | AbsoluteCircularDoublyLinkedList | 4.14 μs | 4.95 μs | 1.20 | 2.73 μs | 6.84 μs | 2.50 |
-| 1000 | AbsoluteOpenDoublyLinkedList | 3.08 μs | 4.06 μs | 1.32 | 2.19 μs | 5.53 μs | 2.52 |
-| 1000 | RelativeCircularDoublyLinkedList | 5.78 μs | 6.25 μs | 1.08 | 2.73 μs | 7.08 μs | 2.59 |
-| 1000 | RelativeOpenDoublyLinkedList | 3.79 μs | 4.96 μs | 1.31 | 2.19 μs | 5.54 μs | 2.53 |
-| 100000 | SizeBalancedTree | 43.4 ms | 53.2 ms | 1.23 | 33.9 ms | 41 ms | 1.21 |
-| 100000 | RecursionlessSizeBalancedTree | 66.6 ms | 79.8 ms | 1.20 | 44.6 ms | 59.7 ms | 1.34 |
-| 100000 | SizedAndThreadedAVLBalancedTree | 32 ms | 36.8 ms | 1.15 | 25.4 ms | 30.4 ms | 1.20 |
-| 100000 | AbsoluteCircularDoublyLinkedList | 431 μs | 494 μs | 1.15 | 276 μs | 694 μs | 2.52 |
-| 100000 | AbsoluteOpenDoublyLinkedList | 324 μs | 401 μs | 1.24 | 219 μs | 562 μs | 2.56 |
-| 100000 | RelativeCircularDoublyLinkedList | 480 μs | 762 μs | 1.59 | 274 μs | 713 μs | 2.60 |
-| 100000 | RelativeOpenDoublyLinkedList | 386 μs | 620 μs | 1.61 | 220 μs | 564 μs | 2.57 |
+| 1000 | SizeBalancedTree | 196 μs | 244 μs | 1.25 | 96.2 μs | 137 μs | 1.43 |
+| 1000 | RecursionlessSizeBalancedTree | 338 μs | 404 μs | 1.19 | 114 μs | 182 μs | 1.60 |
+| 1000 | SizedAndThreadedAVLBalancedTree | 131 μs | 175 μs | 1.34 | 63.2 μs | 94.3 μs | 1.49 |
+| 1000 | AbsoluteCircularDoublyLinkedList | 4.04 μs | 4.98 μs | 1.23 | 2.73 μs | 6.84 μs | 2.50 |
+| 1000 | AbsoluteOpenDoublyLinkedList | 3.09 μs | 4.03 μs | 1.31 | 2.19 μs | 5.53 μs | 2.52 |
+| 1000 | RelativeCircularDoublyLinkedList | 4.9 μs | 6.2 μs | 1.27 | 2.73 μs | 7.08 μs | 2.59 |
+| 1000 | RelativeOpenDoublyLinkedList | 3.77 μs | 4.96 μs | 1.32 | 2.19 μs | 5.54 μs | 2.53 |
+| 100000 | SizeBalancedTree | 43.7 ms | 53.2 ms | 1.22 | 33.9 ms | 41 ms | 1.21 |
+| 100000 | RecursionlessSizeBalancedTree | 67.1 ms | 79 ms | 1.18 | 44.6 ms | 59.7 ms | 1.34 |
+| 100000 | SizedAndThreadedAVLBalancedTree | 31.1 ms | 36.4 ms | 1.17 | 25.4 ms | 30.4 ms | 1.20 |
+| 100000 | AbsoluteCircularDoublyLinkedList | 428 μs | 498 μs | 1.16 | 276 μs | 694 μs | 2.52 |
+| 100000 | AbsoluteOpenDoublyLinkedList | 323 μs | 402 μs | 1.25 | 219 μs | 562 μs | 2.56 |
+| 100000 | RelativeCircularDoublyLinkedList | 486 μs | 768 μs | 1.58 | 274 μs | 713 μs | 2.60 |
+| 100000 | RelativeOpenDoublyLinkedList | 390 μs | 625 μs | 1.60 | 220 μs | 564 μs | 2.57 |
 
 <!-- benchmarks:end -->
 
