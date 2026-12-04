@@ -7,8 +7,10 @@
     /// <para>Предоставляет методы дерева, сбалансированного по размеру (SBT Чена), которые присоединяют и отсоединяют узлы рекурсивно.</para>
     /// </summary>
     /// <remarks>
-    /// <para>Based on the paper by Chen Qifeng, "Size Balanced Tree", 2007. In a size balanced tree the size of every child is not smaller than the size of each child of its sibling. The derived class <typeparamref name="TSelf"/> implements the accessors described in SizedBinaryTreeMethodsBase.</para>
-    /// <para>Основано на статье Чэнь Цифэна «Size Balanced Tree» (2007). В дереве, сбалансированном по размеру, размер каждого потомка не меньше размера каждого потомка его соседа. Производный класс <typeparamref name="TSelf"/> реализует методы доступа, описанные в SizedBinaryTreeMethodsBase.</para>
+    /// <para>Based on: Chen Qifeng (陈启峰), <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">"Size Balanced Tree"</a>, Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006. The size balanced tree properties, the rotations that keep the sizes, Maintain and its faster variant with the side that may be too heavy are from sections 1.2, 2 and 3 of the paper. The height bound is the one of the AVL tree by Georgy Adelson-Velsky and Evgenii Landis (1962), see GetMaximumBalancedHeight.</para>
+    /// <para>Основано на: статье Чэнь Цифэна (陈启峰) <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">«Size Balanced Tree»</a> (29 декабря 2006): свойства, повороты, сохраняющие размеры, Maintain и его быстрый вариант взяты из разделов 1.2, 2 и 3 статьи. Оценка высоты та же, что у AVL-дерева Георгия Адельсон-Вельского и Евгения Ландиса (1962), см. GetMaximumBalancedHeight.</para>
+    /// <para>In a size balanced tree the size of every child is not smaller than the size of each child of its sibling. The derived class <typeparamref name="TSelf"/> implements the accessors described in SizedBinaryTreeMethodsBase.</para>
+    /// <para>В дереве, сбалансированном по размеру, размер каждого потомка не меньше размера каждого потомка его соседа. Производный класс <typeparamref name="TSelf"/> реализует методы доступа, описанные в SizedBinaryTreeMethodsBase.</para>
     /// </remarks>
     /// <typeparam name="TSelf">
     /// <para>The most derived class, which stores the nodes and implements their accessors and key comparison.</para>

@@ -161,8 +161,8 @@ namespace Platform.Collections.Methods.Tests
         }
 
         /// <summary>
-        /// <para>Size balanced trees make O(1) rotations per attach on average (Chen, 2007), so the total stays linear even for sorted input.</para>
-        /// <para>Деревья, сбалансированные по размеру, делают в среднем O(1) поворотов на присоединение (Чэнь, 2007), поэтому общее число остаётся линейным даже для упорядоченного ввода.</para>
+        /// <para>Size balanced trees make O(1) rotations per attach on average (Chen, 2006), so the total stays linear even for sorted input.</para>
+        /// <para>Деревья, сбалансированные по размеру, делают в среднем O(1) поворотов на присоединение (Чэнь, 2006), поэтому общее число остаётся линейным даже для упорядоченного ввода.</para>
         /// </summary>
         /// <param name="workload">
         /// <para>The name of the key order from <see cref="Workloads"/>.</para>

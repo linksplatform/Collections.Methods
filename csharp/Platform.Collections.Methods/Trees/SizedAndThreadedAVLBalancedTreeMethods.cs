@@ -20,6 +20,18 @@ namespace Platform.Collections.Methods.Trees
     /// </typeparam>
     /// <remarks>
     /// <para>
+    /// Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a> by Thomas R. Lawrence (2016), which itself is based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a> by Peter Mattis, Spencer Kimball, Josh MacDonald and the GLib Team; TreeLib attributes its threaded AVL tree to Maurizio Monge.
+    /// </para>
+    /// <para>
+    /// Основано на: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a> Томаса Р. Лоуренса (2016), который, в свою очередь, основан на: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a> Питера Маттиса, Спенсера Кимбалла, Джоша Макдональда и команды GLib; TreeLib называет автором своего прошитого АВЛ-дерева Маурицио Монге.
+    /// </para>
+    /// <para>
+    /// The AVL tree was invented by Georgy Adelson-Velsky and Evgenii Landis: <a href="https://en.wikipedia.org/wiki/AVL_tree">"An algorithm for the organization of information"</a>, Doklady Akademii Nauk SSSR 146, 263–266 (1962). Threads in place of empty child links were introduced by Alan J. Perlis and Charles Thornton: <a href="https://doi.org/10.1145/367177.367202">"Symbol manipulation by threaded lists"</a>, Communications of the ACM 3(4), 195–204 (1960).
+    /// </para>
+    /// <para>
+    /// АВЛ-дерево придумали Георгий Адельсон-Вельский и Евгений Ландис: <a href="https://en.wikipedia.org/wiki/AVL_tree">«Один алгоритм организации информации»</a>, Доклады Академии наук СССР 146, 263–266 (1962). Прошивку вместо пустых ссылок на потомков предложили Алан Перлис и Чарльз Торнтон: <a href="https://doi.org/10.1145/367177.367202">«Symbol manipulation by threaded lists»</a>, Communications of the ACM 3(4), 195–204 (1960).
+    /// </para>
+    /// <para>
     /// Besides the left link, the right link and the size, every node keeps its balance (the height of its right subtree minus the height of its left subtree,
     /// from -1 to 1 between operations) and two flags that tell whether its links point to children.
     /// A link that does not point to a child is a thread: the left one points to the previous node in key order and the right one to the next node,
@@ -32,13 +44,9 @@ namespace Platform.Collections.Methods.Trees
     /// либо ссылка равна нулю на концах дерева. Поэтому следующий и предыдущий узлы находятся без ссылок на родителей, а присоединению и отсоединению не нужна рекурсия.
     /// </para>
     /// <para>
-    /// Based on: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>,
-    /// which itself is based on: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>.
     /// The path buffer belongs to the instance, so one instance must not be used by several threads at once.
     /// </para>
     /// <para>
-    /// Основано на: <a href="https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs">TreeLib.AVLTreeList</a>,
-    /// который, в свою очередь, основан на: <a href="https://github.com/GNOME/glib/blob/master/glib/gtree.c">GNOME/glib/gtree</a>.
     /// Буфер пути принадлежит экземпляру, поэтому один экземпляр нельзя использовать из нескольких потоков одновременно.
     /// </para>
     /// </remarks>

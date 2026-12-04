@@ -17,6 +17,13 @@ namespace Platform.Collections.Methods.Trees
     /// </typeparam>
     /// <remarks>
     /// <para>
+    /// Based on: <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">Chen Qifeng, "Size Balanced Tree", Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006</a>.
+    /// Remembering the side that may become too heavy refines <c>Maintain(t, flag)</c> from section 3.2 of the paper.
+    /// </para>
+    /// <para>
+    /// Основано на: статье Чэнь Цифэна «Size Balanced Tree» (29 декабря 2006); запоминание стороны, которая может стать слишком тяжёлой, уточняет <c>Maintain(t, flag)</c> из раздела 3.2 статьи.
+    /// </para>
+    /// <para>
     /// The algorithm is the same as in <see cref="SizeBalancedTreeMethods{TElement}"/> and builds the same trees.
     /// The path from the root and the pending <c>Maintain</c> steps are kept in explicit stacks instead of the call stack.
     /// An attach also remembers the direction it took at every node of the path, so on the way back up it compares only the size of the grandchild that grew,

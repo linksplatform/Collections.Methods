@@ -430,7 +430,7 @@ namespace Platform.Collections.Methods.Tests
                     var left = _tree.LeftOf(node);
                     var right = _tree.RightOf(node);
                     Assert.Equal(_tree.SizeOf(left) + _tree.SizeOf(right) + 1, _tree.SizeOf(node));
-                    // Size balanced tree properties (Chen, 2007): each subtree is at least as large as both subtrees of its sibling.
+                    // Size balanced tree properties (Chen, 2006): each subtree is at least as large as both subtrees of its sibling.
                     Assert.True(_tree.SizeOf(left) >= _tree.SizeOf(_tree.LeftOf(right)) && _tree.SizeOf(left) >= _tree.SizeOf(_tree.RightOf(right)), $"Node {node} breaks the size balanced tree property on its left side.");
                     Assert.True(_tree.SizeOf(right) >= _tree.SizeOf(_tree.LeftOf(left)) && _tree.SizeOf(right) >= _tree.SizeOf(_tree.RightOf(left)), $"Node {node} breaks the size balanced tree property on its right side.");
                     if (left != 0)

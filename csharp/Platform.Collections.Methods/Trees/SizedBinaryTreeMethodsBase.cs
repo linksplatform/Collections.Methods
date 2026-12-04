@@ -808,6 +808,10 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         /// <remarks>
         /// <para>
+        /// The bound was proved for the AVL tree by Georgy Adelson-Velsky and Evgenii Landis, <a href="https://en.wikipedia.org/wiki/AVL_tree">"An algorithm for the organization of information"</a> (1962),
+        /// and for the size balanced tree by Chen Qifeng in section 6.1 of "Size Balanced Tree" (2006).
+        /// </para>
+        /// <para>
         /// The sparsest tree of either kind with <c>h</c> levels has <c>m(h) = m(h - 1) + m(h - 2) + 1</c> nodes, where <c>m(0) = 0</c> and <c>m(1) = 1</c>.
         /// </para>
         /// <para>
@@ -848,6 +852,10 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Новый корень поддерева.</para>
         /// </returns>
         /// <remarks>
+        /// <para>
+        /// The algorithm was published by Quentin F. Stout and Bette L. Warren, <a href="https://doi.org/10.1145/6592.6599">"Tree rebalancing in optimal time and space"</a>, Communications of the ACM 29(9), 902–908 (1986),
+        /// based on the work of A. Colin Day, <a href="https://doi.org/10.1093/comjnl/19.4.360">"Balancing a binary tree"</a>, The Computer Journal 19(4), 360–361 (1976).
+        /// </para>
         /// <para>
         /// The last level is filled from the left, so the result is also a size balanced tree.
         /// Only for trees whose nodes keep just the left child, the right child and the size (not for threaded trees).

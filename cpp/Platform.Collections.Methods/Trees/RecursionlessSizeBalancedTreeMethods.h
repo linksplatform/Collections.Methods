@@ -7,6 +7,8 @@
     /// <para>Предоставляет методы дерева, сбалансированного по размеру (SBT Чена), которые присоединяют и отсоединяют узлы без рекурсии, используя явные стеки.</para>
     /// </summary>
     /// <remarks>
+    /// <para>Based on: Chen Qifeng (陈启峰), <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">"Size Balanced Tree"</a>, Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006. Remembering the side that may become too heavy refines Maintain(t, flag) from section 3.2 of the paper.</para>
+    /// <para>Основано на: статье Чэнь Цифэна (陈启峰) <a href="https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf">«Size Balanced Tree»</a> (29 декабря 2006); запоминание стороны, которая может стать слишком тяжёлой, уточняет Maintain(t, flag) из раздела 3.2 статьи.</para>
     /// <para>The rotations are the same as in SizeBalancedTreeMethods, so both build trees of identical shape, but the depth of the call stack does not depend on the height of the tree. The stacks are reused between operations, so they allocate memory only while they grow. The derived class <typeparamref name="TSelf"/> implements the accessors described in SizedBinaryTreeMethodsBase.</para>
     /// <para>Повороты те же, что и в SizeBalancedTreeMethods, поэтому оба строят деревья одинаковой формы, но глубина стека вызовов не зависит от высоты дерева. Стеки повторно используются между операциями, поэтому выделяют память, только пока растут. Производный класс <typeparamref name="TSelf"/> реализует методы доступа, описанные в SizedBinaryTreeMethodsBase.</para>
     /// </remarks>

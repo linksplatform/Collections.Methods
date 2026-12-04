@@ -209,6 +209,7 @@
         /// <para>Возвращает наибольшую высоту, которую может иметь дерево, сбалансированное по размеру, с заданным числом узлов.</para>
         /// </summary>
         /// <remarks>
+        /// <para>The bound was proved for the AVL tree by Georgy Adelson-Velsky and Evgenii Landis, "An algorithm for the organization of information" (1962), https://en.wikipedia.org/wiki/AVL_tree, and for the size balanced tree by Chen Qifeng in section 6.1 of "Size Balanced Tree" (2006).</para>
         /// <para>The smallest size balanced tree of height h has m(h) = m(h - 1) + m(h - 2) + 1 nodes, the same bound as for AVL trees, so the height never exceeds about 1.44 * log2(n).</para>
         /// <para>Наименьшее дерево, сбалансированное по размеру, высоты h содержит m(h) = m(h - 1) + m(h - 2) + 1 узлов, как и AVL-дерево, поэтому высота не превышает примерно 1.44 * log2(n).</para>
         /// </remarks>
@@ -245,6 +246,7 @@
         /// <para>Перестраивает дерево в полное за линейное время алгоритмом Day-Stout-Warren, используя только повороты.</para>
         /// </summary>
         /// <remarks>
+        /// <para>The algorithm was published by Quentin F. Stout and Bette L. Warren, "Tree rebalancing in optimal time and space", Communications of the ACM 29(9), 902–908 (1986), https://doi.org/10.1145/6592.6599, based on the work of A. Colin Day, "Balancing a binary tree", The Computer Journal 19(4), 360–361 (1976), https://doi.org/10.1093/comjnl/19.4.360.</para>
         /// <para>The last level is filled from the left, so the result is also a size balanced tree. Not for threaded trees.</para>
         /// <para>Последний уровень заполняется слева, поэтому результат также является деревом, сбалансированным по размеру. Не для прошитых деревьев.</para>
         /// </remarks>

@@ -10,6 +10,8 @@ namespace Platform.Collections.Methods.Lists
     /// <remarks>
     /// <para>Based on <a href="https://en.wikipedia.org/wiki/Doubly_linked_list">doubly linked list</a> implementation. The methods do not allocate memory: a derived class maps every index to its own storage (for example, an array or a memory-mapped file) and implements the link accessors. The index zero is reserved and means "no element".</para>
     /// <para>Основано на реализации <a href="https://en.wikipedia.org/wiki/Doubly_linked_list">двусвязного списка</a>. Методы не выделяют память: производный класс сопоставляет каждый индекс своему хранилищу (например, массиву или отображаемому в память файлу) и реализует методы доступа к ссылкам. Индекс ноль зарезервирован и означает «нет элемента».</para>
+    /// <para>Linked lists were developed in 1955–1956 by Allen Newell, Cliff Shaw and Herbert A. Simon for their Information Processing Language (IPL), see <a href="https://doi.org/10.1145/1455567.1455606">"Programming the logic theory machine"</a> by Allen Newell and J. C. Shaw, Proceedings of the Western Joint Computer Conference, 230–240 (1957).</para>
+    /// <para>Связные списки разработали в 1955–1956 годах Аллен Ньюэлл, Клифф Шоу и Герберт Саймон для своего языка обработки информации (IPL), см. <a href="https://doi.org/10.1145/1455567.1455606">«Programming the logic theory machine»</a> Аллена Ньюэлла и Дж. К. Шоу, Proceedings of the Western Joint Computer Conference, 230–240 (1957).</para>
     /// </remarks>
     /// <typeparam name="TElement">
     /// <para>The unsigned integer type of the element indices; zero means that there is no element.</para>
