@@ -68,6 +68,68 @@
 
         protected: TElement GetRightOrDefault(TElement node) { return this->object().GetRightIsChild(node) ? this->object().GetRight(node) : 0; }
 
+        /// <summary>
+        /// <para>Validates the whole tree like g_tree_node_check of GLib (https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388): the size and the balance of every node, the AVL property, the threads and the strict order of the nodes. A node without a left child keeps its previous node in the left link, and a node without a right child keeps its next node in the right link (zero at both ends).</para>
+        /// <para>Проверяет всё дерево подобно g_tree_node_check из GLib: размер и баланс каждого узла, свойство АВЛ-дерева, нити и строгий порядок узлов. Узел без левого потомка хранит в левой ссылке предыдущий узел, а узел без правого потомка хранит в правой ссылке следующий узел (ноль на обоих концах).</para>
+        /// </summary>
+        public: void ValidateTree(TElement root)
+        {
+            // Valid sizes also guarantee that the walk below ends: no node is reached twice.
+            this->object().ValidateSizes(root);
+            TElement previous = 0;
+            if (root != 0)
+            {
+                this->ValidateNodes(root, previous);
+                this->ValidateRightThread(previous, 0);
+            }
+        }
+
+        /// <summary>
+        /// <para>Validates the subtree in key order and returns its height. The previous node is the last node visited before.</para>
+        /// <para>Проверяет поддерево в порядке ключей и возвращает его высоту. Предыдущий узел — последний посещённый перед ним узел.</para>
+        /// </summary>
+        private: int ValidateNodes(TElement node, TElement& previous)
+        {
+            auto leftHeight = 0;
+            if (this->object().GetLeftIsChild(node))
+            {
+                leftHeight = this->ValidateNodes(this->object().GetLeft(node), previous);
+            }
+            else if (this->object().GetLeft(node) != previous)
+            {
+                throw std::runtime_error(std::string("Left thread of ").append(std::to_string(node)).append(" is not valid. Expected node: ").append(std::to_string(previous)).append(", actual node: ").append(std::to_string(this->object().GetLeft(node))).append("."));
+            }
+            if (previous != 0)
+            {
+                if (!this->object().FirstIsToTheLeftOfSecond(previous, node))
+                {
+                    throw std::runtime_error(std::string("Nodes ").append(std::to_string(previous)).append(" and ").append(std::to_string(node)).append(" are not in order."));
+                }
+                this->ValidateRightThread(previous, node);
+            }
+            previous = node;
+            auto rightHeight = this->object().GetRightIsChild(node) ? this->ValidateNodes(this->object().GetRight(node), previous) : 0;
+            auto expectedBalance = rightHeight - leftHeight;
+            int balance = this->object().GetBalance(node);
+            if (balance != expectedBalance)
+            {
+                throw std::runtime_error(std::string("Balance of ").append(std::to_string(node)).append(" is not valid. Expected balance: ").append(std::to_string(expectedBalance)).append(", actual balance: ").append(std::to_string(balance)).append("."));
+            }
+            if (balance < -1 || balance > 1)
+            {
+                throw std::runtime_error(std::string("Node ").append(std::to_string(node)).append(" is not AVL balanced. Balance: ").append(std::to_string(balance)).append("."));
+            }
+            return (leftHeight > rightHeight ? leftHeight : rightHeight) + 1;
+        }
+
+        private: void ValidateRightThread(TElement node, TElement next)
+        {
+            if (!this->object().GetRightIsChild(node) && this->object().GetRight(node) != next)
+            {
+                throw std::runtime_error(std::string("Right thread of ").append(std::to_string(node)).append(" is not valid. Expected node: ").append(std::to_string(next)).append(", actual node: ").append(std::to_string(this->object().GetRight(node))).append("."));
+            }
+        }
+
         protected: void AttachCore(TElement* root, TElement node)
         {
             {

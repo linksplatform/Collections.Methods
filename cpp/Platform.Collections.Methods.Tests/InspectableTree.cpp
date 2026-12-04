@@ -106,6 +106,28 @@
             this->SetSize(node, size);
         }
 
+        /// <summary>
+        /// <para>Writes an AVL node directly, so that tests can build trees that break the rules of the AVL tree.</para>
+        /// <para>Записывает узел АВЛ-дерева напрямую, чтобы тесты могли строить деревья, нарушающие правила АВЛ-дерева.</para>
+        /// </summary>
+        public: void SetNode(TElement node, TElement left, bool leftIsChild, TElement right, bool rightIsChild, TElement size, std::int8_t balance)
+        {
+            this->SetLeft(node, left);
+            this->SetLeftIsChild(node, leftIsChild);
+            this->SetRight(node, right);
+            this->SetRightIsChild(node, rightIsChild);
+            this->SetSize(node, size);
+            this->SetBalance(node, balance);
+        }
+
+        public: void SetLeftLinkOf(TElement node, TElement left) { this->SetLeft(node, left); }
+
+        public: void SetRightLinkOf(TElement node, TElement right) { this->SetRight(node, right); }
+
+        public: void SetBalanceOf(TElement node, std::int8_t balance) { this->SetBalance(node, balance); }
+
+        public: void SetSizeOf(TElement node, TElement size) { this->SetSize(node, size); }
+
         protected: bool FirstIsToTheLeftOfSecond(TElement first, TElement second) { return (first >> KeyShift) < (second >> KeyShift); }
 
         protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return (first >> KeyShift) > (second >> KeyShift); }

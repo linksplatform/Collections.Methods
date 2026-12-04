@@ -17,6 +17,16 @@
         friend base;
 
         /// <summary>
+        /// <para>Validates the whole tree: the size of every node, the order of the nodes and the size balanced tree properties.</para>
+        /// <para>Проверяет всё дерево: размер каждого узла, порядок узлов и свойства дерева, сбалансированного по размеру.</para>
+        /// </summary>
+        public: void ValidateTree(TElement root)
+        {
+            base::ValidateTree(root);
+            this->ValidateSizeBalance(root);
+        }
+
+        /// <summary>
         /// <para>A step of the path from the root: the parent (0 for the root position), the side of the child and the side that may become too heavy.</para>
         /// <para>Шаг пути от корня: родитель (0 для позиции корня), сторона потомка и сторона, которая может стать слишком тяжёлой.</para>
         /// </summary>

@@ -17,6 +17,16 @@
         using base = SizedBinaryTreeMethodsBase<TSelf, TElement>;
         friend base;
 
+        /// <summary>
+        /// <para>Validates the whole tree: the size of every node, the order of the nodes and the size balanced tree properties.</para>
+        /// <para>Проверяет всё дерево: размер каждого узла, порядок узлов и свойства дерева, сбалансированного по размеру.</para>
+        /// </summary>
+        public: void ValidateTree(TElement root)
+        {
+            base::ValidateTree(root);
+            this->ValidateSizeBalance(root);
+        }
+
         /// <remarks>
         /// <para>Chen's size balanced tree: every attach and detach restores the size balanced property with Maintain, so the height never exceeds GetMaximumBalancedHeight(size). If an operation passes more nodes than that bound, the tree was built by other code, so it is rebuilt once in linear time.</para>
         /// <para>Дерево Чена, сбалансированное по размеру: каждое присоединение и отсоединение восстанавливает свойство баланса через Maintain, поэтому высота никогда не превышает GetMaximumBalancedHeight(size). Если операция проходит больше узлов, чем эта граница, дерево было построено другим кодом и один раз перестраивается за линейное время.</para>
