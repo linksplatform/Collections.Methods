@@ -167,6 +167,30 @@ namespace Platform.Collections.Methods.Tests
         }
 
         /// <summary>
+        /// <para>The validation rejects a tree whose nodes wait for balancing, and accepts the tree when it is empty, after balancing and after each detach.</para>
+        /// <para>Проверка отклоняет дерево, узлы которого ожидают балансировки, и принимает дерево, когда оно пусто, после балансировки и после каждого отсоединения.</para>
+        /// </summary>
+        [Fact]
+        public static void ValidateTreeRequiresBalancedTreeTest()
+        {
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(100, balancingThreshold: 64);
+            tree.ValidateTree(tree.Root);
+            for (uint node = 1; node <= 50; node++)
+            {
+                tree.Attach(ref tree.Root, node);
+            }
+            var exception = Assert.Throws<InvalidOperationException>(() => tree.ValidateTree(tree.Root));
+            Assert.StartsWith("50 attached nodes are waiting for balancing", exception.Message);
+            tree.Balance(ref tree.Root);
+            tree.ValidateTree(tree.Root);
+            for (uint node = 1; node <= 50; node += 3)
+            {
+                tree.Detach(ref tree.Root, node);
+                tree.ValidateTree(tree.Root);
+            }
+        }
+
+        /// <summary>
         /// <para>A detach of a node that is not in the tree throws and leaves the tree unchanged.</para>
         /// <para>Отсоединение узла, которого нет в дереве, выбрасывает исключение и оставляет дерево без изменений.</para>
         /// </summary>

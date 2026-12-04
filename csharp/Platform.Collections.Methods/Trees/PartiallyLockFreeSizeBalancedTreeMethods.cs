@@ -331,13 +331,44 @@ namespace Platform.Collections.Methods.Trees
                 BalanceCore(ref root);
                 DetachCore(ref root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-                ValidateSizes(root);
+                ValidateTree(root);
 #endif
             }
             finally
             {
                 ExitExclusive();
             }
+        }
+
+        /// <summary>
+        /// <para>
+        /// Validates the whole tree: the size of every node, the order of the nodes and the size balanced tree properties.
+        /// The sizes are exact only after balancing, so the tree must have no nodes waiting for balancing
+        /// (call <see cref="Balance"/> first), and no other operation may run during the validation.
+        /// </para>
+        /// <para>
+        /// Проверяет всё дерево: размер каждого узла, порядок узлов и свойства дерева, сбалансированного по размеру.
+        /// Размеры точны только после балансировки, поэтому в дереве не должно быть узлов, ожидающих балансировки
+        /// (сначала вызовите <see cref="Balance"/>), и во время проверки не должна выполняться никакая другая операция.
+        /// </para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="InvalidOperationException">
+        /// <para>Attached nodes are waiting for balancing, or the tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Присоединённые узлы ожидают балансировки, или дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
+        public override void ValidateTree(TElement root)
+        {
+            var pendingBalancingCount = PendingBalancingCount;
+            if (pendingBalancingCount > 0)
+            {
+                throw new InvalidOperationException($"{pendingBalancingCount} attached nodes are waiting for balancing, so the sizes are not exact yet: call Balance first.");
+            }
+            base.ValidateTree(root);
+            ValidateSizeBalance(root);
         }
 
         /// <summary>
@@ -513,7 +544,7 @@ namespace Platform.Collections.Methods.Trees
             Array.Clear(_pendingNodes, 0, reserved);
             Volatile.Write(ref _pendingNodesCount, 0);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            ValidateSizes(root);
+            ValidateTree(root);
 #endif
         }
 
