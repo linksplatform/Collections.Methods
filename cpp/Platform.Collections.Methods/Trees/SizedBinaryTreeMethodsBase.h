@@ -452,7 +452,9 @@
                 this->object().AttachCore(root, node);
             }
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            this->object().ValidateSizes(*root);
+            // Before the operation only the sizes are validated: a tree built by other code may break the
+            // other rules and is rebuilt by the operation. After the operation every rule must hold.
+            this->object().ValidateTree(*root);
             auto sizeAfter = this->object().GetSize(*root);
             if ((sizeBefore + 1) != sizeAfter)
             {
@@ -487,7 +489,9 @@
 #endif
             this->object().DetachCore(root, node);
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            this->object().ValidateSizes(*root);
+            // Before the operation only the sizes are validated: a tree built by other code may break the
+            // other rules and is rebuilt by the operation. After the operation every rule must hold.
+            this->object().ValidateTree(*root);
             auto sizeAfter = this->object().GetSizeOrZero(*root);
             if ((sizeBefore - 1) != sizeAfter)
             {
@@ -558,6 +562,83 @@
             {
                 throw std::runtime_error(std::string("Size of ").append(std::to_string(node)).append(" is not valid. Expected size: ").append(std::to_string(expectedSize)).append(", actual size: ").append(std::to_string(size)).append("."));
             }
+        }
+
+        /// <summary>
+        /// <para>Validates the whole tree: the size of every node and the order of the nodes. Trees with more rules (the size balanced tree, the AVL tree) also validate those rules.</para>
+        /// <para>Проверяет всё дерево: размер каждого узла и порядок узлов. Деревья с дополнительными правилами (дерево, сбалансированное по размеру, АВЛ-дерево) проверяют и эти правила.</para>
+        /// </summary>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When the tree breaks one of its rules. The message names the node and the rule.</para>
+        /// <para>Если дерево нарушает одно из своих правил. Сообщение называет узел и правило.</para>
+        /// </exception>
+        public: void ValidateTree(TElement root)
+        {
+            // Valid sizes also guarantee that the walk below ends: no node is reached twice.
+            this->object().ValidateSizes(root);
+            TElement previous = 0;
+            this->ValidateOrder(root, previous);
+        }
+
+        private: void ValidateOrder(TElement node, TElement& previous)
+        {
+            if (node == 0)
+            {
+                return;
+            }
+            this->ValidateOrder(this->object().GetLeftOrDefault(node), previous);
+            // Equal keys are allowed: a tree may keep several nodes with the same key.
+            if (previous != 0 && this->object().FirstIsToTheRightOfSecond(previous, node))
+            {
+                throw std::runtime_error(std::string("Nodes ").append(std::to_string(previous)).append(" and ").append(std::to_string(node)).append(" are not in order."));
+            }
+            previous = node;
+            this->ValidateOrder(this->object().GetRightOrDefault(node), previous);
+        }
+
+        /// <summary>
+        /// <para>Validates the size balanced tree properties (Chen Qifeng, "Size Balanced Tree", 2006): each subtree is at least as large as both subtrees of its sibling.</para>
+        /// <para>Проверяет свойства дерева, сбалансированного по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006): каждое поддерево не меньше обоих поддеревьев своего соседа.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree to check, or zero for an empty subtree.</para>
+        /// <para>Корень проверяемого поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <exception cref="std::runtime_error">
+        /// <para>When a node of the subtree is not size balanced.</para>
+        /// <para>Если узел поддерева не сбалансирован по размеру.</para>
+        /// </exception>
+        protected: void ValidateSizeBalance(TElement node)
+        {
+            if (node == 0)
+            {
+                return;
+            }
+            auto left = this->object().GetLeftOrDefault(node);
+            auto right = this->object().GetRightOrDefault(node);
+            auto leftSize = this->object().GetSizeOrZero(left);
+            auto rightSize = this->object().GetSizeOrZero(right);
+            if (leftSize < this->GetLargestChildSize(right) || rightSize < this->GetLargestChildSize(left))
+            {
+                throw std::runtime_error(std::string("Node ").append(std::to_string(node)).append(" is not size balanced."));
+            }
+            this->ValidateSizeBalance(left);
+            this->ValidateSizeBalance(right);
+        }
+
+        private: TElement GetLargestChildSize(TElement node)
+        {
+            if (node == 0)
+            {
+                return 0;
+            }
+            auto leftSize = this->object().GetLeftSize(node);
+            auto rightSize = this->object().GetRightSize(node);
+            return leftSize > rightSize ? leftSize : rightSize;
         }
     };
 }

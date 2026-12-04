@@ -145,6 +145,8 @@ namespace Platform::Collections::Methods::Tests
             auto height = Height(tree, tree.Root);
             auto limit = MaximumHeight(count);
             ASSERT_LE(height, limit) << "height " << height << " exceeds " << limit << " for " << count << " nodes";
+            // Sizes, order and, for the AVL tree, balances and threads (like g_tree_node_check of GLib).
+            ASSERT_NO_THROW(tree.ValidateTree(tree.Root));
             if (sizeBalanced)
             {
                 ASSERT_NO_THROW(CheckSizeBalanced(tree, tree.Root));

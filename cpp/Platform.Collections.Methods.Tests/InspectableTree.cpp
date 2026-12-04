@@ -374,6 +374,104 @@
         }
 
         /// <summary>
+        /// <para>Writes an AVL node directly, so that tests can build trees that break the rules of the AVL tree.</para>
+        /// <para>Записывает узел АВЛ-дерева напрямую, чтобы тесты могли строить деревья, нарушающие правила АВЛ-дерева.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to change.</para>
+        /// <para>Изменяемый узел.</para>
+        /// </param>
+        /// <param name="left">
+        /// <para>The new left link: the left child, or the previous node when leftIsChild is false.</para>
+        /// <para>Новая левая ссылка: левый потомок или предыдущий узел, если leftIsChild равен false.</para>
+        /// </param>
+        /// <param name="leftIsChild">
+        /// <para>Whether the left link points to a child rather than a thread.</para>
+        /// <para>Указывает ли левая ссылка на потомка, а не на нить.</para>
+        /// </param>
+        /// <param name="right">
+        /// <para>The new right link: the right child, or the next node when rightIsChild is false.</para>
+        /// <para>Новая правая ссылка: правый потомок или следующий узел, если rightIsChild равен false.</para>
+        /// </param>
+        /// <param name="rightIsChild">
+        /// <para>Whether the right link points to a child rather than a thread.</para>
+        /// <para>Указывает ли правая ссылка на потомка, а не на нить.</para>
+        /// </param>
+        /// <param name="size">
+        /// <para>The new size of the node, which is not checked.</para>
+        /// <para>Новый размер узла, который не проверяется.</para>
+        /// </param>
+        /// <param name="balance">
+        /// <para>The new balance of the node, which is not checked.</para>
+        /// <para>Новый баланс узла, который не проверяется.</para>
+        /// </param>
+        public: void SetNode(TElement node, TElement left, bool leftIsChild, TElement right, bool rightIsChild, TElement size, std::int8_t balance)
+        {
+            this->SetLeft(node, left);
+            this->SetLeftIsChild(node, leftIsChild);
+            this->SetRight(node, right);
+            this->SetRightIsChild(node, rightIsChild);
+            this->SetSize(node, size);
+            this->SetBalance(node, balance);
+        }
+
+        /// <summary>
+        /// <para>Writes the left link of the node directly and keeps its flag, so that tests can break a thread.</para>
+        /// <para>Записывает левую ссылку узла напрямую, сохраняя её флаг, чтобы тесты могли сломать нить.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to change.</para>
+        /// <para>Изменяемый узел.</para>
+        /// </param>
+        /// <param name="left">
+        /// <para>The new left link, which is not checked.</para>
+        /// <para>Новая левая ссылка, которая не проверяется.</para>
+        /// </param>
+        public: void SetLeftLinkOf(TElement node, TElement left) { this->SetLeft(node, left); }
+
+        /// <summary>
+        /// <para>Writes the right link of the node directly and keeps its flag, so that tests can break a thread.</para>
+        /// <para>Записывает правую ссылку узла напрямую, сохраняя её флаг, чтобы тесты могли сломать нить.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to change.</para>
+        /// <para>Изменяемый узел.</para>
+        /// </param>
+        /// <param name="right">
+        /// <para>The new right link, which is not checked.</para>
+        /// <para>Новая правая ссылка, которая не проверяется.</para>
+        /// </param>
+        public: void SetRightLinkOf(TElement node, TElement right) { this->SetRight(node, right); }
+
+        /// <summary>
+        /// <para>Writes the balance of the node directly, so that tests can break it.</para>
+        /// <para>Записывает баланс узла напрямую, чтобы тесты могли его сломать.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to change.</para>
+        /// <para>Изменяемый узел.</para>
+        /// </param>
+        /// <param name="balance">
+        /// <para>The new balance, which is not checked.</para>
+        /// <para>Новый баланс, который не проверяется.</para>
+        /// </param>
+        public: void SetBalanceOf(TElement node, std::int8_t balance) { this->SetBalance(node, balance); }
+
+        /// <summary>
+        /// <para>Writes the size of the node directly, so that tests can break it.</para>
+        /// <para>Записывает размер узла напрямую, чтобы тесты могли его сломать.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to change.</para>
+        /// <para>Изменяемый узел.</para>
+        /// </param>
+        /// <param name="size">
+        /// <para>The new size, which is not checked.</para>
+        /// <para>Новый размер, который не проверяется.</para>
+        /// </param>
+        public: void SetSizeOf(TElement node, TElement size) { this->SetSize(node, size); }
+
+        /// <summary>
         /// <para>Determines whether the key of the first node, node >> KeyShift, is less than the key of the second node.</para>
         /// <para>Определяет, меньше ли ключ первого узла, node >> KeyShift, чем ключ второго узла.</para>
         /// </summary>
