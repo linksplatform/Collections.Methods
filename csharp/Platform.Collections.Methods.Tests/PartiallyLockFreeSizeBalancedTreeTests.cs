@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Linq;
 using System.Numerics;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Platform.Collections.Methods.Trees;
@@ -175,6 +176,16 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(3, tree.BalancingThreshold);
             Assert.Equal(6, tree.PendingBalancingCapacity);
             Assert.Equal(PartiallyLockFreeSizeBalancedTreeMethods<uint>.DefaultBalancingThreshold, new PartiallyLockFreeSizeBalancedTree<uint>(10).BalancingThreshold);
+        }
+
+        [Fact]
+        public static void BalancingRecursionIsCompiledOptimizedTest()
+        {
+            // MaximumThresholdSortedAttachesFitIntoSmallStackTest overflows the stack in unoptimized tier 0 code, but only when
+            // it runs before other tests have made the JIT optimize the balancing, so the flag that prevents this is checked directly.
+            var maintainPaths = typeof(PartiallyLockFreeSizeBalancedTreeMethods<uint>).GetMethod("MaintainPaths", BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.NotNull(maintainPaths);
+            Assert.True(maintainPaths.MethodImplementationFlags.HasFlag(MethodImplAttributes.AggressiveOptimization));
         }
 
         [Fact]

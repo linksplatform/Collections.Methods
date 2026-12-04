@@ -45,9 +45,10 @@ namespace Platform.Collections.Methods.Tests
         /// </summary>
         public TElement Count => PendingBalancingCount == 0 ? GetSizeOrZero(Root) : TElement.CreateTruncating(CountNodes(Root));
 
-        public PartiallyLockFreeSizeBalancedTree(int capacity) : this(capacity, DefaultBalancingThreshold)
-        {
-        }
+        /// <summary>
+        /// Creates a tree with the default balancing threshold of the parameterless base constructor.
+        /// </summary>
+        public PartiallyLockFreeSizeBalancedTree(int capacity) => (_elements, _allocated, _getKey) = (new TreeElement[capacity], TElement.One, node => node);
 
         public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold) : this(capacity, balancingThreshold, node => node)
         {
@@ -58,11 +59,7 @@ namespace Platform.Collections.Methods.Tests
         /// </summary>
         public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold, Func<TElement, TElement> getKey)
             : base(balancingThreshold)
-        {
-            _elements = new TreeElement[capacity];
-            _allocated = TElement.One;
-            _getKey = getKey;
-        }
+            => (_elements, _allocated, _getKey) = (new TreeElement[capacity], TElement.One, getKey);
 
         public TElement Allocate()
         {

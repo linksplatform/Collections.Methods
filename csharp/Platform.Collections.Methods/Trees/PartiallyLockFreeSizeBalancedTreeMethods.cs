@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Threading;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
@@ -488,8 +489,13 @@ namespace Platform.Collections.Methods.Trees
         /// <paramref name="exact"/> tells whether the range contains exactly the pending nodes of the subtree
         /// (it is false below a node with a duplicate key, where sizes are recomputed from the children).
         /// </para>
-        /// <para></para>
+        /// <para>
+        /// The recursion is as deep as the longest pending path, up to <see cref="PendingBalancingCapacity"/> nodes after sorted attaches.
+        /// The method is compiled optimized right away: the first balancing would otherwise run this whole recursion in
+        /// unoptimized tier 0 code, whose frames are several times larger, and overflow the 1.5 MB stack of a secondary thread.
+        /// </para>
         /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         private void MaintainPaths(ref TElement root, int start, int end, bool exact)
         {
             var node = root;
