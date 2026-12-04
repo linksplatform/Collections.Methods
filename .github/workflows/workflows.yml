@@ -122,5 +122,7 @@ jobs:
           pip-audit --require-hashes --disable-pip -r "$RUNNER_TEMP/requirements.txt"
       - name: Check Python experiment syntax
         run: python -m compileall -q experiments
+      - name: Verify the PDF highlighter's argparse compatibility
+        run: latexminted batch --help
       - name: Check local pre-commit hooks
         run: pre-commit run --all-files

@@ -9,6 +9,8 @@ dev = [
     "cmake==4.5.1",
     "conan==2.35.0",
     "gcovr==8.9",
+    "latexminted==0.7.1",
+    "pygments==2.21.0",
     "pip-audit==2.10.1",
     "pre-commit==4.7.0",
     "zizmor==1.33.1",

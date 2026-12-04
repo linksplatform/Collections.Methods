@@ -1,0 +1,11 @@
+---
+engines:
+  tslint:
+    # These are npm's JSON manifests, not TypeScript source.
+    exclude_paths:
+      - "package.json"
+      - "package-lock.json"
+exclude_paths:
+  # Verbatim upstream research snapshots; authored evidence remains analyzed.
+  - "dev/log/issues/121/pulls/122/registry/**"
+  - "dev/log/issues/121/pulls/122/github/DEPENDENCY-UPDATE-BEST-PRACTICES.md"

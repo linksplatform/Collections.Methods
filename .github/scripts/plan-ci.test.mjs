@@ -101,5 +101,6 @@ test("selects checks for root dependency manifests and toolchain pins", () => {
   }
   for (const path of ["pyproject.toml", "uv.lock", ".python-version", ".github/actions/setup-tools/action.yml"]) {
     assert.equal(selectChecks([path]).cpp, true, path);
+    assert.equal(selectChecks([path]).documentation, true, path);
   }
 });

@@ -27,6 +27,8 @@ export const selectChecks = (paths) => {
       /^\.github\/scripts\/(?:cpp-|[^/]*cpp-nuget)/.test(path)),
     documentation: paths.some((path) =>
       path === "README.md" || path === ".github/workflows/csharp.yml" ||
+      ["pyproject.toml", "uv.lock", ".python-version"].includes(path) ||
+      path.startsWith(".github/actions/setup-tools/") ||
       path === ".github/scripts/publish-docs.sh" ||
       /^\.github\/scripts\/[^/]*csharp/.test(path) ||
       /^(?:csharp\/[^/]+\.ya?ml|csharp\/docfx\.json|csharp\/[\s\S]*\.cs(?:proj)?)$/.test(path)),

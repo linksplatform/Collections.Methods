@@ -140,8 +140,10 @@ dev = [
     { name = "cmake" },
     { name = "conan" },
     { name = "gcovr" },
+    { name = "latexminted" },
     { name = "pip-audit" },
     { name = "pre-commit" },
+    { name = "pygments" },
     { name = "zizmor" },
 ]
 
@@ -152,8 +154,10 @@ dev = [
     { name = "cmake", specifier = "==4.5.1" },
     { name = "conan", specifier = "==2.35.0" },
     { name = "gcovr", specifier = "==8.9" },
+    { name = "latexminted", specifier = "==0.7.1" },
     { name = "pip-audit", specifier = "==2.10.1" },
     { name = "pre-commit", specifier = "==4.7.0" },
+    { name = "pygments", specifier = "==2.21.0" },
     { name = "zizmor", specifier = "==1.33.1" },
 ]
 
@@ -301,6 +305,38 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz", hash = "sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d", size = 245115, upload-time = "2025-03-05T20:05:02.478Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl", hash = "sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67", size = 134899, upload-time = "2025-03-05T20:05:00.369Z" },
+]
+
+[[package]]
+name = "latex2pydata"
+version = "0.5.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1c/d9/73eeb2c0f27ba3678d5ba84fb28c1edb89faca5a11818d4334458fe874b2/latex2pydata-0.5.0.tar.gz", hash = "sha256:bccad2083c3a6ed70492653d5d819ccd9360a3afc3c319dbecf496fba0574289", size = 12366, upload-time = "2025-03-04T04:20:29.541Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a3/fd/70f1ae3a49c44233ec1785f16ea4c261d12c200111e13d27e4f01de699bf/latex2pydata-0.5.0-py3-none-any.whl", hash = "sha256:7c4092562082985453f47f52db31e1f8c2edcf5d7f855f4c614cfba12808675b", size = 13507, upload-time = "2025-03-04T04:20:27.881Z" },
+]
+
+[[package]]
+name = "latexminted"
+version = "0.7.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "latex2pydata" },
+    { name = "latexrestricted" },
+    { name = "pygments" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fb/da/f511f0411a2ce7705ebe859d93a23a9420031173b1cc39571216c778b5ce/latexminted-0.7.1.tar.gz", hash = "sha256:d724096f3460f220fdbeae207d5ab2bc0e34e359497f33df9814f8bb024640fa", size = 29965, upload-time = "2026-03-04T04:06:25.296Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/30/b7/4fa3729952938e6e69e2a3a51c5a74480ce7a031d344830806dde5fb2210/latexminted-0.7.1-py3-none-any.whl", hash = "sha256:30d49c11bfef387eb9365bc81edff3fbb4f9da49a5ae3b79ace179577f060e15", size = 36604, upload-time = "2026-03-04T04:06:23.713Z" },
+]
+
+[[package]]
+name = "latexrestricted"
+version = "0.6.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/c2/5174b64463f9530c3d19c47606140b098b2ed6a6cb4ceac8c34b616bafdd/latexrestricted-0.6.2.tar.gz", hash = "sha256:d51d21a41197a581ff29c0f818551f16fa0e6890def929799ac0bde762a7aa60", size = 28504, upload-time = "2024-11-25T04:24:19.551Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3c/9a/b99b0f9516a529efa89e5d1d1abeba620d73beebcceeb5f50f3a01970c8e/latexrestricted-0.6.2-py3-none-any.whl", hash = "sha256:993bcc1c2a0484e95ce8f167bd8ec19de18cc7386cdb2d1f55d839d036eed590", size = 27202, upload-time = "2024-11-25T04:24:15.823Z" },
 ]
 
 [[package]]

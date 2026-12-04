@@ -16,12 +16,16 @@ update_pid=$!
 wait "$update_pid"
 sudo apt-get install -y \
   ghostscript \
-  python3-pygments \
   texlive \
   texlive-lang-cyrillic \
   texlive-latex-extra &
 install_pid=$!
 wait "$install_pid"
+
+# The distribution's latexminted 0.6.0 crashes on argparse's new color option.
+# Use the current, locked Python executable rather than the bundled wheel.
+latexminted --version
+pygmentize -V
 
 document="$work_directory/document.tex"
 cat > "$document" <<'LATEX'

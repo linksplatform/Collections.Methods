@@ -8,4 +8,4 @@ const results = await lint({
   },
 });
 assert.deepEqual(results.math, []);
-console.log("Inline and display math parse with the patched KaTeX release.");
+process.stdout.write("Inline and display math parse with the patched KaTeX release.\n");
