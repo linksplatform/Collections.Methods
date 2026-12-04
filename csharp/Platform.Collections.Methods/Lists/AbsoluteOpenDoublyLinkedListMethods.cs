@@ -31,19 +31,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachBefore(TElement baseElement, TElement newElement)
         {
-            var baseElementPrevious = GetPrevious(baseElement);
-            SetPrevious(newElement, baseElementPrevious);
-            SetNext(newElement, baseElement);
-            if (baseElementPrevious == TElement.Zero)
-            {
-                SetFirst(newElement);
-            }
-            else
-            {
-                SetNext(baseElementPrevious, newElement);
-            }
-            SetPrevious(baseElement, newElement);
-            IncrementSize();
+            var list = new Forwarder(this);
+            AbsoluteOpenDoublyLinkedListExtensions.AttachBefore(ref list, baseElement, newElement);
         }
 
         /// <summary>
@@ -60,19 +49,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachAfter(TElement baseElement, TElement newElement)
         {
-            var baseElementNext = GetNext(baseElement);
-            SetPrevious(newElement, baseElement);
-            SetNext(newElement, baseElementNext);
-            if (baseElementNext == TElement.Zero)
-            {
-                SetLast(newElement);
-            }
-            else
-            {
-                SetPrevious(baseElementNext, newElement);
-            }
-            SetNext(baseElement, newElement);
-            IncrementSize();
+            var list = new Forwarder(this);
+            AbsoluteOpenDoublyLinkedListExtensions.AttachAfter(ref list, baseElement, newElement);
         }
 
         /// <summary>
@@ -85,19 +63,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachAsFirst(TElement element)
         {
-            var first = GetFirst();
-            if (first == TElement.Zero)
-            {
-                SetFirst(element);
-                SetLast(element);
-                SetPrevious(element, TElement.Zero);
-                SetNext(element, TElement.Zero);
-                IncrementSize();
-            }
-            else
-            {
-                AttachBefore(first, element);
-            }
+            var list = new Forwarder(this);
+            AbsoluteOpenDoublyLinkedListExtensions.AttachAsFirst(ref list, element);
         }
 
         /// <summary>
@@ -110,15 +77,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachAsLast(TElement element)
         {
-            var last = GetLast();
-            if (last == TElement.Zero)
-            {
-                AttachAsFirst(element);
-            }
-            else
-            {
-                AttachAfter(last, element);
-            }
+            var list = new Forwarder(this);
+            AbsoluteOpenDoublyLinkedListExtensions.AttachAsLast(ref list, element);
         }
 
         /// <summary>
@@ -131,27 +91,57 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void Detach(TElement element)
         {
-            var elementPrevious = GetPrevious(element);
-            var elementNext = GetNext(element);
-            if (elementPrevious == TElement.Zero)
-            {
-                SetFirst(elementNext);
-            }
-            else
-            {
-                SetNext(elementPrevious, elementNext);
-            }
-            if (elementNext == TElement.Zero)
-            {
-                SetLast(elementPrevious);
-            }
-            else
-            {
-                SetPrevious(elementNext, elementPrevious);
-            }
-            SetPrevious(element, TElement.Zero);
-            SetNext(element, TElement.Zero);
-            DecrementSize();
+            var list = new Forwarder(this);
+            AbsoluteOpenDoublyLinkedListExtensions.Detach(ref list, element);
+        }
+
+        /// <summary>
+        /// <para>Forwards the accessors of <see cref="IAbsoluteOpenDoublyLinkedListMethods{TElement}"/> to the abstract members of this class, so that <see cref="AbsoluteOpenDoublyLinkedListExtensions"/> serves this class too (dynamic polymorphism).</para>
+        /// <para>Перенаправляет методы доступа <see cref="IAbsoluteOpenDoublyLinkedListMethods{TElement}"/> абстрактным членам этого класса, чтобы <see cref="AbsoluteOpenDoublyLinkedListExtensions"/> обслуживал и этот класс (динамический полиморфизм).</para>
+        /// </summary>
+        private readonly struct Forwarder : IAbsoluteOpenDoublyLinkedListMethods<TElement>
+        {
+            private readonly AbsoluteOpenDoublyLinkedListMethods<TElement> _list;
+
+            /// <summary>
+            /// <para>Creates a forwarder to the methods of the list.</para>
+            /// <para>Создаёт перенаправитель к методам списка.</para>
+            /// </summary>
+            /// <param name="list">
+            /// <para>The list whose abstract members are called.</para>
+            /// <para>Список, абстрактные члены которого вызываются.</para>
+            /// </param>
+            public Forwarder(AbsoluteOpenDoublyLinkedListMethods<TElement> list) => _list = list;
+
+            /// <inheritdoc/>
+            public TElement GetPrevious(TElement element) => _list.GetPrevious(element);
+
+            /// <inheritdoc/>
+            public TElement GetNext(TElement element) => _list.GetNext(element);
+
+            /// <inheritdoc/>
+            public void SetPrevious(TElement element, TElement previous) => _list.SetPrevious(element, previous);
+
+            /// <inheritdoc/>
+            public void SetNext(TElement element, TElement next) => _list.SetNext(element, next);
+
+            /// <inheritdoc/>
+            public TElement GetFirst() => _list.GetFirst();
+
+            /// <inheritdoc/>
+            public TElement GetLast() => _list.GetLast();
+
+            /// <inheritdoc/>
+            public TElement GetSize() => _list.GetSize();
+
+            /// <inheritdoc/>
+            public void SetFirst(TElement element) => _list.SetFirst(element);
+
+            /// <inheritdoc/>
+            public void SetLast(TElement element) => _list.SetLast(element);
+
+            /// <inheritdoc/>
+            public void SetSize(TElement size) => _list.SetSize(size);
         }
     }
 }

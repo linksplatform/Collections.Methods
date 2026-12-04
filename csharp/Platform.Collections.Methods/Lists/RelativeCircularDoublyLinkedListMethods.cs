@@ -35,16 +35,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachBefore(TElement headElement, TElement baseElement, TElement newElement)
         {
-            var baseElementPrevious = GetPrevious(baseElement);
-            SetPrevious(newElement, baseElementPrevious);
-            SetNext(newElement, baseElement);
-            if ((baseElement == GetFirst(headElement)))
-            {
-                SetFirst(headElement, newElement);
-            }
-            SetNext(baseElementPrevious, newElement);
-            SetPrevious(baseElement, newElement);
-            IncrementSize(headElement);
+            var list = new Forwarder(this);
+            RelativeCircularDoublyLinkedListExtensions.AttachBefore(ref list, headElement, baseElement, newElement);
         }
 
         /// <summary>
@@ -65,16 +57,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachAfter(TElement headElement, TElement baseElement, TElement newElement)
         {
-            var baseElementNext = GetNext(baseElement);
-            SetPrevious(newElement, baseElement);
-            SetNext(newElement, baseElementNext);
-            if ((baseElement == GetLast(headElement)))
-            {
-                SetLast(headElement, newElement);
-            }
-            SetPrevious(baseElementNext, newElement);
-            SetNext(baseElement, newElement);
-            IncrementSize(headElement);
+            var list = new Forwarder(this);
+            RelativeCircularDoublyLinkedListExtensions.AttachAfter(ref list, headElement, baseElement, newElement);
         }
 
         /// <summary>
@@ -91,19 +75,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachAsFirst(TElement headElement, TElement element)
         {
-            var first = GetFirst(headElement);
-            if (first == TElement.Zero)
-            {
-                SetFirst(headElement, element);
-                SetLast(headElement, element);
-                SetPrevious(element, element);
-                SetNext(element, element);
-                IncrementSize(headElement);
-            }
-            else
-            {
-                AttachBefore(headElement, first, element);
-            }
+            var list = new Forwarder(this);
+            RelativeCircularDoublyLinkedListExtensions.AttachAsFirst(ref list, headElement, element);
         }
 
         /// <summary>
@@ -120,15 +93,8 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void AttachAsLast(TElement headElement, TElement element)
         {
-            var last = GetLast(headElement);
-            if (last == TElement.Zero)
-            {
-                AttachAsFirst(headElement, element);
-            }
-            else
-            {
-                AttachAfter(headElement, last, element);
-            }
+            var list = new Forwarder(this);
+            RelativeCircularDoublyLinkedListExtensions.AttachAsLast(ref list, headElement, element);
         }
 
         /// <summary>
@@ -145,29 +111,57 @@ namespace Platform.Collections.Methods.Lists
         /// </param>
         public void Detach(TElement headElement, TElement element)
         {
-            var elementPrevious = GetPrevious(element);
-            var elementNext = GetNext(element);
-            if (elementNext == element)
-            {
-                SetFirst(headElement, TElement.Zero);
-                SetLast(headElement, TElement.Zero);
-            }
-            else
-            {
-                SetNext(elementPrevious, elementNext);
-                SetPrevious(elementNext, elementPrevious);
-                if ((element == GetFirst(headElement)))
-                {
-                    SetFirst(headElement, elementNext);
-                }
-                if ((element == GetLast(headElement)))
-                {
-                    SetLast(headElement, elementPrevious);
-                }
-            }
-            SetPrevious(element, TElement.Zero);
-            SetNext(element, TElement.Zero);
-            DecrementSize(headElement);
+            var list = new Forwarder(this);
+            RelativeCircularDoublyLinkedListExtensions.Detach(ref list, headElement, element);
+        }
+
+        /// <summary>
+        /// <para>Forwards the accessors of <see cref="IRelativeCircularDoublyLinkedListMethods{TElement}"/> to the abstract members of this class, so that <see cref="RelativeCircularDoublyLinkedListExtensions"/> serves this class too (dynamic polymorphism).</para>
+        /// <para>Перенаправляет методы доступа <see cref="IRelativeCircularDoublyLinkedListMethods{TElement}"/> абстрактным членам этого класса, чтобы <see cref="RelativeCircularDoublyLinkedListExtensions"/> обслуживал и этот класс (динамический полиморфизм).</para>
+        /// </summary>
+        private readonly struct Forwarder : IRelativeCircularDoublyLinkedListMethods<TElement>
+        {
+            private readonly RelativeCircularDoublyLinkedListMethods<TElement> _list;
+
+            /// <summary>
+            /// <para>Creates a forwarder to the methods of the list.</para>
+            /// <para>Создаёт перенаправитель к методам списка.</para>
+            /// </summary>
+            /// <param name="list">
+            /// <para>The list whose abstract members are called.</para>
+            /// <para>Список, абстрактные члены которого вызываются.</para>
+            /// </param>
+            public Forwarder(RelativeCircularDoublyLinkedListMethods<TElement> list) => _list = list;
+
+            /// <inheritdoc/>
+            public TElement GetPrevious(TElement element) => _list.GetPrevious(element);
+
+            /// <inheritdoc/>
+            public TElement GetNext(TElement element) => _list.GetNext(element);
+
+            /// <inheritdoc/>
+            public void SetPrevious(TElement element, TElement previous) => _list.SetPrevious(element, previous);
+
+            /// <inheritdoc/>
+            public void SetNext(TElement element, TElement next) => _list.SetNext(element, next);
+
+            /// <inheritdoc/>
+            public TElement GetFirst(TElement headElement) => _list.GetFirst(headElement);
+
+            /// <inheritdoc/>
+            public TElement GetLast(TElement headElement) => _list.GetLast(headElement);
+
+            /// <inheritdoc/>
+            public TElement GetSize(TElement headElement) => _list.GetSize(headElement);
+
+            /// <inheritdoc/>
+            public void SetFirst(TElement headElement, TElement element) => _list.SetFirst(headElement, element);
+
+            /// <inheritdoc/>
+            public void SetLast(TElement headElement, TElement element) => _list.SetLast(headElement, element);
+
+            /// <inheritdoc/>
+            public void SetSize(TElement headElement, TElement size) => _list.SetSize(headElement, size);
         }
     }
 }
