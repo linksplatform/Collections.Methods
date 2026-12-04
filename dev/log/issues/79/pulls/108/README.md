@@ -106,6 +106,29 @@ passed by value would lose it).
     `Detach` and similar). The precise mode still lists the destructor of the
     recursionless tree under its gcc attach and detach; it has no indirect
     call, so the counts are exact.
+* The Benchmarks run 47313973178 (.NET 8) measured the abstract C# list
+  classes 1.4 to 2 times slower than on `main`.
+  `experiments/csharp-list-forwarder-regression` reproduced it locally on .NET
+  8 (absolute circular list, N = 1000: 11–13 μs on `main`, 20–23 μs here).
+  With dynamic PGO the JIT devirtualizes each accessor call behind a type
+  guard. On `main` the algorithm was an instance method, so `this` stayed in a
+  register. Here the algorithm took the forwarder by reference, so before each
+  guard the JIT reloaded the class from the forwarder and its method table
+  from the class (the array stores of the storage might alias the forwarder),
+  and the class wrapper made one more call; `DOTNET_JitDisasm` showed both.
+  The list algorithms are now `AggressiveInlining`, so each inlines into its
+  class wrapper. The absolute lists became faster than on `main` (7.9–8.3 μs
+  and 6.6–8.9 μs against 11–13 μs and 10.4–13 μs), and the relative lists
+  stayed within the noise of `main`.
+* The same reload remains in the abstract tree classes, which that run
+  measured 1.02 to 1.21 times slower than on `main`. Their algorithms call
+  helpers that take the forwarder by reference, so inlining the entry points
+  cannot remove it; inlining the attach and detach cores of the AVL and the
+  recursionless trees made the AVL tree slower and was reverted. The
+  experiment measures the tree classes at 0.97 to 1.09 times their time on
+  `main` (the median of 3 to 5 alternating runs at N = 1000 and 100000). This
+  is the cost of sharing one implementation with the structs, which have no
+  forwarder; it stays unresolved.
 * No test proved a bug in the existing algorithms of either language, so the
   library code needed no fix beyond the changes above.
 

@@ -13,8 +13,8 @@ for tree in "$main_tree" "$repo"; do
 done
 for method in SizeBalancedTree RecursionlessSizeBalancedTree SizedAndThreadedAVLBalancedTree; do
   for tree in "$main_tree" "$repo"; do
-    name=main
-    [ "$tree" = "$repo" ] && name=head
+    name="main"
+    [ "$tree" = "$repo" ] && name="head"
     work=$(mktemp -d)
     (cd "$work" && DOTNET_ROOT=$dotnet8_root "$dotnet8_root/dotnet" \
       "$tree/csharp/Platform.Collections.Methods.Benchmarks/bin/Release/net8/Platform.Collections.Methods.Benchmarks.dll" \

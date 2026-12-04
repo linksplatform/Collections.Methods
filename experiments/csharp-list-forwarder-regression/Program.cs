@@ -2,10 +2,12 @@ using System;
 using System.Diagnostics;
 using System.Linq;
 using Platform.Collections.Methods.Lists;
+using Platform.Collections.Methods.Tests;
+using Platform.Collections.Methods.Trees;
 
-// Usage: dotnet run -c Release -- circular|open|relative-circular|relative-open [N] [rounds]
+// Usage: dotnet run -c Release -- circular|open|relative-circular|relative-open|sbt|recursionless|avl [N] [rounds]
 // Prints the median and the minimum time of one attach-and-detach pass over N
-// elements of one list, after a warm-up long enough for tiered compilation and
+// elements of one list or tree (the trees take the random orders of TreeBenchmarks), after a warm-up long enough for tiered compilation and
 // dynamic PGO to produce the final code. Each process measures one list, as
 // BenchmarkDotNet does: the two lists share a base class, so a process that ran
 // both would give its call sites two receiver types and change what PGO sees.
@@ -18,13 +20,17 @@ IList list = kind switch
     "open" => new OpenList(n + 1),
     "relative-circular" => new RelativeList(new RelativeCircularList(n + 1, 1)),
     "relative-open" => new RelativeList(new RelativeOpenList(n + 1, 1)),
+    "sbt" => TreeList.Create(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate(), n),
+    "recursionless" => TreeList.Create(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate(), n),
+    "avl" => TreeList.Create(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate(), n),
     _ => throw new ArgumentException($"Unknown list kind {kind}."),
 };
 Measure(kind, list, n, rounds);
 
 static void Measure(string name, IList list, int n, int rounds)
 {
-    var passes = Math.Max(1, 2_000_000 / n);
+    // A tree pass takes about a hundred times as long as a list pass.
+    var passes = Math.Max(1, (list is TreeList ? 20_000 : 2_000_000) / n);
     var warmup = Stopwatch.StartNew();
     while (warmup.ElapsedMilliseconds < 3000)
     {
@@ -73,6 +79,37 @@ class RelativeList : IList
     public uint Size => _list.SizeOf(0);
     public void AttachAsLast(uint element) => _list.AttachAsLast(0, element);
     public void Detach(uint element) => _list.Detach(0, element);
+}
+
+// Adapts a tree of the library tests to IList: element i attaches the i-th node of
+// one repeatable random order and detaches the i-th node of another, as the
+// Random order of TreeBenchmarks does; Size returns the root after the attaches.
+class TreeList : IList
+{
+    private readonly SizedBinaryTreeMethodsBase<uint> _tree;
+    private readonly uint[] _attach;
+    private readonly uint[] _detach;
+    private uint _root;
+    private TreeList(SizedBinaryTreeMethodsBase<uint> tree, int n)
+    {
+        _tree = tree;
+        var nodes = Enumerable.Range(1, n).Select(node => (uint)node).ToArray();
+        var random = new Random(115);
+        _attach = nodes.OrderBy(_ => random.Next()).ToArray();
+        _detach = nodes.OrderBy(_ => random.Next()).ToArray();
+    }
+    // The storages hand out the nodes 1 to n in order.
+    public static TreeList Create<TTree>(TTree tree, Func<TTree, uint> allocate, int n) where TTree : SizedBinaryTreeMethodsBase<uint>
+    {
+        for (var i = 0; i < n; i++)
+        {
+            allocate(tree);
+        }
+        return new TreeList(tree, n);
+    }
+    public uint Size => _root;
+    public void AttachAsLast(uint element) => _tree.Attach(ref _root, _attach[element - 1]);
+    public void Detach(uint element) => _tree.Detach(ref _root, _detach[element - 1]);
 }
 
 interface IRelativeList
