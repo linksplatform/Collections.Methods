@@ -1,6 +1,7 @@
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/93884a3e5b184aafbf9e900369766972)](https://app.codacy.com/gh/linksplatform/Collections.Methods?utm_source=github.com&utm_medium=referral&utm_content=linksplatform/Collections.Methods&utm_campaign=Badge_Grade_Settings)
 [![CodeFactor](https://www.codefactor.io/repository/github/linksplatform/collections.methods/badge)](https://www.codefactor.io/repository/github/linksplatform/collections.methods)
 [![CodeQL](https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml)
+[![XML documentation](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml)
 
 | [![Actions Status](https://github.com/linksplatform/Collections.Methods/workflows/csharp/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions?workflow=csharp) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods) | C# |
 | --- | --- | --- |
@@ -34,6 +35,36 @@ The
 builds the DocFX site on every pull request and publishes it from `main`,
 including the
 [API documentation PDF](https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.Documentation.pdf).
+
+The
+[C++ API documentation](https://linksplatform.github.io/Collections.Methods/cpp/)
+is generated from the same comments by Doxygen. The
+[XML documentation workflow](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml)
+builds and validates it on every pull request and publishes it from `main`.
+
+Every public and protected C# and C++ type and member, in the libraries, tests,
+benchmarks and examples, has XML documentation comments with an English and a
+Russian `<para>`. The
+[XML documentation workflow](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml)
+keeps it so:
+
+* `node .github/scripts/check-xml-docs.mjs` checks that every `///` comment is
+  well-formed XML with a `<summary>`, that every `<summary>`, `<param>`,
+  `<typeparam>`, `<returns>` and `<remarks>` has an English and then a Russian
+  paragraph, and that every generic type parameter has a `<typeparam>`;
+* `.github/scripts/check-doxygen-coverage.sh` runs the pinned Doxygen release
+  with the repository
+  [`Doxyfile`](https://github.com/linksplatform/Collections.Methods/blob/main/Doxyfile)
+  and fails on any undocumented element, parameter or return value;
+* `.github/scripts/build-cpp-docs.sh` builds the C++ API documentation, failing
+  on any Doxygen warning, with `.github/scripts/doxygen-para-filter.mjs` keeping
+  the English and the Russian descriptions of parameters and return values on
+  separate lines, and `.github/scripts/validate-cpp-docs.sh` checks its pages,
+  including those descriptions, before they are uploaded and again before they
+  are published.
+
+Every C# project also sets `GenerateDocumentationFile`, so
+`dotnet build -warnaserror` fails on a missing comment (CS1591).
 
 ## Depend on
 

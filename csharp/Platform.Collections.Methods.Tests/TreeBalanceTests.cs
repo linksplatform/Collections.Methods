@@ -14,13 +14,41 @@ namespace Platform.Collections.Methods.Tests
     {
         private const int N = 2048;
 
+        /// <summary>
+        /// <para>The names of the three tree implementations that the theories check.</para>
+        /// <para>Названия трёх реализаций деревьев, которые проверяют теории.</para>
+        /// </summary>
+        /// <value>
+        /// <para>One row with one tree name for each tree.</para>
+        /// <para>По одной строке с одним названием дерева на каждое дерево.</para>
+        /// </value>
         public static IEnumerable<object[]> Trees => new[] { new object[] { "SizeBalancedTree" }, new object[] { "RecursionlessSizeBalancedTree" }, new object[] { "SizedAndThreadedAVLBalancedTree" } };
 
+        /// <summary>
+        /// <para>Every tree name from <see cref="Trees"/> combined with every key order that the attach theory uses.</para>
+        /// <para>Каждое название дерева из <see cref="Trees"/> в сочетании с каждым порядком ключей, который использует теория присоединения.</para>
+        /// </summary>
+        /// <value>
+        /// <para>Rows of a tree name and a workload name.</para>
+        /// <para>Строки из названия дерева и названия нагрузки.</para>
+        /// </value>
         public static IEnumerable<object[]> TreesAndWorkloads =>
             from tree in Trees
             from workload in new[] { "Ascending", "Descending", "Random", "InterleavedHotAndCold", "InterleavedHotAndColdMirrored", "AlternatingEnds" }
             select new object[] { tree[0], workload };
 
+        /// <summary>
+        /// <para>After every attach of the workload the tree is not higher than <see cref="MaximumHeight(int)"/> allows, and a size balanced tree also keeps its sizes and properties.</para>
+        /// <para>После каждого присоединения нагрузки дерево не выше, чем допускает <see cref="MaximumHeight(int)"/>, а дерево, сбалансированное по размеру, также сохраняет свои размеры и свойства.</para>
+        /// </summary>
+        /// <param name="treeName">
+        /// <para>The name of the tree from <see cref="Trees"/>.</para>
+        /// <para>Название дерева из <see cref="Trees"/>.</para>
+        /// </param>
+        /// <param name="workload">
+        /// <para>The name of the key order: ascending, descending, random, keys from two ranges in turn in either direction, or keys from both ends of a range in turn.</para>
+        /// <para>Название порядка ключей: возрастающий, убывающий, случайный, ключи из двух диапазонов по очереди в любом направлении или ключи с обоих концов диапазона по очереди.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(TreesAndWorkloads))]
         public static void AttachKeepsHeightNearOptimal(string treeName, string workload)
@@ -33,6 +61,14 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>Detaching all but 8 of the nodes from the small end, which moves all the weight to one side of the root, keeps the height within <see cref="MaximumHeight(int)"/> after every detach.</para>
+        /// <para>Отсоединение всех узлов, кроме 8, начиная с меньшего конца, которое переносит весь вес на одну сторону от корня, сохраняет высоту в пределах <see cref="MaximumHeight(int)"/> после каждого отсоединения.</para>
+        /// </summary>
+        /// <param name="treeName">
+        /// <para>The name of the tree from <see cref="Trees"/>.</para>
+        /// <para>Название дерева из <see cref="Trees"/>.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(Trees))]
         public static void DetachKeepsHeightNearOptimal(string treeName)
@@ -50,6 +86,14 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>Random attaches and detaches, mostly growing the tree in the first half and mostly shrinking it in the second half, keep the height within <see cref="MaximumHeight(int)"/> after every operation.</para>
+        /// <para>Случайные присоединения и отсоединения, которые в первой половине в основном наращивают дерево, а во второй в основном уменьшают его, сохраняют высоту в пределах <see cref="MaximumHeight(int)"/> после каждой операции.</para>
+        /// </summary>
+        /// <param name="treeName">
+        /// <para>The name of the tree from <see cref="Trees"/>.</para>
+        /// <para>Название дерева из <see cref="Trees"/>.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(Trees))]
         public static void RandomChurnKeepsHeightNearOptimal(string treeName)
@@ -81,6 +125,10 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>The recursive and the recursionless size balanced trees build exactly the same links and sizes for the same random mix of attaches and detaches.</para>
+        /// <para>Рекурсивное и нерекурсивное деревья, сбалансированные по размеру, строят в точности одинаковые ссылки и размеры при одном и том же случайном сочетании присоединений и отсоединений.</para>
+        /// </summary>
         [Fact]
         public static void RecursiveAndRecursionlessTreesHaveTheSameShape()
         {
@@ -110,6 +158,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(recursive.Shape(), recursionless.Shape());
         }
 
+        /// <summary>
+        /// <para>Both size balanced trees combined with both operations: attach and detach.</para>
+        /// <para>Оба дерева, сбалансированных по размеру, в сочетании с обеими операциями: присоединением и отсоединением.</para>
+        /// </summary>
+        /// <value>
+        /// <para>Rows of a tree name and <see langword="true"/> for attach or <see langword="false"/> for detach.</para>
+        /// <para>Строки из названия дерева и <see langword="true"/> для присоединения или <see langword="false"/> для отсоединения.</para>
+        /// </value>
         public static IEnumerable<object[]> SizeBalancedTreesAndOperations =>
             from tree in new[] { "SizeBalancedTree", "RecursionlessSizeBalancedTree" }
             from attach in new[] { true, false }
@@ -119,6 +175,14 @@ namespace Platform.Collections.Methods.Tests
         /// <para>A tree built by other code (here a path of right children, as older versions could build) is rebuilt by the first operation that finds a too long path.</para>
         /// <para>Дерево, построенное другим кодом (здесь путь из правых потомков, как могли строить старые версии), перестраивается первой операцией, нашедшей слишком длинный путь.</para>
         /// </summary>
+        /// <param name="treeName">
+        /// <para>"SizeBalancedTree" or "RecursionlessSizeBalancedTree".</para>
+        /// <para>"SizeBalancedTree" или "RecursionlessSizeBalancedTree".</para>
+        /// </param>
+        /// <param name="attach">
+        /// <para><see langword="true"/> to attach the next key to the path; <see langword="false"/> to detach its last node.</para>
+        /// <para><see langword="true"/>, чтобы присоединить к пути следующий ключ; <see langword="false"/>, чтобы отсоединить его последний узел.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(SizeBalancedTreesAndOperations))]
         public static void TreesBuiltByOtherCodeAreRebuilt(string treeName, bool attach)
@@ -148,12 +212,12 @@ namespace Platform.Collections.Methods.Tests
 
         private sealed class ChainedSizeBalancedTree : InspectableSizeBalancedTree<uint>
         {
-            public ChainedSizeBalancedTree(uint count) : base((int)count + 2) => Root = BuildChain(count, Allocate, SetLeft, SetRight, SetSize);
+            public ChainedSizeBalancedTree(uint count) : base((int)count + 2) { Root = BuildChain(count, Allocate, SetLeft, SetRight, SetSize); }
         }
 
         private sealed class ChainedRecursionlessSizeBalancedTree : InspectableRecursionlessSizeBalancedTree<uint>
         {
-            public ChainedRecursionlessSizeBalancedTree(uint count) : base((int)count + 2) => Root = BuildChain(count, Allocate, SetLeft, SetRight, SetSize);
+            public ChainedRecursionlessSizeBalancedTree(uint count) : base((int)count + 2) { Root = BuildChain(count, Allocate, SetLeft, SetRight, SetSize); }
         }
 
         private static uint BuildChain(uint count, Func<uint> allocate, Action<uint, uint> setLeft, Action<uint, uint> setRight, Action<uint, uint> setSize)
@@ -236,9 +300,19 @@ namespace Platform.Collections.Methods.Tests
         /// <para>Наибольшее число уровней, которое может иметь АВЛ-дерево или дерево, сбалансированное по размеру, с указанным числом узлов.</para>
         /// </summary>
         /// <remarks>
-        /// The sparsest tree of each kind with h levels has m(h) = m(h - 1) + m(h - 2) + 1 nodes, where m(1) = 1 and m(2) = 2,
-        /// so both kinds are at most about 1.44 * log2(n) levels high.
+        /// <para>The sparsest tree of each kind with h levels has m(h) = m(h - 1) + m(h - 2) + 1 nodes, where m(1) = 1 and m(2) = 2,
+        /// so both kinds are at most about 1.44 * log2(n) levels high.</para>
+        /// <para>Самое разреженное дерево каждого вида с h уровнями имеет m(h) = m(h - 1) + m(h - 2) + 1 узлов, где m(1) = 1 и m(2) = 2,
+        /// поэтому высота деревьев обоих видов не больше примерно 1.44 * log2(n) уровней.</para>
         /// </remarks>
+        /// <param name="count">
+        /// <para>The number of nodes in the tree.</para>
+        /// <para>Число узлов в дереве.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The largest h for which m(h) does not exceed <paramref name="count"/>; zero for an empty tree.</para>
+        /// <para>Наибольшее h, при котором m(h) не превышает <paramref name="count"/>; ноль для пустого дерева.</para>
+        /// </returns>
         public static int MaximumHeight(int count)
         {
             var height = 0;
@@ -273,7 +347,10 @@ namespace Platform.Collections.Methods.Tests
 
             bool Contains(uint key);
 
-            /// <summary>The root followed by the left child, the right child and the size of every node.</summary>
+            /// <summary>
+            /// <para>The root followed by the left child, the right child and the size of every node.</para>
+            /// <para>Корень, за которым следуют левый потомок, правый потомок и размер каждого узла.</para>
+            /// </summary>
             string Shape();
         }
 

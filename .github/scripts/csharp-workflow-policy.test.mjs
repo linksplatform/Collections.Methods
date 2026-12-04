@@ -149,7 +149,7 @@ test("builds PDF and API documentation in parallel before publishing both", () =
   const deploy = jobs.get("deployDocumentation");
   assert.match(deploy, /needs: \[findChangedCsFiles, publishDocumentation\]/);
   assert.match(deploy, /github\.event_name == 'push'/);
-  assert.match(deploy, /publish-csharp-docs\.sh/);
+  assert.match(deploy, /publish-docs\.sh _site csharp/);
   assert.match(deploy, /fetch-depth: 0/);
   assert.match(deploy, /GITHUB_SHA=refs\/remotes\/origin\/main node .*plan-ci\.mjs/);
   assert.match(deploy, /name: Publish documentation to gh-pages\n *if: .*steps\.publication\.outputs\.documentation == 'false'/);
@@ -160,6 +160,8 @@ test("validates generated API pages before upload and after download", () => {
   const publisher = jobs.get("publishDocumentation");
 
   assert.match(documentation, /docfx" docfx\.json --warningsAsErrors/);
+  // A slow README badge must not time out the PDF rendering of the README page.
+  assert.match(documentation, /DOCFX_PDF_TIMEOUT: '120000'/);
   assert.match(documentation, /validate-csharp-docs\.sh _site/);
   assert.match(publisher, /validate-csharp-docs\.sh _site/);
 });

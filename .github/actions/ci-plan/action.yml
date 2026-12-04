@@ -16,6 +16,9 @@ outputs:
   badges:
     description: Validate README, evidence and docs Markdown and benchmark results
     value: ${{ steps.plan.outputs.badges }}
+  xmlDocs:
+    description: Check the XML documentation of the C# and C++ sources
+    value: ${{ steps.plan.outputs.xmlDocs }}
 runs:
   using: composite
   steps:

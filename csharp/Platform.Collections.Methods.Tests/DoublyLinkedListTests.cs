@@ -14,6 +14,14 @@ namespace Platform.Collections.Methods.Tests
         private const int Capacity = 64;
         private const int Heads = 3;
 
+        /// <summary>
+        /// <para>The names of the four doubly linked list implementations that the theories check.</para>
+        /// <para>Названия четырёх реализаций двусвязных списков, которые проверяют теории.</para>
+        /// </summary>
+        /// <value>
+        /// <para>One row with one list name for each list: absolute circular, absolute open, relative circular and relative open.</para>
+        /// <para>По одной строке с одним названием списка на каждый список: абсолютный кольцевой, абсолютный открытый, относительный кольцевой и относительный открытый.</para>
+        /// </value>
         public static IEnumerable<object[]> Lists => new[]
         {
             new object[] { "AbsoluteCircular" },
@@ -22,6 +30,14 @@ namespace Platform.Collections.Methods.Tests
             new object[] { "RelativeOpen" },
         };
 
+        /// <summary>
+        /// <para>20000 random attaches as first, as last, before, after and detaches keep the size, the first and the last elements and the links of every element equal to those of a reference list; a detached element of an open list has no links, and every operation is used more than 1000 times.</para>
+        /// <para>20000 случайных присоединений в начало, в конец, перед элементом, после элемента и отсоединений сохраняют размер, первый и последний элементы и ссылки каждого элемента равными таковым эталонного списка; у отсоединённого элемента открытого списка нет ссылок, а каждая операция используется более 1000 раз.</para>
+        /// </summary>
+        /// <param name="listName">
+        /// <para>The name of the list from <see cref="Lists"/>; the relative lists are checked with three heads that share the elements.</para>
+        /// <para>Название списка из <see cref="Lists"/>; относительные списки проверяются с тремя головами, которые делят между собой элементы.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(Lists))]
         public static void EveryOperationKeepsTheListConsistent(string listName)
@@ -92,6 +108,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.All(operations, count => Assert.True(count > 1000));
         }
 
+        /// <summary>
+        /// <para>The only element of a circular list is its own previous and next element, the only element of an open list has no previous and next elements, and a list that becomes empty can be filled again.</para>
+        /// <para>Единственный элемент кольцевого списка является своим собственным предыдущим и следующим элементом, у единственного элемента открытого списка нет предыдущего и следующего элементов, а опустевший список можно заполнить снова.</para>
+        /// </summary>
+        /// <param name="listName">
+        /// <para>The name of the list from <see cref="Lists"/>.</para>
+        /// <para>Название списка из <see cref="Lists"/>.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(Lists))]
         public static void SingleElementListsAreLinkedToThemselvesOrToNothing(string listName)

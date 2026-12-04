@@ -13,6 +13,14 @@ namespace Platform.Collections.Methods.Tests
     {
         private const int Nodes = 1000;
 
+        /// <summary>
+        /// <para>The names of the three tree implementations that the theory checks.</para>
+        /// <para>Названия трёх реализаций деревьев, которые проверяет теория.</para>
+        /// </summary>
+        /// <value>
+        /// <para>One row with one tree name for each tree.</para>
+        /// <para>По одной строке с одним названием дерева на каждое дерево.</para>
+        /// </value>
         public static IEnumerable<object[]> Trees => new[]
         {
             new object[] { "SizeBalancedTree" },
@@ -20,6 +28,14 @@ namespace Platform.Collections.Methods.Tests
             new object[] { "SizedAndThreadedAVLBalancedTree" },
         };
 
+        /// <summary>
+        /// <para>Once the code has run once, attaching 1000 nodes in a scattered order and detaching them all again allocates no managed memory on the current thread and leaves the tree empty.</para>
+        /// <para>После первого прогона кода присоединение 1000 узлов в разбросанном порядке и повторное отсоединение их всех не выделяет управляемую память в текущем потоке и оставляет дерево пустым.</para>
+        /// </summary>
+        /// <param name="name">
+        /// <para>The name of the tree from <see cref="Trees"/>.</para>
+        /// <para>Название дерева из <see cref="Trees"/>.</para>
+        /// </param>
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
         [Theory(Skip = "The validation prints and checks every tree, which allocates.")]
 #else
