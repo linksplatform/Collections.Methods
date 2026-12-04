@@ -8,8 +8,10 @@ import { join } from "node:path";
 import test from "node:test";
 
 // Reproduce skipped fallback slots in the real parser without compiling C++.
+// The source URL is fixed; fixture paths below belong to a private temporary directory.
+// eslint-disable-next-line security/detect-non-literal-fs-filename
 const script = readFileSync(new URL("../../cpp/check-dispatch.sh", import.meta.url), "utf8");
-const [, program] = script.match(/  awk -v pattern=.*? '\n([\s\S]+?)' "\$work\/\$dispatch\.symbols"/);
+const [, program] = script.match(/ {2}awk -v pattern=.*? '\n([\s\S]+?)' "\$work\/\$dispatch\.symbols"/);
 
 for (const addedInstruction of ["", " c: add %r10,%r11\n"]) {
   test(`follows every loaded slot in the fallback with ${addedInstruction ? "one" : "no"} added offset`, { timeout: 10_000 }, () => {
@@ -19,7 +21,9 @@ for (const addedInstruction of ["", " c: add %r10,%r11\n"]) {
       const relocations = join(directory, "relocations");
       const assembly = join(directory, "assembly");
       const trace = join(directory, "trace");
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       writeFileSync(symbols, "0000000000000000  w O .data.rel.ro.vtable\t0000000000000030 vtable\n");
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       writeFileSync(relocations, [
         "RELOCATION RECORDS FOR [.data.rel.ro.vtable]:",
         "0000000000000008 R_X86_64_64 typeInfo",
@@ -29,6 +33,7 @@ for (const addedInstruction of ["", " c: add %r10,%r11\n"]) {
       ].join("\n"));
       // No instruction identifies %r9 as a vtable pointer. The register call
       // must therefore visit both loaded slots, regardless of added offsets.
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       writeFileSync(assembly, [
         "0000000000000000 <ProbeVtable>:",
         " 0: R_X86_64_PC32 vtable-0x4",
@@ -50,6 +55,7 @@ for (const addedInstruction of ["", " c: add %r10,%r11\n"]) {
       ], { encoding: "utf8" });
       assert.equal(result.status, 0, result.stderr);
       assert.equal(result.stdout.trim(), "ProbeAttach 3 3");
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       const reached = readFileSync(trace, "utf8");
       assert.match(reached, /ProbeAttach: 1 in firstSlot/);
       assert.match(reached, /ProbeAttach: 1 in secondSlot/);

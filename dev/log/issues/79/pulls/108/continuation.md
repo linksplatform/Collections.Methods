@@ -86,6 +86,12 @@ makes both tests pass. They run in the existing C++ package CI job, without
 compiling anything. All 18 focused dispatch/build/workflow tests pass locally.
 The existing real GCC and Clang probes also run in CI on the corrected parser.
 
+Codacy then reported a repeated-space regex and five nonliteral-file warnings
+in the new regression test. The regex now uses an explicit count. Each file
+warning has a narrow ESLint annotation: the source URL is constant and every
+fixture path is constructed inside the test's private temporary directory,
+with no external input. Both regression cases still pass.
+
 The PR was marked ready after its title and description were rewritten. On
 `249f5a2`, Codacy, CodeQL, C# tests/validation/coverage, all documentation and
 workflow checks, C++ coverage/package checks and GCC/Clang/MSVC tests pass.
