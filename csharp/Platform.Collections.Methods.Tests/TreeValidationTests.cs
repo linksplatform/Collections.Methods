@@ -168,6 +168,11 @@ namespace Platform.Collections.Methods.Tests
             // A single node is always valid.
             tree.SetNode(3, 0, false, 0, false, 1, 0);
             tree.ValidateTree(3);
+            // Two nodes with the same key break the strict order too: the nodes 2 and 3 share the key 1.
+            var halfKeyTree = new HalfKeyAVLTree();
+            halfKeyTree.SetNode(2, 0, false, 3, true, 2, 1);
+            halfKeyTree.SetNode(3, 2, false, 0, false, 1, 0);
+            Assert.Equal("Nodes 2 and 3 are not in order.", Message(() => halfKeyTree.ValidateTree(2)));
         }
 
         private static InspectableSizedAndThreadedAVLBalancedTree<uint> CreatePerfectAVLTree()
@@ -210,6 +215,15 @@ namespace Platform.Collections.Methods.Tests
             }
             var tree = new InspectableSizeBalancedTree<uint>(capacity);
             return (tree, tree.SetNode);
+        }
+
+        private sealed class HalfKeyAVLTree : InspectableSizedAndThreadedAVLBalancedTree<uint>
+        {
+            public HalfKeyAVLTree() : base(4) { }
+
+            protected override bool FirstIsToTheLeftOfSecond(uint first, uint second) => first / 2 < second / 2;
+
+            protected override bool FirstIsToTheRightOfSecond(uint first, uint second) => first / 2 > second / 2;
         }
     }
 }
