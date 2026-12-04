@@ -183,6 +183,115 @@
         /// <para>Тестируемое нерекурсивное дерево, сбалансированное по размеру.</para>
         /// </summary>
         using RecursionlessSizeBalanced = InspectableRecursionlessSizeBalancedTree<Capacity, std::uint32_t>;
+
+        /// <summary>
+        /// <para>A size balanced tree with four node slots that counts its attaches with the BeforeAttach and AfterAttach hooks exactly as the protected attachCount field of the C# SizeBalancedTreeMethods does: BeforeAttach increases the counter and AfterAttach resets it to zero when it is greater than one.</para>
+        /// <para>Дерево, сбалансированное по размеру, с четырьмя ячейками для узлов, которое считает присоединения хуками BeforeAttach и AfterAttach точно так же, как защищённое поле attachCount в SizeBalancedTreeMethods на C#: BeforeAttach увеличивает счётчик, а AfterAttach сбрасывает его в ноль, когда он больше единицы.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>The C++ trees do not have the field, because the balancing does not use it and the plain trees stay exactly the size of their nodes and root; a derived tree that needs the counter adds it as here. On the dynamic methods the hooks override the virtual BeforeAttach and AfterAttach, on the static methods the library calls them through CRTP.</para>
+        /// <para>У деревьев C++ нет этого поля, потому что балансировка его не использует, а простые деревья остаются ровно того размера, что их узлы и корень; производное дерево, которому нужен счётчик, добавляет его, как здесь. На динамических методах хуки переопределяют виртуальные BeforeAttach и AfterAttach, на статических библиотека вызывает их через CRTP.</para>
+        /// </remarks>
+        /// <typeparam name="TSelf">
+        /// <para>The derived tree type, the CRTP parameter of the static methods.</para>
+        /// <para>Тип производного дерева, параметр CRTP статических методов.</para>
+        /// </typeparam>
+        /// <typeparam name="TMethods">
+        /// <para>The static or the dynamic size balanced tree methods.</para>
+        /// <para>Статические или динамические методы дерева, сбалансированного по размеру.</para>
+        /// </typeparam>
+        template <typename TSelf, typename TMethods> class TreeWithAttachCounterBase : public SizeBalancedTreeBase<TSelf, 4, std::uint32_t, TMethods>
+        {
+            // Lets the library call the hooks through this->object() of the static methods.
+            friend Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase<TSelf, std::uint32_t>;
+
+            /// <summary>
+            /// <para>The attach counter, as attachCount of the C# trees.</para>
+            /// <para>Счётчик присоединений, как attachCount деревьев C#.</para>
+            /// </summary>
+            protected: int attachCount = 0;
+
+            /// <summary>
+            /// <para>Returns the attach counter.</para>
+            /// <para>Возвращает счётчик присоединений.</para>
+            /// </summary>
+            /// <returns>
+            /// <para>The attach counter.</para>
+            /// <para>Счётчик присоединений.</para>
+            /// </returns>
+            public: int AttachCount() const { return attachCount; }
+
+            /// <summary>
+            /// <para>Increases the attach counter by one at the start of every attach.</para>
+            /// <para>Увеличивает счётчик присоединений на единицу в начале каждого присоединения.</para>
+            /// </summary>
+            protected: void BeforeAttach() { attachCount++; }
+
+            /// <summary>
+            /// <para>Resets the attach counter to zero at the end of an attach when it is greater than one.</para>
+            /// <para>Сбрасывает счётчик присоединений в ноль в конце присоединения, когда он больше единицы.</para>
+            /// </summary>
+            protected: void AfterAttach()
+            {
+                if (attachCount > 1)
+                {
+                    attachCount = 0;
+                }
+            }
+        };
+
+        /// <summary>
+        /// <para>The size balanced tree with the attach counter on the static methods.</para>
+        /// <para>Дерево, сбалансированное по размеру, со счётчиком присоединений на статических методах.</para>
+        /// </summary>
+        class TreeWithAttachCounter : public TreeWithAttachCounterBase<TreeWithAttachCounter, SizeBalancedTreeMethods<TreeWithAttachCounter, std::uint32_t>>
+        {
+        };
+
+        /// <summary>
+        /// <para>The size balanced tree with the attach counter on the dynamic methods.</para>
+        /// <para>Дерево, сбалансированное по размеру, со счётчиком присоединений на динамических методах.</para>
+        /// </summary>
+        class DynamicTreeWithAttachCounter : public TreeWithAttachCounterBase<DynamicTreeWithAttachCounter, Platform::Collections::Methods::Trees::DynamicSizeBalancedTreeMethods<std::uint32_t>>
+        {
+        };
+
+        /// <summary>
+        /// <para>Attaches the nodes 1, 2 and 3 through the tree methods and expects the attach counter to be 0, 1, 0 and 1, as the C# test AttachCounterRemainsAvailableToDerivedTrees does.</para>
+        /// <para>Присоединяет узлы 1, 2 и 3 через методы дерева и ожидает, что счётчик присоединений будет равен 0, 1, 0 и 1, как в тесте C# AttachCounterRemainsAvailableToDerivedTrees.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The tree with the attach counter.</para>
+        /// <para>Дерево со счётчиком присоединений.</para>
+        /// </typeparam>
+        /// <typeparam name="TMethods">
+        /// <para>The methods of the tree, through which the attaches run.</para>
+        /// <para>Методы дерева, через которые выполняются присоединения.</para>
+        /// </typeparam>
+        template <typename TTree, typename TMethods> void AttachCounterIsCountedByTheHooks()
+        {
+            auto storage = std::make_unique<TTree>();
+            TMethods& tree = *storage;
+            ASSERT_EQ(0, storage->AttachCount());
+            tree.Attach(&storage->Root, 1);
+            ASSERT_EQ(1, storage->AttachCount());
+            tree.Attach(&storage->Root, 2);
+            ASSERT_EQ(0, storage->AttachCount());
+            tree.Attach(&storage->Root, 3);
+            ASSERT_EQ(1, storage->AttachCount());
+            ASSERT_EQ(2u, storage->Root);
+        }
+    }
+
+    /// <summary>
+    /// <para>A derived size balanced tree keeps an attach counter with the BeforeAttach and AfterAttach hooks, on the static and the dynamic methods, as the C# trees keep their protected attachCount.</para>
+    /// <para>Производное дерево, сбалансированное по размеру, ведёт счётчик присоединений хуками BeforeAttach и AfterAttach на статических и динамических методах, как деревья C# ведут своё защищённое поле attachCount.</para>
+    /// </summary>
+    TEST(SizeBalancedTreeRotationTests, AttachCounterIsAvailableToDerivedTrees)
+    {
+        using namespace SizeBalancedTreeRotation;
+        AttachCounterIsCountedByTheHooks<TreeWithAttachCounter, SizeBalancedTreeMethods<TreeWithAttachCounter, std::uint32_t>>();
+        AttachCounterIsCountedByTheHooks<DynamicTreeWithAttachCounter, Platform::Collections::Methods::Trees::DynamicSizeBalancedTreeMethods<std::uint32_t>>();
     }
 
     /// <summary>

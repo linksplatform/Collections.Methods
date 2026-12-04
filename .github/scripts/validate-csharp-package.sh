@@ -16,6 +16,9 @@ trap cleanup EXIT
 dotnet restore "$solution" --nologo -warnaserror -p:NuGetAuditMode=all
 dotnet build "$solution" --configuration Release --no-restore --no-incremental --nologo -warnaserror
 dotnet build "$repository_root/experiments/sonar" --configuration Release --nologo -warnaserror
+for project in "$repository_root"/experiments/csharp-*/*.csproj; do
+  dotnet build "$project" --configuration Release --nologo -warnaserror
+done
 for framework in net10.0 net11.0; do
   dotnet test --project "$test_project" --configuration Release --framework "$framework" --no-build --timeout 10m
 done

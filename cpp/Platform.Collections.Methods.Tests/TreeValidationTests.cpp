@@ -1,4 +1,4 @@
-namespace Platform::Collections::Methods::Tests
+﻿namespace Platform::Collections::Methods::Tests
 {
     /// <summary>
     /// <para>Checks that ValidateTree accepts valid trees and reports each broken rule, like g_tree_node_check of GLib.</para>
@@ -29,8 +29,8 @@ namespace Platform::Collections::Methods::Tests
         /// <para>Дерево проходит проверку, когда оно пусто, и после каждого из 64 присоединений и 64 отсоединений в случайном порядке.</para>
         /// </summary>
         /// <typeparam name="TTree">
-        /// <para>The inspectable tree type to test.</para>
-        /// <para>Тип исследуемого дерева для теста.</para>
+        /// <para>The tree type to test: an inspectable tree or a tree on the dynamic methods, whose validation reads the nodes through virtual calls.</para>
+        /// <para>Тип дерева для теста: исследуемое дерево или дерево на динамических методах, проверка которого читает узлы через виртуальные вызовы.</para>
         /// </typeparam>
         template <typename TTree> void ValidTreesPassTheValidation()
         {
@@ -190,6 +190,12 @@ namespace Platform::Collections::Methods::Tests
     TEST(TreeValidationTests, ValidSizeBalancedTreesPassTheValidation) { TreeValidation::ValidTreesPassTheValidation<TreeValidation::SizeBalanced>(); }
 
     TEST(TreeValidationTests, ValidRecursionlessSizeBalancedTreesPassTheValidation) { TreeValidation::ValidTreesPassTheValidation<TreeValidation::RecursionlessSizeBalanced>(); }
+
+    TEST(TreeValidationTests, ValidDynamicAVLTreesPassTheValidation) { TreeValidation::ValidTreesPassTheValidation<DynamicSizedAndThreadedAVLBalancedTree<65, std::uint32_t>>(); }
+
+    TEST(TreeValidationTests, ValidDynamicSizeBalancedTreesPassTheValidation) { TreeValidation::ValidTreesPassTheValidation<DynamicSizeBalancedTree<65, std::uint32_t>>(); }
+
+    TEST(TreeValidationTests, ValidDynamicRecursionlessSizeBalancedTreesPassTheValidation) { TreeValidation::ValidTreesPassTheValidation<DynamicRecursionlessSizeBalancedTree<65, std::uint32_t>>(); }
 
     TEST(TreeValidationTests, EqualKeysOfASizeBalancedTreeAreInOrder) { TreeValidation::EqualKeysOfASizeBalancedTreeAreInOrder<TreeValidation::SizeBalanced>(); }
 

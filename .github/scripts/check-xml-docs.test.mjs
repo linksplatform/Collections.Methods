@@ -89,12 +89,21 @@ test("finds the type parameters of C# and C++ declarations", () => {
   assert.deepEqual(findTypeParameters("public class X<TFirst, TSecond> : Y<TFirst>"), ["TFirst", "TSecond"]);
   assert.deepEqual(findTypeParameters("public static T Max<T>(T first, T second)"), ["T"]);
   assert.deepEqual(findTypeParameters("public Dictionary<int, int> Build(List<int> values)"), []);
+  assert.deepEqual(findTypeParameters("private readonly TElement[] _path = Algorithms.CreatePath<TElement>()"), []);
+  assert.deepEqual(findTypeParameters("public static T Max<T>(T first, T second = default)"), ["T"]);
+  assert.deepEqual(findTypeParameters("public static bool operator ==(X first, X second)"), []);
   assert.deepEqual(findTypeParameters("template <typename TSelf, typename TElement> class X<TSelf, TElement> : public Y"), ["TSelf", "TElement"]);
   assert.deepEqual(
     findTypeParameters("template <template <typename, std::size_t, typename> typename TTree, std::size_t N, typename TElement> class InspectableTree : public Base"),
     ["TTree", "N", "TElement"],
   );
   assert.deepEqual(findTypeParameters("template <typename ...> class X"), []);
+  assert.deepEqual(findTypeParameters("template <typename TFirst, typename... TRest> class X"), ["TFirst"]);
+  assert.deepEqual(
+    findTypeParameters("template <template <typename, std::size_t, typename, typename...> typename TTree, std::size_t N> class InspectableTree : public Base"),
+    ["TTree", "N"],
+  );
+  assert.deepEqual(findTypeParameters("template <std::size_t N, std::size_t Heads> using DynamicList = RelativeList<Methods<std::uint32_t>, N, Heads>;"), ["N", "Heads"]);
   assert.deepEqual(findTypeParameters("template <typename TList> void Check(TList& list)"), ["TList"]);
   assert.deepEqual(
     findTypeParameters("template <template <std::size_t, typename> typename TTree> void RegisterTree(const std::string& name)"),

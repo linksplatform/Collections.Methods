@@ -18,6 +18,7 @@
 #include "Measurement.cpp"
 #include "TreesBenchmark.cpp"
 #include "ListsBenchmark.cpp"
+#include "DispatchBenchmark.cpp"
 
 /// <summary>
 /// <para>Registers and runs the benchmarks of the trees and the lists.</para>
@@ -39,6 +40,7 @@ int main(int argc, char** argv)
 {
     Platform::Collections::Methods::Benchmarks::RegisterTrees();
     Platform::Collections::Methods::Benchmarks::RegisterLists();
+    Platform::Collections::Methods::Benchmarks::RegisterDispatch();
     benchmark::Initialize(&argc, argv);
     if (benchmark::ReportUnrecognizedArguments(argc, argv))
     {

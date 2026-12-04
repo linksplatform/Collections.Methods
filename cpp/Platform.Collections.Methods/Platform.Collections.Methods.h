@@ -19,8 +19,12 @@
 #include "Lists/RelativeDoublyLinkedListMethodsBase.h"
 #include "Lists/RelativeCircularDoublyLinkedListMethods.h"
 #include "Lists/RelativeOpenDoublyLinkedListMethods.h"
+#include "Lists/DynamicAbsoluteDoublyLinkedListMethods.h"
+#include "Lists/DynamicRelativeDoublyLinkedListMethods.h"
 
 #include "Trees/SizedBinaryTreeMethodsBase.h"
 #include "Trees/RecursionlessSizeBalancedTreeMethods.h"
 #include "Trees/SizeBalancedTreeMethods.h"
 #include "Trees/SizedAndThreadedAVLBalancedTreeMethods.h"
+#include "Trees/DynamicSizedBinaryTreeMethods.h"
+#include "Trees/DynamicSizedAndThreadedAVLBalancedTreeMethods.h"

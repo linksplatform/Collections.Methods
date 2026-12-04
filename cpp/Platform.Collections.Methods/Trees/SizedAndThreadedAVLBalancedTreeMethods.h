@@ -192,6 +192,71 @@
         }
 
         /// <summary>
+        /// <para>Returns the text of one node without indentation, as PrintNode(node, sb, level) prints it.</para>
+        /// <para>Возвращает текст одного узла без отступа, как его печатает PrintNode(node, sb, level).</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to print; it must not be zero.</para>
+        /// <para>Печатаемый узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The text of the node.</para>
+        /// <para>Текст узла.</para>
+        /// </returns>
+        public: std::string PrintNode(TElement node) { return base::PrintNode(node); }
+
+        /// <summary>
+        /// <para>Appends the text of one node to the string without indentation.</para>
+        /// <para>Добавляет текст одного узла к строке без отступа.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to print; it must not be zero.</para>
+        /// <para>Печатаемый узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string that receives the text.</para>
+        /// <para>Строка, которая получает текст.</para>
+        /// </param>
+        protected: void PrintNode(TElement node, std::string& sb) { base::PrintNode(node, sb); }
+
+        /// <summary>
+        /// <para>Appends one node to the string as the base method does, and then a space, l if the left link is a child or L if it is a thread, r or R for the right link in the same way, another space and the balance of the node; like g_tree_node_dump of GLib, a thread that points to a node is printed as " &lt;" or " &gt;" followed by that node.</para>
+        /// <para>Добавляет один узел к строке так же, как базовый метод, а затем пробел, l, если левая ссылка — потомок, или L, если она — нить, r или R для правой ссылки таким же образом, ещё один пробел и баланс узла; как в g_tree_node_dump из GLib, нить, указывающая на узел, печатается как " &lt;" или " &gt;" и этот узел.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to print; it must not be zero.</para>
+        /// <para>Печатаемый узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string that receives the text.</para>
+        /// <para>Строка, которая получает текст.</para>
+        /// </param>
+        /// <param name="level">
+        /// <para>The depth of the node, which is the number of tabs before it.</para>
+        /// <para>Глубина узла, равная числу табуляций перед ним.</para>
+        /// </param>
+        protected: void PrintNode(TElement node, std::string& sb, int level)
+        {
+            base::PrintNode(node, sb, level);
+            sb.push_back(' ');
+            sb.push_back(this->object().GetLeftIsChild(node) ? 'l' : 'L');
+            sb.push_back(this->object().GetRightIsChild(node) ? 'r' : 'R');
+            sb.push_back(' ');
+            sb.append(std::to_string(this->object().GetBalance(node)));
+            // Like g_tree_node_dump of GLib: a thread is printed as "<" or ">" followed by the node it points to.
+            if (!this->object().GetLeftIsChild(node) && this->object().GetLeft(node) != 0)
+            {
+                sb.append(" <");
+                sb.append(std::to_string(this->object().GetLeft(node)));
+            }
+            if (!this->object().GetRightIsChild(node) && this->object().GetRight(node) != 0)
+            {
+                sb.append(" >");
+                sb.append(std::to_string(this->object().GetRight(node)));
+            }
+        }
+
+        /// <summary>
         /// <para>Validates the subtree in key order and returns its height. The previous node is the last node visited before.</para>
         /// <para>Проверяет поддерево в порядке ключей и возвращает его высоту. Предыдущий узел — последний посещённый перед ним узел.</para>
         /// </summary>

@@ -23,11 +23,15 @@
     <ClInclude Include="Lists\AbsoluteCircularDoublyLinkedListMethods.h" />
     <ClInclude Include="Lists\AbsoluteDoublyLinkedListMethodsBase.h" />
     <ClInclude Include="Lists\AbsoluteOpenDoublyLinkedListMethods.h" />
+    <ClInclude Include="Lists\DynamicAbsoluteDoublyLinkedListMethods.h" />
     <ClInclude Include="Lists\DoublyLinkedListMethodsBase.h" />
+    <ClInclude Include="Lists\DynamicRelativeDoublyLinkedListMethods.h" />
     <ClInclude Include="Lists\RelativeCircularDoublyLinkedListMethods.h" />
     <ClInclude Include="Lists\RelativeDoublyLinkedListMethodsBase.h" />
     <ClInclude Include="Lists\RelativeOpenDoublyLinkedListMethods.h" />
     <ClInclude Include="Platform.Collections.Methods.h" />
+    <ClInclude Include="Trees\DynamicSizedAndThreadedAVLBalancedTreeMethods.h" />
+    <ClInclude Include="Trees\DynamicSizedBinaryTreeMethods.h" />
     <ClInclude Include="Trees\RecursionlessSizeBalancedTreeMethods.h" />
     <ClInclude Include="Trees\SizeBalancedTreeMethods.h" />
     <ClInclude Include="Trees\SizedAndThreadedAVLBalancedTreeMethods.h" />

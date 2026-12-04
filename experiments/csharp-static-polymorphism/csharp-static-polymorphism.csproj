@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Measures whether C# would gain from static polymorphism: the library's
+       abstract (virtual) list against the same algorithm on a struct storage
+       that a sealed generic class calls without virtual calls. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <Optimize>true</Optimize>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj" />
+  </ItemGroup>
+</Project>

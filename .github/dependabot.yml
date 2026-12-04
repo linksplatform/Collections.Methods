@@ -9,6 +9,10 @@ updates:
       - /csharp/Platform.Collections.Methods.Tests.Console
       - /examples/NuGetConsumer
       - /experiments/sonar
+      - /experiments/csharp-dispatch-benchmarks
+      - /experiments/csharp-list-forwarder-regression
+      - /experiments/csharp-static-polymorphism
+      - /experiments/csharp-static-virtual-design
     cooldown:
       default-days: 7
     schedule:
