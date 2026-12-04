@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""
-Move the C# list algorithms into extension methods (one-off migration).
-
-Moves the bodies of the C# list methods into extension
-methods over structures (static polymorphism) and makes the abstract classes
-call them through a forwarding structure (dynamic polymorphism).
-
-Usage: python3 lists.py <repository root>
-"""
+"""Move the C# list algorithms into extension methods (one-off migration)."""
+# Moves the bodies of the C# list methods into extension
+# methods over structures (static polymorphism) and makes the abstract classes
+# call them through a forwarding structure (dynamic polymorphism).
+#
+# Usage: python3 lists.py <repository root>
 import re
 import sys
 from pathlib import Path

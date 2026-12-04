@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""
-Copy the documented protected abstract members into interfaces (one-off migration).
-
-Copies the documented protected abstract members of the C# abstract classes
-into interfaces that structures implement for static polymorphism.
-
-Usage: python3 interfaces.py <repository root>
-"""
+"""Copy the documented protected abstract members into interfaces (one-off migration)."""
+# Copies the documented protected abstract members of the C# abstract classes
+# into interfaces that structures implement for static polymorphism.
+#
+# Usage: python3 interfaces.py <repository root>
 import re
 import sys
 from pathlib import Path

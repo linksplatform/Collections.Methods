@@ -47,11 +47,8 @@ def signature(declaration):
 
 
 def documentation(path):
-    """
-    Map the signature of every documented member of the file to the lines of its comment.
-
-    The bare crefs of the members of the file are qualified with the type of the file.
-    """
+    """Map the signature of every documented member of the file to the lines of its comment."""
+    # The bare crefs of the members of the file are qualified with the type of the file.
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     declared = next(TYPE.search(line) for line in lines if TYPE.search(line) and not line.strip().startswith("//"))
     type_cref = declared.group(1) + (declared.group(2) or "").replace("<", "{").replace(">", "}")

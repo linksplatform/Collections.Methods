@@ -1,12 +1,9 @@
-"""
-Add type-level SuppressMessage attributes for the Codacy SonarC# findings.
-
-Codacy compiles every C# file on its own, so it does not see the assembly-level
-suppressions of GlobalSuppressions.cs; an attribute on the type is seen. The
-script inserts the attribute before each listed declaration, keeps its
-indentation and adds the using directive of System.Diagnostics.CodeAnalysis.
-Run it from the repository root; it is idempotent.
-"""
+"""Add type-level SuppressMessage attributes for the Codacy SonarC# findings."""
+# Codacy compiles every C# file on its own, so it does not see the assembly-level
+# suppressions of GlobalSuppressions.cs; an attribute on the type is seen. The
+# script inserts the attribute before each listed declaration, keeps its
+# indentation and adds the using directive of System.Diagnostics.CodeAnalysis.
+# Run it from the repository root; it is idempotent.
 
 import re
 import sys

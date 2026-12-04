@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""
-One-off migration of the C# trees to static and dynamic polymorphism, like lists.py for the lists.
-
-For every tree family it moves the bodies of the methods of the abstract class into static generic
-methods over a structure TSelf that implements an interface with instance accessors and static
-virtual members (C# 11), so the algorithms are compiled for the structure without virtual calls
-(static polymorphism, the C# counterpart of the C++ CRTP classes). The abstract class keeps its
-API and calls the same methods through a forwarding structure, whose static members call the
-virtual methods of the class (dynamic polymorphism), so both share one implementation.
-
-Usage: python3 trees.py <repository root>
-"""
+"""Migrate the C# trees to static and dynamic polymorphism (one-off), like lists.py for the lists."""
+# For every tree family it moves the bodies of the methods of the abstract class into static generic
+# methods over a structure TSelf that implements an interface with instance accessors and static
+# virtual members (C# 11), so the algorithms are compiled for the structure without virtual calls
+# (static polymorphism, the C# counterpart of the C++ CRTP classes). The abstract class keeps its
+# API and calls the same methods through a forwarding structure, whose static members call the
+# virtual methods of the class (dynamic polymorphism), so both share one implementation.
+#
+# Usage: python3 trees.py <repository root>
 import re
 import sys
 from dataclasses import dataclass, field

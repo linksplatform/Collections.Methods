@@ -1,10 +1,7 @@
-"""
-Generates the struct test lists of the C# tests from the class test lists.
-
-Every class list of DoublyLinkedLists.cs becomes a struct that implements the
-interface of its kind, so the same theories check the static (struct) and the
-dynamic (class) polymorphism of the list algorithms.
-"""
+"""Generate the struct test lists of the C# tests from the class test lists."""
+# Every class list of DoublyLinkedLists.cs becomes a struct that implements the
+# interface of its kind, so the same theories check the static (struct) and the
+# dynamic (class) polymorphism of the list algorithms.
 import re
 from pathlib import Path
 
