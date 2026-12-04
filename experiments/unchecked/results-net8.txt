@@ -1,31 +1,31 @@
 Runtime: .NET 8.0.34; X64
 Compiler: Roslyn 4.11.0.0; Release; CheckForOverflowUnderflow=false
 Tiered compilation: disabled by runtime configuration
-Current sources: 14; unchecked blocks: 5
-  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs:499
-  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs:599
-  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs:648
-  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs:717
-  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs:867
-PASS: 157 method bodies and all metadata except the module GUID are identical.
+Current sources: 37; unchecked blocks: 5
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:558
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:660
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:723
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:806
+  csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeAlgorithms.cs:1059
+PASS: 375 method bodies and all metadata except the module GUID are identical.
 PASS: default arithmetic wraps in both variants; array bounds still throw; /checked+ without unchecked changes IL and throws on overflow.
 PASS: Ascending tree invariants after every attach/detach; matching checksums.
 PASS: Descending tree invariants after every attach/detach; matching checksums.
 PASS: Random tree invariants after every attach/detach; matching checksums.
-Worker with: {"Ascending":[54.8775,55.3534,56.2494,57.9571,58.2238,56.9374,56.6062,57.9735,58.3058,57.3725,56.6973,54.717],"Descending":[56.8112,52.4434,53.6135,51.1687,49.5841,52.5436,52.3171,49.2385,50.1172,50.7421,50.6329,50.3592],"Random":[59.2642,74.8038,64.0781,63.8319,66.9404,66.7865,63.81,65.1374,68.7902,63.6159,74.8336,93.6261]}
-Worker without: {"Ascending":[58.5066,58.8157,56.201,51.2975,51.5198,53.6743,54.2496,55.8504,46.7315,55.7585,54.6072,53.4908],"Descending":[51.0738,57.6051,51.935,61.6323,54.5091,58.227,49.9147,50.1706,48.4351,50.6309,51.4497,51.3122],"Random":[55.9806,58.3446,57.963,61.4887,57.5223,55.362,56.2747,54.6609,55.0483,99.6773,63.1093,66.2802]}
-Worker without: {"Ascending":[57.2469,64.9453,55.0071,55.2478,58.2683,59.1748,56.2199,55.9987,55.0616,56.002,53.8081,56.8502],"Descending":[56.4287,56.2023,57.3215,56.0619,57.8694,55.929,52.5322,55.7466,56.2066,51.2552,51.383,52.4582],"Random":[60.2325,59.8406,61.733,63.9659,65.6532,90.2107,67.3019,61.9281,61.252,61.1787,60.5584,60.4387]}
-Worker with: {"Ascending":[61.0909,143.7333,56.5012,55.248,55.2068,68.996,167.6349,54.824,59.7848,63.7561,66.6247,68.1355],"Descending":[59.6896,89.2509,54.5623,58.874,68.8722,55.3933,51.9203,51.4345,52.2143,54.2234,54.6959,52.2106],"Random":[60.8954,58.8205,58.5333,57.0557,60.2503,61.0975,64.585,67.101,117.2394,63.7391,70.0746,73.4559]}
+Worker with: {"Ascending":[53.9048,49.7408,49.3668,50.0745,50.4712,48.5928,48.5361,49.6969,47.9523,50.2456,49.4654,49.6179],"Descending":[47.2342,46.8702,50.1089,49.3497,51.7485,53.896,54.6446,67.268,62.4061,49.5502,49.5429,54.7485],"Random":[62.8046,57.7984,62.3108,61.8451,63.7705,110.0013,75.3486,66.659,61.6494,59.9678,61.6331,60.6595]}
+Worker without: {"Ascending":[52.9044,49.7943,51.2282,48.0886,49.5004,53.9647,55.4762,47.8628,46.9192,49.9827,51.3492,51.3218],"Descending":[54.6524,55.3122,50.8716,49.2419,52.7255,53.4588,54.8276,77.7171,52.4011,57.0086,53.3347,53.1978],"Random":[58.2116,59.5026,54.7802,64.278,66.2048,68.6899,60.3855,58.2226,55.6999,59.1543,56.1847,61.8554]}
+Worker without: {"Ascending":[50.4745,49.0585,49.5254,50.8785,50.6559,50.897,50.0813,51.301,52.4738,48.7424,47.0267,48.5589],"Descending":[51.219,50.4105,49.8245,49.166,48.8589,49.4518,46.639,50.4177,49.6963,49.6241,49.5558,50.446],"Random":[65.9196,56.1555,54.7374,59.9844,57.665,63.044,70.7649,66.2727,59.832,56.8177,53.8779,54.3783]}
+Worker with: {"Ascending":[49.9244,52.389,49.5294,48.9913,50.3421,47.968,51.5229,56.2572,57.7637,49.5327,49.2501,49.5247],"Descending":[47.6284,44.1089,48.1863,50.2725,50.8661,57.0418,49.3506,50.8009,46.4819,46.2355,47.7456,47.1415],"Random":[51.2133,53.2066,56.0576,55.4325,62.3276,55.9571,55.8441,54.0245,52.7015,54.7606,53.8183,55.6693]}
 Ascending: 1024 nodes, 64 repetitions/sample, 24 samples/variant in two fresh processes each
-  with unchecked:    66.784 +/- 27.917 ms (mean +/- sample SD)
-  without unchecked: 55.606 +/- 3.364 ms (mean +/- sample SD)
-  observed mean change: -16.74% (timing variation; identical IL)
+  with unchecked:    50.444 +/- 2.414 ms (mean +/- sample SD)
+  without unchecked: 50.336 +/- 2.066 ms (mean +/- sample SD)
+  observed mean change: -0.21% (timing variation; identical IL)
 Descending: 1024 nodes, 64 repetitions/sample, 24 samples/variant in two fresh processes each
-  with unchecked:    55.121 +/- 8.407 ms (mean +/- sample SD)
-  without unchecked: 54.012 +/- 3.370 ms (mean +/- sample SD)
-  observed mean change: -2.01% (timing variation; identical IL)
+  with unchecked:    50.968 +/- 5.296 ms (mean +/- sample SD)
+  without unchecked: 52.502 +/- 5.913 ms (mean +/- sample SD)
+  observed mean change: 3.01% (timing variation; identical IL)
 Random: 1024 nodes, 64 repetitions/sample, 24 samples/variant in two fresh processes each
-  with unchecked:    68.265 +/- 12.932 ms (mean +/- sample SD)
-  without unchecked: 63.167 +/- 10.481 ms (mean +/- sample SD)
-  observed mean change: -7.47% (timing variation; identical IL)
+  with unchecked:    61.061 +/- 11.734 ms (mean +/- sample SD)
+  without unchecked: 60.109 +/- 4.800 ms (mean +/- sample SD)
+  observed mean change: -1.56% (timing variation; identical IL)
 No performance improvement can be attributed to removing unchecked under the current overflow setting: compiled code is identical.

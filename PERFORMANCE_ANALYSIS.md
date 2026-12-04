@@ -5,8 +5,8 @@ produces **identical compiled code** with the repository's Release settings.
 The earlier claim of a 2–9% speedup is withdrawn. There is no demonstrated
 performance reason to remove the blocks.
 
-This rechecks [issue #10][issue] against `main` at `7baee7d`, including all
-subsequent tree correctness and validation changes. The [PR feedback][feedback]
+This rechecks [issue #10][issue] against `main` at `e71ca36`, including the
+shared static and dynamic C# algorithms. The [PR feedback][feedback]
 asks to remove `unchecked` across the latest C# code **if** the claimed
 speedup is confirmed. That condition is not established, so the existing
 blocks and overflow behavior are preserved.
@@ -43,10 +43,13 @@ The verification checks:
 - All five library blocks are included: `AttachCore`, `Balance`,
   `LeftRotateWithBalance`, `RightRotateWithBalance` and `DetachCore`.
   A repository-wide C# audit found no other production blocks or expressions.
-- All **157 method bodies** match byte for byte, including method headers,
+- All **375 method bodies** match byte for byte, including method headers,
   local signatures and exception regions. Metadata also matches, including
   the tables that give IL tokens their meaning; only the module GUID is
   excluded. The sole GUID heap entry is checked explicitly.
+- The comparison includes both the class and struct APIs. Their five
+  unchecked blocks are in `SizedAndThreadedAVLBalancedTreeAlgorithms.cs`,
+  which supplies the shared AVL algorithms.
 - Boundary probes show that both unchecked statements and expressions wrap
   `int.MaxValue + 1` to `int.MinValue` in both default compilations.
 - Out-of-range array access still throws `IndexOutOfRangeException`.
@@ -68,6 +71,7 @@ and disabled tiered compilation. Each sample attaches 1024 nodes and then
 detaches them, repeated 64 times: 131072 tree operations. Allocation, source
 compilation, reflection, invariant validation and order generation occur
 outside the timed interval. Each workload warms up for 16 repetitions first.
+The timings use the existing class-backed adapter to those shared algorithms.
 
 Each variant runs in two fresh processes, with 12 samples per process.
 The process order is with / without / without / with to limit order bias.
@@ -80,9 +84,9 @@ The recorded [raw results][results] contain every sample in milliseconds:
 
 | Order | With unchecked, mean ± sample SD (ms) | Without unchecked, mean ± sample SD (ms) |
 | --- | ---: | ---: |
-| Ascending | 66.784 ± 27.917 | 55.606 ± 3.364 |
-| Descending | 55.121 ± 8.407 | 54.012 ± 3.370 |
-| Random | 68.265 ± 12.932 | 63.167 ± 10.481 |
+| Ascending | 50.444 ± 2.414 | 50.336 ± 2.066 |
+| Descending | 50.968 ± 5.296 | 52.502 ± 5.913 |
+| Random | 61.061 ± 11.734 | 60.109 ± 4.800 |
 
 These are measurements in a shared container, not evidence that a source
 keyword makes execution faster. Identical IL and metadata provide no
