@@ -1,6 +1,16 @@
 ﻿namespace Platform::Collections::Methods::Trees
 {
     template <typename ...> class SizedAndThreadedAVLBalancedTreeMethods;
+
+    /// <summary>
+    /// <para>Combination of Size, Height (AVL), and threads.</para>
+    /// <para>Сочетание размера, высоты (АВЛ) и прошивки.</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>Based on: TreeLib.AVLTreeList by Thomas R. Lawrence (2016), https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs. Which itself based on: GNOME/glib/gtree by Peter Mattis, Spencer Kimball, Josh MacDonald and the GLib Team, https://github.com/GNOME/glib/blob/master/glib/gtree.c; TreeLib attributes its threaded AVL tree to Maurizio Monge.</para>
+    /// <para>The AVL tree was invented by Georgy Adelson-Velsky and Evgenii Landis: "An algorithm for the organization of information", Doklady Akademii Nauk SSSR 146, 263–266 (1962), https://en.wikipedia.org/wiki/AVL_tree. Threads in place of empty child links were introduced by Alan J. Perlis and Charles Thornton: "Symbol manipulation by threaded lists", Communications of the ACM 3(4), 195–204 (1960), https://doi.org/10.1145/367177.367202.</para>
+    /// <para>АВЛ-дерево придумали Георгий Адельсон-Вельский и Евгений Ландис (1962); прошивку вместо пустых ссылок на потомков предложили Алан Перлис и Чарльз Торнтон (1960).</para>
+    /// </remarks>
     template <typename TSelf, typename TElement> class SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement> : public SizedBinaryTreeMethodsBase<TSelf, TElement>
     {
         public: using base = SizedBinaryTreeMethodsBase<TSelf, TElement>;

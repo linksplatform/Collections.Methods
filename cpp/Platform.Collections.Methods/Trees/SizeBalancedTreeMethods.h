@@ -1,6 +1,15 @@
 ﻿namespace Platform::Collections::Methods::Trees
 {
     template <typename ...> class SizeBalancedTreeMethods;
+
+    /// <summary>
+    /// <para>Represents the size balanced tree methods (Chen Qifeng, "Size Balanced Tree", 2006).</para>
+    /// <para>Представляет методы дерева, сбалансированного по размеру (Чэнь Цифэн, «Size Balanced Tree», 2006).</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>Based on: Chen Qifeng (陈启峰), "Size Balanced Tree", Zhongshan Memorial Middle School, Guangdong, China, December 29, 2006, https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf. The size balanced tree properties, the rotations that keep the sizes, Maintain and its faster variant with the side that may be too heavy are from sections 1.2, 2 and 3 of the paper. The height bound is the one of the AVL tree by Georgy Adelson-Velsky and Evgenii Landis (1962), see GetMaximumBalancedHeight.</para>
+    /// <para>Основано на: статье Чэнь Цифэна (陈启峰) «Size Balanced Tree» (29 декабря 2006): свойства, повороты, сохраняющие размеры, Maintain и его быстрый вариант взяты из разделов 1.2, 2 и 3 статьи.</para>
+    /// </remarks>
     template <typename TSelf, typename TElement> class SizeBalancedTreeMethods<TSelf, TElement> : public SizedBinaryTreeMethodsBase<TSelf, TElement>
     {
 
