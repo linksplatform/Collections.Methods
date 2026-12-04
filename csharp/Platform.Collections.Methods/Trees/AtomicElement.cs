@@ -80,51 +80,5 @@ namespace Platform.Collections.Methods.Trees
                 return original;
             }
         }
-
-        /// <summary>
-        /// <para>Atomically increments the value of the location by one.</para>
-        /// <para></para>
-        /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void Increment(ref TElement location)
-        {
-            if (Unsafe.SizeOf<TElement>() == sizeof(uint))
-            {
-                Interlocked.Increment(ref Unsafe.As<TElement, uint>(ref location));
-                return;
-            }
-            if (Unsafe.SizeOf<TElement>() == sizeof(ulong))
-            {
-                Interlocked.Increment(ref Unsafe.As<TElement, ulong>(ref location));
-                return;
-            }
-            lock (_fallbackLock)
-            {
-                location = location + TElement.One;
-            }
-        }
-
-        /// <summary>
-        /// <para>Atomically decrements the value of the location by one.</para>
-        /// <para></para>
-        /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void Decrement(ref TElement location)
-        {
-            if (Unsafe.SizeOf<TElement>() == sizeof(uint))
-            {
-                Interlocked.Decrement(ref Unsafe.As<TElement, uint>(ref location));
-                return;
-            }
-            if (Unsafe.SizeOf<TElement>() == sizeof(ulong))
-            {
-                Interlocked.Decrement(ref Unsafe.As<TElement, ulong>(ref location));
-                return;
-            }
-            lock (_fallbackLock)
-            {
-                location = location - TElement.One;
-            }
-        }
     }
 }

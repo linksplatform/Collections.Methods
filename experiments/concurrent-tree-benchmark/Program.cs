@@ -33,7 +33,6 @@ sealed class Plf : PartiallyLockFreeSizeBalancedTreeMethods<uint>
     public Plf(int capacity, int threshold) : base(threshold) => E = new Element[capacity];
     protected override ref uint GetLeftReference(uint node) => ref E[node].Left;
     protected override ref uint GetRightReference(uint node) => ref E[node].Right;
-    protected override ref uint GetSizeReference(uint node) => ref E[node].Size;
     protected override uint GetLeft(uint node) => E[node].Left;
     protected override uint GetRight(uint node) => E[node].Right;
     protected override uint GetSize(uint node) => E[node].Size;
@@ -162,6 +161,7 @@ static class Program
             ("SBT + ReaderWriterLockSlim", () => new SbtRwLock(n), false),
             ("Partially lock-free SBT, threshold 64", () => new PlfTarget(n, 64), false),
             ("Partially lock-free SBT, threshold 1024", () => new PlfTarget(n, 1024), false),
+            ("Partially lock-free SBT, threshold 4096", () => new PlfTarget(n, 4096), false),
         };
         Console.WriteLine($"{n} nodes, {Environment.ProcessorCount} logical processors, .NET {Environment.Version}, best of 3 runs, million operations per second");
         foreach (var (workload, measure) in new (string, Func<Func<ITarget>, int, double>)[]

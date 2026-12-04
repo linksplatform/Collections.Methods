@@ -13,14 +13,18 @@ FILTER="FullyQualifiedName~PartiallyLockFreeSizeBalancedTreeTests.Concurrent"
 declare -a NAMES=(
   "baseline (no mutation)"
   "plain write instead of compare-and-swap when publishing a node"
-  "plain size increment instead of atomic increment"
-  "balancing does not wait for in-flight attaches"
+  "non-atomic reservation of pending slots"
+  "balancing does not wait for in-flight attaches and reads"
+  "attaches and reads do not wait for balancing"
+  "attached node is not recorded for balancing"
 )
 declare -a SCRIPTS=(
   ''
-  's/if (AtomicElement<TElement>.CompareExchange(ref slot, node, TElement.Zero) == TElement.Zero)/if (Volatile.Read(ref _state) >= 0) { Thread.SpinWait(20); slot = node; }\n                    if (true)/'
-  's/AtomicElement<TElement>.Increment(ref GetSizeReference(current));/{ ref var size = ref GetSizeReference(current); size = size + TElement.One; }/'
-  's/while ((Volatile.Read(ref _state) \& ~ExclusiveFlag) != 0)/while (false)/'
+  's/if (AtomicElement<TElement>.CompareExchange(ref slot, node, TElement.Zero) == TElement.Zero)/if (Volatile.Read(ref _exclusive) >= 0) { Thread.SpinWait(20); slot = node; }\n                    if (true)/'
+  's/var original = Interlocked.CompareExchange(ref _pendingNodesCount, count + 1, count);/var original = count; Thread.SpinWait(20); _pendingNodesCount = count + 1;/'
+  's/while (Volatile.Read(ref _readers\[i\].Value) != 0)/while (false)/'
+  's/if (Volatile.Read(ref _exclusive) == 0 \&\& /if (/'
+  's/_pendingNodes\[pendingSlot\] = node;//'
 )
 
 for i in "${!NAMES[@]}"; do

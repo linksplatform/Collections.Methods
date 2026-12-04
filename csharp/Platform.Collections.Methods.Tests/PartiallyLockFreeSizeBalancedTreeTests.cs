@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Linq;
 using System.Numerics;
 using System.Threading;
+using Platform.Collections.Methods.Trees;
 using Xunit;
 
 namespace Platform.Collections.Methods.Tests
@@ -112,10 +113,14 @@ namespace Platform.Collections.Methods.Tests
             Assert.Equal(25, tree.Validate(tree.Root, requireSizeBalance: true));
         }
 
-        [Fact]
-        public static void AttachOfAlreadyAttachedNodeDoesNotChangeTreeTest()
+        [Theory]
+        [InlineData(1)]
+        [InlineData(51)]
+        [InlineData(1000)]
+        public static void AttachOfAlreadyAttachedNodeDoesNotChangeTreeTest(int balancingThreshold)
         {
-            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(100, balancingThreshold: 1000);
+            // With the threshold of 51 the failed attach is the one that should trigger the balancing.
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(100, balancingThreshold);
             for (uint node = 1; node <= 50; node++)
             {
                 tree.Attach(ref tree.Root, node);
@@ -124,9 +129,190 @@ namespace Platform.Collections.Methods.Tests
             Assert.Throws<InvalidOperationException>(() => tree.Attach(ref tree.Root, 25u));
             Assert.Equal(50, tree.Validate(tree.Root, requireSizeBalance: false));
             tree.Balance(ref tree.Root);
+            Assert.Equal(0, tree.PendingBalancingCount);
             Assert.Equal(50, tree.Validate(tree.Root, requireSizeBalance: true));
             Assert.Throws<InvalidOperationException>(() => tree.Attach(ref tree.Root, 25u));
             Assert.Equal(50, tree.Validate(tree.Root, requireSizeBalance: true));
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-1)]
+        [InlineData(PartiallyLockFreeSizeBalancedTreeMethods<uint>.MaximumBalancingThreshold + 1)]
+        public static void InvalidBalancingThresholdTest(int balancingThreshold)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new PartiallyLockFreeSizeBalancedTree<uint>(10, balancingThreshold));
+        }
+
+        [Fact]
+        public static void BalancingThresholdAndCapacityTest()
+        {
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(10, balancingThreshold: 3);
+            Assert.Equal(3, tree.BalancingThreshold);
+            Assert.Equal(6, tree.PendingBalancingCapacity);
+            Assert.Equal(PartiallyLockFreeSizeBalancedTreeMethods<uint>.DefaultBalancingThreshold, new PartiallyLockFreeSizeBalancedTree<uint>(10).BalancingThreshold);
+        }
+
+        [Fact]
+        public static void MaximumThresholdSortedAttachesFitIntoSmallStackTest()
+        {
+            // Sorted attaches without balancing form a chain as long as the pending capacity, and the balancing recursion follows this chain.
+            const int stackSize = 1024 * 1024;
+            var threshold = PartiallyLockFreeSizeBalancedTreeMethods<uint>.MaximumBalancingThreshold;
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(threshold * 2 + 1, threshold);
+            var n = tree.PendingBalancingCapacity;
+            for (uint node = 1; node < threshold; node++)
+            {
+                tree.Attach(ref tree.Root, node);
+            }
+            using var paused = new ManualResetEventSlim();
+            using var resume = new ManualResetEventSlim();
+            tree.OnCompare = (first, _) =>
+            {
+                if (first == (uint)threshold && !resume.IsSet)
+                {
+                    paused.Set();
+                    resume.Wait();
+                }
+            };
+            // The attach that reaches the threshold (and so balances) is paused on a thread with a small stack.
+            Exception? exception = null;
+            var trigger = new Thread(() =>
+            {
+                try
+                {
+                    tree.Attach(ref tree.Root, (uint)threshold);
+                }
+                catch (Exception e)
+                {
+                    exception = e;
+                }
+            }, stackSize) { IsBackground = true };
+            trigger.Start();
+            Assert.True(paused.Wait(_stressTimeout));
+            // Meanwhile the rest of the pending capacity is attached, extending the chain.
+            for (var node = (uint)threshold + 1; node <= n; node++)
+            {
+                tree.Attach(ref tree.Root, node);
+            }
+            Assert.Equal(n, tree.PendingBalancingCount);
+            Assert.Equal(n - 1, tree.GetHeight(tree.Root));
+            resume.Set();
+            Assert.True(trigger.Join(_stressTimeout));
+            Assert.Null(exception);
+            Assert.Equal(0, tree.PendingBalancingCount);
+            Assert.Equal(n, tree.Validate(tree.Root, requireSizeBalance: true));
+            Assert.True(tree.GetHeight(tree.Root) <= 20);
+        }
+
+        [Fact]
+        public static void DuplicateKeysTest()
+        {
+            const int n = 3000;
+            // Four nodes share each key.
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(n + 1, balancingThreshold: 50, getKey: node => node / 4);
+            var random = new System.Random(3);
+            var nodes = Enumerable.Range(1, n).Select(i => (uint)i).OrderBy(_ => random.Next()).ToArray();
+            RunConcurrently(4, thread =>
+            {
+                for (var i = thread; i < n; i += 4)
+                {
+                    tree.Attach(ref tree.Root, nodes[i]);
+                }
+            });
+            tree.Balance(ref tree.Root);
+            Assert.Equal(n, tree.Validate(tree.Root, requireSizeBalance: true));
+            Assert.All(nodes, node => Assert.True(tree.Contains(node, ref tree.Root)));
+            // As in other trees of the library, a node can be detached only when no other node has the same key on its path.
+            var detached = 0;
+            foreach (var node in nodes)
+            {
+                try
+                {
+                    tree.Detach(ref tree.Root, node);
+                    detached++;
+                }
+                catch (InvalidOperationException exception)
+                {
+                    Assert.Equal("Duplicate link found in the tree.", exception.Message);
+                }
+                Assert.Equal(n - detached, tree.Validate(tree.Root, requireSizeBalance: true));
+            }
+            Assert.True(detached > 0);
+        }
+
+        [Fact]
+        public static void BalancingWaitsForAttachesAndBlocksNewOperationsTest()
+        {
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(100, balancingThreshold: 64);
+            tree.Attach(ref tree.Root, 10u);
+            using var paused = new ManualResetEventSlim();
+            using var resume = new ManualResetEventSlim();
+            tree.OnCompare = (first, _) =>
+            {
+                if (first == 20u)
+                {
+                    paused.Set();
+                    resume.Wait();
+                }
+            };
+            // The attach is paused inside the shared mode (while it searches for the place of the node).
+            var attach = StartThread(() => tree.Attach(ref tree.Root, 20u));
+            Assert.True(paused.Wait(_stressTimeout));
+            // The balancing waits until the attach leaves the shared mode.
+            var balance = StartThread(() => tree.Balance(ref tree.Root));
+            Assert.False(balance.Join(200));
+            // While the balancing is requested, new readers wait for it.
+            var contains = false;
+            var reader = StartThread(() => contains = tree.Contains(20u, ref tree.Root));
+            Assert.False(reader.Join(200));
+            resume.Set();
+            Assert.True(attach.Join(_stressTimeout));
+            Assert.True(balance.Join(_stressTimeout));
+            Assert.True(reader.Join(_stressTimeout));
+            // The reader has entered after the attach has finished.
+            Assert.True(contains);
+            Assert.Equal(0, tree.PendingBalancingCount);
+            Assert.Equal(2, tree.Validate(tree.Root, requireSizeBalance: true));
+        }
+
+        [Fact]
+        public static void AttachesWaitWhenPendingCapacityIsFullTest()
+        {
+            var tree = new PartiallyLockFreeSizeBalancedTree<uint>(100, balancingThreshold: 1);
+            tree.Attach(ref tree.Root, 10u);
+            Assert.Equal(2, tree.PendingBalancingCapacity);
+            using var paused = new CountdownEvent(2);
+            using var resume = new ManualResetEventSlim();
+            tree.OnCompare = (first, _) =>
+            {
+                if ((first == 20u || first == 30u) && !resume.IsSet)
+                {
+                    paused.Signal();
+                    resume.Wait();
+                }
+            };
+            // Both pending slots are reserved by the paused attaches.
+            var first = StartThread(() => tree.Attach(ref tree.Root, 20u));
+            var second = StartThread(() => tree.Attach(ref tree.Root, 30u));
+            Assert.True(paused.Wait(_stressTimeout));
+            Assert.Equal(2, tree.PendingBalancingCount);
+            // So the next attach waits for the balancing.
+            var third = StartThread(() => tree.Attach(ref tree.Root, 40u));
+            Assert.False(third.Join(200));
+            resume.Set();
+            Assert.True(first.Join(_stressTimeout));
+            Assert.True(second.Join(_stressTimeout));
+            Assert.True(third.Join(_stressTimeout));
+            tree.Balance(ref tree.Root);
+            Assert.Equal(4, tree.Validate(tree.Root, requireSizeBalance: true));
+        }
+
+        private static Thread StartThread(Action action)
+        {
+            var thread = new Thread(() => action()) { IsBackground = true };
+            thread.Start();
+            return thread;
         }
 
         [Theory]

@@ -18,15 +18,27 @@ namespace Platform.Collections.Methods.Tests
         private readonly TreeElement[] _elements;
         private TElement _allocated;
 
-        public TElement Root;
+        private readonly Func<TElement, TElement> _getKey;
 
-        public TElement Count => GetSizeOrZero(Root);
+        public TElement Root = TElement.Zero;
 
-        public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold = DefaultBalancingThreshold) 
+        /// <summary>
+        /// Called on each comparison of two nodes, allows tests to pause a thread inside a tree operation.
+        /// </summary>
+        public Action<TElement, TElement>? OnCompare;
+
+        /// <summary>
+        /// The count of attached nodes. Sizes of the ancestors of nodes waiting for balancing are not updated yet,
+        /// so when there are such nodes the reachable nodes are counted. Exact only when no other operation is in flight.
+        /// </summary>
+        public TElement Count => PendingBalancingCount == 0 ? GetSizeOrZero(Root) : TElement.CreateTruncating(CountNodes(Root));
+
+        public PartiallyLockFreeSizeBalancedTree(int capacity, int balancingThreshold = DefaultBalancingThreshold, Func<TElement, TElement>? getKey = null) 
             : base(balancingThreshold)
         {
             _elements = new TreeElement[capacity];
             _allocated = TElement.One;
+            _getKey = getKey ?? (node => node);
         }
 
         public TElement Allocate()
@@ -69,24 +81,35 @@ namespace Platform.Collections.Methods.Tests
         protected override void SetRight(TElement node, TElement right) => _elements[int.CreateTruncating(node)].Right = right;
         protected override void SetSize(TElement node, TElement size) => _elements[int.CreateTruncating(node)].Size = size;
 
-        protected override bool FirstIsToTheLeftOfSecond(TElement first, TElement second) => first < second;
-        protected override bool FirstIsToTheRightOfSecond(TElement first, TElement second) => first > second;
+        protected override bool FirstIsToTheLeftOfSecond(TElement first, TElement second)
+        {
+            OnCompare?.Invoke(first, second);
+            return _getKey(first) < _getKey(second);
+        }
+
+        protected override bool FirstIsToTheRightOfSecond(TElement first, TElement second)
+        {
+            OnCompare?.Invoke(first, second);
+            return _getKey(first) > _getKey(second);
+        }
 
         protected override void PrintNodeValue(TElement node, StringBuilder sb) => sb.Append($":{node}");
 
         private bool IsEmpty(TElement node) => GetSize(node) == TElement.Zero;
 
-        protected override ref TElement GetSizeReference(TElement node) => ref _elements[int.CreateTruncating(node)].Size;
-
         /// <summary>
-        /// Validates binary search tree order, subtree sizes and (optionally) the size balanced tree property of the whole tree.
+        /// Validates binary search tree order and (when the tree is balanced) subtree sizes and the size balanced tree property of the whole tree.
         /// Must be called when no other operation is in flight.
         /// </summary>
+        /// <param name="requireSizeBalance">
+        /// True to check exact sizes and the size balanced tree property (valid after balancing),
+        /// false to check only the order and that each node is reachable once (sizes of the nodes attached since the last balancing are not exact).
+        /// </param>
         /// <returns>The number of nodes reachable from the root.</returns>
         public int Validate(TElement root, bool requireSizeBalance)
         {
             var visited = new System.Collections.Generic.HashSet<TElement>();
-            return Validate(root, default, false, default, false, requireSizeBalance, visited);
+            return Validate(root, TElement.Zero, false, TElement.Zero, false, requireSizeBalance, visited);
         }
 
         private int Validate(TElement node, TElement min, bool hasMin, TElement max, bool hasMax, bool requireSizeBalance, System.Collections.Generic.HashSet<TElement> visited)
@@ -99,7 +122,8 @@ namespace Platform.Collections.Methods.Tests
             {
                 throw new InvalidOperationException($"Node {node} is reachable twice.");
             }
-            if ((hasMin && !FirstIsToTheRightOfSecond(node, min)) || (hasMax && !FirstIsToTheLeftOfSecond(node, max)))
+            // Nodes with equal keys can be on both sides after rotations, so bounds are not strict.
+            if ((hasMin && _getKey(node) < _getKey(min)) || (hasMax && _getKey(node) > _getKey(max)))
             {
                 throw new InvalidOperationException($"Node {node} breaks the binary search tree order.");
             }
@@ -108,12 +132,12 @@ namespace Platform.Collections.Methods.Tests
             var leftCount = Validate(left, min, hasMin, node, true, requireSizeBalance, visited);
             var rightCount = Validate(right, node, true, max, hasMax, requireSizeBalance, visited);
             var count = leftCount + rightCount + 1;
-            if (int.CreateTruncating(GetSize(node)) != count)
-            {
-                throw new InvalidOperationException($"Size of {node} is {GetSize(node)}, but {count} nodes are reachable.");
-            }
             if (requireSizeBalance)
             {
+                if (int.CreateTruncating(GetSize(node)) != count)
+                {
+                    throw new InvalidOperationException($"Size of {node} is {GetSize(node)}, but {count} nodes are reachable.");
+                }
                 var leftSize = GetSizeOrZero(left);
                 var rightSize = GetSizeOrZero(right);
                 if (GetLeftSize(right) > leftSize || GetRightSize(right) > leftSize || GetLeftSize(left) > rightSize || GetRightSize(left) > rightSize)
@@ -123,6 +147,8 @@ namespace Platform.Collections.Methods.Tests
             }
             return count;
         }
+
+        public int CountNodes(TElement node) => node == TElement.Zero ? 0 : 1 + CountNodes(GetLeft(node)) + CountNodes(GetRight(node));
 
         public int GetHeight(TElement node) => node == TElement.Zero ? 0 : 1 + Math.Max(GetHeight(GetLeft(node)), GetHeight(GetRight(node)));
     }
