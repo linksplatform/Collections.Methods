@@ -68,10 +68,12 @@ jobs:
             cc: gcc
             cxx: g++
             benchmarks: '1'
+            dispatch-check: '1'
           - name: linux-clang
             os: ubuntu-24.04
             cc: clang
             cxx: clang++
+            dispatch-check: '1'
           # Every attach and detach validates the whole tree (sizes, order and
           # the size balanced property) under AddressSanitizer and UBSan.
           - name: linux-gcc-sanitizers-validation
@@ -109,6 +111,14 @@ jobs:
             export CC="$MATRIX_CC" CXX="$MATRIX_CXX"
           fi
           cpp/build-and-test.sh
+
+      # Proves in the disassembly that the static (CRTP) methods make no
+      # virtual calls, while their dynamic versions do (issue #79).
+      - name: Count the virtual calls of the static and dynamic methods
+        if: ${{ matrix.dispatch-check == '1' }}
+        env:
+          MATRIX_CXX: ${{ matrix.cxx }}
+        run: CXX="$MATRIX_CXX" cpp/check-dispatch.sh build
 
   coverage:
     needs: plan

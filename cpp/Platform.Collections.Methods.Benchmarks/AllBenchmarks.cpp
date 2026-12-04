@@ -18,11 +18,13 @@
 #include "Measurement.cpp"
 #include "TreesBenchmark.cpp"
 #include "ListsBenchmark.cpp"
+#include "DispatchBenchmark.cpp"
 
 int main(int argc, char** argv)
 {
     Platform::Collections::Methods::Benchmarks::RegisterTrees();
     Platform::Collections::Methods::Benchmarks::RegisterLists();
+    Platform::Collections::Methods::Benchmarks::RegisterDispatch();
     benchmark::Initialize(&argc, argv);
     if (benchmark::ReportUnrecognizedArguments(argc, argv))
     {

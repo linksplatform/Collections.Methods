@@ -107,3 +107,10 @@ test("runs the benchmarks only on request, but keeps them compiling on every cha
   assert.match(getJobs(benchmarksWorkflow).get("cpp"), /BENCHMARKS: '1'/);
   assert.match(testJobs.get("test"), /benchmarks: '1'/);
 });
+
+test("proves on gcc and clang that the static methods make no virtual calls", () => {
+  const job = testJobs.get("test");
+  assert.equal(job.match(/dispatch-check: '1'/g)?.length, 2);
+  assert.match(job, /if: \$\{\{ matrix\.dispatch-check == '1' \}\}/);
+  assert.match(job, /run: CXX="\$MATRIX_CXX" cpp\/check-dispatch\.sh build/);
+});
