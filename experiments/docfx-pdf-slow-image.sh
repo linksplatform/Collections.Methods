@@ -22,7 +22,7 @@ work=$(mktemp -d)
 trap 'kill "$server" 2>/dev/null || true; rm -rf "$work"' EXIT
 
 mkdir "$work/csharp"
-cp -r "$repository/csharp/Platform.Collections.Methods" "$repository/csharp/docfx.json" \
+cp -R "$repository/csharp/Platform.Collections.Methods" "$repository/csharp/docfx.json" \
   "$repository/csharp/filter.yml" "$repository/csharp/toc.yml" "$work/csharp/"
 rm -rf "$work/csharp/Platform.Collections.Methods/bin" "$work/csharp/Platform.Collections.Methods/obj"
 

@@ -48,7 +48,7 @@ for expected_file in README.md icon.png lib/net10.0/Platform.Collections.Methods
 done
 
 # nuget.org shows README.md, which carries the benchmark results.
-if ! unzip -p "${packages[0]}" README.md | grep -q '<!-- benchmarks:start -->'; then
+if ! unzip -p "${packages[0]}" README.md | grep '<!-- benchmarks:start -->' > /dev/null; then
   echo "${packages[0]} has no benchmark results in README.md." >&2
   exit 1
 fi

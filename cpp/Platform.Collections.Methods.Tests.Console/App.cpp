@@ -60,7 +60,7 @@ using namespace Platform::Collections::Methods::Tests;
 /// </returns>
 int main()
 {
-    static const int _n = 2000;
+    constexpr int _n = 2000;
     RecursionlessSizeBalancedTree<10000, std::uint32_t> recursionlessSizeBalancedTree;
     SizeBalancedTree<10000, std::uint32_t> sizeBalancedTree;
     SizedAndThreadedAVLBalancedTree<10000, std::uint32_t> avlTree;

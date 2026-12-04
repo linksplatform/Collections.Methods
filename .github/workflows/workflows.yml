@@ -54,10 +54,21 @@ jobs:
 
       - name: Lint workflow files and tracked shell scripts
         run: |
-          lint_image=rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
-          docker run --rm -v "$PWD:/repo:ro" -w /repo "$lint_image" -color
-          git ls-files -z '*.sh' | xargs -0 docker run --rm \
-            -v "$PWD:/repo:ro" -w /repo --entrypoint shellcheck "$lint_image"
+          lint_tools="$RUNNER_TEMP/workflow-linters"
+          mkdir -p "$lint_tools"
+          curl --fail --silent --show-error --location \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            --output "$lint_tools/actionlint.tar.gz"
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 '"$lint_tools/actionlint.tar.gz" | sha256sum --check
+          tar -xzf "$lint_tools/actionlint.tar.gz" -C "$lint_tools" actionlint
+          curl --fail --silent --show-error --location \
+            https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz \
+            --output "$lint_tools/shellcheck.tar.xz"
+          echo '28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754 '"$lint_tools/shellcheck.tar.xz" | sha256sum --check
+          tar -xJf "$lint_tools/shellcheck.tar.xz" -C "$lint_tools" --strip-components=1 shellcheck-v0.12.0/shellcheck
+          export PATH="$lint_tools:$PATH"
+          actionlint -color
+          shellcheck --files-from <(git ls-files '*.sh')
 
   zizmor:
     needs: plan
