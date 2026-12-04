@@ -44,7 +44,11 @@ for doc, name, base, inspectable, body in BLOCK.findall(source):
         explicit = "\n".join(
             f"\n        /// <inheritdoc/>\n        void IInspectableList.{method}({params}) => this.{method}({args});"
             for method, params, args in ATTACH)
-        body += "\n" + explicit
+        # Doxygen reads an explicit interface implementation as a member without a return type
+        # and warns about it even when it is documented, so these lines are hidden from it.
+        body += ("\n\n        // Doxygen misreads explicit interface implementations, so they are hidden from it;"
+                 "\n        // the members are documented by IInspectableList.\n        //! \\cond"
+                 + explicit + "\n        //! \\endcond")
     out.append(f"""    /// <summary>
     /// <para>{en}</para>
     /// <para>{ru}</para>

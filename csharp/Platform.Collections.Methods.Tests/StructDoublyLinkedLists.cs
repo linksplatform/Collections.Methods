@@ -208,6 +208,9 @@ namespace Platform.Collections.Methods.Tests
         /// </param>
         public void SetNext(uint element, uint next) => _next[element] = next;
 
+        // Doxygen misreads explicit interface implementations, so they are hidden from it;
+        // the members are documented by IInspectableList.
+        //! \cond
         /// <inheritdoc/>
         void IInspectableList.AttachBefore(uint baseElement, uint newElement) => this.AttachBefore(baseElement, newElement);
 
@@ -222,6 +225,7 @@ namespace Platform.Collections.Methods.Tests
 
         /// <inheritdoc/>
         void IInspectableList.Detach(uint element) => this.Detach(element);
+        //! \endcond
     }
 
     /// <summary>
@@ -430,6 +434,9 @@ namespace Platform.Collections.Methods.Tests
         /// </param>
         public void SetNext(uint element, uint next) => _next[element] = next;
 
+        // Doxygen misreads explicit interface implementations, so they are hidden from it;
+        // the members are documented by IInspectableList.
+        //! \cond
         /// <inheritdoc/>
         void IInspectableList.AttachBefore(uint baseElement, uint newElement) => this.AttachBefore(baseElement, newElement);
 
@@ -444,6 +451,7 @@ namespace Platform.Collections.Methods.Tests
 
         /// <inheritdoc/>
         void IInspectableList.Detach(uint element) => this.Detach(element);
+        //! \endcond
     }
 
     /// <summary>

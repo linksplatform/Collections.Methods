@@ -95,6 +95,9 @@ namespace Platform.Collections.Methods.Lists
             AbsoluteOpenDoublyLinkedListExtensions.Detach(ref list, element);
         }
 
+        // Doxygen attributes the members of a nested type of a generic class to the outer class,
+        // so this implementation detail is hidden from it; the C# XML documentation stays complete.
+        //! \cond
         /// <summary>
         /// <para>Forwards the accessors of <see cref="IAbsoluteOpenDoublyLinkedListMethods{TElement}"/> to the abstract members of this class, so that <see cref="AbsoluteOpenDoublyLinkedListExtensions"/> serves this class too (dynamic polymorphism).</para>
         /// <para>Перенаправляет методы доступа <see cref="IAbsoluteOpenDoublyLinkedListMethods{TElement}"/> абстрактным членам этого класса, чтобы <see cref="AbsoluteOpenDoublyLinkedListExtensions"/> обслуживал и этот класс (динамический полиморфизм).</para>
@@ -143,5 +146,6 @@ namespace Platform.Collections.Methods.Lists
             /// <inheritdoc/>
             public void SetSize(TElement size) => _list.SetSize(size);
         }
+        //! \endcond
     }
 }
