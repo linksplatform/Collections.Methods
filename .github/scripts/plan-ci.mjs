@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 export const selectChecks = (paths) => {
   const workflow = (path) => path.startsWith(".github/");
   const shared = (path) =>
-    path === "README.md" ||
+    path === "README.md" || path === "global.json" || path === "Directory.Build.props" || path === "Directory.Packages.props" ||
     path.startsWith(".github/actions/ci-plan/") ||
     path === ".github/scripts/pack-cpp-nuget.mjs" ||
     /^\.github\/scripts\/plan-ci(?:\.test)?\.mjs$/.test(path) ||
@@ -15,6 +15,8 @@ export const selectChecks = (paths) => {
   return {
     csharp: paths.some((path) =>
       shared(path) || path.startsWith("csharp/") ||
+      path === "experiments/benchmark-smoke.sh" || path.startsWith("experiments/sonar/") ||
+      path.startsWith("experiments/csharp-") ||
       path.startsWith("experiments/unchecked/") ||
       path === "experiments/UncheckedPerformanceComparison.csproj" ||
       path.startsWith("examples/NuGetConsumer/") ||
@@ -22,21 +24,29 @@ export const selectChecks = (paths) => {
       /^\.github\/scripts\/[^/]*csharp/.test(path)),
     cpp: paths.some((path) =>
       shared(path) || path.startsWith("cpp/") ||
+      ["pyproject.toml", "uv.lock", ".python-version"].includes(path) ||
+      path.startsWith(".github/actions/setup-tools/") ||
       /^\.github\/workflows\/(cpp-test|deploy-cpp)\.yml$/.test(path) ||
       /^\.github\/scripts\/(?:cpp-|[^/]*cpp-nuget)/.test(path)),
     documentation: paths.some((path) =>
       path === "README.md" || path === ".github/workflows/csharp.yml" ||
+      ["pyproject.toml", "uv.lock", ".python-version"].includes(path) ||
+      path.startsWith(".github/actions/setup-tools/") ||
       path === ".github/scripts/publish-docs.sh" ||
       /^\.github\/scripts\/[^/]*csharp/.test(path) ||
       /^(?:csharp\/[^/]+\.ya?ml|csharp\/docfx\.json|csharp\/[\s\S]*\.cs(?:proj)?)$/.test(path)),
     workflows: paths.some((path) => workflow(path) || path.endsWith(".sh") ||
-      path === ".secretlintrc.json" || path === ".markdownlint.json" || path === ".pre-commit-config.yaml"),
+      [".secretlintrc.json", ".markdownlint.json", ".markdownlint-cli2.jsonc", ".pre-commit-config.yaml", "package.json", "package-lock.json", "pyproject.toml", "uv.lock", ".python-version", ".nvmrc", ".gitmodules", "global.json", "Directory.Build.props", "Directory.Packages.props"].includes(path)),
     badges: paths.some((path) =>
       path === "README.md" || path === ".markdownlint.json" ||
+      ["package.json", "package-lock.json", ".nvmrc", ".markdownlint-cli2.jsonc"].includes(path) ||
+      path === "experiments/verify-math-lint.mjs" ||
+      (path.startsWith("experiments/") && path.endsWith(".md")) ||
       (path.startsWith("dev/log/") && path.endsWith(".md")) ||
       path.startsWith("benchmarks/") || workflow(path)),
     xmlDocs: paths.some((path) =>
       shared(path) || path === "Doxyfile" ||
+      ["pyproject.toml", "uv.lock", ".python-version"].includes(path) ||
       path.startsWith("csharp/") || path.startsWith("cpp/") || path.startsWith("examples/") ||
       path === ".github/workflows/xml-docs.yml" ||
       /^\.github\/scripts\/(?:check-(?:xml-docs|doxygen-coverage)|(?:build|validate)-cpp-docs|doxygen-para-filter|publish-docs)/.test(path)),
@@ -62,7 +72,7 @@ export const plan = ({ base, head, git = execFileSync }) => {
   }
 };
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   const { checks, paths, reason } = plan({ base: process.env.BASE_SHA, head: process.env.GITHUB_SHA });
   const output = Object.entries(checks).map(([name, result]) => `${name}=${result}`).join("\n");
   console.log(`::notice title=CI selection::${reason} ${output.replaceAll("\n", ", ")}`);

@@ -25,7 +25,7 @@ env:
 
 jobs:
   plan:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
       badges: ${{ steps.select.outputs.badges }}
@@ -34,23 +34,27 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/ci-plan
+      - uses: $/.github/actions/ci-plan
         id: select
 
   check:
     needs: plan
     if: ${{ needs.plan.outputs.badges == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version: '26.14.0'
+      - run: npm install --global npm@12.2.3 --ignore-scripts # zizmor: ignore[adhoc-packages] -- bootstrap the exact packageManager version before reading its lockfile
+      - run: npm ci --ignore-scripts
       - name: Lint README and evidence Markdown
-        run: npx --yes markdownlint-cli2@0.22.0 README.md 'dev/log/**/*.md'
+        run: npm run lint:markdown
+
+      - run: npm run test:math
 
       - name: Test the badge check
         run: node --test .github/scripts/check-readme-badges.test.mjs

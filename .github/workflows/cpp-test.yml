@@ -28,7 +28,7 @@ jobs:
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-plan
       cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
       cpp: ${{ steps.select.outputs.cpp }}
@@ -37,7 +37,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/ci-plan
+      - uses: $/.github/actions/ci-plan
         id: select
       - name: Explain why release jobs are skipped
         if: ${{ steps.select.outputs.cpp == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
@@ -64,28 +64,29 @@ jobs:
           # Also builds the benchmarks, so they keep compiling; they run only
           # in the manual Benchmarks workflow.
           - name: linux-gcc
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             cc: gcc
             cxx: g++
             benchmarks: '1'
             dispatch-check: '1'
           - name: linux-clang
-            os: ubuntu-24.04
-            cc: clang
-            cxx: clang++
+            os: ubuntu-26.04
+            cc: clang-23
+            cxx: clang++-23
             dispatch-check: '1'
           # Every attach and detach validates the whole tree (sizes, order,
           # balance and, for the AVL tree, threads) under AddressSanitizer and
           # UBSan.
           - name: linux-gcc-sanitizers-validation
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             cc: gcc
             cxx: g++
             build-type: Debug
             sanitizers: address;undefined
             tree-validation: '1'
           - name: macos-appleclang
-            os: macos-15
+            os: xcode-27
+            developer-dir: /Applications/Xcode_27.2.app/Contents/Developer
           - name: windows-msvc
             os: windows-2025
     defaults:
@@ -95,6 +96,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: $/.github/actions/setup-tools
+
+      - name: Install current LLVM compiler
+        if: ${{ matrix.name == 'linux-clang' }}
+        run: |
+          curl --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key --output "$RUNNER_TEMP/llvm.asc"
+          echo '8b2a587ffd672c4687e7581dad4b2f6c1bb2ad6b480cd9771ba2ff48e0b8c75d '"$RUNNER_TEMP/llvm.asc" | sha256sum --check
+          sudo install -m 644 "$RUNNER_TEMP/llvm.asc" /usr/share/keyrings/llvm.asc
+          echo 'deb [signed-by=/usr/share/keyrings/llvm.asc] https://apt.llvm.org/resolute/ llvm-toolchain-resolute-23 main' | sudo tee /etc/apt/sources.list.d/llvm.list
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang-23
+          clang-23 --version
 
       # The previous shared workflow only compiled the tests, so failing tests
       # still passed CI. The script runs them through CTest.
@@ -106,6 +119,7 @@ jobs:
           SANITIZERS: ${{ matrix.sanitizers }}
           TREE_VALIDATION: ${{ matrix.tree-validation }}
           BENCHMARKS: ${{ matrix.benchmarks }}
+          DEVELOPER_DIR: ${{ matrix.developer-dir }}
         run: |
           # macOS and Windows use the platform compiler that CMake detects.
           if [ -n "$MATRIX_CXX" ]; then
@@ -121,10 +135,39 @@ jobs:
           MATRIX_CXX: ${{ matrix.cxx }}
         run: CXX="$MATRIX_CXX" cpp/check-dispatch.sh build
 
+  latest-gcc:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-latest-gcc
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    # Ubuntu 26.04 publishes only a pre-release gcc-16 snapshot. Exercise the
+    # current stable compiler without replacing the hosted compatibility jobs.
+    container:
+      image: gcc:16.2.0@sha256:b560ecf8f694944afa8137ba7462a73f75bb799880535fcd7e0dfc890ba8b27a
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.13
+          enable-cache: false
+      - name: Test with GCC 16 and the locked CMake release
+        env:
+          CC: gcc
+          CXX: g++
+          BENCHMARKS: '1'
+        run: |
+          uv sync --locked --python 3.15.2
+          uv run --locked cpp/build-and-test.sh
+
   coverage:
     needs: plan
     if: ${{ needs.plan.outputs.cpp == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-coverage
@@ -133,6 +176,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: $/.github/actions/setup-tools
 
       - name: Build and run the tests with gcov
         env:
@@ -146,7 +190,7 @@ jobs:
       # --merge-lines merges the lines of all template instantiations.
       - name: Require full line coverage of the headers
         run: |
-          pipx run gcovr==8.8 --root cpp --object-directory cpp/build \
+          gcovr --root cpp --object-directory cpp/build \
             --filter '.*/Platform\.Collections\.Methods/.*' \
             --merge-lines \
             --txt --txt-summary --fail-under-line 100 \
@@ -156,7 +200,7 @@ jobs:
   pack:
     needs: plan
     if: ${{ needs.plan.outputs.cpp == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-pack
@@ -168,11 +212,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: $/.github/actions/setup-tools
 
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            10.0.404
+            11.0.100
 
       - name: Test the build and dispatch scripts
         run: node --test .github/scripts/cpp-build-and-test.test.mjs experiments/check-dispatch-wide/fallback.test.mjs
@@ -204,9 +251,9 @@ jobs:
 
   pipelineStatus:
     name: C++ pipeline status
-    needs: [plan, test, coverage, pack]
+    needs: [plan, test, latest-gcc, coverage, pack]
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-status
@@ -217,6 +264,7 @@ jobs:
           PLAN: ${{ needs.plan.result }}
           SELECTED: ${{ needs.plan.outputs.cpp }}
           TEST: ${{ needs.test.result }}
+          LATEST_GCC: ${{ needs.latest-gcc.result }}
           COVERAGE: ${{ needs.coverage.result }}
           PACK: ${{ needs.pack.result }}
         run: |
@@ -226,8 +274,8 @@ jobs:
           fi
           expected=skipped
           if [ "$SELECTED" = true ]; then expected=success; fi
-          if [[ "$TEST" != "$expected" || "$COVERAGE" != "$expected" || "$PACK" != "$expected" ]]; then
-            echo "::error::Expected C++ checks to be $expected. Tests: $TEST; coverage: $COVERAGE; package: $PACK."
+          if [[ "$TEST" != "$expected" || "$LATEST_GCC" != "$expected" || "$COVERAGE" != "$expected" || "$PACK" != "$expected" ]]; then
+            echo "::error::Expected C++ checks to be $expected. Tests: $TEST; latest GCC: $LATEST_GCC; coverage: $COVERAGE; package: $PACK."
             exit 1
           fi
           echo "C++ tests, coverage and package checks: $expected."

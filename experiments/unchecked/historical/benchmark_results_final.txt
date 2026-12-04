@@ -24,7 +24,7 @@ WITHOUT unchecked blocks: 2184.70 ms
 Difference: 189.34 ms (8.0% faster without unchecked)
 
 Summary
-=======
+-------
 Sequential operations: 10.8% slower without unchecked blocks
 Random operations:     8.0% faster without unchecked blocks
 Mixed results - performance varies by workload pattern.

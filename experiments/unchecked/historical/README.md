@@ -9,3 +9,6 @@ improvement from removing unchecked blocks.
 See the corrected [analysis](../../../PERFORMANCE_ANALYSIS.md) and the
 replacement [results](../results-net8.txt). The old runners and copied tree
 implementations remain in Git history at `0af4a69`.
+
+Two Summary heading underlines use hyphens so Git does not mistake the original
+seven equals signs for merge-conflict markers. All measurement data is retained.

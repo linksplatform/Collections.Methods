@@ -1,7 +1,7 @@
 <!-- Runs SonarAnalyzer.CSharp on the library sources, as Codacy does: dotnet build experiments/sonar -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -9,8 +9,10 @@
   </PropertyGroup>
   <ItemGroup>
     <GlobalAnalyzerConfigFiles Include="sonar.globalconfig" />
-    <Compile Include="../../csharp/Platform.Collections.Methods/**/*.cs" Exclude="../../csharp/Platform.Collections.Methods/obj/**;../../csharp/Platform.Collections.Methods/bin/**;../../csharp/Platform.Collections.Methods/GlobalSuppressions.cs" />
-    <PackageReference Include="Platform.Numbers" Version="0.9.0" />
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.4.0.108396" PrivateAssets="all" />
+    <Compile Include="../../csharp/Platform.Collections.Methods/**/*.cs" Exclude="../../csharp/Platform.Collections.Methods/obj/**;../../csharp/Platform.Collections.Methods/bin/**" />
+    <!-- Preserve the original raw-findings probe as an explicit opt-in. -->
+    <Compile Remove="../../csharp/Platform.Collections.Methods/GlobalSuppressions.cs" Condition="'$(IgnoreSuppressions)' == 'true'" />
+    <PackageReference Include="Platform.Numbers" />
+    <PackageReference Include="SonarAnalyzer.CSharp" PrivateAssets="all" />
   </ItemGroup>
 </Project>

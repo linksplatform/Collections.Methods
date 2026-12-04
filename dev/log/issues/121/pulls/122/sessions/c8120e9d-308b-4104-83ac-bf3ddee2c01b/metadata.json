@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "collectedAt": "2026-12-04T14:03:50.993Z",
+  "issueNumber": 121,
+  "prNumber": "122",
+  "branchName": "issue-121-c71a3f60cd9b",
+  "tool": "claude",
+  "sessionId": "c8120e9d-308b-4104-83ac-bf3ddee2c01b",
+  "rawCommand": "/home/box/.nvm/versions/node/v26.13.1/bin/node /home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/solve.mjs https://github.com/linksplatform/Collections.Methods/issues/121 --development-log --deep-analysis --auto-merge --update-all-dependencies --think high --attach-logs --verbose --no-tool-check --disable-report-issue --language en",
+  "developmentLogDirectory": "./dev/log/issues/121/pulls/122",
+  "caseStudyDirectory": "./docs/case-studies/issue-121",
+  "artifacts": {
+    "solveLog": "./dev/log/issues/121/pulls/122/sessions/c8120e9d-308b-4104-83ac-bf3ddee2c01b/solve.log",
+    "solveLogRange": {
+      "startByte": 0,
+      "endByte": 2237369
+    },
+    "sessionFiles": [
+      "./dev/log/issues/121/pulls/122/sessions/c8120e9d-308b-4104-83ac-bf3ddee2c01b/claude-c8120e9d-308b-4104-83ac-bf3ddee2c01b.jsonl"
+    ]
+  }
+}

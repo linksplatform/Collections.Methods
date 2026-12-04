@@ -284,6 +284,6 @@ export const run = async (environment = process.env, fetchImpl = fetch, command,
   return result.passed ? 0 : 1;
 };
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (import.meta.main) {
   process.exitCode = await run(process.env, fetch, process.argv[2]);
 }

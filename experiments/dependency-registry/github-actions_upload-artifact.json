@@ -1,0 +1,8 @@
+{
+  "tag_name": "v7.0.2",
+  "html_url": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2",
+  "published_at": "2026-10-07T10:08:14Z",
+  "body": "## What's Changed\r\n- Improves artifact download retries when the service returns HTTP 429 (rate limiting), including honoring valid Retry-After headers.\r\n- Updates @actions/artifact to v6.3.1.\r\n\r\n\r\n## New Contributors\r\n* @tunc-d made their first contribution in https://github.com/actions/upload-artifact/pull/821\r\n\r\n**Full Changelog**: https://github.com/actions/upload-artifact/compare/v7.0.1...v7.0.2",
+  "target_commitish": "main",
+  "assets": []
+}

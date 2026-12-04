@@ -7,8 +7,7 @@ planted="experiments/planted-secret.tmp.txt"
 trap 'rm -f "$planted"' EXIT
 # Split so this script itself does not contain a token-shaped string.
 printf 'token = %s%s\n' "ghp_" "wWPw5k4aXcaT4fNP0UcnZwJUVFk6LO0pINUx" > "$planted"
-if npx --yes -p secretlint@13.0.7 -p @secretlint/secretlint-rule-preset-recommend@13.0.7 \
-    secretlint "$planted"; then
+if npm exec --no -- secretlint "$planted"; then
   echo "FAIL: secretlint did not detect the planted token" >&2
   exit 1
 fi

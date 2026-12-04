@@ -39,6 +39,6 @@ cmake -S . -B "$build_dir" \
   -DLINKS_PLATFORM_COVERAGE="$(on_off "${COVERAGE:-}")" \
   ${CMAKE_ARGS:-}
 # --config and -C select the build type of multi-config generators (MSVC).
-cmake --build "$build_dir" --config "$build_type" --parallel
+cmake --build "$build_dir" --config "$build_type" --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
 # --no-tests=error turns "nothing was run" into a failure instead of a pass.
 ctest --test-dir "$build_dir" --build-config "$build_type" --output-on-failure --no-tests=error

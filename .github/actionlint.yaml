@@ -1,0 +1,12 @@
+# actionlint 1.7.12 predates this hosted image. Remove once its bundled labels
+# include actions/runner-images/images/ubuntu/Ubuntu2604-Readme.md.
+self-hosted-runner:
+  labels: [ubuntu-26.04, xcode-27]
+paths:
+  .github/workflows/*.{yml,yaml}:
+    ignore:
+      # GitHub's supported syntax; upstream rhysd/actionlint#711 and #732.
+      - 'specifying action "\$/\.github/actions/(ci-plan|setup-tools)" in invalid format because ref is missing'
+      - 'reusable workflow call "\$/\.github/workflows/cpp-test.yml" at "uses" is not following the format'
+      # GitHub's supported concurrency queuing; upstream rhysd/actionlint#657.
+      - 'unexpected key "queue" for "concurrency" section'

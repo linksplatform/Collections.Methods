@@ -1,0 +1,110 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "\"Geoffrey M. Poore\" <gpoore@gmail.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Environment :: Console",
+      "Intended Audience :: Developers",
+      "Intended Audience :: Education",
+      "Intended Audience :: Science/Research",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python",
+      "Topic :: Text Processing :: Markup :: LaTeX"
+    ],
+    "description": "# `latexminted` \u2014 Python library for LaTeX minted package\n\nThis Python package provides the Python side of the LaTeX\n[`minted`](https://github.com/gpoore/minted) package.  It performs syntax\nhighlighting using the [Pygments](https://pygments.org/) library.  It also\nprovides several code formatting and manipulation features implemented in\nPython that would be difficult to perform in LaTeX, such as dedenting code and\nextracting code snippets from source files using regular expressions.\n\nThis package should only be installed manually if you need to use plugin\npackages for Pygments.  The package is bundled within TeX distributions as a\nPython wheel along with the LaTeX `minted` package.  Installing the LaTeX\n`minted` package with your TeX distribution's package manager will also\ninstall the `latexminted` Python package and all required Python libraries\nwithin the TeX installation.  If you do need Pygments plugins, then install\n`latexminted` manually along with Pygments in a Python installation.  Make\nsure that the `latexminted` executable that is created as part of this process\nhas precedence on `PATH` over the `latexminted` executable in your TeX\ninstallation.  For Windows, precedence on either the system `PATH` or the user\n`PATH` is usually sufficient, as long as the TeX installation is in a typical\nlocation and any user Python executable is within a Python installation under\nthe user's home directory.\n\nThis Python package is specifically designed to be compatible with the LaTeX\nsecurity requirements for restricted shell escape executables.  These trusted\nexecutables can run during LaTeX compilation without requiring `-shell-escape`\nor similar command-line options that allow arbitrary shell commands to be\nexecuted.\n\n\n## Configuration\n\nSeveral `minted` settings with security implications can be customized with a\nconfig file `.latexminted_config`.  This config file is loaded by the\n`latexminted` Python executable when it runs.\n\nThe `latexminted` Python executable looks for `.latexminted_config` files in\nthe following locations:\n\n  * `$XDG_CONFIG_HOME/latexminted`.  If `$XDG_CONFIG_HOME` is not set, it\n    defaults to `~/.config`.\n\n  * User home directory, as found by Python's\n    [pathlib.Path.home()](https://docs.python.org/3/library/pathlib.html#pathlib.Path.home).\n\n  * `TEXMFHOME`.  With MiKTeX on systems with multiple MiKTeX installations,\n    this will be the `TEXMFHOME` from the first MiKTeX installation on `PATH`.\n    With TeX Live on Windows systems with multiple TeX Live installations,\n    this will be the `TEXMFHOME` from the first TeX Live installation on\n    `PATH`.  In all other cases, `TEXMFHOME` will correspond to the currently\n    active TeX installation.  See the\n    [`latexrestricted`](https://github.com/gpoore/latexrestricted)\n    documentation for details.  `latexrestricted` is used by the `latexminted`\n    Python executable to retrieve the value of `TEXMFHOME`.\n\n  * The current TeX working directory.  Note that `enable_cwd_config` must be\n    set `true` in the `.latexminted_config` in the user home directory or in\n    the `TEXMFHOME` directory to enable this; `.latexminted_config` in the\n    current TeX working directory is not enabled by default for security\n    reasons.  Even when a config file in the current TeX working directory is\n    enabled, it cannot be used to modify certain security-related settings.\n\nOverall configuration is derived by merging all config files, with later files\nin the list above having precedence over earlier files.  Boolean and string\nvalues are overwritten by later config files.   Collection values (currently\nonly sets derived from lists) are merged with earlier values.\n\n### File format\n\nThe `.latexminted_config` file may be in Python literal format (dicts and\nlists of strings and bools), JSON, or TOML (requires Python 3.11+).  It must\nbe encoded as UTF-8.\n\n### Settings\n\n* `security: dict[str, str | bool]`:  These settings relate to `latexminted`\n  security.  They can only be set in `.latexminted_config` in the user home\n  directory or in `TEXMFHOME`.  They cannot be set in `.latexminted_config` in\n  the current TeX working directory.\n\n  - `enable_cwd_config: bool = False`:  Load a `.latexminted_config` file from\n    the current TeX working directory if it exists.  This is disabled by\n    default because the config file can enable `custom_lexers`, which is\n    equivalent to arbitrary code execution.\n\n  - `file_path_analysis: \"resolve\" | \"string\" = \"resolve\"`:  This specifies\n    how `latexminted` determines whether files are readable and writable.\n    Relative file paths are always treated as being relative to the current\n    TeX working directory.\n\n    With `resolve`, any symlinks in file paths are resolved with the file\n    system before paths are compared with permitted LaTeX read/write\n    locations.  Arbitrary relative paths including `..` are allowed so long as\n    the final location is permitted.\n\n    With `string`, paths are analyzed as strings in comparing them with\n    permitted LaTeX read/write locations.  This follows the approach taken in\n    TeX's file system security.  Paths cannot contain `..` to access a parent\n    directory, even if the parent directory is a valid location.  Because\n    symlinks are not resolved with the file system, it is possible to access\n    locations outside permitted LaTeX read/write locations, if the permitted\n    locations contain symlinks to elsewhere.\n\n  - `permitted_pathext_file_extensions: list[str]`:  As a security measure\n    under Windows, LaTeX cannot write files with file extensions in `PATHEXT`,\n    such as `.bat` and `.exe`.  This setting allows `latexminted` to write\n    files with the specified file extensions, overriding LaTeX security.  File\n    extensions should be in the form `.<ext>`, for example, `.bat`.  This\n    setting is used in extracting source code from LaTeX documents and saving\n    it in standalone source files.\n\n    When these file extensions are enabled for writing, as a security measure\n    `latexminted` will only allow them to be created in *subdirectories* of\n    the current TeX working directory, `TEXMFOUTPUT`, and\n    `TEXMF_OUTPUT_DIRECTORY`.  These files cannot be created directly under\n    the TeX working directory, `TEXMFOUTPUT`, and `TEXMF_OUTPUT_DIRECTORY`\n    because those locations are more likely to be used as a working directory\n    in a shell, and thus writing executable files in those locations would\n    increase the risk of accidental code execution.\n\n* `custom_lexers: dict[str, str | list[str]]`:  This is a mapping of custom\n  lexer file names to SHA256 hashes.  Only custom lexers with these file names\n  and the corresponding hashes are permitted.  Lists of hashes are allowed to\n  permit multiple versions of a lexer with a given file name.  All other\n  custom lexers are prohibited, because loading custom lexers is equivalent to\n  arbitrary code execution.  For example:\n\n  ```\n  \"custom_lexers\": {\n    \"mylexer.py\": \"<sha256>\"\n  }\n  ```\n\n  Note that this only applies to custom lexers in standalone Python files.\n  Lexers that are installed within Python as plugin packages work\n  automatically with Pygments and do not need to be enabled separately.\n  However, in that case it is necessary to install `latexminted` and Pygments\n  within a Python installation.  When TeX package managers install\n  `latexminted` and Pygments within a TeX installation, these are not\n  compatible with Pygments plugin packages.\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": [
+      "License-File"
+    ],
+    "home_page": null,
+    "keywords": "LaTeX, syntax highlighting, Pygments",
+    "license": null,
+    "license_expression": null,
+    "license_files": [
+      "LICENSE.txt",
+      "CHANGELOG_LATEXMINTED_PYTHON_PACKAGE.md",
+      "RESTRICTED_SHELL_ESCAPE.md",
+      "latexminted.1"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "latexminted",
+    "package_url": "https://pypi.org/project/latexminted/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/latexminted/",
+    "project_urls": {
+      "changelog": "https://github.com/gpoore/minted/blob/main/python/CHANGELOG_LATEXMINTED_PYTHON_PACKAGE.md",
+      "homepage": "https://github.com/gpoore/minted/tree/main/python/",
+      "repository": "https://github.com/gpoore/minted"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/latexminted/0.7.1/",
+    "requires_dist": [
+      "latex2pydata>=0.5.0",
+      "latexrestricted>=0.6.2",
+      "pygments>=2.17.0"
+    ],
+    "requires_python": ">=3.8",
+    "summary": "Python library for LaTeX minted package",
+    "version": "0.7.1",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7af4a2387cc6c2e78bc1408a6dea0ac57c025919e14b38eeb1bff7398bcc68b1"
+      },
+      "digests": {
+        "blake2b_256": "30b74fa3729952938e6e69e2a3a51c5a74480ce7a031d344830806dde5fb2210",
+        "md5": "82350360ace88cd060f49f7a6ceaa627",
+        "sha256": "30d49c11bfef387eb9365bc81edff3fbb4f9da49a5ae3b79ace179577f060e15"
+      },
+      "downloads": -1,
+      "filename": "latexminted-0.7.1-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "82350360ace88cd060f49f7a6ceaa627",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 36604,
+      "upload_time": "2026-03-04T04:06:23",
+      "upload_time_iso_8601": "2026-03-04T04:06:23.713042Z",
+      "url": "https://files.pythonhosted.org/packages/30/b7/4fa3729952938e6e69e2a3a51c5a74480ce7a031d344830806dde5fb2210/latexminted-0.7.1-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "fbdaf511f0411a2ce7705ebe859d93a23a9420031173b1cc39571216c778b5ce",
+        "md5": "b138b04870ded545bcaacdb69d905ffc",
+        "sha256": "d724096f3460f220fdbeae207d5ab2bc0e34e359497f33df9814f8bb024640fa"
+      },
+      "downloads": -1,
+      "filename": "latexminted-0.7.1.tar.gz",
+      "has_sig": false,
+      "md5_digest": "b138b04870ded545bcaacdb69d905ffc",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.8",
+      "size": 29965,
+      "upload_time": "2026-03-04T04:06:25",
+      "upload_time_iso_8601": "2026-03-04T04:06:25.296403Z",
+      "url": "https://files.pythonhosted.org/packages/fb/da/f511f0411a2ce7705ebe859d93a23a9420031173b1cc39571216c778b5ce/latexminted-0.7.1.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ]
+}

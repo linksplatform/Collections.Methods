@@ -92,3 +92,30 @@ test("runs all checks when the comparison is missing or fails", () => {
   assert.deepEqual(plan({ base: "000", head: "head" }).checks, all);
   assert.deepEqual(plan({ base: "base", head: "head", git() { throw new Error("unavailable"); } }).checks, all);
 });
+
+// Toolchain and lockfile changes must exercise their consumers.
+test("selects checks for root dependency manifests and toolchain pins", () => {
+  for (const path of ["global.json", "Directory.Build.props", "Directory.Packages.props"]) {
+    const selected = selectChecks([path]);
+    assert.equal(selected.csharp, true, path);
+    assert.equal(selected.xmlDocs, true, path);
+  }
+  for (const path of ["package.json", "package-lock.json", "pyproject.toml", "uv.lock", ".python-version", ".nvmrc"]) {
+    assert.equal(selectChecks([path]).workflows, true, path);
+  }
+  for (const path of ["package.json", "package-lock.json", ".nvmrc", ".markdownlint-cli2.jsonc", "experiments/verify-math-lint.mjs"]) {
+    assert.equal(selectChecks([path]).badges, true, path);
+  }
+  for (const path of ["pyproject.toml", "uv.lock", ".python-version", ".github/actions/setup-tools/action.yml"]) {
+    assert.equal(selectChecks([path]).cpp, true, path);
+    assert.equal(selectChecks([path]).documentation, true, path);
+  }
+});
+
+test("validates C# experiment source and dependency updates", () => {
+  for (const project of ["dispatch-benchmarks", "list-forwarder-regression", "static-polymorphism", "static-virtual-design"]) {
+    for (const file of ["Program.cs", "packages.lock.json", `csharp-${project}.csproj`]) {
+      assert.equal(selectChecks([`experiments/csharp-${project}/${file}`]).csharp, true);
+    }
+  }
+});

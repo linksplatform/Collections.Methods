@@ -192,6 +192,6 @@ export const run = (args = process.argv.slice(2), environment = process.env) => 
   }
 };
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (import.meta.main) {
   process.exitCode = run();
 }

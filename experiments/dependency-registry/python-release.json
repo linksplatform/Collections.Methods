@@ -1,0 +1,18 @@
+{
+  "registry": "https://www.python.org/api/v2/downloads/release/?is_published=true&name=Python%203.15.2",
+  "releases": [
+    {
+      "name": "Python 3.15.2",
+      "slug": "python-3152",
+      "version": 3,
+      "is_published": true,
+      "is_latest": true,
+      "release_date": "2026-10-25T04:15:38Z",
+      "pre_release": false,
+      "release_page": null,
+      "release_notes_url": "https://docs.python.org/release/3.15.2/whatsnew/changelog.html",
+      "show_on_download_page": true,
+      "resource_uri": "https://www.python.org/api/v2/downloads/release/1170/"
+    }
+  ]
+}

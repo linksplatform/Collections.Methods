@@ -1,0 +1,30 @@
+{
+  "sha": "0b814aed12496a0832aab332d68cbd45232ef105",
+  "html_url": "https://github.com/linksplatform/trees-rs/commit/0b814aed12496a0832aab332d68cbd45232ef105",
+  "commit": {
+    "author": {
+      "name": "Konstantin Diachenko",
+      "email": "drakonard@gmail.com",
+      "date": "2026-11-30T05:57:03Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-11-30T05:57:03Z"
+    },
+    "message": "Merge pull request #33 from linksplatform/issue-32-a9d8fedbb6a8\n\nRestore Chen balancing for recursive and iterative size-balanced trees",
+    "tree": {
+      "sha": "366532bff396e1763ba5d5419e8a130880644f45",
+      "url": "https://api.github.com/repos/linksplatform/trees-rs/git/trees/366532bff396e1763ba5d5419e8a130880644f45"
+    },
+    "url": "https://api.github.com/repos/linksplatform/trees-rs/git/commits/0b814aed12496a0832aab332d68cbd45232ef105",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDRAvCRC1aQ7uu5UhlAAArqAQAGK0JaJlIJntAlqWype+5AgU\n8wbqGxtav3ZdD7k8L67CYtKDMIQwhUIIEFuBnhZWL9YhfUwk0cR4ghnV0ir1lUxp\nb0PjbKox+hHcoWKLifg+bWW00D60+bxNGhSvTTPGkKj0Cs13u2HGY2alsP9+kl71\n01Hg5KgV/R0MEzUp1rn+ZiSV8ry3UsspjGA6gFqzXCF5RvMcaaSMbatz/lsUVDQb\nA7TVDTkwxaGCHQzfwmpC2DqOZr+xBNHrvYFd9GAiR4lFERRidBasxCYhyNsPta+k\nObUR59UYOv/0iT0UE95Fv1sWeVEtItR3pS0HzvpDVWdoPGUjvqw/GD2R2wRcn7CB\nQB7PjZ8IxV3MEAdLhtC0uo3BK87wr78s4cQEPsC6+VCM3hmdNeUAu8TMM48oAn/K\nJXHyPfsopnS1RfnZozGzrk5v9pOjC9EM/HmOeGEROUGVFSckTtAup0tS2f4nPRyA\nidq7+pNegA1uijnYnXDOoT5JsdtJzaIIaX7bozUIzchb5yWalbXTMRny3uD7rHIV\n1YD70tyR/JADGeOjc2ZnZ6hQjBMPZwljXS12O6Z2vyycqnionzhNlX8HiU/E1ANl\nGRAWAh+19R/ROV72Nc8werqYW4wLEKeZFmVnhBKhfMdi+IiF874T5VvZbuWqO5gw\nX2JFvkeibA4ftRrfVbQ2\n=uKQ5\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 366532bff396e1763ba5d5419e8a130880644f45\nparent b44b3700381b6619f4752566b5b838a09c876bd5\nparent 163b655b449d67dca4bf5c8e3d6e0314456be7f0\nauthor Konstantin Diachenko <drakonard@gmail.com> 1796018223 +0800\ncommitter GitHub <noreply@github.com> 1796018223 +0800\n\nMerge pull request #33 from linksplatform/issue-32-a9d8fedbb6a8\n\nRestore Chen balancing for recursive and iterative size-balanced trees",
+      "verified_at": "2026-11-30T05:57:03Z"
+    }
+  }
+}

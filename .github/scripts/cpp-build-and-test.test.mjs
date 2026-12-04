@@ -67,7 +67,7 @@ test("configures, builds and runs the tests, failing when no test ran", () => {
   assert.match(calls[0], /\[-DLINKS_PLATFORM_BENCHMARKS=OFF\]/);
   assert.match(calls[0], /\[-DLINKS_PLATFORM_TREE_VALIDATION=OFF\]/);
   assert.match(calls[0], /\[-DLINKS_PLATFORM_COVERAGE=OFF\]/);
-  assert.equal(calls[1], "cmake [--build] [build] [--config] [Release] [--parallel]");
+  assert.equal(calls[1], "cmake [--build] [build] [--config] [Release] [--parallel] [2]");
   assert.match(calls[2], /^ctest .*\[--build-config\] \[Release\].*\[--no-tests=error\]/);
 });
 

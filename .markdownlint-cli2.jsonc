@@ -1,0 +1,6 @@
+{
+  "ignores": [
+    "dev/log/**/registry/**",
+    "dev/log/**/github/DEPENDENCY-UPDATE-BEST-PRACTICES.md"
+  ]
+}

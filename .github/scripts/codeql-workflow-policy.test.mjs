@@ -28,7 +28,7 @@ test("uses action versions backed by the current Node runtime", () => {
 });
 
 test("pins the runner and disables persisted checkout credentials", () => {
-  assert.match(workflow, /runs-on: ubuntu-24\.04/);
+  assert.match(workflow, /runs-on: ubuntu-26\.04/);
   assert.doesNotMatch(workflow, /runs-on: ubuntu-latest/);
   assert.match(workflow, /persist-credentials: false/);
 });
@@ -44,16 +44,16 @@ test("reviews dependency changes on pull requests", () => {
   assert.match(workflow, /fail-on-severity: high/);
 });
 
-test("turns off the C# feed check that warns about an empty feed set", () => {
-  // github/codeql#22766: the check logs "No NuGet feeds are reachable" for an
-  // empty set even when nuget.org is reachable.
-  assert.match(workflow, /CODEQL_EXTRACTOR_CSHARP_BUILDLESS_NUGET_FEEDS_CHECK: 'false'/);
+test("keeps NuGet feed checks enabled after the upstream empty-set fix", () => {
+  // github/codeql#22774 fixes the warning; the upstream maintainer recommends
+  // keeping feed checks enabled.
+  assert.doesNotMatch(workflow, /CODEQL_EXTRACTOR_CSHARP_BUILDLESS_NUGET_FEEDS_CHECK/);
 });
 
-test("excludes only the queries that report the unity builds of the C++ tests and benchmarks", () => {
+test("excludes only the query that reports intentional C++ unity builds", () => {
   assert.match(workflow, /config-file: \.\/\.github\/codeql\/codeql-config\.yml/);
   const config = readFileSync(new URL("../codeql/codeql-config.yml", import.meta.url), "utf8");
   const excluded = [...config.matchAll(/^\s+id: (\S+)$/gm)].map(([, id]) => id);
-  assert.deepEqual(excluded, ["cpp/include-non-header", "cpp/unused-static-variable"]);
+  assert.deepEqual(excluded, ["cpp/include-non-header"]);
   assert.doesNotMatch(config, /paths-ignore|disable-default-queries/);
 });

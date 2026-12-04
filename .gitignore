@@ -365,3 +365,9 @@ doxygen-output/
 # Generated API documentation sites (DocFX and build-cpp-docs.sh)
 _site/
 _site-cpp/
+
+# Local dependency environments and verification logs
+node_modules/
+.venv/
+__pycache__/
+ci-logs/

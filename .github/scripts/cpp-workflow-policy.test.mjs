@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { getJobs } from "./workflow-jobs.mjs";
@@ -14,6 +15,20 @@ const cmake = read("../../cpp/CMakeLists.txt");
 const testJobs = getJobs(testWorkflow);
 const deployJobs = getJobs(deployWorkflow);
 
+test("the required C++ status rejects a failure of the current GCC job", () => {
+  const job = testJobs.get("pipelineStatus");
+  assert.match(job, /needs: \[plan, test, latest-gcc, coverage, pack\]/);
+  assert.match(job, /LATEST_GCC: \$\{\{ needs\.latest-gcc\.result \}\}/);
+  const script = job.split("run: |\n")[1].replace(/^ {10}/gm, "");
+  for (const result of ["success", "failure", "cancelled", "skipped"]) {
+    const execution = spawnSync("bash", ["-c", script], {
+      env: { ...process.env, PLAN: "success", SELECTED: "true", TEST: "success", LATEST_GCC: result, COVERAGE: "success", PACK: "success" },
+      encoding: "utf8",
+    });
+    assert.equal(execution.status, result === "success" ? 0 : 1, execution.stdout);
+  }
+});
+
 test("keeps the workflow names that README badges reference", () => {
   assert.match(testWorkflow, /^name: Test cpp$/m);
   assert.match(deployWorkflow, /^name: Deploy new cpp version$/m);
@@ -24,8 +39,8 @@ test("tests pull requests and merge groups and shares one C++ suite for main", (
   assert.match(testWorkflow, /merge_group:\n    types: \[checks_requested\]/);
   assert.doesNotMatch(testWorkflow, /\n  push:|\n    paths:/);
   assert.match(deployWorkflow, /push:\n    branches: \[main\]/);
-  assert.match(deployJobs.get("test"), /uses: \.\/\.github\/workflows\/cpp-test\.yml/);
-  assert.match(testJobs.get("plan"), /uses: \.\/\.github\/actions\/ci-plan/);
+  assert.match(deployJobs.get("test"), /uses: \$\/\.github\/workflows\/cpp-test\.yml/);
+  assert.match(testJobs.get("plan"), /uses: \$\/\.github\/actions\/ci-plan/);
 });
 
 test("runs the tests instead of only compiling them", () => {
@@ -35,7 +50,7 @@ test("runs the tests instead of only compiling them", () => {
 
 test("tests every compiler that consumes the headers, with sanitizers and tree validation", () => {
   const job = testJobs.get("test");
-  for (const os of ["ubuntu-24.04", "macos-15", "windows-2025"]) {
+  for (const os of ["ubuntu-26.04", "xcode-27", "windows-2025"]) {
     assert.match(job, new RegExp(`os: ${os}\\n`));
   }
   assert.match(job, /cxx: g\+\+/);
@@ -61,7 +76,7 @@ test("lets the build script decide what is built", () => {
 test("requires every line of the headers to be covered by the tests", () => {
   const job = testJobs.get("coverage");
   assert.match(job, /COVERAGE: '1'/);
-  assert.match(job, /pipx run gcovr==\d+\.\d+ /);
+  assert.match(job, /gcovr /);
   assert.match(job, /--filter '\.\*\/Platform\\\.Collections\\\.Methods\/\.\*'/);
   assert.match(job, /--fail-under-line 100/);
 });
@@ -76,7 +91,7 @@ test("packs with dotnet and verifies the package on every run", () => {
 });
 
 test("deploys only what the local test workflow built and tested", () => {
-  assert.match(deployJobs.get("test"), /uses: \.\/\.github\/workflows\/cpp-test\.yml/);
+  assert.match(deployJobs.get("test"), /uses: \$\/\.github\/workflows\/cpp-test\.yml/);
   assert.match(deployJobs.get("releasePreflight"), /needs: plan/);
   assert.match(deployJobs.get("releasePreflight"), /preflight-nuget-release\.mjs check-version/);
   assert.match(deployJobs.get("releasePreflight"), /NUSPEC: .*TemplateLibrary\.nuspec/);

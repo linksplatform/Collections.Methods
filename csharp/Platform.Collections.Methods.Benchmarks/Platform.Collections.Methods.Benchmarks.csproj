@@ -2,7 +2,11 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8</TargetFramework>
+    <!-- BenchmarkDotNet 0.15.8, the latest stable release, stops on .NET 11 with
+         "GetRuntimeVersion not implemented for NotRecognized"; .NET 11 support
+         (dotnet/BenchmarkDotNet#2911) has shipped only in the 0.16.0 previews.
+         The benchmarks run on .NET 10, the LTS release, until a stable release supports .NET 11. -->
+    <TargetFramework>net10.0</TargetFramework>
     <IsPackable>false</IsPackable>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
@@ -11,7 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
+    <PackageReference Include="BenchmarkDotNet" />
   </ItemGroup>
 
   <ItemGroup>

@@ -150,7 +150,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The reference to the root of the subtree.</para>
         /// <para>Ссылка на корень поддерева.</para>
         /// </param>
-        /// <param name="nodeToDetach">
+        /// <param name="node">
         /// <para>The node to detach.</para>
         /// <para>Отсоединяемый узел.</para>
         /// </param>
@@ -158,10 +158,10 @@ namespace Platform.Collections.Methods.Trees
         /// <para>The node is not in the tree, or another node has the same key.</para>
         /// <para>Узла нет в дереве, или другой узел имеет такой же ключ.</para>
         /// </exception>
-        protected override void DetachCore(ref TElement root, TElement nodeToDetach)
+        protected override void DetachCore(ref TElement root, TElement node)
         {
             var self = new Forwarder<ForwarderSites.SizeBalancedDetach>(this);
-            SizeBalancedTreeAlgorithms.DetachCore<Forwarder<ForwarderSites.SizeBalancedDetach>, TElement>(ref self, ref root, nodeToDetach);
+            SizeBalancedTreeAlgorithms.DetachCore<Forwarder<ForwarderSites.SizeBalancedDetach>, TElement>(ref self, ref root, node);
         }
     }
 }

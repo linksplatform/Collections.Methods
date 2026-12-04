@@ -19,11 +19,11 @@ Forked from: [Konard/LinksPlatform/Platform/Platform.Data.Core/Collections](http
 
 NuGet package: [Platform.Collections.Methods](https://www.nuget.org/packages/Platform.Collections.Methods)
 
-Use version `1.0.1` or later on .NET 8 and later. It supports the
+Use version `2.0.0` or later on .NET 10 LTS and .NET 11. It supports the
 `Platform.Collections.Methods.Trees` and `Platform.Collections.Methods.Lists`
 namespaces used in `0.7.3`. The old `1.0.0` package is unlisted. Exact version
 references can still restore it, so update those references explicitly. Pin
-`0.7.3` while waiting for `1.0.1` to appear on NuGet or if you target .NET 7.
+`0.7.3` while waiting for `2.0.0` to appear on NuGet or if you target .NET 7.
 
 Version `1.1.0` adds the C# struct interfaces for static polymorphism while
 keeping the abstract class API. The C++ package version `0.5.0` adds the

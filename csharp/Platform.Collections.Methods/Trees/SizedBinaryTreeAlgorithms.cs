@@ -383,6 +383,40 @@ namespace Platform.Collections.Methods.Trees
 
         /// <summary>
         /// <para>
+        /// Appends one node without indentation to the string builder: its index, its value and its size.
+        /// </para>
+        /// <para>
+        /// Добавляет один узел без отступа в построитель строк: его индекс, значение и размер.
+        /// </para>
+        /// </summary>
+        /// <typeparam name="TSelf">
+        /// <para>The structure that stores the tree and implements <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; its accessors and static members are called directly and can be inlined.</para>
+        /// <para>Структура, которая хранит дерево и реализует <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</para>
+        /// </typeparam>
+        /// <typeparam name="TElement">
+        /// <para>The unsigned integer type of the node indices; zero means no node.</para>
+        /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</para>
+        /// <para>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The index of the node; it must not be zero.</para>
+        /// <para>Индекс узла; он не должен быть нулём.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string builder that receives the text.</para>
+        /// <para>Построитель строк, который получает текст.</para>
+        /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void PrintNode<TSelf, TElement>(ref TSelf tree, TElement node, StringBuilder sb)
+            where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
+            where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
+            => TSelf.PrintNode(ref tree, node, sb, 0);
+
+        /// <summary>
+        /// <para>
         /// Appends one node to the string builder: the indentation, the index of the node, its value from <see cref="ISizedBinaryTreeMethods{TSelf, TElement}.PrintNodeValue"/>,
         /// and then a space, the letter <c>s</c> and the size of the node.
         /// </para>
@@ -617,7 +651,37 @@ namespace Platform.Collections.Methods.Trees
         public static void FixSize<TSelf, TElement>(ref TSelf tree, TElement node)
             where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
-            => tree.SetSize(node, ((GetLeftSize<TSelf, TElement>(ref tree, node) + GetRightSize<TSelf, TElement>(ref tree, node))) + TElement.One);
+            => tree.SetSize(node, GetLeftSize<TSelf, TElement>(ref tree, node) + GetRightSize<TSelf, TElement>(ref tree, node) + TElement.One);
+
+        /// <summary>
+        /// <para>
+        /// Rotates the subtree to the left: the right child becomes the root of the subtree, and the reference is updated to it.
+        /// </para>
+        /// <para>
+        /// Поворачивает поддерево влево: правый потомок становится корнем поддерева, и ссылка обновляется на него.
+        /// </para>
+        /// </summary>
+        /// <typeparam name="TSelf">
+        /// <para>The structure that stores the tree and implements <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; its accessors and static members are called directly and can be inlined.</para>
+        /// <para>Структура, которая хранит дерево и реализует <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</para>
+        /// </typeparam>
+        /// <typeparam name="TElement">
+        /// <para>The unsigned integer type of the node indices; zero means no node.</para>
+        /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</para>
+        /// <para>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The reference to the root of the subtree; the root must have a right child.</para>
+        /// <para>Ссылка на корень поддерева; у корня должен быть правый потомок.</para>
+        /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void LeftRotate<TSelf, TElement>(ref TSelf tree, ref TElement root)
+            where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
+            where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
+            => root = LeftRotate<TSelf, TElement>(ref tree, root);
 
         /// <summary>
         /// <para>
@@ -667,6 +731,36 @@ namespace Platform.Collections.Methods.Trees
             FixSize<TSelf, TElement>(ref tree, root);
             return right;
         }
+
+        /// <summary>
+        /// <para>
+        /// Rotates the subtree to the right: the left child becomes the root of the subtree, and the reference is updated to it.
+        /// </para>
+        /// <para>
+        /// Поворачивает поддерево вправо: левый потомок становится корнем поддерева, и ссылка обновляется на него.
+        /// </para>
+        /// </summary>
+        /// <typeparam name="TSelf">
+        /// <para>The structure that stores the tree and implements <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; its accessors and static members are called directly and can be inlined.</para>
+        /// <para>Структура, которая хранит дерево и реализует <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</para>
+        /// </typeparam>
+        /// <typeparam name="TElement">
+        /// <para>The unsigned integer type of the node indices; zero means no node.</para>
+        /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</para>
+        /// <para>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The reference to the root of the subtree; the root must have a left child.</para>
+        /// <para>Ссылка на корень поддерева; у корня должен быть левый потомок.</para>
+        /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void RightRotate<TSelf, TElement>(ref TSelf tree, ref TElement root)
+            where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
+            where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
+            => root = RightRotate<TSelf, TElement>(ref tree, root);
 
         /// <summary>
         /// <para>
@@ -841,99 +935,8 @@ namespace Platform.Collections.Methods.Trees
             ValidateSizeBalance<TSelf, TElement>(ref tree, right);
         }
 
-        /// <summary>
-        /// <para>
-        /// Appends one node without indentation to the string builder: its index, its value and its size.
-        /// </para>
-        /// <para>
-        /// Добавляет один узел без отступа в построитель строк: его индекс, значение и размер.
-        /// </para>
-        /// </summary>
-        /// <typeparam name="TSelf">
-        /// <para>The structure that stores the tree and implements <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; its accessors and static members are called directly and can be inlined.</para>
-        /// <para>Структура, которая хранит дерево и реализует <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</para>
-        /// </typeparam>
-        /// <typeparam name="TElement">
-        /// <para>The unsigned integer type of the node indices; zero means no node.</para>
-        /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
-        /// </typeparam>
-        /// <param name="tree">
-        /// <para>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</para>
-        /// <para>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</para>
-        /// </param>
-        /// <param name="node">
-        /// <para>The index of the node; it must not be zero.</para>
-        /// <para>Индекс узла; он не должен быть нулём.</para>
-        /// </param>
-        /// <param name="sb">
-        /// <para>The string builder that receives the text.</para>
-        /// <para>Построитель строк, который получает текст.</para>
-        /// </param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void PrintNode<TSelf, TElement>(ref TSelf tree, TElement node, StringBuilder sb)
-            where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
-            where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
-            => TSelf.PrintNode(ref tree, node, sb, 0);
 
-        /// <summary>
-        /// <para>
-        /// Rotates the subtree to the left: the right child becomes the root of the subtree, and the reference is updated to it.
-        /// </para>
-        /// <para>
-        /// Поворачивает поддерево влево: правый потомок становится корнем поддерева, и ссылка обновляется на него.
-        /// </para>
-        /// </summary>
-        /// <typeparam name="TSelf">
-        /// <para>The structure that stores the tree and implements <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; its accessors and static members are called directly and can be inlined.</para>
-        /// <para>Структура, которая хранит дерево и реализует <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</para>
-        /// </typeparam>
-        /// <typeparam name="TElement">
-        /// <para>The unsigned integer type of the node indices; zero means no node.</para>
-        /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
-        /// </typeparam>
-        /// <param name="tree">
-        /// <para>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</para>
-        /// <para>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</para>
-        /// </param>
-        /// <param name="root">
-        /// <para>The reference to the root of the subtree; the root must have a right child.</para>
-        /// <para>Ссылка на корень поддерева; у корня должен быть правый потомок.</para>
-        /// </param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void LeftRotate<TSelf, TElement>(ref TSelf tree, ref TElement root)
-            where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
-            where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
-            => root = LeftRotate<TSelf, TElement>(ref tree, root);
 
-        /// <summary>
-        /// <para>
-        /// Rotates the subtree to the right: the left child becomes the root of the subtree, and the reference is updated to it.
-        /// </para>
-        /// <para>
-        /// Поворачивает поддерево вправо: левый потомок становится корнем поддерева, и ссылка обновляется на него.
-        /// </para>
-        /// </summary>
-        /// <typeparam name="TSelf">
-        /// <para>The structure that stores the tree and implements <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; its accessors and static members are called directly and can be inlined.</para>
-        /// <para>Структура, которая хранит дерево и реализует <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/>; её методы доступа и статические члены вызываются напрямую и могут быть встроены.</para>
-        /// </typeparam>
-        /// <typeparam name="TElement">
-        /// <para>The unsigned integer type of the node indices; zero means no node.</para>
-        /// <para>Беззнаковый целочисленный тип индексов узлов; ноль означает отсутствие узла.</para>
-        /// </typeparam>
-        /// <param name="tree">
-        /// <para>The structure of the tree; it is passed by reference, so a structure that keeps a state in its own fields sees the changes.</para>
-        /// <para>Структура дерева; она передаётся по ссылке, поэтому структура, хранящая состояние в своих полях, видит изменения.</para>
-        /// </param>
-        /// <param name="root">
-        /// <para>The reference to the root of the subtree; the root must have a left child.</para>
-        /// <para>Ссылка на корень поддерева; у корня должен быть левый потомок.</para>
-        /// </param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void RightRotate<TSelf, TElement>(ref TSelf tree, ref TElement root)
-            where TSelf : struct, ISizedBinaryTreeMethods<TSelf, TElement>
-            where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
-            => root = RightRotate<TSelf, TElement>(ref tree, root);
 
         /// <summary>
         /// <para>

@@ -21,11 +21,13 @@ integer expressions; its default is unchecked. The repository confirms this:
 ```sh
 dotnet msbuild csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj \
   -nologo -p:Configuration=Release \
-  -getProperty:CheckForOverflowUnderflow,Optimize,TargetFramework
+  -getProperty:CheckForOverflowUnderflow,Optimize,TargetFrameworks
 ```
 
-The properties are `false`, `true` and `net8`, respectively. Removing an
-explicit block under these settings neither restores overflow checking nor
+The overflow and optimization properties are `false` and `true`. The library
+now targets `net10.0;net11.0` (`TargetFrameworks`); the recorded timing run used
+`net8`. Removing an explicit block under these settings neither restores
+overflow checking nor
 changes array bounds checks. With `/checked+`, removal can change arithmetic
 behavior; that is a different configuration and requires its own evaluation.
 
@@ -113,7 +115,9 @@ analysis, rather than as evidence for a speedup.
 
 ## Reproduce
 
-Use a .NET SDK that supports .NET 8, with the .NET 8 runtime installed:
+Use the repository's .NET 11 SDK. The experiment now uses .NET 11 and Roslyn
+5.12 with the same deterministic verification. The recorded .NET 8 timings
+remain historical measurements and are not presented as .NET 11 results.
 
 ```sh
 # Fast deterministic checks, also run in CI:

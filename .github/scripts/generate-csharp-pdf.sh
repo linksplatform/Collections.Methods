@@ -16,12 +16,28 @@ update_pid=$!
 wait "$update_pid"
 sudo apt-get install -y \
   ghostscript \
-  python3-pygments \
   texlive \
   texlive-lang-cyrillic \
   texlive-latex-extra &
 install_pid=$!
 wait "$install_pid"
+
+# The distribution's latexminted 0.6.0 crashes on argparse's new color option.
+# Use the current, locked Python executable rather than the bundled wheel.
+latexminted --version
+pygmentize -V
+
+# latexminted 0.7 requires minted 3.8 and its current TeX dependencies. Install
+# the released sources in the document directory, ahead of the runner's copies.
+while read -r checksum url; do
+  target="$work_directory/${url##*/}"
+  curl --fail --location --silent --show-error "$url" --output "$target"
+  printf '%s  %s\n' "$checksum" "$target" | sha256sum --check
+done <<'PACKAGES'
+812de081cda8f4b6c40cb1ce57390d07a86215170c728b51257d274be06ec2c4 https://raw.githubusercontent.com/gpoore/minted/631f7e8e93f37d4f6e7767ff45692d53e7c7360d/latex/minted/minted.sty
+e91f5114fb99355111835093f4f736fa1d4887fafd09910a65db0dd1ac347fab https://raw.githubusercontent.com/gpoore/fvextra/b22ac9e0806479bfe69bf6f2fd2c052b50a3b5cf/fvextra/fvextra.sty
+b837b21e687da0309c8c155d25eca00ccab5c844a6dcd838de1408a14bd39975 https://raw.githubusercontent.com/gpoore/latex2pydata/ceee4aa242b1f2f42063b5abcd75a7bc36530bf3/latex/latex2pydata/latex2pydata.sty
+PACKAGES
 
 document="$work_directory/document.tex"
 cat > "$document" <<'LATEX'

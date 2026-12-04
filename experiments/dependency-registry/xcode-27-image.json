@@ -1,0 +1,22 @@
+{
+  "registry": "https://raw.githubusercontent.com/actions/runner-images/main/images/macos/xcode-27-arm64-Readme.md",
+  "selected_release_evidence": [
+    "- OS Version: macOS 27.0.1 (26A434)",
+    "| 27.2           | 27B52   | /Applications/Xcode_27.2.app | /Applications/Xcode_27.2.0.app                                 |",
+    "| macOS 27.2                | macosx27.2           | 27.2          |",
+    "| iOS 27.2                  | iphoneos27.2         | 27.2          |",
+    "| Simulator - iOS 27.2      | iphonesimulator27.2  | 27.2          |",
+    "| tvOS 27.2                 | appletvos27.2        | 27.2          |",
+    "| Simulator - tvOS 27.2     | appletvsimulator27.2 | 27.2          |",
+    "| watchOS 27.2              | watchos27.2          | 27.2          |",
+    "| Simulator - watchOS 27.2  | watchsimulator27.2   | 27.2          |",
+    "| visionOS 27.2             | xros27.2             | 27.2          |",
+    "| Simulator - visionOS 27.2 | xrsimulator27.2      | 27.2          |",
+    "| DriverKit 27.2            | driverkit27.2        | 27.2          |",
+    "| iOS 27.2      | 27.2 | iPhone 17<br>iPhone 17e<br>iPhone 18 Pro<br>iPhone 18 Pro Max<br>iPhone Air<br>iPad (A16)<br>iPad Air 11-inch (M4)<br>iPad Air 13-inch (M4)<br>iPad mini (A20 Pro)<br>iPad Pro 11-inch (M5)<br>iPad Pro 13-inch (M5) |",
+    "| iOS 27.2      | 27.2 | iPhone Duo                                                                                                                                                                                                           |",
+    "| tvOS 27.2     | 27.2 | Apple TV 4K (4th generation)<br>Apple TV 4K (4th generation) (at 1080p)                                                                                                                                              |",
+    "| watchOS 27.2  | 27.2 | Apple Watch SE 3 (40mm)<br>Apple Watch SE 3 (44mm)<br>Apple Watch Series 12 (42mm)<br>Apple Watch Series 12 (46mm)<br>Apple Watch Ultra 4 (49mm)                                                                     |",
+    "| visionOS 27.2 | 27.2 | Apple Vision Pro                                                                                                                                                                                                     |"
+  ]
+}

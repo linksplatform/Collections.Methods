@@ -1,0 +1,33 @@
+{
+  "name": "collections-methods-development",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.14.0",
+    "npm": ">=12.2.3"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=300000 .github/scripts/*.test.mjs",
+    "lint:markdown": "markdownlint-cli2 README.md 'dev/log/**/*.md' 'experiments/*.md'",
+    "lint:secrets": "secretlint '**/*'",
+    "test:math": "node experiments/verify-math-lint.mjs"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.24.2",
+    "secretlint": "14.1.0",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0"
+  },
+  "overrides": {
+    "katex": "0.19.1",
+    "@nodelib/fs.scandir": "4.0.1",
+    "@nodelib/fs.stat": "4.0.0",
+    "@nodelib/fs.walk": "3.0.1",
+    "@types/unist": "3.0.3",
+    "entities": "9.0.0",
+    "picomatch": "4.0.7",
+    "rc-config-loader": "5.0.0",
+    "re2js": "2.10.0",
+    "string-width": "9.0.0"
+  },
+  "packageManager": "npm@12.2.3"
+}
