@@ -1,0 +1,4 @@
+baseline (no mutation): Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 4 s - Platform.Collections.Methods.Tests.dll (net8.0)
+plain write instead of compare-and-swap when publishing a node: Failed!  - Failed:     9, Passed:     0, Skipped:     0, Total:     9, Duration: 4 s - Platform.Collections.Methods.Tests.dll (net8.0)
+plain size increment instead of atomic increment: Failed!  - Failed:     8, Passed:     1, Skipped:     0, Total:     9, Duration: 3 s - Platform.Collections.Methods.Tests.dll (net8.0)
+balancing does not wait for in-flight attaches: Failed!  - Failed:     9, Passed:     0, Skipped:     0, Total:     9, Duration: 3 s - Platform.Collections.Methods.Tests.dll (net8.0)
