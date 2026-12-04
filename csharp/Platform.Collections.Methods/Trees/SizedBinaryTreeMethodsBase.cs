@@ -254,7 +254,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Левый потомок узла или ноль.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetLeftOrDefault(TElement node) => node == TElement.Zero ? TElement.Zero : GetLeft(node);
+        protected virtual TElement GetLeftOrDefault(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetLeftOrDefault<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -273,7 +277,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Правый потомок узла или ноль.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetRightOrDefault(TElement node) => node == TElement.Zero ? TElement.Zero : GetRight(node);
+        protected virtual TElement GetRightOrDefault(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetRightOrDefault<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -288,7 +296,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Индекс узла; он не должен быть нулём.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void IncrementSize(TElement node) => SetSize(node, (GetSize(node)) + TElement.One);
+        protected void IncrementSize(TElement node)
+        {
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.IncrementSize<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -303,7 +315,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Индекс узла; он не должен быть нулём.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void DecrementSize(TElement node) => SetSize(node, (GetSize(node)) - TElement.One);
+        protected void DecrementSize(TElement node)
+        {
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.DecrementSize<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -322,7 +338,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Размер левого потомка или ноль, если левого потомка нет.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected TElement GetLeftSize(TElement node) => GetSizeOrZero(GetLeftOrDefault(node));
+        protected TElement GetLeftSize(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetLeftSize<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -341,7 +361,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Размер правого потомка или ноль, если правого потомка нет.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected TElement GetRightSize(TElement node) => GetSizeOrZero(GetRightOrDefault(node));
+        protected TElement GetRightSize(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetRightSize<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -360,7 +384,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Размер поддерева, которое начинается с узла, или ноль, если узел равен нулю.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected TElement GetSizeOrZero(TElement node) => node == TElement.Zero ? TElement.Zero : GetSize(node);
+        protected TElement GetSizeOrZero(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetSizeOrZero<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -375,7 +403,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Индекс узла; он не должен быть нулём, а размеры его потомков должны быть верными.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void FixSize(TElement node) => SetSize(node, ((GetLeftSize(node) + GetRightSize(node))) + TElement.One);
+        protected void FixSize(TElement node)
+        {
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.FixSize<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -390,7 +422,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Ссылка на корень поддерева; у корня должен быть правый потомок.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void LeftRotate(ref TElement root) => root = LeftRotate(root);
+        protected void LeftRotate(ref TElement root)
+        {
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.LeftRotate<Forwarder, TElement>(ref self, ref root);
+        }
 
         /// <summary>
         /// <para>
@@ -413,18 +449,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected TElement LeftRotate(TElement root)
         {
-            var right = GetRight(root);
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            if (right == TElement.Zero)
-            {
-                throw new InvalidOperationException("Right is null.");
-            }
-#endif
-            SetRight(root, GetLeft(right));
-            SetLeft(right, root);
-            SetSize(right, GetSize(root));
-            FixSize(root);
-            return right;
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.LeftRotate<Forwarder, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -440,7 +466,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Ссылка на корень поддерева; у корня должен быть левый потомок.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void RightRotate(ref TElement root) => root = RightRotate(root);
+        protected void RightRotate(ref TElement root)
+        {
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.RightRotate<Forwarder, TElement>(ref self, ref root);
+        }
 
         /// <summary>
         /// <para>
@@ -463,18 +493,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected TElement RightRotate(TElement root)
         {
-            var left = GetLeft(root);
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            if (left == TElement.Zero)
-            {
-                throw new InvalidOperationException("Left is null.");
-            }
-#endif
-            SetLeft(root, GetRight(left));
-            SetRight(left, root);
-            SetSize(left, GetSize(root));
-            FixSize(root);
-            return left;
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.RightRotate<Forwarder, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -496,13 +516,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetRightest(TElement current)
         {
-            var currentRight = GetRight(current);
-            while (currentRight != TElement.Zero)
-            {
-                current = currentRight;
-                currentRight = GetRight(current);
-            }
-            return current;
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetRightest<Forwarder, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -524,13 +539,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual TElement GetLeftest(TElement current)
         {
-            var currentLeft = GetLeft(current);
-            while (currentLeft != TElement.Zero)
-            {
-                current = currentLeft;
-                currentLeft = GetLeft(current);
-            }
-            return current;
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetLeftest<Forwarder, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -552,7 +562,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Самый левый узел правого поддерева узла.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetNext(TElement node) => GetLeftest(GetRight(node));
+        protected virtual TElement GetNext(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetNext<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -573,7 +587,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Самый правый узел левого поддерева узла.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected virtual TElement GetPrevious(TElement node) => GetRightest(GetLeft(node));
+        protected virtual TElement GetPrevious(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.GetPrevious<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -598,22 +616,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public virtual bool Contains(TElement node, TElement root)
         {
-            while (root != TElement.Zero)
-            {
-                if (FirstIsToTheLeftOfSecond(node, root)) // node.Key < root.Key
-                {
-                    root = GetLeft(root);
-                }
-                else if (FirstIsToTheRightOfSecond(node, root)) // node.Key > root.Key
-                {
-                    root = GetRight(root);
-                }
-                else // node.Key == root.Key
-                {
-                    return true;
-                }
-            }
-            return false;
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.Contains<Forwarder, TElement>(ref self, node, root);
         }
 
         /// <summary>
@@ -631,9 +635,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected virtual void ClearNode(TElement node)
         {
-            SetLeft(node, TElement.Zero);
-            SetRight(node, TElement.Zero);
-            SetSize(node, TElement.Zero);
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.ClearNode<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -657,37 +660,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Attach(ref TElement root, TElement node)
         {
-            BeforeAttach();
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            ValidateSizes(root);
-            Debug.WriteLine("--BeforeAttach--");
-            Debug.WriteLine(PrintNodes(root));
-            Debug.WriteLine("----------------");
-            var sizeBefore = GetSizeOrZero(root);
-#endif
-            if (root == TElement.Zero)
-            {
-                SetSize(node, TElement.One);
-                root = node;
-            }
-            else
-            {
-                AttachCore(ref root, node);
-            }
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            Debug.WriteLine("--AfterAttach--");
-            Debug.WriteLine(PrintNodes(root));
-            Debug.WriteLine("----------------");
-            // Before the operation only the sizes are validated: a tree built by other code may break the
-            // other rules and is rebuilt by the operation. After the operation every rule must hold.
-            ValidateTree(root);
-            var sizeAfter = GetSize(root);
-            if (sizeBefore + TElement.One != sizeAfter)
-            {
-                throw new InvalidOperationException("Tree was broken after attach.");
-            }
-#endif
-            AfterAttach();
+            var self = new Forwarder(this);
+            SizedBinaryTreeExtensions.Attach<Forwarder, TElement>(ref self, ref root, node);
         }
 
         /// <summary>
@@ -751,29 +725,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Detach(ref TElement root, TElement node)
         {
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            ValidateSizes(root);
-            Debug.WriteLine("--BeforeDetach--");
-            Debug.WriteLine(PrintNodes(root));
-            Debug.WriteLine("----------------");
-            // DetachCore reports a missing node (also in an empty tree) with the
-            // same exception as without validation.
-            var sizeBefore = GetSizeOrZero(root);
-#endif
-            DetachCore(ref root, node);
-#if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
-            Debug.WriteLine("--AfterDetach--");
-            Debug.WriteLine(PrintNodes(root));
-            Debug.WriteLine("----------------");
-            // Before the operation only the sizes are validated: a tree built by other code may break the
-            // other rules and is rebuilt by the operation. After the operation every rule must hold.
-            ValidateTree(root);
-            var sizeAfter = GetSizeOrZero(root);
-            if (sizeBefore - TElement.One != sizeAfter)
-            {
-                throw new InvalidOperationException("Tree was broken after detach.");
-            }
-#endif
+            var self = new Forwarder(this);
+            SizedBinaryTreeExtensions.Detach<Forwarder, TElement>(ref self, ref root, node);
         }
 
         /// <summary>
@@ -822,22 +775,7 @@ namespace Platform.Collections.Methods.Trees
         /// Самое разреженное дерево любого из этих видов с <c>h</c> уровнями имеет <c>m(h) = m(h - 1) + m(h - 2) + 1</c> узлов, где <c>m(0) = 0</c> и <c>m(1) = 1</c>.
         /// </para>
         /// </remarks>
-        public static int GetMaximumBalancedHeight(TElement size)
-        {
-            var count = ulong.CreateSaturating(size);
-            var height = 0;
-            ulong previous = 0, current = 1;
-            while (current <= count)
-            {
-                height++;
-                if (current > ulong.MaxValue - previous - 1)
-                {
-                    break;
-                }
-                (previous, current) = (current, current + previous + 1);
-            }
-            return height;
-        }
+        public static int GetMaximumBalancedHeight(TElement size) => SizedBinaryTreeAlgorithms.GetMaximumBalancedHeight(size);
 
         /// <summary>
         /// <para>
@@ -871,44 +809,8 @@ namespace Platform.Collections.Methods.Trees
         /// </remarks>
         protected TElement RebuildComplete(TElement root)
         {
-            if (root == TElement.Zero)
-            {
-                return root;
-            }
-            // Turn the tree into a vine: a path of right children in key order.
-            ref TElement position = ref root;
-            while (position != TElement.Zero)
-            {
-                if (GetLeft(position) != TElement.Zero)
-                {
-                    RightRotate(ref position);
-                }
-                else
-                {
-                    position = ref GetRightReference(position);
-                }
-            }
-            // Fold the vine: first the nodes of the incomplete last level, then halve the rest until one node is left.
-            var size = ulong.CreateTruncating(GetSize(root));
-            var lastLevel = size + 1 - (1UL << BitOperations.Log2(size + 1));
-            Fold(ref root, lastLevel);
-            var vine = size - lastLevel;
-            while (vine > 1)
-            {
-                vine /= 2;
-                Fold(ref root, vine);
-            }
-            return root;
-        }
-
-        private void Fold(ref TElement root, ulong rotations)
-        {
-            ref TElement position = ref root;
-            for (ulong i = 0; i < rotations; i++)
-            {
-                LeftRotate(ref position);
-                position = ref GetRightReference(position);
-            }
+            var self = new Forwarder(this);
+            return SizedBinaryTreeAlgorithms.RebuildComplete<Forwarder, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -925,13 +827,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         public void FixSizes(TElement node)
         {
-            if (node == default)
-            {
-                return;
-            }
-            FixSizes(GetLeftOrDefault(node));
-            FixSizes(GetRightOrDefault(node));
-            FixSize(node);
+            var self = new Forwarder(this);
+            SizedBinaryTreeExtensions.FixSizes<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -952,20 +849,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public void ValidateSizes(TElement node)
         {
-            if (node == default)
-            {
-                return;
-            }
-            var size = GetSize(node);
-            var leftSize = GetLeftSize(node);
-            var rightSize = GetRightSize(node);
-            var expectedSize = (leftSize+ rightSize)+TElement.One;
-            if (size != expectedSize)
-            {
-                throw new InvalidOperationException($"Size of {node} is not valid. Expected size: {expectedSize}, actual size: {size}.");
-            }
-            ValidateSizes(GetLeftOrDefault(node));
-            ValidateSizes(GetRightOrDefault(node));
+            var self = new Forwarder(this);
+            SizedBinaryTreeExtensions.ValidateSizes<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -986,14 +871,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public void ValidateSize(TElement node)
         {
-            var size = GetSize(node);
-            var leftSize = GetLeftSize(node);
-            var rightSize = GetRightSize(node);
-            var expectedSize = (leftSize + rightSize)+TElement.One;
-            if (size != expectedSize)
-            {
-                throw new InvalidOperationException($"Size of {node} is not valid. Expected size: {expectedSize}, actual size: {size}.");
-            }
+            var self = new Forwarder(this);
+            SizedBinaryTreeExtensions.ValidateSize<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -1016,26 +895,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public virtual void ValidateTree(TElement root)
         {
-            // Valid sizes also guarantee that the walk below ends: no node is reached twice.
-            ValidateSizes(root);
-            var previous = TElement.Zero;
-            ValidateOrder(root, ref previous);
-        }
-
-        private void ValidateOrder(TElement node, ref TElement previous)
-        {
-            if (node == TElement.Zero)
-            {
-                return;
-            }
-            ValidateOrder(GetLeftOrDefault(node), ref previous);
-            // Equal keys are allowed: a tree may keep several nodes with the same key.
-            if (previous != TElement.Zero && FirstIsToTheRightOfSecond(previous, node))
-            {
-                throw new InvalidOperationException($"Nodes {previous} and {node} are not in order.");
-            }
-            previous = node;
-            ValidateOrder(GetRightOrDefault(node), ref previous);
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.ValidateTree<Forwarder, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -1056,31 +917,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected void ValidateSizeBalance(TElement node)
         {
-            if (node == TElement.Zero)
-            {
-                return;
-            }
-            var left = GetLeftOrDefault(node);
-            var right = GetRightOrDefault(node);
-            var leftSize = GetSizeOrZero(left);
-            var rightSize = GetSizeOrZero(right);
-            if (leftSize < GetLargestChildSize(right) || rightSize < GetLargestChildSize(left))
-            {
-                throw new InvalidOperationException($"Node {node} is not size balanced.");
-            }
-            ValidateSizeBalance(left);
-            ValidateSizeBalance(right);
-        }
-
-        private TElement GetLargestChildSize(TElement node)
-        {
-            if (node == TElement.Zero)
-            {
-                return TElement.Zero;
-            }
-            var leftSize = GetLeftSize(node);
-            var rightSize = GetRightSize(node);
-            return leftSize > rightSize ? leftSize : rightSize;
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.ValidateSizeBalance<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -1101,9 +939,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public string PrintNodes(TElement node)
         {
-            var stringBuilder = new StringBuilder();
-            PrintNodes(node, stringBuilder);
-            return stringBuilder.ToString();
+            var self = new Forwarder(this);
+            return SizedBinaryTreeExtensions.PrintNodes<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -1123,7 +960,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Построитель строк, который получает текст.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void PrintNodes(TElement node, StringBuilder sb) => PrintNodes(node, sb, 0);
+        public void PrintNodes(TElement node, StringBuilder sb)
+        {
+            var self = new Forwarder(this);
+            SizedBinaryTreeExtensions.PrintNodes<Forwarder, TElement>(ref self, node, sb);
+        }
 
         /// <summary>
         /// <para>
@@ -1147,14 +988,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         public void PrintNodes(TElement node, StringBuilder sb, int level)
         {
-            if (node == default)
-            {
-                return;
-            }
-            PrintNodes(GetLeftOrDefault(node), sb, level + 1);
-            PrintNode(node, sb, level);
-            sb.AppendLine();
-            PrintNodes(GetRightOrDefault(node), sb, level + 1);
+            var self = new Forwarder(this);
+            SizedBinaryTreeExtensions.PrintNodes<Forwarder, TElement>(ref self, node, sb, level);
         }
 
         /// <summary>
@@ -1175,9 +1010,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public string PrintNode(TElement node)
         {
-            var stringBuilder = new StringBuilder();
-            PrintNode(node, stringBuilder);
-            return stringBuilder.ToString();
+            var self = new Forwarder(this);
+            return SizedBinaryTreeExtensions.PrintNode<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -1197,7 +1031,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Построитель строк, который получает текст.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void PrintNode(TElement node, StringBuilder sb) => PrintNode(node, sb, 0);
+        protected void PrintNode(TElement node, StringBuilder sb)
+        {
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.PrintNode<Forwarder, TElement>(ref self, node, sb);
+        }
 
         /// <summary>
         /// <para>
@@ -1223,12 +1061,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         protected virtual void PrintNode(TElement node, StringBuilder sb, int level)
         {
-            sb.Append('\t', level);
-            sb.Append(node);
-            PrintNodeValue(node, sb);
-            sb.Append(' ');
-            sb.Append('s');
-            sb.Append(GetSize(node));
+            var self = new Forwarder(this);
+            SizedBinaryTreeAlgorithms.PrintNode<Forwarder, TElement>(ref self, node, sb, level);
         }
 
         /// <summary>
@@ -1248,5 +1082,103 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Построитель строк, который получает текст.</para>
         /// </param>
         protected abstract void PrintNodeValue(TElement node, StringBuilder sb);
+
+        // Doxygen attributes the members of a nested type of a generic class to the outer class,
+        // so this implementation detail is hidden from it; the C# XML documentation stays complete.
+        //! \cond
+        /// <summary>
+        /// <para>Forwards the members of <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> to the members of this class: the accessors to its abstract methods and the static members to its virtual methods, so that the generic algorithms serve this class too (dynamic polymorphism) and its overrides are kept.</para>
+        /// <para>Перенаправляет члены <see cref="ISizedBinaryTreeMethods{TSelf, TElement}"/> членам этого класса: методы доступа — его абстрактным методам, а статические члены — его виртуальным методам, чтобы обобщённые алгоритмы обслуживали и этот класс (динамический полиморфизм) с сохранением его переопределений.</para>
+        /// </summary>
+        internal readonly struct Forwarder : ISizedBinaryTreeMethods<Forwarder, TElement>
+        {
+            private readonly SizedBinaryTreeMethodsBase<TElement> _tree;
+
+            /// <summary>
+            /// <para>Creates a forwarder to the members of the tree.</para>
+            /// <para>Создаёт перенаправитель к членам дерева.</para>
+            /// </summary>
+            /// <param name="tree">
+            /// <para>The tree whose members are called.</para>
+            /// <para>Дерево, члены которого вызываются.</para>
+            /// </param>
+            public Forwarder(SizedBinaryTreeMethodsBase<TElement> tree) => _tree = tree;
+
+            /// <inheritdoc/>
+            public ref TElement GetLeftReference(TElement node) => ref _tree.GetLeftReference(node);
+
+            /// <inheritdoc/>
+            public ref TElement GetRightReference(TElement node) => ref _tree.GetRightReference(node);
+
+            /// <inheritdoc/>
+            public TElement GetLeft(TElement node) => _tree.GetLeft(node);
+
+            /// <inheritdoc/>
+            public TElement GetRight(TElement node) => _tree.GetRight(node);
+
+            /// <inheritdoc/>
+            public TElement GetSize(TElement node) => _tree.GetSize(node);
+
+            /// <inheritdoc/>
+            public void SetLeft(TElement node, TElement left) => _tree.SetLeft(node, left);
+
+            /// <inheritdoc/>
+            public void SetRight(TElement node, TElement right) => _tree.SetRight(node, right);
+
+            /// <inheritdoc/>
+            public void SetSize(TElement node, TElement size) => _tree.SetSize(node, size);
+
+            /// <inheritdoc/>
+            public bool FirstIsToTheLeftOfSecond(TElement first, TElement second) => _tree.FirstIsToTheLeftOfSecond(first, second);
+
+            /// <inheritdoc/>
+            public bool FirstIsToTheRightOfSecond(TElement first, TElement second) => _tree.FirstIsToTheRightOfSecond(first, second);
+
+            /// <inheritdoc/>
+            public void PrintNodeValue(TElement node, StringBuilder sb) => _tree.PrintNodeValue(node, sb);
+
+            /// <inheritdoc/>
+            public static TElement GetLeftOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetLeftOrDefault(node);
+
+            /// <inheritdoc/>
+            public static TElement GetRightOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetRightOrDefault(node);
+
+            /// <inheritdoc/>
+            public static TElement GetRightest(ref Forwarder tree, TElement current) => tree._tree.GetRightest(current);
+
+            /// <inheritdoc/>
+            public static TElement GetLeftest(ref Forwarder tree, TElement current) => tree._tree.GetLeftest(current);
+
+            /// <inheritdoc/>
+            public static TElement GetNext(ref Forwarder tree, TElement node) => tree._tree.GetNext(node);
+
+            /// <inheritdoc/>
+            public static TElement GetPrevious(ref Forwarder tree, TElement node) => tree._tree.GetPrevious(node);
+
+            /// <inheritdoc/>
+            public static bool Contains(ref Forwarder tree, TElement node, TElement root) => tree._tree.Contains(node, root);
+
+            /// <inheritdoc/>
+            public static void ClearNode(ref Forwarder tree, TElement node) => tree._tree.ClearNode(node);
+
+            /// <inheritdoc/>
+            public static void ValidateTree(ref Forwarder tree, TElement root) => tree._tree.ValidateTree(root);
+
+            /// <inheritdoc/>
+            public static void PrintNode(ref Forwarder tree, TElement node, StringBuilder sb, int level) => tree._tree.PrintNode(node, sb, level);
+
+            /// <inheritdoc/>
+            public static void BeforeAttach(ref Forwarder tree) => tree._tree.BeforeAttach();
+
+            /// <inheritdoc/>
+            public static void AfterAttach(ref Forwarder tree) => tree._tree.AfterAttach();
+
+            /// <inheritdoc/>
+            public static void AttachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.AttachCore(ref root, node);
+
+            /// <inheritdoc/>
+            public static void DetachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.DetachCore(ref root, node);
+        }
+        //! \endcond
     }
 }

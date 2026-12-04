@@ -52,13 +52,11 @@ namespace Platform.Collections.Methods.Trees
     /// </remarks>
     public abstract class SizedAndThreadedAVLBalancedTreeMethods<TElement> : SizedBinaryTreeMethodsBase<TElement> where TElement: IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
     {
-        private static readonly int _maxPath = 11 * NumericType<TElement>.BytesSize + 4;
-
         /// <summary>
-        /// <para>The path from the root that an attach or a detach walks; it is reused, so the operations allocate nothing. Its first element always stays zero.</para>
-        /// <para>Путь от корня, который проходит присоединение или отсоединение; он используется повторно, поэтому операции ничего не выделяют. Его первый элемент всегда остаётся нулём.</para>
+        /// <para>The path from the root that an attach or a detach walks; it belongs to the instance and is reused, so the operations allocate nothing. Its first element always stays zero.</para>
+        /// <para>Путь от корня, который проходит присоединение или отсоединение; он принадлежит экземпляру и используется повторно, поэтому операции ничего не выделяют. Его первый элемент всегда остаётся нулём.</para>
         /// </summary>
-        private readonly TElement[] _path = new TElement[_maxPath];
+        private readonly TElement[] _path = SizedAndThreadedAVLBalancedTreeAlgorithms.CreatePath<TElement>();
 
         /// <summary>
         /// <para>
@@ -79,13 +77,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetRightest(TElement current)
         {
-            var currentRight = GetRightOrDefault(current);
-            while (currentRight != TElement.Zero)
-            {
-                current = currentRight;
-                currentRight = GetRightOrDefault(current);
-            }
-            return current;
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightest<Forwarder, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -107,13 +100,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetLeftest(TElement current)
         {
-            var currentLeft = GetLeftOrDefault(current);
-            while (currentLeft != TElement.Zero)
-            {
-                current = currentLeft;
-                currentLeft = GetLeftOrDefault(current);
-            }
-            return current;
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftest<Forwarder, TElement>(ref self, current);
         }
 
         /// <summary>
@@ -138,22 +126,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         public override bool Contains(TElement node, TElement root)
         {
-            while (root != TElement.Zero)
-            {
-                if (FirstIsToTheLeftOfSecond(node, root)) // node.Key < root.Key
-                {
-                    root = GetLeftOrDefault(root);
-                }
-                else if (FirstIsToTheRightOfSecond(node, root)) // node.Key > root.Key
-                {
-                    root = GetRightOrDefault(root);
-                }
-                else // node.Key == root.Key
-                {
-                    return true;
-                }
-            }
-            return false;
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.Contains<Forwarder, TElement>(ref self, node, root);
         }
 
         /// <summary>
@@ -180,23 +154,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         protected override void PrintNode(TElement node, StringBuilder sb, int level)
         {
-            base.PrintNode(node, sb, level);
-            sb.Append(' ');
-            sb.Append(GetLeftIsChild(node) ? 'l' : 'L');
-            sb.Append(GetRightIsChild(node) ? 'r' : 'R');
-            sb.Append(' ');
-            sb.Append(GetBalance(node));
-            // Like g_tree_node_dump of GLib: a thread is printed as "<" or ">" followed by the node it points to.
-            if (!GetLeftIsChild(node) && GetLeft(node) != TElement.Zero)
-            {
-                sb.Append(" <");
-                sb.Append(GetLeft(node));
-            }
-            if (!GetRightIsChild(node) && GetRight(node) != TElement.Zero)
-            {
-                sb.Append(" >");
-                sb.Append(GetRight(node));
-            }
+            var self = new Forwarder(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.PrintNode<Forwarder, TElement>(ref self, node, sb, level);
         }
 
         /// <summary>
@@ -227,65 +186,8 @@ namespace Platform.Collections.Methods.Trees
         /// </remarks>
         public override void ValidateTree(TElement root)
         {
-            // Valid sizes also guarantee that the walk below ends: no node is reached twice.
-            ValidateSizes(root);
-            if (root == TElement.Zero)
-            {
-                return;
-            }
-            var previous = TElement.Zero;
-            ValidateNodes(root, ref previous, out _);
-            ValidateRightThread(previous, TElement.Zero);
-        }
-
-        /// <summary>
-        /// <para>Validates the subtree in key order and gives its height. The previous node is the last node visited before.</para>
-        /// <para>Проверяет поддерево в порядке ключей и выдаёт его высоту. Предыдущий узел — последний посещённый перед ним узел.</para>
-        /// </summary>
-        private void ValidateNodes(TElement node, ref TElement previous, out int height)
-        {
-            var leftHeight = 0;
-            if (GetLeftIsChild(node))
-            {
-                ValidateNodes(GetLeft(node), ref previous, out leftHeight);
-            }
-            else if (GetLeft(node) != previous)
-            {
-                throw new InvalidOperationException($"Left thread of {node} is not valid. Expected node: {previous}, actual node: {GetLeft(node)}.");
-            }
-            if (previous != TElement.Zero)
-            {
-                if (!FirstIsToTheLeftOfSecond(previous, node))
-                {
-                    throw new InvalidOperationException($"Nodes {previous} and {node} are not in order.");
-                }
-                ValidateRightThread(previous, node);
-            }
-            previous = node;
-            var rightHeight = 0;
-            if (GetRightIsChild(node))
-            {
-                ValidateNodes(GetRight(node), ref previous, out rightHeight);
-            }
-            var expectedBalance = rightHeight - leftHeight;
-            var balance = GetBalance(node);
-            if (balance != expectedBalance)
-            {
-                throw new InvalidOperationException($"Balance of {node} is not valid. Expected balance: {expectedBalance}, actual balance: {balance}.");
-            }
-            if (balance < -1 || balance > 1)
-            {
-                throw new InvalidOperationException($"Node {node} is not AVL balanced. Balance: {balance}.");
-            }
-            height = Math.Max(leftHeight, rightHeight) + 1;
-        }
-
-        private void ValidateRightThread(TElement node, TElement next)
-        {
-            if (!GetRightIsChild(node) && GetRight(node) != next)
-            {
-                throw new InvalidOperationException($"Right thread of {node} is not valid. Expected node: {next}, actual node: {GetRight(node)}.");
-            }
+            var self = new Forwarder(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.ValidateTree<Forwarder, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -301,7 +203,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Индекс узла; он не должен быть нулём.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void IncrementBalance(TElement node) => SetBalance(node, (sbyte)(GetBalance(node) + 1));
+        protected void IncrementBalance(TElement node)
+        {
+            var self = new Forwarder(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.IncrementBalance<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -316,7 +222,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Индекс узла; он не должен быть нулём.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected void DecrementBalance(TElement node) => SetBalance(node, (sbyte)(GetBalance(node) - 1));
+        protected void DecrementBalance(TElement node)
+        {
+            var self = new Forwarder(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.DecrementBalance<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -335,7 +245,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Левый потомок узла или ноль.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override TElement GetLeftOrDefault(TElement node) => GetLeftIsChild(node) ? GetLeft(node) : TElement.Zero;
+        protected override TElement GetLeftOrDefault(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetLeftOrDefault<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -354,7 +268,11 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Правый потомок узла или ноль.</para>
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override TElement GetRightOrDefault(TElement node) => GetRightIsChild(node) ? GetRight(node) : TElement.Zero;
+        protected override TElement GetRightOrDefault(TElement node)
+        {
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetRightOrDefault<Forwarder, TElement>(ref self, node);
+        }
 
         /// <summary>
         /// <para>
@@ -496,131 +414,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected override void AttachCore(ref TElement root, TElement node)
         {
-            unchecked
-            {
-                var path = _path;
-                var pathPosition = 1;
-                var currentNode = root;
-                while (true)
-                {
-                    if (FirstIsToTheLeftOfSecond(node, currentNode))
-                    {
-                        if (GetLeftIsChild(currentNode))
-                        {
-                            IncrementSize(currentNode);
-                            path[pathPosition++] = currentNode;
-                            currentNode = GetLeft(currentNode);
-                        }
-                        else
-                        {
-                            // Threads
-                            SetLeft(node, GetLeft(currentNode));
-                            SetRight(node, currentNode);
-                            SetLeft(currentNode, node);
-                            SetLeftIsChild(currentNode, true);
-                            DecrementBalance(currentNode);
-                            SetSize(node, TElement.One);
-                            FixSize(currentNode); // Should be incremented already
-                            break;
-                        }
-                    }
-                    else if (FirstIsToTheRightOfSecond(node, currentNode))
-                    {
-                        if (GetRightIsChild(currentNode))
-                        {
-                            IncrementSize(currentNode);
-                            path[pathPosition++] = currentNode;
-                            currentNode = GetRight(currentNode);
-                        }
-                        else
-                        {
-                            // Threads
-                            SetRight(node, GetRight(currentNode));
-                            SetLeft(node, currentNode);
-                            SetRight(currentNode, node);
-                            SetRightIsChild(currentNode, true);
-                            IncrementBalance(currentNode);
-                            SetSize(node, TElement.One);
-                            FixSize(currentNode); // Should be incremented already
-                            break;
-                        }
-                    }
-                    else
-                    {
-                        UndoSizeChanges(path, pathPosition, true);
-                        throw new InvalidOperationException("Node with the same key already attached to a tree.");
-                    }
-                }
-                // Restore balance. This is the goodness of a non-recursive
-                // implementation, when we are done with balancing we 'break'
-                // the loop and we are done.
-                while (true)
-                {
-                    var parent = path[--pathPosition];
-                    var isLeftNode = parent != default && (currentNode == GetLeft(parent));
-                    var currentNodeBalance = GetBalance(currentNode);
-                    if (currentNodeBalance < -1 || currentNodeBalance > 1)
-                    {
-                        currentNode = Balance(currentNode);
-                        if (parent == default)
-                        {
-                            root = currentNode;
-                        }
-                        else if (isLeftNode)
-                        {
-                            SetLeft(parent, currentNode);
-                            FixSize(parent);
-                        }
-                        else
-                        {
-                            SetRight(parent, currentNode);
-                            FixSize(parent);
-                        }
-                    }
-                    currentNodeBalance = GetBalance(currentNode);
-                    if (currentNodeBalance == 0 || parent == default)
-                    {
-                        break;
-                    }
-                    if (isLeftNode)
-                    {
-                        DecrementBalance(parent);
-                    }
-                    else
-                    {
-                        IncrementBalance(parent);
-                    }
-                    currentNode = parent;
-                }
-            }
-        }
-        private TElement Balance(TElement node)
-        {
-            unchecked
-            {
-                var rootBalance = GetBalance(node);
-                if (rootBalance < -1)
-                {
-                    var left = GetLeft(node);
-                    if (GetBalance(left) > 0)
-                    {
-                        SetLeft(node, LeftRotateWithBalance(left));
-                        FixSize(node);
-                    }
-                    node = RightRotateWithBalance(node);
-                }
-                else if (rootBalance > 1)
-                {
-                    var right = GetRight(node);
-                    if (GetBalance(right) < 0)
-                    {
-                        SetRight(node, RightRotateWithBalance(right));
-                        FixSize(node);
-                    }
-                    node = LeftRotateWithBalance(node);
-                }
-                return node;
-            }
+            var self = new Forwarder(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.AttachCore<Forwarder, TElement>(ref self, _path, ref root, node);
         }
 
         /// <summary>
@@ -645,51 +440,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         protected TElement LeftRotateWithBalance(TElement node)
         {
-            unchecked
-            {
-                var right = GetRight(node);
-                if (GetLeftIsChild(right))
-                {
-                    SetRight(node, GetLeft(right));
-                }
-                else
-                {
-                    SetRightIsChild(node, false);
-                    SetLeftIsChild(right, true);
-                }
-                SetLeft(right, node);
-                // Fix size
-                SetSize(right, GetSize(node));
-                FixSize(node);
-                // Fix balance
-                var rootBalance = GetBalance(node);
-                var rightBalance = GetBalance(right);
-                if (rightBalance <= 0)
-                {
-                    if (rootBalance >= 1)
-                    {
-                        SetBalance(right, (sbyte)(rightBalance - 1));
-                    }
-                    else
-                    {
-                        SetBalance(right, (sbyte)(rootBalance + rightBalance - 2));
-                    }
-                    SetBalance(node, (sbyte)(rootBalance - 1));
-                }
-                else
-                {
-                    if (rootBalance <= rightBalance)
-                    {
-                        SetBalance(right, (sbyte)(rootBalance - 2));
-                    }
-                    else
-                    {
-                        SetBalance(right, (sbyte)(rightBalance - 1));
-                    }
-                    SetBalance(node, (sbyte)(rootBalance - rightBalance - 1));
-                }
-                return right;
-            }
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.LeftRotateWithBalance<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -714,51 +466,8 @@ namespace Platform.Collections.Methods.Trees
         /// </returns>
         protected TElement RightRotateWithBalance(TElement node)
         {
-            unchecked
-            {
-                var left = GetLeft(node);
-                if (GetRightIsChild(left))
-                {
-                    SetLeft(node, GetRight(left));
-                }
-                else
-                {
-                    SetLeftIsChild(node, false);
-                    SetRightIsChild(left, true);
-                }
-                SetRight(left, node);
-                // Fix size
-                SetSize(left, GetSize(node));
-                FixSize(node);
-                // Fix balance
-                var rootBalance = GetBalance(node);
-                var leftBalance = GetBalance(left);
-                if (leftBalance <= 0)
-                {
-                    if (leftBalance > rootBalance)
-                    {
-                        SetBalance(left, (sbyte)(leftBalance + 1));
-                    }
-                    else
-                    {
-                        SetBalance(left, (sbyte)(rootBalance + 2));
-                    }
-                    SetBalance(node, (sbyte)(rootBalance - leftBalance + 1));
-                }
-                else
-                {
-                    if (rootBalance <= -1)
-                    {
-                        SetBalance(left, (sbyte)(leftBalance + 1));
-                    }
-                    else
-                    {
-                        SetBalance(left, (sbyte)(rootBalance + leftBalance + 2));
-                    }
-                    SetBalance(node, (sbyte)(rootBalance + 1));
-                }
-                return left;
-            }
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.RightRotateWithBalance<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -780,12 +489,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetNext(TElement node)
         {
-            var current = GetRight(node);
-            if (GetRightIsChild(node))
-            {
-                return GetLeftest(current);
-            }
-            return current;
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetNext<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -807,35 +512,8 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override TElement GetPrevious(TElement node)
         {
-            var current = GetLeft(node);
-            if (GetLeftIsChild(node))
-            {
-                return GetRightest(current);
-            }
-            return current;
-        }
-
-        /// <summary>
-        /// <para>
-        /// Undoes the size changes that the search made on the path, so that a failed attach or detach leaves the tree intact.
-        /// </para>
-        /// <para>
-        /// Отменяет изменения размеров, сделанные поиском на пути, чтобы неудачное присоединение или отсоединение оставляло дерево нетронутым.
-        /// </para>
-        /// </summary>
-        private void UndoSizeChanges(TElement[] path, int pathPosition, bool sizesWereIncremented)
-        {
-            while (--pathPosition > 0)
-            {
-                if (sizesWereIncremented)
-                {
-                    DecrementSize(path[pathPosition]);
-                }
-                else
-                {
-                    IncrementSize(path[pathPosition]);
-                }
-            }
+            var self = new Forwarder(this);
+            return SizedAndThreadedAVLBalancedTreeAlgorithms.GetPrevious<Forwarder, TElement>(ref self, node);
         }
 
         /// <summary>
@@ -864,212 +542,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected override void DetachCore(ref TElement root, TElement node)
         {
-            unchecked
-            {
-                var path = _path;
-                var pathPosition = 1;
-                var currentNode = root;
-                while (true)
-                {
-                    if (FirstIsToTheLeftOfSecond(node, currentNode))
-                    {
-                        if (!GetLeftIsChild(currentNode))
-                        {
-                            UndoSizeChanges(path, pathPosition, false);
-                            throw new InvalidOperationException("Cannot find a node.");
-                        }
-                        DecrementSize(currentNode);
-                        path[pathPosition++] = currentNode;
-                        currentNode = GetLeft(currentNode);
-                    }
-                    else if (FirstIsToTheRightOfSecond(node, currentNode))
-                    {
-                        if (!GetRightIsChild(currentNode))
-                        {
-                            UndoSizeChanges(path, pathPosition, false);
-                            throw new InvalidOperationException("Cannot find a node.");
-                        }
-                        DecrementSize(currentNode);
-                        path[pathPosition++] = currentNode;
-                        currentNode = GetRight(currentNode);
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-                var parent = path[--pathPosition];
-                var balanceNode = parent;
-                var isLeftNode = parent != default && (currentNode == GetLeft(parent));
-                if (!GetLeftIsChild(currentNode))
-                {
-                    if (!GetRightIsChild(currentNode)) // node has no children
-                    {
-                        if (parent == default)
-                        {
-                            root = TElement.Zero;
-                        }
-                        else if (isLeftNode)
-                        {
-                            SetLeftIsChild(parent, false);
-                            SetLeft(parent, GetLeft(currentNode));
-                            IncrementBalance(parent);
-                        }
-                        else
-                        {
-                            SetRightIsChild(parent, false);
-                            SetRight(parent, GetRight(currentNode));
-                            DecrementBalance(parent);
-                        }
-                    }
-                    else // node has a right child
-                    {
-                        var successor = GetNext(currentNode);
-                        SetLeft(successor, GetLeft(currentNode));
-                        var right = GetRight(currentNode);
-                        if (parent == default)
-                        {
-                            root = right;
-                        }
-                        else if (isLeftNode)
-                        {
-                            SetLeft(parent, right);
-                            IncrementBalance(parent);
-                        }
-                        else
-                        {
-                            SetRight(parent, right);
-                            DecrementBalance(parent);
-                        }
-                    }
-                }
-                else // node has a left child
-                {
-                    if (!GetRightIsChild(currentNode))
-                    {
-                        var predecessor = GetPrevious(currentNode);
-                        SetRight(predecessor, GetRight(currentNode));
-                        var leftValue = GetLeft(currentNode);
-                        if (parent == default)
-                        {
-                            root = leftValue;
-                        }
-                        else if (isLeftNode)
-                        {
-                            SetLeft(parent, leftValue);
-                            IncrementBalance(parent);
-                        }
-                        else
-                        {
-                            SetRight(parent, leftValue);
-                            DecrementBalance(parent);
-                        }
-                    }
-                    else // node has a both children (left and right)
-                    {
-                        var predecessor = GetLeft(currentNode);
-                        var successor = GetRight(currentNode);
-                        var successorParent = currentNode;
-                        int previousPathPosition = ++pathPosition;
-                        // find the immediately next node (and its parent)
-                        while (GetLeftIsChild(successor))
-                        {
-                            path[++pathPosition] = successorParent = successor;
-                            successor = GetLeft(successor);
-                            if (successorParent != currentNode)
-                            {
-                                DecrementSize(successorParent);
-                            }
-                        }
-                        path[previousPathPosition] = successor;
-                        balanceNode = path[pathPosition];
-                        // remove 'successor' from the tree
-                        if (successorParent != currentNode)
-                        {
-                            if (!GetRightIsChild(successor))
-                            {
-                                SetLeftIsChild(successorParent, false);
-                            }
-                            else
-                            {
-                                SetLeft(successorParent, GetRight(successor));
-                            }
-                            IncrementBalance(successorParent);
-                            SetRightIsChild(successor, true);
-                            SetRight(successor, GetRight(currentNode));
-                        }
-                        else
-                        {
-                            DecrementBalance(currentNode);
-                        }
-                        // set the predecessor's successor link to point to the right place
-                        while (GetRightIsChild(predecessor))
-                        {
-                            predecessor = GetRight(predecessor);
-                        }
-                        SetRight(predecessor, successor);
-                        // prepare 'successor' to replace 'node'
-                        var left = GetLeft(currentNode);
-                        SetLeftIsChild(successor, true);
-                        SetLeft(successor, left);
-                        SetBalance(successor, GetBalance(currentNode));
-                        FixSize(successor);
-                        if (parent == default)
-                        {
-                            root = successor;
-                        }
-                        else if (isLeftNode)
-                        {
-                            SetLeft(parent, successor);
-                        }
-                        else
-                        {
-                            SetRight(parent, successor);
-                        }
-                    }
-                }
-                // restore balance
-                if (balanceNode != default)
-                {
-                    while (true)
-                    {
-                        var balanceParent = path[--pathPosition];
-                        isLeftNode = balanceParent != default && (balanceNode == GetLeft(balanceParent));
-                        var currentNodeBalance = GetBalance(balanceNode);
-                        if (currentNodeBalance < -1 || currentNodeBalance > 1)
-                        {
-                            balanceNode = Balance(balanceNode);
-                            if (balanceParent == default)
-                            {
-                                root = balanceNode;
-                            }
-                            else if (isLeftNode)
-                            {
-                                SetLeft(balanceParent, balanceNode);
-                            }
-                            else
-                            {
-                                SetRight(balanceParent, balanceNode);
-                            }
-                        }
-                        currentNodeBalance = GetBalance(balanceNode);
-                        if (currentNodeBalance != 0 || balanceParent == default)
-                        {
-                            break;
-                        }
-                        if (isLeftNode)
-                        {
-                            IncrementBalance(balanceParent);
-                        }
-                        else
-                        {
-                            DecrementBalance(balanceParent);
-                        }
-                        balanceNode = balanceParent;
-                    }
-                }
-                ClearNode(node);
-            }
+            var self = new Forwarder(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.DetachCore<Forwarder, TElement>(ref self, _path, ref root, node);
         }
 
         /// <summary>
@@ -1087,12 +561,124 @@ namespace Platform.Collections.Methods.Trees
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected override void ClearNode(TElement node)
         {
-            SetLeft(node, TElement.Zero);
-            SetRight(node, TElement.Zero);
-            SetSize(node, TElement.Zero);
-            SetLeftIsChild(node, false);
-            SetRightIsChild(node, false);
-            SetBalance(node, 0);
+            var self = new Forwarder(this);
+            SizedAndThreadedAVLBalancedTreeAlgorithms.ClearNode<Forwarder, TElement>(ref self, node);
         }
+
+        // Doxygen attributes the members of a nested type of a generic class to the outer class,
+        // so this implementation detail is hidden from it; the C# XML documentation stays complete.
+        //! \cond
+        /// <summary>
+        /// <para>Forwards the members of <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> to the members of this class: the accessors to its abstract methods and the static members to its virtual methods, so that the generic algorithms serve this class too (dynamic polymorphism) and its overrides are kept.</para>
+        /// <para>Перенаправляет члены <see cref="ISizedAndThreadedAVLBalancedTreeMethods{TSelf, TElement}"/> членам этого класса: методы доступа — его абстрактным методам, а статические члены — его виртуальным методам, чтобы обобщённые алгоритмы обслуживали и этот класс (динамический полиморфизм) с сохранением его переопределений.</para>
+        /// </summary>
+        internal new readonly struct Forwarder : ISizedAndThreadedAVLBalancedTreeMethods<Forwarder, TElement>
+        {
+            private readonly SizedAndThreadedAVLBalancedTreeMethods<TElement> _tree;
+
+            /// <summary>
+            /// <para>Creates a forwarder to the members of the tree.</para>
+            /// <para>Создаёт перенаправитель к членам дерева.</para>
+            /// </summary>
+            /// <param name="tree">
+            /// <para>The tree whose members are called.</para>
+            /// <para>Дерево, члены которого вызываются.</para>
+            /// </param>
+            public Forwarder(SizedAndThreadedAVLBalancedTreeMethods<TElement> tree) => _tree = tree;
+
+            /// <inheritdoc/>
+            public ref TElement GetLeftReference(TElement node) => ref _tree.GetLeftReference(node);
+
+            /// <inheritdoc/>
+            public ref TElement GetRightReference(TElement node) => ref _tree.GetRightReference(node);
+
+            /// <inheritdoc/>
+            public TElement GetLeft(TElement node) => _tree.GetLeft(node);
+
+            /// <inheritdoc/>
+            public TElement GetRight(TElement node) => _tree.GetRight(node);
+
+            /// <inheritdoc/>
+            public TElement GetSize(TElement node) => _tree.GetSize(node);
+
+            /// <inheritdoc/>
+            public void SetLeft(TElement node, TElement left) => _tree.SetLeft(node, left);
+
+            /// <inheritdoc/>
+            public void SetRight(TElement node, TElement right) => _tree.SetRight(node, right);
+
+            /// <inheritdoc/>
+            public void SetSize(TElement node, TElement size) => _tree.SetSize(node, size);
+
+            /// <inheritdoc/>
+            public bool FirstIsToTheLeftOfSecond(TElement first, TElement second) => _tree.FirstIsToTheLeftOfSecond(first, second);
+
+            /// <inheritdoc/>
+            public bool FirstIsToTheRightOfSecond(TElement first, TElement second) => _tree.FirstIsToTheRightOfSecond(first, second);
+
+            /// <inheritdoc/>
+            public void PrintNodeValue(TElement node, StringBuilder sb) => _tree.PrintNodeValue(node, sb);
+
+            /// <inheritdoc/>
+            public bool GetLeftIsChild(TElement node) => _tree.GetLeftIsChild(node);
+
+            /// <inheritdoc/>
+            public void SetLeftIsChild(TElement node, bool value) => _tree.SetLeftIsChild(node, value);
+
+            /// <inheritdoc/>
+            public bool GetRightIsChild(TElement node) => _tree.GetRightIsChild(node);
+
+            /// <inheritdoc/>
+            public void SetRightIsChild(TElement node, bool value) => _tree.SetRightIsChild(node, value);
+
+            /// <inheritdoc/>
+            public sbyte GetBalance(TElement node) => _tree.GetBalance(node);
+
+            /// <inheritdoc/>
+            public void SetBalance(TElement node, sbyte value) => _tree.SetBalance(node, value);
+
+            /// <inheritdoc/>
+            public static TElement GetLeftOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetLeftOrDefault(node);
+
+            /// <inheritdoc/>
+            public static TElement GetRightOrDefault(ref Forwarder tree, TElement node) => tree._tree.GetRightOrDefault(node);
+
+            /// <inheritdoc/>
+            public static TElement GetRightest(ref Forwarder tree, TElement current) => tree._tree.GetRightest(current);
+
+            /// <inheritdoc/>
+            public static TElement GetLeftest(ref Forwarder tree, TElement current) => tree._tree.GetLeftest(current);
+
+            /// <inheritdoc/>
+            public static TElement GetNext(ref Forwarder tree, TElement node) => tree._tree.GetNext(node);
+
+            /// <inheritdoc/>
+            public static TElement GetPrevious(ref Forwarder tree, TElement node) => tree._tree.GetPrevious(node);
+
+            /// <inheritdoc/>
+            public static bool Contains(ref Forwarder tree, TElement node, TElement root) => tree._tree.Contains(node, root);
+
+            /// <inheritdoc/>
+            public static void ClearNode(ref Forwarder tree, TElement node) => tree._tree.ClearNode(node);
+
+            /// <inheritdoc/>
+            public static void ValidateTree(ref Forwarder tree, TElement root) => tree._tree.ValidateTree(root);
+
+            /// <inheritdoc/>
+            public static void PrintNode(ref Forwarder tree, TElement node, StringBuilder sb, int level) => tree._tree.PrintNode(node, sb, level);
+
+            /// <inheritdoc/>
+            public static void BeforeAttach(ref Forwarder tree) => tree._tree.BeforeAttach();
+
+            /// <inheritdoc/>
+            public static void AfterAttach(ref Forwarder tree) => tree._tree.AfterAttach();
+
+            /// <inheritdoc/>
+            public static void AttachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.AttachCore(ref root, node);
+
+            /// <inheritdoc/>
+            public static void DetachCore(ref Forwarder tree, ref TElement root, TElement node) => tree._tree.DetachCore(ref root, node);
+        }
+        //! \endcond
     }
 }

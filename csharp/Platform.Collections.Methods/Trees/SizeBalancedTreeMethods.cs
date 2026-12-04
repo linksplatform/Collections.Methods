@@ -69,8 +69,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         public override void ValidateTree(TElement root)
         {
-            base.ValidateTree(root);
-            ValidateSizeBalance(root);
+            var self = new Forwarder(this);
+            SizeBalancedTreeAlgorithms.ValidateTree<Forwarder, TElement>(ref self, root);
         }
 
         /// <summary>
@@ -134,57 +134,8 @@ namespace Platform.Collections.Methods.Trees
         /// </param>
         protected override void AttachCore(ref TElement root, TElement node)
         {
-            var size = GetSizeOrZero(root);
-            if (AttachCounting(ref root, node) > GetMaximumBalancedHeight(size))
-            {
-                // The path was longer than in any size balanced tree, so the tree was built by other code.
-                root = RebuildComplete(root);
-            }
-        }
-
-        /// <summary>
-        /// <para>
-        /// Recursively attaches the node to the subtree: increases the sizes on the path, inserts the node as a leaf
-        /// and restores the size balanced tree properties on the way back up.
-        /// </para>
-        /// <para>
-        /// Рекурсивно присоединяет узел к поддереву: увеличивает размеры на пути, вставляет узел как лист
-        /// и восстанавливает свойства дерева, сбалансированного по размеру, на обратном пути.
-        /// </para>
-        /// </summary>
-        /// <param name="root">
-        /// <para>The reference to the root of the subtree, or to zero where the node is inserted; it changes when the root changes.</para>
-        /// <para>Ссылка на корень поддерева или на ноль там, куда вставляется узел; она меняется, когда меняется корень.</para>
-        /// </param>
-        /// <param name="node">
-        /// <para>The node to attach.</para>
-        /// <para>Присоединяемый узел.</para>
-        /// </param>
-        /// <returns>
-        /// <para>The number of nodes of the tree that the path passed before the node was attached.</para>
-        /// <para>Число узлов дерева, которые прошёл путь до присоединения узла.</para>
-        /// </returns>
-        private int AttachCounting(ref TElement root, TElement node)
-        {
-            if (root == TElement.Zero)
-            {
-                SetSize(node, TElement.One);
-                root = node;
-                return 0;
-            }
-            IncrementSize(root);
-            int passed;
-            if (FirstIsToTheLeftOfSecond(node, root))
-            {
-                passed = AttachCounting(ref GetLeftReference(root), node);
-                LeftMaintain(ref root);
-            }
-            else
-            {
-                passed = AttachCounting(ref GetRightReference(root), node);
-                RightMaintain(ref root);
-            }
-            return passed + 1;
+            var self = new Forwarder(this);
+            SizeBalancedTreeAlgorithms.AttachCore<Forwarder, TElement>(ref self, ref root, node);
         }
 
         /// <summary>
@@ -209,192 +160,8 @@ namespace Platform.Collections.Methods.Trees
         /// </exception>
         protected override void DetachCore(ref TElement root, TElement nodeToDetach)
         {
-            var size = GetSizeOrZero(root);
-            if (DetachCounting(ref root, nodeToDetach) > GetMaximumBalancedHeight(size))
-            {
-                // The path was longer than in any size balanced tree, so the tree was built by other code.
-                root = RebuildComplete(root);
-            }
-        }
-
-        /// <summary>
-        /// <para>
-        /// Recursively detaches the node from the subtree: finds it by its key, replaces it with its child or, if it has two children,
-        /// with its neighbour in key order from the larger subtree, decreases the sizes on the path,
-        /// restores the size balanced tree properties on the way back up and clears the node.
-        /// </para>
-        /// <para>
-        /// Рекурсивно отсоединяет узел от поддерева: находит его по ключу, заменяет его потомком или, если у него два потомка,
-        /// соседним в порядке ключей узлом из большего поддерева, уменьшает размеры на пути,
-        /// восстанавливает свойства дерева, сбалансированного по размеру, на обратном пути и очищает узел.
-        /// </para>
-        /// </summary>
-        /// <param name="root">
-        /// <para>The reference to the root of the subtree; it changes when the root changes.</para>
-        /// <para>Ссылка на корень поддерева; она меняется, когда меняется корень.</para>
-        /// </param>
-        /// <param name="node">
-        /// <para>The node to detach.</para>
-        /// <para>Отсоединяемый узел.</para>
-        /// </param>
-        /// <returns>
-        /// <para>The number of nodes that the paths to the node and to its replacement passed.</para>
-        /// <para>Число узлов, которые прошли пути к узлу и к его замене.</para>
-        /// </returns>
-        /// <exception cref="InvalidOperationException">
-        /// <para>The node is not in the tree, or another node has the same key.</para>
-        /// <para>Узла нет в дереве, или другой узел имеет такой же ключ.</para>
-        /// </exception>
-        private int DetachCounting(ref TElement root, TElement node)
-        {
-            if (root == TElement.Zero)
-            {
-                throw new InvalidOperationException($"The node {node} is not in the tree.");
-            }
-            if (FirstIsToTheLeftOfSecond(node, root))
-            {
-                var passed = DetachCounting(ref GetLeftReference(root), node);
-                DecrementSize(root);
-                // The left subtree became smaller, so the right one may become too heavy.
-                RightMaintain(ref root);
-                return passed + 1;
-            }
-            if (FirstIsToTheRightOfSecond(node, root))
-            {
-                var passed = DetachCounting(ref GetRightReference(root), node);
-                DecrementSize(root);
-                // The right subtree became smaller, so the left one may become too heavy.
-                LeftMaintain(ref root);
-                return passed + 1;
-            }
-            if (root != node)
-            {
-                throw new InvalidOperationException("Duplicate link found in the tree.");
-            }
-            var left = GetLeft(node);
-            var right = GetRight(node);
-            if (left != TElement.Zero && right != TElement.Zero)
-            {
-                // Replace the node with its neighbour from the larger subtree, so that the smaller subtree does not shrink.
-                TElement replacement;
-                int passed;
-                var fromLeft = GetSize(left) > GetSize(right);
-                if (fromLeft)
-                {
-                    replacement = GetRightest(left);
-                    passed = DetachCounting(ref GetLeftReference(node), replacement);
-                }
-                else
-                {
-                    replacement = GetLeftest(right);
-                    passed = DetachCounting(ref GetRightReference(node), replacement);
-                }
-                SetLeft(replacement, GetLeft(node));
-                SetRight(replacement, GetRight(node));
-                SetSize(replacement, GetSize(node) - TElement.One);
-                root = replacement;
-                ClearNode(node);
-                if (fromLeft)
-                {
-                    RightMaintain(ref root);
-                }
-                else
-                {
-                    LeftMaintain(ref root);
-                }
-                return passed + 1;
-            }
-            root = left != TElement.Zero ? left : right;
-            ClearNode(node);
-            return 1;
-        }
-
-        /// <summary>
-        /// <para>
-        /// Restores the size balanced tree properties of the subtree when its left side may have become too heavy (<c>Maintain(t, false)</c> in the paper).
-        /// </para>
-        /// <para>
-        /// Восстанавливает свойства дерева, сбалансированного по размеру, когда его левая сторона могла стать слишком тяжёлой (<c>Maintain(t, false)</c> в статье).
-        /// </para>
-        /// </summary>
-        /// <remarks>
-        /// <para>The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.</para>
-        /// <para>Поддерево никогда не пусто: оно лежит на пути операции или является потомком узла, который только что поднял поворот.</para>
-        /// </remarks>
-        private void LeftMaintain(ref TElement root)
-        {
-            var rootLeftNode = GetLeft(root);
-            if (rootLeftNode != TElement.Zero)
-            {
-                var rootRightNode = GetRight(root);
-                var rootRightNodeSize = GetSizeOrZero(rootRightNode);
-                var rootLeftNodeLeftNode = GetLeft(rootLeftNode);
-                if (rootLeftNodeLeftNode != TElement.Zero && GetSize(rootLeftNodeLeftNode) > rootRightNodeSize)
-                {
-                    RightRotate(ref root);
-                }
-                else
-                {
-                    var rootLeftNodeRightNode = GetRight(rootLeftNode);
-                    if (rootLeftNodeRightNode != TElement.Zero && GetSize(rootLeftNodeRightNode) > rootRightNodeSize)
-                    {
-                        LeftRotate(ref GetLeftReference(root));
-                        RightRotate(ref root);
-                    }
-                    else
-                    {
-                        return;
-                    }
-                }
-                LeftMaintain(ref GetLeftReference(root));
-                RightMaintain(ref GetRightReference(root));
-                RightMaintain(ref root);
-                LeftMaintain(ref root);
-            }
-        }
-
-        /// <summary>
-        /// <para>
-        /// Restores the size balanced tree properties of the subtree when its right side may have become too heavy (<c>Maintain(t, true)</c> in the paper).
-        /// </para>
-        /// <para>
-        /// Восстанавливает свойства дерева, сбалансированного по размеру, когда его правая сторона могла стать слишком тяжёлой (<c>Maintain(t, true)</c> в статье).
-        /// </para>
-        /// </summary>
-        /// <remarks>
-        /// <para>The subtree is never empty: it is on the path of the operation or is a child of the node that a rotation has just moved up.</para>
-        /// <para>Поддерево никогда не пусто: оно лежит на пути операции или является потомком узла, который только что поднял поворот.</para>
-        /// </remarks>
-        private void RightMaintain(ref TElement root)
-        {
-            var rootRightNode = GetRight(root);
-            if (rootRightNode != TElement.Zero)
-            {
-                var rootLeftNode = GetLeft(root);
-                var rootLeftNodeSize = GetSizeOrZero(rootLeftNode);
-                var rootRightNodeRightNode = GetRight(rootRightNode);
-                if (rootRightNodeRightNode != TElement.Zero && GetSize(rootRightNodeRightNode) > rootLeftNodeSize)
-                {
-                    LeftRotate(ref root);
-                }
-                else
-                {
-                    var rootRightNodeLeftNode = GetLeft(rootRightNode);
-                    if (rootRightNodeLeftNode != TElement.Zero && GetSize(rootRightNodeLeftNode) > rootLeftNodeSize)
-                    {
-                        RightRotate(ref GetRightReference(root));
-                        LeftRotate(ref root);
-                    }
-                    else
-                    {
-                        return;
-                    }
-                }
-                LeftMaintain(ref GetLeftReference(root));
-                RightMaintain(ref GetRightReference(root));
-                RightMaintain(ref root);
-                LeftMaintain(ref root);
-            }
+            var self = new Forwarder(this);
+            SizeBalancedTreeAlgorithms.DetachCore<Forwarder, TElement>(ref self, ref root, nodeToDetach);
         }
     }
 }
