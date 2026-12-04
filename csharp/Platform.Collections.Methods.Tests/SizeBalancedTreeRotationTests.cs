@@ -15,10 +15,30 @@ namespace Platform.Collections.Methods.Tests
         private const int N = 2048;
         private readonly ITestOutputHelper _output;
 
+        /// <summary>
+        /// <para>Creates the test class with the output that receives the rotation and size read statistics of the tests.</para>
+        /// <para>Создаёт класс тестов с выводом, который получает статистику поворотов и чтений размеров тестов.</para>
+        /// </summary>
+        /// <param name="output">
+        /// <para>The xUnit test output helper.</para>
+        /// <para>Вспомогательный объект вывода тестов xUnit.</para>
+        /// </param>
         public SizeBalancedTreeRotationTests(ITestOutputHelper output) => _output = output;
 
+        /// <summary>
+        /// <para>The names of the key orders that the theories attach: ascending and descending keys, a random permutation, keys from two ranges in turn, and keys from both ends of a range in turn.</para>
+        /// <para>Названия порядков ключей, которые присоединяют теории: возрастающие и убывающие ключи, случайная перестановка, ключи из двух диапазонов по очереди и ключи с обоих концов диапазона по очереди.</para>
+        /// </summary>
+        /// <value>
+        /// <para>One row with one workload name for each workload.</para>
+        /// <para>По одной строке с одним названием нагрузки на каждую нагрузку.</para>
+        /// </value>
         public static IEnumerable<object[]> Workloads => new[] { "Ascending", "Descending", "Random", "InterleavedHotAndCold", "AlternatingEnds" }.Select(w => new object[] { w });
 
+        /// <summary>
+        /// <para>The protected attachCount field stays available to the inheritors of the size balanced tree and counts the attaches modulo two: it is 0, 1, 0 and 1 after zero, one, two and three attaches.</para>
+        /// <para>Защищённое поле attachCount остаётся доступным наследникам дерева, сбалансированного по размеру, и считает присоединения по модулю два: после нуля, одного, двух и трёх присоединений оно равно 0, 1, 0 и 1.</para>
+        /// </summary>
         [Fact]
         public void AttachCounterRemainsAvailableToDerivedTrees()
         {
@@ -46,6 +66,10 @@ namespace Platform.Collections.Methods.Tests
         /// <para>An attach rotates if and only if the plain binary search tree insertion would break a size balanced tree property.</para>
         /// <para>Присоединение делает поворот тогда и только тогда, когда простая вставка в двоичное дерево поиска нарушила бы свойство дерева, сбалансированного по размеру.</para>
         /// </summary>
+        /// <param name="workload">
+        /// <para>The name of the key order from <see cref="Workloads"/>.</para>
+        /// <para>Название порядка ключей из <see cref="Workloads"/>.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(Workloads))]
         public void AttachRotatesOnlyWhenThePropertiesRequireIt(string workload)
@@ -137,9 +161,13 @@ namespace Platform.Collections.Methods.Tests
         }
 
         /// <summary>
-        /// <para>Size balanced trees make O(1) rotations per attach on average (Chen, 2007), so the total stays linear even for sorted input.</para>
-        /// <para>Деревья, сбалансированные по размеру, делают в среднем O(1) поворотов на присоединение (Чэнь, 2007), поэтому общее число остаётся линейным даже для упорядоченного ввода.</para>
+        /// <para>Size balanced trees make O(1) rotations per attach on average (Chen, 2006), so the total stays linear even for sorted input.</para>
+        /// <para>Деревья, сбалансированные по размеру, делают в среднем O(1) поворотов на присоединение (Чэнь, 2006), поэтому общее число остаётся линейным даже для упорядоченного ввода.</para>
         /// </summary>
+        /// <param name="workload">
+        /// <para>The name of the key order from <see cref="Workloads"/>.</para>
+        /// <para>Название порядка ключей из <see cref="Workloads"/>.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(Workloads))]
         public void RotationsPerAttachAreConstantOnAverage(string workload)
@@ -159,6 +187,10 @@ namespace Platform.Collections.Methods.Tests
         /// <para>The recursionless attach uses the direction of the attach to skip the checks that cannot fail, so it reads fewer sizes than Chen's Maintain.</para>
         /// <para>Нерекурсивное присоединение использует направление присоединения, чтобы пропускать проверки, которые не могут не пройти, поэтому читает меньше размеров, чем Maintain Чэня.</para>
         /// </summary>
+        /// <param name="workload">
+        /// <para>The name of the key order from <see cref="Workloads"/>.</para>
+        /// <para>Название порядка ключей из <see cref="Workloads"/>.</para>
+        /// </param>
         [Theory]
         [MemberData(nameof(Workloads))]
         public void RecursionlessAttachReadsFewerSizes(string workload)
@@ -175,10 +207,6 @@ namespace Platform.Collections.Methods.Tests
         }
 
         /// <summary>
-        /// <para>Every order of attaches and detaches of up to 8 nodes keeps the properties and gives the same tree in both implementations.</para>
-        /// <para>Любой порядок присоединений и отсоединений до 8 узлов сохраняет свойства и даёт одинаковое дерево в обеих реализациях.</para>
-        /// </summary>
-        /// <summary>
         /// <para>The trees do not pay for being inspected: rotations are direct calls, and the test trees count them in the node accessors instead.</para>
         /// <para>Деревья не платят за возможность их проверки: повороты вызываются напрямую, а тестовые деревья считают их в методах доступа к узлам.</para>
         /// </summary>
@@ -193,6 +221,10 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>Every order of attaches and detaches of up to 8 nodes keeps the properties and gives the same tree in both implementations.</para>
+        /// <para>Любой порядок присоединений и отсоединений до 8 узлов сохраняет свойства и даёт одинаковое дерево в обеих реализациях.</para>
+        /// </summary>
         [Fact]
         public void EveryOrderOfUpToEightNodesKeepsTheProperties()
         {
@@ -235,9 +267,31 @@ namespace Platform.Collections.Methods.Tests
         /// <para>Нарушила бы вставка ключа простой вставкой в двоичное дерево поиска свойство дерева, сбалансированного по размеру.</para>
         /// </summary>
         /// <remarks>
-        /// Only the sizes of the nodes on the path grow, so only the checks of a grandparent g against its child p on the path
-        /// and the sibling of p can fail: the sibling must stay at least as large as the grown child c of p.
+        /// <para>Only the sizes of the nodes on the path grow, so only the checks of a grandparent g against its child p on the path
+        /// and the sibling of p can fail: the sibling must stay at least as large as the grown child c of p.</para>
+        /// <para>Растут только размеры узлов на пути, поэтому могут не пройти только проверки деда g для его потомка p на пути
+        /// и брата p: брат должен оставаться не меньше выросшего потомка c узла p.</para>
         /// </remarks>
+        /// <typeparam name="TTree">
+        /// <para>The type of the tree; it is generic so that the calls to the tree are not virtual.</para>
+        /// <para>Тип дерева; он обобщённый, чтобы вызовы дерева не были виртуальными.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The size balanced tree to check.</para>
+        /// <para>Проверяемое дерево, сбалансированное по размеру.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <param name="key">
+        /// <para>The key that would be inserted; it must not be in the tree.</para>
+        /// <para>Ключ, который был бы вставлен; его не должно быть в дереве.</para>
+        /// </param>
+        /// <returns>
+        /// <para><see langword="true"/> if the insertion would leave a node whose sibling is smaller than one of its children, so the tree has to rotate; otherwise, <see langword="false"/>.</para>
+        /// <para><see langword="true"/>, если вставка оставила бы узел, брат которого меньше одного из его потомков, так что дереву придётся делать повороты; иначе <see langword="false"/>.</para>
+        /// </returns>
         private static bool InsertionBreaksSizeBalance<TTree>(TTree tree, uint root, uint key) where TTree : IInspectableTree<uint>
         {
             var path = new List<uint>();
@@ -260,6 +314,30 @@ namespace Platform.Collections.Methods.Tests
             return false;
         }
 
+        /// <summary>
+        /// <para>Asserts that the tree holds the expected number of nodes, is not higher than <see cref="TreeBalanceTests.MaximumHeight(int)"/> allows, keeps its keys in order and its sizes right, and, if required, keeps the size balanced tree properties.</para>
+        /// <para>Проверяет, что дерево содержит ожидаемое число узлов, не выше, чем допускает <see cref="TreeBalanceTests.MaximumHeight(int)"/>, хранит ключи по порядку и размеры верными и, если требуется, сохраняет свойства дерева, сбалансированного по размеру.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The type of the tree.</para>
+        /// <para>Тип дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree to check.</para>
+        /// <para>Проверяемое дерево.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The root of the tree, or zero for an empty tree.</para>
+        /// <para>Корень дерева или ноль для пустого дерева.</para>
+        /// </param>
+        /// <param name="count">
+        /// <para>The expected number of nodes.</para>
+        /// <para>Ожидаемое число узлов.</para>
+        /// </param>
+        /// <param name="sizeBalanced">
+        /// <para>Whether to check that every subtree is at least as large as each child of its sibling; <see langword="false"/> for the AVL tree.</para>
+        /// <para>Проверять ли, что каждое поддерево не меньше каждого потомка своего брата; <see langword="false"/> для АВЛ-дерева.</para>
+        /// </param>
         internal static void AssertValid<TTree>(TTree tree, uint root, int count, bool sizeBalanced = true) where TTree : IInspectableTree<uint>
         {
             Assert.Equal((uint)count, tree.SizeOf(root));
@@ -287,8 +365,52 @@ namespace Platform.Collections.Methods.Tests
             }
         }
 
+        /// <summary>
+        /// <para>Computes the height of the subtree by walking all of it.</para>
+        /// <para>Вычисляет высоту поддерева, обходя его целиком.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The type of the tree.</para>
+        /// <para>Тип дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree that holds the subtree.</para>
+        /// <para>Дерево, которое содержит поддерево.</para>
+        /// </param>
+        /// <param name="node">
+        /// <para>The root of the subtree, or zero for an empty subtree.</para>
+        /// <para>Корень поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The number of levels of the subtree; zero for an empty subtree and one for a single node.</para>
+        /// <para>Число уровней поддерева; ноль для пустого поддерева и единица для одного узла.</para>
+        /// </returns>
         internal static int Height<TTree>(TTree tree, uint node) where TTree : IInspectableTree<uint> => node == 0 ? 0 : 1 + Math.Max(Height(tree, tree.LeftOf(node)), Height(tree, tree.RightOf(node)));
 
+        /// <summary>
+        /// <para>Describes the shape of the tree as text, so that two trees can be compared with one assertion.</para>
+        /// <para>Описывает форму дерева текстом, чтобы два дерева можно было сравнить одной проверкой.</para>
+        /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The type of the tree.</para>
+        /// <para>Тип дерева.</para>
+        /// </typeparam>
+        /// <param name="tree">
+        /// <para>The tree to describe.</para>
+        /// <para>Описываемое дерево.</para>
+        /// </param>
+        /// <param name="root">
+        /// <para>The root of the tree.</para>
+        /// <para>Корень дерева.</para>
+        /// </param>
+        /// <param name="count">
+        /// <para>The largest node to describe; the nodes 1..count are described.</para>
+        /// <para>Наибольший описываемый узел; описываются узлы 1..count.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The root followed by the left child, the right child and the size of every node, for example "2;0,0,1;1,3,3;0,0,1;".</para>
+        /// <para>Корень, за которым следуют левый потомок, правый потомок и размер каждого узла, например "2;0,0,1;1,3,3;0,0,1;".</para>
+        /// </returns>
         internal static string Shape<TTree>(TTree tree, uint root, int count) where TTree : IInspectableTree<uint>
         {
             var shape = new System.Text.StringBuilder().Append(root).Append(';');
@@ -299,6 +421,18 @@ namespace Platform.Collections.Methods.Tests
             return shape.ToString();
         }
 
+        /// <summary>
+        /// <para>Enumerates all permutations of the nodes 1..count in lexicographic order.</para>
+        /// <para>Перечисляет все перестановки узлов 1..count в лексикографическом порядке.</para>
+        /// </summary>
+        /// <param name="count">
+        /// <para>The number of nodes; it must be at least one.</para>
+        /// <para>Число узлов; оно должно быть не меньше единицы.</para>
+        /// </param>
+        /// <returns>
+        /// <para>A new array for every one of the count! permutations, starting with 1, 2, ..., count.</para>
+        /// <para>Новый массив для каждой из count! перестановок, начиная с 1, 2, ..., count.</para>
+        /// </returns>
         internal static IEnumerable<uint[]> Permutations(int count)
         {
             var order = Enumerable.Range(1, count).Select(i => (uint)i).ToArray();

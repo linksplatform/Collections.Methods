@@ -110,8 +110,9 @@ jobs:
           node ../.github/scripts/check-csharp-coverage.mjs "$RUNNER_TEMP"/coverage/**/coverage.cobertura.xml
 
   # ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION makes every attach and detach check
-  # the sizes of the whole tree, so the tests also prove that no operation
-  # leaves a broken tree behind, even for a moment the tests do not inspect.
+  # the whole tree (sizes, order, balance and, for the AVL tree, threads), so
+  # the tests also prove that no operation leaves a broken tree behind, even
+  # for a moment the tests do not inspect.
   # Release keeps the Debug.WriteLine tree dumps compiled out.
   treeValidation:
     needs: findChangedCsFiles
@@ -343,6 +344,11 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build API documentation
+        env:
+          # DocFX waits for every PDF page to stop loading, 30 s by default. The
+          # README page loads external badge images, and one slow badge would
+          # time out that wait, which --warningsAsErrors turns into a failure.
+          DOCFX_PDF_TIMEOUT: '120000'
         run: |
           dotnet tool install docfx --tool-path "$RUNNER_TEMP/docfx" --version 2.80.1
           "$RUNNER_TEMP/docfx/docfx" docfx.json --warningsAsErrors
@@ -391,7 +397,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: csharp-gh-pages
+      group: gh-pages
       queue: max
     permissions:
       actions: read
@@ -417,7 +423,7 @@ jobs:
         if: ${{ steps.publication.outputs.documentation == 'false' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ../.github/scripts/publish-csharp-docs.sh _site
+        run: ../.github/scripts/publish-docs.sh _site csharp
 
   pipelineStatus:
     name: C# pipeline status

@@ -74,8 +74,9 @@ jobs:
             cc: clang
             cxx: clang++
             dispatch-check: '1'
-          # Every attach and detach validates the whole tree (sizes, order and
-          # the size balanced property) under AddressSanitizer and UBSan.
+          # Every attach and detach validates the whole tree (sizes, order,
+          # balance and, for the AVL tree, threads) under AddressSanitizer and
+          # UBSan.
           - name: linux-gcc-sanitizers-validation
             os: ubuntu-24.04
             cc: gcc

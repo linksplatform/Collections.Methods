@@ -1,6 +1,7 @@
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/93884a3e5b184aafbf9e900369766972)](https://app.codacy.com/gh/linksplatform/Collections.Methods?utm_source=github.com&utm_medium=referral&utm_content=linksplatform/Collections.Methods&utm_campaign=Badge_Grade_Settings)
 [![CodeFactor](https://www.codefactor.io/repository/github/linksplatform/collections.methods/badge)](https://www.codefactor.io/repository/github/linksplatform/collections.methods)
 [![CodeQL](https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions/workflows/codeql.yml)
+[![XML documentation](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml)
 
 | [![Actions Status](https://github.com/linksplatform/Collections.Methods/workflows/csharp/badge.svg)](https://github.com/linksplatform/Collections.Methods/actions?workflow=csharp) | [![NuGet Version and Downloads count](https://img.shields.io/nuget/v/Platform.Collections.Methods?label=nuget&style=flat)](https://www.nuget.org/packages/Platform.Collections.Methods) | C# |
 | --- | --- | --- |
@@ -34,6 +35,36 @@ The
 builds the DocFX site on every pull request and publishes it from `main`,
 including the
 [API documentation PDF](https://linksplatform.github.io/Collections.Methods/csharp/Platform.Collections.Methods.Documentation.pdf).
+
+The
+[C++ API documentation](https://linksplatform.github.io/Collections.Methods/cpp/)
+is generated from the same comments by Doxygen. The
+[XML documentation workflow](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml)
+builds and validates it on every pull request and publishes it from `main`.
+
+Every public and protected C# and C++ type and member, in the libraries, tests,
+benchmarks and examples, has XML documentation comments with an English and a
+Russian `<para>`. The
+[XML documentation workflow](https://github.com/linksplatform/Collections.Methods/actions/workflows/xml-docs.yml)
+keeps it so:
+
+* `node .github/scripts/check-xml-docs.mjs` checks that every `///` comment is
+  well-formed XML with a `<summary>`, that every `<summary>`, `<param>`,
+  `<typeparam>`, `<returns>` and `<remarks>` has an English and then a Russian
+  paragraph, and that every generic type parameter has a `<typeparam>`;
+* `.github/scripts/check-doxygen-coverage.sh` runs the pinned Doxygen release
+  with the repository
+  [`Doxyfile`](https://github.com/linksplatform/Collections.Methods/blob/main/Doxyfile)
+  and fails on any undocumented element, parameter or return value;
+* `.github/scripts/build-cpp-docs.sh` builds the C++ API documentation, failing
+  on any Doxygen warning, with `.github/scripts/doxygen-para-filter.mjs` keeping
+  the English and the Russian descriptions of parameters and return values on
+  separate lines, and `.github/scripts/validate-cpp-docs.sh` checks its pages,
+  including those descriptions, before they are uploaded and again before they
+  are published.
+
+Every C# project also sets `GenerateDocumentationFile`, so
+`dotnet build -warnaserror` fails on a missing comment (CS1591).
 
 ## Depend on
 
@@ -203,9 +234,20 @@ They check after every attach and detach that the trees keep their sizes, order
 and balance property, that the height stays within the AVL bound, that the
 recursive and the recursionless tree build identical trees with the minimum
 number of rotations, and that every line of the libraries is executed (100%
-line coverage for C# and C++). They also run with
-`ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which makes every tree validate itself
-after each change:
+line coverage for C# and C++).
+
+`ValidateTree(root)` checks a whole tree like
+[`g_tree_node_check`](https://github.com/GNOME/glib/blob/798b99675a68f7b936006b386c4fdad17e455bb1/glib/gtree.c#L1334-L1388)
+of GLib and throws (`InvalidOperationException` in C#, `std::runtime_error` in
+C++) with the first broken rule: the size of every node, the order of the
+nodes (equal keys are allowed only in the size balanced trees), the size
+balanced property, and for the AVL tree the balance of every node (the height
+of the right subtree minus the height of the left one, within -1..1) and the
+threads (the left thread of a node points to the previous node and the right
+thread to the next one, 0 at both ends). The tests run it after every attach
+and detach, and check that it reports each broken rule. The tests also run
+with `ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which makes every tree validate
+itself after each change:
 
 ```sh
 cd csharp && dotnet test -c Release -p:TreeValidation=true
@@ -384,6 +426,46 @@ share the same algorithms; the ratio divides the dynamic mean by the static one.
 
 <!-- benchmarks:end -->
 
+## Credits
+
+The structures implement ideas and algorithms of these authors:
+
+* Size balanced tree: Chen Qifeng (陈启峰),
+  ["Size Balanced Tree"][sbt], Zhongshan Memorial Middle School, Guangdong,
+  China, December 29, 2006. `SizeBalancedTreeMethods` and
+  `RecursionlessSizeBalancedTreeMethods` follow its properties, rotations and
+  *Maintain*; the recursionless tree refines its `Maintain(t, flag)`.
+* AVL tree: Georgy Adelson-Velsky and Evgenii Landis,
+  ["An algorithm for the organization of information"][avl], Doklady Akademii
+  Nauk SSSR 146, 263–266 (1962). The height bound of all trees is theirs.
+* Threaded binary tree: Alan J. Perlis and Charles Thornton,
+  ["Symbol manipulation by threaded lists"][threads], Communications of the
+  ACM 3(4), 195–204 (1960).
+* `SizedAndThreadedAVLBalancedTreeMethods` is based on
+  [TreeLib.AVLTreeList][treelib] by Thomas R. Lawrence, which is adapted from
+  [GLib's GTree][gtree] by Peter Mattis, Spencer Kimball, Josh MacDonald and
+  the GLib Team; TreeLib attributes that threaded AVL tree to Maurizio Monge.
+* Rebuilding a tree in linear time: the Day–Stout–Warren algorithm by
+  Quentin F. Stout and Bette L. Warren, ["Tree rebalancing in optimal time and
+  space"][dsw], Communications of the ACM 29(9), 902–908 (1986), based on
+  A. Colin Day, ["Balancing a binary tree"][day], The Computer Journal 19(4),
+  360–361 (1976).
+* Linked lists: Allen Newell, Cliff Shaw and Herbert A. Simon, who developed
+  them in 1955–1956 for their Information Processing Language
+  ([Newell and Shaw, 1957][ipl]).
+* The library itself is forked from
+  [Konard/LinksPlatform][linksplatform] by Konard.
+
+[sbt]: https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf
+[avl]: https://en.wikipedia.org/wiki/AVL_tree
+[threads]: https://doi.org/10.1145/367177.367202
+[treelib]: https://github.com/programmatom/TreeLib/blob/master/TreeLib/TreeLib/Generated/AVLTreeList.cs
+[gtree]: https://github.com/GNOME/glib/blob/main/glib/gtree.c
+[dsw]: https://doi.org/10.1145/6592.6599
+[day]: https://doi.org/10.1093/comjnl/19.4.360
+[ipl]: https://doi.org/10.1145/1455567.1455606
+[linksplatform]: https://github.com/Konard/LinksPlatform
+
 ## Releasing
 
 A version bump in
@@ -411,5 +493,6 @@ also builds that consumer from nuget.org. If both credentials fail on `main`,
 correct the policy or replace the key in the repository settings. Then rerun
 the failed jobs or dispatch the workflow with __Retry publication from main__
 selected. Dependabot pull requests are merged
-automatically with the `DEPENDABOT_AUTO_MERGE_TOKEN` secret once "Allow
-auto-merge" is enabled.
+automatically once "Allow auto-merge" is enabled and `DEPENDABOT_AUTO_MERGE_TOKEN`
+is a Dependabot secret, since Dependabot pull requests do not receive Actions
+secrets.

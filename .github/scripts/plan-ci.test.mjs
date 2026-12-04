@@ -6,18 +6,30 @@ import { join } from "node:path";
 import test from "node:test";
 import { plan, selectChecks } from "./plan-ci.mjs";
 
-const all = { csharp: true, cpp: true, documentation: true, workflows: true, badges: true };
+const all = { csharp: true, cpp: true, documentation: true, workflows: true, badges: true, xmlDocs: true };
 const none = Object.fromEntries(Object.keys(all).map((name) => [name, false]));
 
 test("selects only workloads that consume the changed files", () => {
   assert.deepEqual(selectChecks([".gitkeep", "dev/log/issues/119/analysis.log.gz"]), none);
-  assert.deepEqual(selectChecks(["csharp/a project.csproj"]), { ...none, csharp: true, documentation: true });
-  assert.deepEqual(selectChecks(["examples/NuGetConsumer/CollectionMethods.cs"]), { ...none, csharp: true });
-  assert.deepEqual(selectChecks(["cpp/install-local-conan-dependencies.sh"]), { ...none, cpp: true, workflows: true });
+  assert.deepEqual(selectChecks(["csharp/a project.csproj"]), { ...none, csharp: true, documentation: true, xmlDocs: true });
+  assert.deepEqual(selectChecks(["examples/NuGetConsumer/CollectionMethods.cs"]), { ...none, csharp: true, xmlDocs: true });
+  assert.deepEqual(selectChecks(["cpp/install-local-conan-dependencies.sh"]), { ...none, cpp: true, workflows: true, xmlDocs: true });
   assert.deepEqual(selectChecks(["README.md"]), { ...all, workflows: false });
   assert.deepEqual(selectChecks([".github/scripts/push-nuget-package.sh"]), { ...all, documentation: false });
   assert.deepEqual(selectChecks([".github/scripts/pack-cpp-nuget.mjs"]), { ...all, documentation: false });
   assert.deepEqual(selectChecks([".github/workflows/deploy-cpp.yml"]), { ...none, cpp: true, workflows: true, badges: true });
+});
+
+test("checks the XML documentation of every source and of its own tooling", () => {
+  assert.deepEqual(selectChecks(["Doxyfile"]), { ...none, xmlDocs: true });
+  assert.deepEqual(selectChecks(["cpp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.h"]), { ...none, cpp: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/scripts/check-xml-docs.mjs"]), { ...none, workflows: true, badges: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/scripts/check-doxygen-coverage.sh"]), { ...none, workflows: true, badges: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/workflows/xml-docs.yml"]), { ...none, workflows: true, badges: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/scripts/build-cpp-docs.sh"]), { ...none, workflows: true, badges: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/scripts/validate-cpp-docs.sh"]), { ...none, workflows: true, badges: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/scripts/doxygen-para-filter.mjs"]), { ...none, workflows: true, badges: true, xmlDocs: true });
+  assert.deepEqual(selectChecks([".github/scripts/publish-docs.sh"]), { ...none, documentation: true, workflows: true, badges: true, xmlDocs: true });
 });
 
 test("runs Markdown lint for evidence notes and changes to its configuration", () => {
@@ -38,7 +50,7 @@ test("reads changes past GitHub's 300-file filter and preserves spaces and newli
     },
   });
   assert.deepEqual(result.paths, paths);
-  assert.deepEqual(result.checks, { ...none, csharp: true, documentation: true });
+  assert.deepEqual(result.checks, { ...none, csharp: true, documentation: true, xmlDocs: true });
 });
 
 test("selects both sides of a rename in a real Git diff after 350 earlier paths", (context) => {
@@ -66,7 +78,7 @@ test("selects both sides of a rename in a real Git diff after 350 earlier paths"
   git("git", ["commit", "-qm", "Rename source and add unrelated files"]);
   const result = plan({ base, head: "HEAD", git });
   assert.deepEqual(result.paths.slice(-2), [newPath, oldPath]);
-  assert.deepEqual(result.checks, { ...none, csharp: true, cpp: true, documentation: true });
+  assert.deepEqual(result.checks, { ...none, csharp: true, cpp: true, documentation: true, xmlDocs: true });
 });
 
 test("runs all checks when the comparison is missing or fails", () => {

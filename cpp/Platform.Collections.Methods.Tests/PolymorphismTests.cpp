@@ -9,6 +9,10 @@
         using namespace Platform::Collections::Methods::Trees;
         using namespace Platform::Collections::Methods::Lists;
 
+        /// <summary>
+        /// <para>The number of node slots of the compared trees, including the null node 0.</para>
+        /// <para>Число ячеек для узлов сравниваемых деревьев, включая нулевой узел 0.</para>
+        /// </summary>
         inline constexpr std::size_t TreeCapacity = 256;
 
         // The static versions have no virtual table: every call of the algorithms is resolved at compile time.
@@ -48,17 +52,58 @@
         /// <para>A tree whose links the test can read.</para>
         /// <para>Дерево, связи которого тест может прочитать.</para>
         /// </summary>
+        /// <typeparam name="TTree">
+        /// <para>The tree storage whose protected link accessors become public.</para>
+        /// <para>Хранилище дерева, защищённые методы доступа к связям которого становятся открытыми.</para>
+        /// </typeparam>
         template <typename TTree> class ReadableTree : public TTree
         {
             public: using TTree::GetLeft;
             public: using TTree::GetRight;
             public: using TTree::GetSize;
+            public: using TTree::SetSize;
         };
+
+        /// <summary>
+        /// <para>Attaches the nodes 1..7, which gives the perfect tree 4 (2 (1, 3), 6 (5, 7)) in every tree, then breaks the size of the node 6 and expects ValidateTree to report it through the dynamic methods.</para>
+        /// <para>Присоединяет узлы 1..7, что даёт идеальное дерево 4 (2 (1, 3), 6 (5, 7)) в каждом дереве, затем портит размер узла 6 и ожидает, что ValidateTree сообщит об этом через динамические методы.</para>
+        /// </summary>
+        /// <typeparam name="TDynamicTree">
+        /// <para>The tree storage on the dynamic (virtual) methods.</para>
+        /// <para>Хранилище дерева на динамических (виртуальных) методах.</para>
+        /// </typeparam>
+        /// <typeparam name="TMethods">
+        /// <para>The dynamic methods of the tree, through which the validation runs.</para>
+        /// <para>Динамические методы дерева, через которые выполняется проверка.</para>
+        /// </typeparam>
+        template <typename TDynamicTree, typename TMethods> void DynamicTreeReportsABrokenSize()
+        {
+            auto storage = std::make_unique<ReadableTree<TDynamicTree>>();
+            TMethods& tree = *storage;
+            for (std::uint32_t node = 1; node <= 7; node++)
+            {
+                tree.Attach(&storage->Root, node);
+            }
+            ASSERT_EQ(4u, storage->Root);
+            ASSERT_NO_THROW(tree.ValidateTree(storage->Root));
+            storage->SetSize(6, 4);
+            ASSERT_EQ("Size of 4 is not valid. Expected size: 8, actual size: 7.", TreeEdgeCase::MessageOf([&] { tree.ValidateTree(storage->Root); }));
+            storage->SetSize(6, 3);
+            ASSERT_NO_THROW(tree.ValidateTree(storage->Root));
+        }
 
         /// <summary>
         /// <para>Attaches and detaches the same pseudo random nodes in a static and a dynamic tree and expects every link to be the same.</para>
         /// <para>Присоединяет и отсоединяет одни и те же псевдослучайные узлы в статическом и динамическом деревьях и ожидает, что все связи совпадут.</para>
         /// </summary>
+        /// <typeparam name="TStaticTree">
+        /// <para>The tree storage on the static (CRTP) methods.</para>
+        /// <para>Хранилище дерева на статических (CRTP) методах.</para>
+        /// </typeparam>
+        /// <typeparam name="TDynamicTree">
+        /// <para>The same tree storage on the dynamic (virtual) methods.</para>
+        /// <para>То же хранилище дерева на динамических (виртуальных) методах.</para>
+        /// </typeparam>
         template <typename TStaticTree, typename TDynamicTree> void BothVersionsBuildTheSameTree()
         {
             auto staticTree = std::make_unique<ReadableTree<TStaticTree>>();
@@ -95,6 +140,18 @@
         /// <para>Runs the same deterministic operations on a static and a dynamic list storage and expects the same links.</para>
         /// <para>Выполняет одни и те же детерминированные операции над статическим и динамическим хранилищами списков и ожидает одинаковые связи.</para>
         /// </summary>
+        /// <typeparam name="TStaticList">
+        /// <para>The list storage on the static (CRTP) methods.</para>
+        /// <para>Хранилище списка на статических (CRTP) методах.</para>
+        /// </typeparam>
+        /// <typeparam name="TDynamicList">
+        /// <para>The same list storage on the dynamic (virtual) methods.</para>
+        /// <para>То же хранилище списка на динамических (виртуальных) методах.</para>
+        /// </typeparam>
+        /// <param name="views">
+        /// <para>Makes the views of the lists of a storage, DoublyLinkedList::Absolute or DoublyLinkedList::Relative.</para>
+        /// <para>Создаёт представления списков хранилища, DoublyLinkedList::Absolute или DoublyLinkedList::Relative.</para>
+        /// </param>
         template <typename TStaticList, typename TDynamicList> void BothVersionsBuildTheSameList(auto views)
         {
             auto staticList = std::make_unique<TStaticList>();
@@ -160,6 +217,14 @@
         /// <para>Chooses the storage of a tree at run time; the caller sees only the dynamic methods.</para>
         /// <para>Выбирает хранилище дерева во время выполнения; вызывающий видит только динамические методы.</para>
         /// </summary>
+        /// <param name="inArray">
+        /// <para>true for the tree in a fixed array, false for the tree in a growing std::deque.</para>
+        /// <para>true для дерева в массиве фиксированного размера, false для дерева в растущем std::deque.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The new empty tree, owned through its dynamic methods.</para>
+        /// <para>Новое пустое дерево, которым владеют через его динамические методы.</para>
+        /// </returns>
         inline std::unique_ptr<DynamicSizeBalancedTreeMethods<std::uint32_t>> MakeTree(bool inArray)
         {
             if (inArray)
@@ -197,6 +262,14 @@
     {
         using namespace Polymorphism;
         BothVersionsBuildTheSameTree<SizedAndThreadedAVLBalancedTree<TreeCapacity, std::uint32_t>, DynamicSizedAndThreadedAVLBalancedTree<TreeCapacity, std::uint32_t>>();
+    }
+
+    TEST(PolymorphismTests, DynamicTreesReportBrokenSizes)
+    {
+        using namespace Polymorphism;
+        DynamicTreeReportsABrokenSize<DynamicSizeBalancedTree<TreeCapacity, std::uint32_t>, DynamicSizeBalancedTreeMethods<std::uint32_t>>();
+        DynamicTreeReportsABrokenSize<DynamicRecursionlessSizeBalancedTree<TreeCapacity, std::uint32_t>, DynamicRecursionlessSizeBalancedTreeMethods<std::uint32_t>>();
+        DynamicTreeReportsABrokenSize<DynamicSizedAndThreadedAVLBalancedTree<TreeCapacity, std::uint32_t>, DynamicSizedAndThreadedAVLBalancedTreeMethods<std::uint32_t>>();
     }
 
     TEST(PolymorphismTests, StaticAndDynamicListsAreTheSame)
