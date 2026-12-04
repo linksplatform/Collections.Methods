@@ -26,6 +26,8 @@ with current registry evidence, reproducible tests, passing CI and review.
   and mismatched TeX styles; current Python/TeX versions pass full PDF generation.
   Removing the broad CodeQL exclusion exposed one false positive; a native
   constexpr declaration passes analysis with the query enabled.
+  Re-reading PR 117's original log found HTTP 401 masked as a disabled setting;
+  five mocked GitHub CLI regressions verify the corrected API error handling.
 - [ ] Fetch/merge main, review complete PR diff for removals and regressions,
   commit and push only issue-121-c71a3f60cd9b, update PR title/body with Fixes #121,
   test evidence, superseded PRs and hook handling; ensure working tree is clean.

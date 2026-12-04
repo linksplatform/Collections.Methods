@@ -326,14 +326,21 @@ PR [107](https://github.com/linksplatform/Collections.Methods/pull/107) is
 the tested local Git diff selector. The PR is closed. Preserve the newer native
 implementation instead of reintroducing that dependency. PR
 [117](https://github.com/linksplatform/Collections.Methods/pull/117)'s zizmor
-0.9.2 update remains intact. Its earlier auto-merge failure concerned disabled
-repository auto-merge; the explicit configuration diagnostic remains in place.
+0.9.2 update remains intact. Its original auto-merge log records HTTP 401
+(`ci-logs/auto-merge-117-original.log:72`), followed by a misleading disabled-setting
+error. Guard the GitHub API request before interpreting its response: failed
+authentication and service errors now retain their actual cause and point to
+the Dependabot secret/API availability; only a successful `false` response
+reports the disabled setting. Five mocked CLI regressions cover HTTP 401/503,
+disabled/enabled settings and a missing token; the first two fail before the fix.
+Repository auto-merge is currently disabled; its explicit owner configuration
+diagnostic remains in place.
 [Fresh Dependabot Health on main](https://github.com/linksplatform/Collections.Methods/actions/runs/47381251984)
 passes.
 
 ## Verification and release limitation
 
-Local checks include 207 Node tests; focused C# rotation tests; warning-free
+Local checks include 212 Node tests; focused C# rotation tests; warning-free
 solution, analyzer and four experiment builds; 14 BenchmarkDotNet dry cases;
 Rust unit/integration/doc tests on 1.100.1; CMake configuration; actionlint,
 ShellCheck, zizmor normal/pedantic checks; Markdown, math and secret lint; and

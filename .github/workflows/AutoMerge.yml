@@ -43,7 +43,11 @@ jobs:
             echo "::error title=Auto-merge token missing::Add DEPENDABOT_AUTO_MERGE_TOKEN in Settings > Secrets and variables > Dependabot with a token that can merge pull requests. Dependabot pull requests do not receive Actions secrets."
             exit 1
           fi
-          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .allow_auto_merge)" != true ]; then
+          if ! allow_auto_merge=$(gh api "repos/$GITHUB_REPOSITORY" --jq .allow_auto_merge); then
+            echo "::error title=Cannot read auto-merge settings::GitHub API request failed. Check the error above; verify DEPENDABOT_AUTO_MERGE_TOKEN in Settings > Secrets and variables > Dependabot has repository access, and check GitHub API availability."
+            exit 1
+          fi
+          if [ "$allow_auto_merge" != true ]; then
             echo "::error title=Auto-merge is disabled::Enable 'Allow auto-merge' in Settings > General > Pull Requests, otherwise Dependabot pull requests are never merged."
             exit 1
           fi
