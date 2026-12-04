@@ -132,27 +132,34 @@ below measure these trade-offs:
   faster than those of a tree with 1000 elements. The
   `*Open*` lists are about 0.8 of the time of the `*Circular*` ones.
 
-## Static and dynamic polymorphism in C++
+## Static and dynamic versions
+
+Both languages offer every tree and list in two versions that run one
+implementation of the algorithm: a static version, whose accessor calls the
+compiler resolves at compile time and usually inlines, and a dynamic version,
+whose accessors are virtual so that one compiled algorithm serves storages
+chosen at run time.
+
+| Structure | C++ static (CRTP) | C++ dynamic (virtual) | C# static (struct) | C# dynamic (abstract class) |
+| --- | --- | --- | --- | --- |
+| Size balanced tree | `SizeBalancedTreeMethods<TSelf, TElement>` | `DynamicSizeBalancedTreeMethods<TElement>` | `ISizeBalancedTreeMethods<TSelf, TElement>` | `SizeBalancedTreeMethods<TElement>` |
+| Recursionless size balanced tree | `RecursionlessSizeBalancedTreeMethods<TSelf, TElement>` | `DynamicRecursionlessSizeBalancedTreeMethods<TElement>` | `IRecursionlessSizeBalancedTreeMethods<TSelf, TElement>` | `RecursionlessSizeBalancedTreeMethods<TElement>` |
+| AVL tree | `SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>` | `DynamicSizedAndThreadedAVLBalancedTreeMethods<TElement>` | `ISizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>` | `SizedAndThreadedAVLBalancedTreeMethods<TElement>` |
+| Absolute circular list | `AbsoluteCircularDoublyLinkedListMethods<TSelf, TElement>` | `DynamicAbsoluteCircularDoublyLinkedListMethods<TElement>` | `IAbsoluteCircularDoublyLinkedListMethods<TElement>` | `AbsoluteCircularDoublyLinkedListMethods<TElement>` |
+| Absolute open list | `AbsoluteOpenDoublyLinkedListMethods<TSelf, TElement>` | `DynamicAbsoluteOpenDoublyLinkedListMethods<TElement>` | `IAbsoluteOpenDoublyLinkedListMethods<TElement>` | `AbsoluteOpenDoublyLinkedListMethods<TElement>` |
+| Relative circular list | `RelativeCircularDoublyLinkedListMethods<TSelf, TElement>` | `DynamicRelativeCircularDoublyLinkedListMethods<TElement>` | `IRelativeCircularDoublyLinkedListMethods<TElement>` | `RelativeCircularDoublyLinkedListMethods<TElement>` |
+| Relative open list | `RelativeOpenDoublyLinkedListMethods<TSelf, TElement>` | `DynamicRelativeOpenDoublyLinkedListMethods<TElement>` | `IRelativeOpenDoublyLinkedListMethods<TElement>` | `RelativeOpenDoublyLinkedListMethods<TElement>` |
+
+### The C++ versions
 
 Every C++ methods class is a CRTP template: `SizeBalancedTreeMethods<TSelf,
 TElement>` reaches the storage of the nodes through
 `Platform::Interfaces::Polymorph<TSelf>`, so the compiler resolves every
 accessor (`GetLeft`, `SetSize`, ...) at compile time and usually inlines it.
 Each class also has a dynamic version that instantiates the same template with
-itself as `TSelf` and declares the accessors pure virtual:
-
-| Static (CRTP) | Dynamic (virtual) |
-| --- | --- |
-| `SizeBalancedTreeMethods<TSelf, TElement>` | `DynamicSizeBalancedTreeMethods<TElement>` |
-| `RecursionlessSizeBalancedTreeMethods<TSelf, TElement>` | `DynamicRecursionlessSizeBalancedTreeMethods<TElement>` |
-| `SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>` | `DynamicSizedAndThreadedAVLBalancedTreeMethods<TElement>` |
-| `AbsoluteCircularDoublyLinkedListMethods<TSelf, TElement>` | `DynamicAbsoluteCircularDoublyLinkedListMethods<TElement>` |
-| `AbsoluteOpenDoublyLinkedListMethods<TSelf, TElement>` | `DynamicAbsoluteOpenDoublyLinkedListMethods<TElement>` |
-| `RelativeCircularDoublyLinkedListMethods<TSelf, TElement>` | `DynamicRelativeCircularDoublyLinkedListMethods<TElement>` |
-| `RelativeOpenDoublyLinkedListMethods<TSelf, TElement>` | `DynamicRelativeOpenDoublyLinkedListMethods<TElement>` |
-
-A storage chooses by its base class, and the accessors stay the same; a storage
-that takes the base as a template parameter, as the test trees do, offers both:
+itself as `TSelf` and declares the accessors pure virtual. A storage chooses by
+its base class, and the accessors stay the same; a storage that takes the base
+as a template parameter, as the test trees do, offers both:
 
 ```cpp
 using namespace Platform::Collections::Methods::Trees;
@@ -175,46 +182,86 @@ declaring them in `TSelf`, because the algorithm calls all of them through
 `this->object()`; it implements `PrintNodeValue` only if it prints its nodes,
 because a member of a template is compiled only when it is used.
 
+### The C# versions
+
+The abstract classes stay as they were, so the Links Platform packages that
+inherit from them need no change. The static version is a `struct` that
+implements an interface with C# 11 static abstract and static virtual members,
+the C# counterpart of CRTP: the struct passes itself as `TSelf`, and the
+generic methods of `SizedBinaryTreeExtensions` and of the
+`*DoublyLinkedListExtensions` classes, which take the struct by reference, are
+compiled for that struct, so the JIT calls its accessors directly and can
+inline them. The abstract classes call the same generic methods through an
+internal struct that forwards to their abstract and virtual members, so both
+versions share one implementation of every algorithm:
+
+```csharp
+using Platform.Collections.Methods.Trees;
+
+// Static: the accessors are public instance methods of the struct.
+struct Tree : ISizeBalancedTreeMethods<Tree, uint> { /* accessors */ }
+
+var tree = new Tree(/* storage */);
+uint root = 0;
+tree.Attach(ref root, 1u); // SizedBinaryTreeExtensions.Attach, no virtual calls
+
+// Dynamic: the abstract class, as before.
+class AnyTree : SizeBalancedTreeMethods<uint> { /* accessors with override */ }
+```
+
+The members that a C# class overrides (`GetLeftOrDefault`, ..., `BeforeAttach`,
+`AttachCore`, `AfterAttach`, `DetachCore`, `ValidateTree` and `PrintNode`) are
+static virtual members of the tree interfaces, so a struct replaces one by
+declaring a public static method with the same signature that takes the tree by
+reference, as `StructSizeBalancedTree` in the tests does with `BeforeAttach` and
+`AfterAttach` to count its attaches like `attachCount`. A list struct
+implements the accessors of `IAbsoluteDoublyLinkedListMethods<TElement>` or
+`IRelativeDoublyLinkedListMethods<TElement>`; the interface of the list kind
+adds no members and chooses its extension methods, `AttachBefore`,
+`AttachAfter`, `AttachAsFirst`, `AttachAsLast` and `Detach`.
+
+### Parity
+
 C++ has every feature of the C# trees: `PrintNodes` and `PrintNode` print a
 tree in the same format (a node per line in key order, a tab per level,
 `22 s3` for node 22 of size 3, and the balance and threads of the AVL tree),
 and `BeforeAttach` and `AfterAttach` are called at the start and the end of
 every attach. Two differences remain on purpose:
 
-* The C# tree counts its attaches in the protected field `attachCount`; the
-  C++ tree adds no field, so that a tree stays as small as its accessors (the
-  tests check its size with `static_assert`). A C++ tree that needs the counter
-  keeps it in the hooks, as `TreeWithAttachCounter` in the tests does.
+* The C# tree class counts its attaches in the protected field `attachCount`;
+  the C++ tree and the C# tree struct add no field, so that a tree stays as
+  small as its accessors (the C++ tests check its size with `static_assert`).
+  A tree that needs the counter keeps it in the hooks, as `TreeWithAttachCounter`
+  in the C++ tests and `StructSizeBalancedTree` in the C# tests do.
 * The C# validation mode also writes the tree before and after each change with
   `Debug.WriteLine`, which a debugger shows. The C++ validation mode only
   validates, so a storage need not implement `PrintNodeValue` for it; call
   `PrintNodes` to see a tree.
 
-C# itself stays dynamic: its trees and lists are abstract classes with abstract
-accessors, as before. C# could dispatch statically through a generic struct
-that implements an interface of accessors (or static abstract interface
-members), but that would change the public API that the Links Platform
-packages inherit from, so this repository uses static polymorphism only in C++,
-where [issue #79](https://github.com/linksplatform/Collections.Methods/issues/79)
-asked for it.
+### Which to choose
 
 Prefer the static versions: they make no virtual calls and need no virtual
-table pointer. Choose a dynamic version only when the storage is chosen at run
-time or has to be used through a pointer to a base class. The difference is
-checked:
+table pointer (C++) or object (C#). Choose a dynamic version only when the
+storage is chosen at run time or has to be used through a reference to a base
+class. The difference is checked:
 
 * `cpp/check-dispatch.sh` compiles every tree and list operation on both
   versions and counts the indirect calls in the disassembly. CI (gcc and clang,
   `-O2`) fails if a static operation makes one. With g++ 13 the dynamic
   operations reach 9 (search) to 195 (AVL detach) virtual call sites each, 724
   in all; the static ones reach none.
-* The tests build the same trees and lists with both versions, and one
+* The tests of both languages run the same tree and list tests on both
+  versions and check that both build the same trees, and the C++ tests run one
   compiled dynamic algorithm on storages chosen at run time. They also derive
   from each dynamic tree, override every virtual member and check that the
-  algorithm calls the overrides.
+  algorithm calls the overrides; the C# tests also replace `BeforeAttach` and
+  `AfterAttach` in a struct.
 * The [static and dynamic polymorphism
-  benchmarks](https://github.com/linksplatform/Collections.Methods#c-static-and-dynamic-polymorphism)
-  run the same workload on both versions.
+  benchmarks](https://github.com/linksplatform/Collections.Methods#static-and-dynamic-polymorphism)
+  run the same workload on both versions in both languages. The C# dynamic
+  benchmark structures are classes that keep the static benchmark struct in a
+  field and forward every accessor to it, so both versions use the same
+  storage and comparisons and differ only in the dispatch.
 
 ## Memory
 
@@ -437,28 +484,31 @@ allocated bytes are the memory it uses, the bytes per node divide them by N + 1.
 | 100000 | RelativeCircularDoublyLinkedList | 781.63 KB | 8.0 | 781.27 KB | 8.0 |
 | 100000 | RelativeOpenDoublyLinkedList | 781.62 KB | 8.0 | 781.27 KB | 8.0 |
 
-### C++: static and dynamic polymorphism
+### Static and dynamic polymorphism
 
 Runs the attach and detach of the tables above (in random order for the trees)
-on the static (CRTP) methods and on their dynamic (virtual) versions, which
-share the same algorithms; the ratio divides the dynamic mean by the static one.
+with static and with dynamic polymorphism over the same algorithms: in C++ the
+static methods use CRTP and their dynamic versions virtual methods, in C# a
+structure implements the static abstract members of its interface and a class
+with virtual methods forwards to the same structure. The ratio divides the
+dynamic mean by the static one.
 
-| N | Structure | Static mean | Dynamic mean | Dynamic / static |
-| --- | --- | ---: | ---: | ---: |
-| 1000 | SizeBalancedTree | 99.7 μs | 137 μs | 1.38 |
-| 1000 | RecursionlessSizeBalancedTree | 115 μs | 176 μs | 1.53 |
-| 1000 | SizedAndThreadedAVLBalancedTree | 63.4 μs | 92.4 μs | 1.46 |
-| 1000 | AbsoluteCircularDoublyLinkedList | 2.77 μs | 7.07 μs | 2.55 |
-| 1000 | AbsoluteOpenDoublyLinkedList | 2.19 μs | 5.8 μs | 2.65 |
-| 1000 | RelativeCircularDoublyLinkedList | 2.73 μs | 7.14 μs | 2.61 |
-| 1000 | RelativeOpenDoublyLinkedList | 2.2 μs | 5.79 μs | 2.64 |
-| 100000 | SizeBalancedTree | 34.4 ms | 41.1 ms | 1.19 |
-| 100000 | RecursionlessSizeBalancedTree | 45.2 ms | 58.7 ms | 1.30 |
-| 100000 | SizedAndThreadedAVLBalancedTree | 25.7 ms | 30.9 ms | 1.20 |
-| 100000 | AbsoluteCircularDoublyLinkedList | 274 μs | 687 μs | 2.50 |
-| 100000 | AbsoluteOpenDoublyLinkedList | 223 μs | 565 μs | 2.53 |
-| 100000 | RelativeCircularDoublyLinkedList | 275 μs | 702 μs | 2.55 |
-| 100000 | RelativeOpenDoublyLinkedList | 220 μs | 560 μs | 2.55 |
+| N | Structure | C# static mean | C# dynamic mean | C# dynamic / static | C++ static mean | C++ dynamic mean | C++ dynamic / static |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1000 | SizeBalancedTree | – | – | – | 99.7 μs | 137 μs | 1.38 |
+| 1000 | RecursionlessSizeBalancedTree | – | – | – | 115 μs | 176 μs | 1.53 |
+| 1000 | SizedAndThreadedAVLBalancedTree | – | – | – | 63.4 μs | 92.4 μs | 1.46 |
+| 1000 | AbsoluteCircularDoublyLinkedList | – | – | – | 2.77 μs | 7.07 μs | 2.55 |
+| 1000 | AbsoluteOpenDoublyLinkedList | – | – | – | 2.19 μs | 5.8 μs | 2.65 |
+| 1000 | RelativeCircularDoublyLinkedList | – | – | – | 2.73 μs | 7.14 μs | 2.61 |
+| 1000 | RelativeOpenDoublyLinkedList | – | – | – | 2.2 μs | 5.79 μs | 2.64 |
+| 100000 | SizeBalancedTree | – | – | – | 34.4 ms | 41.1 ms | 1.19 |
+| 100000 | RecursionlessSizeBalancedTree | – | – | – | 45.2 ms | 58.7 ms | 1.30 |
+| 100000 | SizedAndThreadedAVLBalancedTree | – | – | – | 25.7 ms | 30.9 ms | 1.20 |
+| 100000 | AbsoluteCircularDoublyLinkedList | – | – | – | 274 μs | 687 μs | 2.50 |
+| 100000 | AbsoluteOpenDoublyLinkedList | – | – | – | 223 μs | 565 μs | 2.53 |
+| 100000 | RelativeCircularDoublyLinkedList | – | – | – | 275 μs | 702 μs | 2.55 |
+| 100000 | RelativeOpenDoublyLinkedList | – | – | – | 220 μs | 560 μs | 2.55 |
 
 <!-- benchmarks:end -->
 

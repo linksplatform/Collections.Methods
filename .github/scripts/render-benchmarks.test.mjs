@@ -227,9 +227,9 @@ test("renders a table for every group with ratios against the first structure", 
   assert.match(section, /\| 1000 \| AbsoluteOpenDoublyLinkedList \| – \| – \| 7\.83 KB \| 8\.0 \|/);
 });
 
-test("compares the static and dynamic versions of every C++ structure", () => {
-  const record = (structure, parameters, meanNanoseconds) => ({
-    language: "C++",
+test("compares the static and dynamic versions of every structure in both languages", () => {
+  const record = (language, structure, parameters, meanNanoseconds) => ({
+    language,
     group: "DispatchBenchmarks",
     structure,
     parameters,
@@ -239,30 +239,76 @@ test("compares the static and dynamic versions of every C++ structure", () => {
   const merged = mergeResults(
     undefined,
     [
-      record(LISTS[0], { N: 1000, Dispatch: "Dynamic" }, 8000),
-      record(TREES[0], { N: 1000, Order: "Random", Dispatch: "Dynamic" }, 300),
-      record(TREES[0], { N: 1000, Order: "Random", Dispatch: "Static" }, 200),
-      record(LISTS[0], { N: 1000, Dispatch: "Static" }, 1000),
-      record(TREES[1], { N: 1000, Order: "Random", Dispatch: "Static" }, 100),
+      record("C++", LISTS[0], { N: 1000, Dispatch: "Dynamic" }, 8000),
+      record("C++", TREES[0], { N: 1000, Order: "Random", Dispatch: "Dynamic" }, 300),
+      record("C++", TREES[0], { N: 1000, Order: "Random", Dispatch: "Static" }, 200),
+      record("C++", LISTS[0], { N: 1000, Dispatch: "Static" }, 1000),
+      record("C++", TREES[1], { N: 1000, Order: "Random", Dispatch: "Static" }, 100),
+      // BenchmarkDotNet has no order parameter here: DispatchBenchmarks of C# always uses the random order.
+      record("C#", TREES[0], { N: 1000, Dispatch: "Dynamic" }, 600),
+      record("C#", TREES[0], { N: 1000, Dispatch: "Static" }, 400),
+      record("C#", LISTS[3], { N: 1000, Dispatch: "Static" }, 2000),
     ],
     { environments: {}, date: "2026-01-02T00:00:00Z", commit: null, runUrl: null },
   );
   assert.deepEqual(
-    merged.records.map(({ structure, parameters }) => `${structure}/${parameters.Dispatch}`),
-    // Records without an order (the lists) come first, as in the other groups.
-    [`${LISTS[0]}/Static`, `${LISTS[0]}/Dynamic`, `${TREES[0]}/Static`, `${TREES[0]}/Dynamic`, `${TREES[1]}/Static`],
+    merged.records.map(({ language, structure, parameters }) => `${language} ${structure}/${parameters.Dispatch}`),
+    // C# comes first; records without an order (the lists) come before the trees, as in the other groups.
+    [
+      `C# ${TREES[0]}/Static`,
+      `C# ${TREES[0]}/Dynamic`,
+      `C# ${LISTS[3]}/Static`,
+      `C++ ${LISTS[0]}/Static`,
+      `C++ ${LISTS[0]}/Dynamic`,
+      `C++ ${TREES[0]}/Static`,
+      `C++ ${TREES[0]}/Dynamic`,
+      `C++ ${TREES[1]}/Static`,
+    ],
   );
   assert.deepEqual(DISPATCHES, ["Static", "Dynamic"]);
   const section = renderSection(merged);
-  const table = section.slice(section.indexOf("### C++: static and dynamic polymorphism"));
-  assert.match(table, /^\| N \| Structure \| Static mean \| Dynamic mean \| Dynamic \/ static \|$/m);
-  assert.match(table, /^\| 1000 \| SizeBalancedTree \| 200 ns \| 300 ns \| 1\.50 \|$/m);
-  assert.match(table, /^\| 1000 \| RecursionlessSizeBalancedTree \| 100 ns \| – \| – \|$/m);
-  assert.match(table, /^\| 1000 \| AbsoluteCircularDoublyLinkedList \| 1 μs \| 8 μs \| 8\.00 \|$/m);
-  assert.doesNotMatch(table, /SizedAndThreadedAVLBalancedTree|RelativeOpenDoublyLinkedList/);
+  const table = section.slice(section.indexOf("### Static and dynamic polymorphism"));
+  assert.match(table, /CRTP/);
+  assert.match(table, /static abstract members/);
+  assert.match(
+    table,
+    /^\| N \| Structure \| C# static mean \| C# dynamic mean \| C# dynamic \/ static \| C\+\+ static mean \| C\+\+ dynamic mean \| C\+\+ dynamic \/ static \|$/m,
+  );
+  assert.match(table, /^\| 1000 \| SizeBalancedTree \| 400 ns \| 600 ns \| 1\.50 \| 200 ns \| 300 ns \| 1\.50 \|$/m);
+  assert.match(table, /^\| 1000 \| RecursionlessSizeBalancedTree \| – \| – \| – \| 100 ns \| – \| – \|$/m);
+  assert.match(table, /^\| 1000 \| AbsoluteCircularDoublyLinkedList \| – \| – \| – \| 1 μs \| 8 μs \| 8\.00 \|$/m);
+  assert.match(table, /^\| 1000 \| RelativeOpenDoublyLinkedList \| 2 μs \| – \| – \| – \| – \| – \|$/m);
+  assert.doesNotMatch(table, /SizedAndThreadedAVLBalancedTree|AbsoluteOpenDoublyLinkedList/);
   // The dispatch records stay out of the other tables.
-  assert.doesNotMatch(section.slice(0, section.indexOf("### C++: static")), /\| 200 ns \|/);
+  assert.doesNotMatch(section.slice(0, section.indexOf("### Static and dynamic")), /\| (200|400) ns \|/);
 });
+
+test("reads the C# dispatch benchmarks of BenchmarkDotNet with their dispatch parameter", () =>
+  withDirectory((directory) => {
+    const report = {
+      HostEnvironmentInfo: benchmarkDotNetReport.HostEnvironmentInfo,
+      Benchmarks: [
+        {
+          Type: "DispatchBenchmarks",
+          Method: "SizeBalancedTree",
+          Parameters: "N=1000&Dispatch=Dynamic",
+          Statistics: { Mean: 1234 },
+          Memory: { BytesAllocatedPerOperation: 0 },
+        },
+      ],
+    };
+    writeFileSync(join(directory, "DispatchBenchmarks-report-full-compressed.json"), JSON.stringify(report));
+    assert.deepEqual(readBenchmarkDotNet(directory).records, [
+      {
+        language: "C#",
+        group: "DispatchBenchmarks",
+        structure: "SizeBalancedTree",
+        parameters: { N: 1000, Dispatch: "Dynamic" },
+        meanNanoseconds: 1234,
+        allocatedBytes: 0,
+      },
+    ]);
+  }));
 
 test("wraps prose at the line width without starting markdown on a new line", () => {
   assert.equal(wrap("short text", "* "), "* short text");
