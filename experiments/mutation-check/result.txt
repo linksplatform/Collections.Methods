@@ -1,0 +1,6 @@
+baseline (no mutation): Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 3 s - Platform.Collections.Methods.Tests.dll (net8.0)
+plain write instead of compare-and-swap when publishing a node: Failed!  - Failed:     7, Passed:     2, Skipped:     0, Total:     9, Duration: 2 s - Platform.Collections.Methods.Tests.dll (net8.0)
+non-atomic reservation of pending slots: Failed!  - Failed:     9, Passed:     0, Skipped:     0, Total:     9, Duration: 1 s - Platform.Collections.Methods.Tests.dll (net8.0)
+balancing does not wait for in-flight attaches and reads: Failed!  - Failed:     9, Passed:     0, Skipped:     0, Total:     9, Duration: 1 s - Platform.Collections.Methods.Tests.dll (net8.0)
+attaches and reads do not wait for balancing: Failed!  - Failed:     9, Passed:     0, Skipped:     0, Total:     9, Duration: 1 s - Platform.Collections.Methods.Tests.dll (net8.0)
+attached node is not recorded for balancing: Failed!  - Failed:     9, Passed:     0, Skipped:     0, Total:     9, Duration: 1 s - Platform.Collections.Methods.Tests.dll (net8.0)

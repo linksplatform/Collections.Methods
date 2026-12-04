@@ -85,6 +85,13 @@ Every C# project also sets `GenerateDocumentationFile`, so
   `SizeBalancedTreeMethods`.
 * `SizedAndThreadedAVLBalancedTreeMethods` keeps AVL balance factors and
   threaded leaves. Its height is at most the AVL bound.
+* `PartiallyLockFreeSizeBalancedTreeMethods` lets many threads attach and
+  search at once without locks: a node is published with one compare-and-swap
+  and the tree is balanced only every N attaches (N from 1 to 4096), or on
+  `Balance` and `Detach`, while attaches and searches briefly wait. Its
+  [design note](https://github.com/linksplatform/Collections.Methods/blob/main/docs/concurrent-trees.md)
+  surveys the published concurrent trees, records the failed attempts and
+  compares it with locked trees.
 
 Every node `t` of a size balanced tree satisfies Chen's property:
 `size(t.left) >= size(t.right.left), size(t.right.right)` and
@@ -172,9 +179,10 @@ languages to prove it.
   recurses along that path once, so prefer the recursionless tree for such
   data); the AVL tree throws `IndexOutOfRangeException` in C# and
   `std::out_of_range` in C++ instead of overflowing its path.
-* An instance is not thread-safe: the recursionless and AVL trees reuse their
-  path buffers, and all structures write the nodes. Use an instance per
-  thread or a lock.
+* An instance is not thread-safe, except for
+  `PartiallyLockFreeSizeBalancedTreeMethods`: the recursionless and AVL trees
+  reuse their path buffers, and all structures write the nodes. Use an
+  instance per thread or a lock.
 
 ## Tests
 
@@ -196,9 +204,12 @@ balanced property, and for the AVL tree the balance of every node (the height
 of the right subtree minus the height of the left one, within -1..1) and the
 threads (the left thread of a node points to the previous node and the right
 thread to the next one, 0 at both ends). The tests run it after every attach
-and detach, and check that it reports each broken rule. The tests also run
-with `ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which makes every tree validate
-itself after each change:
+and detach, and check that it reports each broken rule. The partially
+lock-free tree counts attached nodes in the sizes only when it balances, so
+its `ValidateTree` also throws while nodes wait for balancing: call `Balance`
+first. The tests also run with `ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION`, which
+makes every tree validate itself after each change (the partially lock-free
+tree after each balancing and detach):
 
 ```sh
 cd csharp && dotnet test -c Release -p:TreeValidation=true
@@ -378,6 +389,12 @@ The structures implement ideas and algorithms of these authors:
   space"][dsw], Communications of the ACM 29(9), 902–908 (1986), based on
   A. Colin Day, ["Balancing a binary tree"][day], The Computer Journal 19(4),
   360–361 (1976).
+* Relaxed balancing, which `PartiallyLockFreeSizeBalancedTreeMethods` uses to
+  attach first and balance later: H. T. Kung and Philip L. Lehman,
+  ["Concurrent manipulation of binary search trees"][kung], ACM Transactions
+  on Database Systems 5(3), 354–382 (1980), and Otto Nurmi and
+  Eljas Soisalon-Soininen, ["Chromatic binary search trees"][chromatic],
+  Acta Informatica 33(6), 547–557 (1996).
 * Linked lists: Allen Newell, Cliff Shaw and Herbert A. Simon, who developed
   them in 1955–1956 for their Information Processing Language
   ([Newell and Shaw, 1957][ipl]).
@@ -392,6 +409,8 @@ The structures implement ideas and algorithms of these authors:
 [dsw]: https://doi.org/10.1145/6592.6599
 [day]: https://doi.org/10.1093/comjnl/19.4.360
 [ipl]: https://doi.org/10.1145/1455567.1455606
+[kung]: https://doi.org/10.1145/320613.320619
+[chromatic]: https://doi.org/10.1007/BF03036462
 [linksplatform]: https://github.com/Konard/LinksPlatform
 
 ## Releasing

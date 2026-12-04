@@ -655,7 +655,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Присоединяемый узел; он не должен находиться в дереве, а его ссылки и размер должны быть нулевыми.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Attach(ref TElement root, TElement node)
+        public virtual void Attach(ref TElement root, TElement node)
         {
             BeforeAttach();
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
@@ -749,7 +749,7 @@ namespace Platform.Collections.Methods.Trees
         /// <para>Отсоединяемый узел; он должен находиться в дереве.</para>
         /// </param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Detach(ref TElement root, TElement node)
+        public virtual void Detach(ref TElement root, TElement node)
         {
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             ValidateSizes(root);

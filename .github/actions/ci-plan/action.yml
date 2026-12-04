@@ -14,7 +14,7 @@ outputs:
     description: Run workflow and script lint
     value: ${{ steps.plan.outputs.workflows }}
   badges:
-    description: Validate README, evidence Markdown and benchmark results
+    description: Validate README, evidence and docs Markdown and benchmark results
     value: ${{ steps.plan.outputs.badges }}
   xmlDocs:
     description: Check the XML documentation of the C# and C++ sources

@@ -34,6 +34,8 @@ test("checks the XML documentation of every source and of its own tooling", () =
 
 test("runs Markdown lint for evidence notes and changes to its configuration", () => {
   assert.deepEqual(selectChecks(["dev/log/issues/119/pulls/120/final/nuget-scoped-keys.md"]), { ...none, badges: true });
+  assert.deepEqual(selectChecks(["docs/concurrent-trees.md"]), { ...none, badges: true });
+  assert.deepEqual(selectChecks(["experiments/old-partially-lock-free-stress/README.md"]), { ...none, badges: true });
   assert.deepEqual(selectChecks([".markdownlint.json"]), { ...none, badges: true, workflows: true });
 });
 

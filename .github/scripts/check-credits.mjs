@@ -17,14 +17,17 @@ const threadedTree = ["Alan J. Perlis", "Charles Thornton", "10.1145/367177.3672
 const avlSources = ["Thomas R. Lawrence", "programmatom/TreeLib", "Peter Mattis", "Spencer Kimball", "Josh MacDonald",
   "GNOME/glib", "Maurizio Monge"];
 const dayStoutWarren = ["Quentin F. Stout", "Bette L. Warren", "10.1145/6592.6599", "A. Colin Day", "10.1093/comjnl/19.4.360"];
+const relaxedBalancing = ["H. T. Kung", "Philip L. Lehman", "10.1145/320613.320619", "Otto Nurmi", "Eljas Soisalon-Soininen",
+  "10.1007/BF03036462"];
 const linkedList = ["Allen Newell", "Cliff Shaw", "Herbert A. Simon", "10.1145/1455567.1455606"];
 
 /** The texts every file must contain: author names and links to the sources. */
 export const credits = {
-  "README.md": [...sizeBalancedTree, ...avlTree, ...threadedTree, ...avlSources, ...dayStoutWarren, ...linkedList,
-    "Konard/LinksPlatform"],
+  "README.md": [...sizeBalancedTree, ...avlTree, ...threadedTree, ...avlSources, ...dayStoutWarren, ...relaxedBalancing,
+    ...linkedList, "Konard/LinksPlatform"],
   "csharp/Platform.Collections.Methods/Trees/SizeBalancedTreeMethods.cs": [...sizeBalancedTree, ...avlTree],
   "csharp/Platform.Collections.Methods/Trees/RecursionlessSizeBalancedTreeMethods.cs": sizeBalancedTree,
+  "csharp/Platform.Collections.Methods/Trees/PartiallyLockFreeSizeBalancedTreeMethods.cs": [...sizeBalancedTree, ...relaxedBalancing],
   "csharp/Platform.Collections.Methods/Trees/SizedAndThreadedAVLBalancedTreeMethods.cs": [...avlTree, ...threadedTree, ...avlSources],
   "csharp/Platform.Collections.Methods/Trees/SizedBinaryTreeMethodsBase.cs": [...avlTree, "Chen Qifeng", ...dayStoutWarren],
   "csharp/Platform.Collections.Methods/Lists/DoublyLinkedListMethodsBase.cs": linkedList,
