@@ -35,6 +35,9 @@ The first broken rule is thrown as `InvalidOperationException` in C# and
   `ValidateTree` after the operation, instead of only `ValidateSizes`. Before
   the operation they still check only sizes, because the size balanced trees
   rebuild trees that older code built without the size balanced property.
+* After main added the Doxygen documentation check, every new public and
+  protected member and test got XML documentation in English and Russian,
+  and the check passes.
 * The lists were already compared against a reference list (size, ends and
   both links of every element) after each of 20000 random operations, so they
   needed no new checks.
