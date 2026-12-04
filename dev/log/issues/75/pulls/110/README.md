@@ -31,17 +31,42 @@ Each credit was checked against the primary source or its publisher record
   Chinese characters. So the C# sources write the author name as
   "Chen Qifeng". The C++ headers and the README also give "陈启峰".
 
+## CI failures found on the way
+
+Neither failure came from this change. Both would fail any pull request that
+touches the workflows.
+
+* The zizmor job ([run 47239148813][zizmor-run]) reported
+  `ref-version-mismatch` for `actions/setup-node@949feb2… # v7` in
+  `benchmarks.yml`, `readme-badges.yml` and `secrets.yml`. The pinned commit
+  is `v7.1.0`, but the `v7` tag moved to `v7.2.0` on 2026-12-02. The comments
+  now name `v7.1.0`. With the same zizmor 1.29.0 image, the old files exit
+  with code 13 and three findings, and the new files report no findings.
+* Since 2026-12-02 every `auto-merge` run ends in a startup failure. The run
+  page explains why: "GitHub restricts `pull_request_target` on public
+  repositories by default. To allow the event trigger, configure an Actions
+  policy" ([docs][prt]). The run never starts a step, so it cannot say what
+  to configure. The workflow now runs on `pull_request`. Dependabot pull
+  requests receive Dependabot secrets there, so if the token is not a
+  Dependabot secret, the job stops with an error saying where to add it.
+  Other pull requests skip the job. GitHub runs `pull_request_target` from
+  the default branch, so this pull request still shows one startup failure
+  of the old workflow on `main`. It stops after the merge. A policy test
+  keeps `pull_request_target` out of the workflows.
+
 ## Verification
 
 * `node .github/scripts/check-credits.mjs` fails when any of the eleven files
   loses an author name or a source link. The `plan` job of
   `workflows.yml` runs it on every change, and its tests run with the other
   policy tests.
-* `node --test .github/scripts/*.test.mjs` passed 168 tests.
+* `node --test .github/scripts/*.test.mjs` passed 169 tests.
 * `dotnet build -c Release -warnaserror` of the library resolves every new
   `cref` with no warnings.
 
 [issue]: https://github.com/linksplatform/Collections.Methods/issues/75
+[zizmor-run]: https://github.com/linksplatform/Collections.Methods/actions/runs/47239148813
+[prt]: https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
 [pull]: https://github.com/linksplatform/Collections.Methods/pull/110
 [request]: https://github.com/linksplatform/Collections.Methods/pull/110#issuecomment-7395337679
 [sbt]: https://jcf94.com/download/2015-06-19-sbt-Qifeng-Chen%E3%80%8ASize%20Balanced%20Tree%E3%80%8B.pdf
