@@ -68,7 +68,19 @@ export const GROUPS = [
     parameters: ["N"],
     storage: true,
   },
+  {
+    name: "DispatchBenchmarks",
+    title: "Static and dynamic polymorphism",
+    description:
+      "Runs the attach and detach of the tables above (in random order for the trees) with static and with dynamic polymorphism over the same algorithms: in C++ the static methods use CRTP and their dynamic versions virtual methods, in C# a structure implements the static abstract members of its interface and a class with virtual methods forwards to the same structure. The ratio divides the dynamic mean by the static one.",
+    structures: [...TREES, ...LISTS],
+    parameters: ["N"],
+    dispatch: true,
+  },
 ];
+
+/** The dispatch versions of DispatchBenchmarks, in the order of the columns. */
+export const DISPATCHES = ["Static", "Dynamic"];
 
 const ORDERS = ["Ascending", "Descending", "Random"];
 
@@ -160,7 +172,8 @@ const sortRecords = (records) =>
       GROUPS.findIndex(({ name }) => name === a.group) - GROUPS.findIndex(({ name }) => name === b.group) ||
       (a.parameters.N ?? 0) - (b.parameters.N ?? 0) ||
       ORDERS.indexOf(a.parameters.Order) - ORDERS.indexOf(b.parameters.Order) ||
-      [...TREES, ...LISTS].indexOf(a.structure) - [...TREES, ...LISTS].indexOf(b.structure),
+      [...TREES, ...LISTS].indexOf(a.structure) - [...TREES, ...LISTS].indexOf(b.structure) ||
+      DISPATCHES.indexOf(a.parameters.Dispatch) - DISPATCHES.indexOf(b.parameters.Dispatch),
   );
 
 /** Merges new measurements into the existing results: the languages measured now replace their old records. */
@@ -246,8 +259,55 @@ const describeEnvironment = (language, environment) => {
   return `${language}: ${where} (${source}${commit}${date}).`;
 };
 
+/** Both languages measure the dispatch, so each has a static mean, a dynamic mean and their ratio. */
+const renderDispatchGroup = (group, inGroup) => {
+  const columns = LANGUAGES.flatMap((language) => [
+    ...DISPATCHES.map((dispatch) => `${language} ${dispatch.toLowerCase()} mean`),
+    `${language} dynamic / static`,
+  ]);
+  const header = [...group.parameters, "Structure", ...columns];
+  const lines = [
+    `### ${group.title}`,
+    "",
+    wrap(group.description),
+    "",
+    `| ${header.join(" | ")} |`,
+    `| ${header.map((_, index) => (index < group.parameters.length + 1 ? "---" : "---:")).join(" | ")} |`,
+  ];
+  const sizes = [...new Set(inGroup.map((record) => record.parameters.N))].sort((a, b) => a - b);
+  for (const N of sizes) {
+    for (const structure of group.structures) {
+      const means = LANGUAGES.map((language) =>
+        DISPATCHES.map(
+          (dispatch) =>
+            inGroup.find(
+              (record) =>
+                record.language === language &&
+                record.structure === structure &&
+                record.parameters.N === N &&
+                record.parameters.Dispatch === dispatch,
+            )?.meanNanoseconds,
+        ),
+      );
+      if (means.flat().every((mean) => mean == null)) {
+        continue;
+      }
+      const cells = means.flatMap(([staticMean, dynamicMean]) => [
+        formatTime(staticMean),
+        formatTime(dynamicMean),
+        formatRatio(dynamicMean, staticMean),
+      ]);
+      lines.push(`| ${[N, structure, ...cells].join(" | ")} |`);
+    }
+  }
+  return lines.join("\n");
+};
+
 const renderGroup = (group, records) => {
   const inGroup = records.filter((record) => record.group === group.name);
+  if (group.dispatch) {
+    return renderDispatchGroup(group, inGroup);
+  }
   const find = (language, structure, parameters) =>
     inGroup.find(
       (record) =>

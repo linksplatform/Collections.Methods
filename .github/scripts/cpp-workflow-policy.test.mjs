@@ -107,3 +107,23 @@ test("runs the benchmarks only on request, but keeps them compiling on every cha
   assert.match(getJobs(benchmarksWorkflow).get("cpp"), /BENCHMARKS: '1'/);
   assert.match(testJobs.get("test"), /benchmarks: '1'/);
 });
+
+test("proves on gcc and clang that the static methods make no virtual calls", () => {
+  const job = testJobs.get("test");
+  assert.equal(job.match(/dispatch-check: '1'/g)?.length, 2);
+  assert.match(job, /if: \$\{\{ matrix\.dispatch-check == '1' \}\}/);
+  assert.match(job, /run: CXX="\$MATRIX_CXX" cpp\/check-dispatch\.sh build/);
+});
+
+test("reports a run of one language, whose artifact a pattern would extract without its directory", () => {
+  const job = getJobs(benchmarksWorkflow).get("report");
+  assert.doesNotMatch(job, /pattern:/);
+  for (const language of ["csharp", "cpp"]) {
+    assert.match(
+      job,
+      new RegExp(
+        `if: \\$\\{\\{ needs\\.${language}\\.result == 'success' \\}\\}\\n.*download-artifact@[0-9a-f]{40} # v8\\n.*with:\\n.*name: ${language}-benchmarks\\n.*path: \\$\\{\\{ runner\\.temp \\}\\}/results/${language}-benchmarks\\n`,
+      ),
+    );
+  }
+});

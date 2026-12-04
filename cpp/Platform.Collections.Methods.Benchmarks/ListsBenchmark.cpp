@@ -12,12 +12,20 @@ namespace Platform::Collections::Methods::Benchmarks
     /// <para>A relative circular doubly linked list with N elements and one head, so it has the same template arguments as the absolute lists.</para>
     /// <para>Относительный кольцевой двусвязный список из N элементов с одной головой, имеющий те же аргументы шаблона, что и абсолютные списки.</para>
     /// </summary>
+    /// <typeparam name="N">
+    /// <para>The number of element slots, including the null element 0, which is also the head of the only list.</para>
+    /// <para>Число ячеек для элементов, включая нулевой элемент 0, который также является головой единственного списка.</para>
+    /// </typeparam>
     template <std::size_t N> using RelativeCircularList = RelativeCircularDoublyLinkedList<N, 1>;
 
     /// <summary>
     /// <para>A relative open doubly linked list with N elements and one head, so it has the same template arguments as the absolute lists.</para>
     /// <para>Относительный незамкнутый двусвязный список из N элементов с одной головой, имеющий те же аргументы шаблона, что и абсолютные списки.</para>
     /// </summary>
+    /// <typeparam name="N">
+    /// <para>The number of element slots, including the null element 0, which is also the head of the only list.</para>
+    /// <para>Число ячеек для элементов, включая нулевой элемент 0, который также является головой единственного списка.</para>
+    /// </typeparam>
     template <std::size_t N> using RelativeOpenList = RelativeOpenDoublyLinkedList<N, 1>;
 
     /// <summary>

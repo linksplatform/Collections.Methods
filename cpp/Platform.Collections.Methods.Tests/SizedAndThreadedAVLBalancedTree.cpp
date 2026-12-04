@@ -16,13 +16,17 @@
     /// <para>The unsigned integer type of the node indices and sizes.</para>
     /// <para>Беззнаковый целочисленный тип индексов и размеров узлов.</para>
     /// </typeparam>
-    template <typename TSelf, std::size_t N, typename TElement> class SizedAndThreadedAVLBalancedTreeBase : public Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>
+    /// <typeparam name="TMethods">
+    /// <para>The library tree methods class that this storage serves: the static SizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; by default, or DynamicSizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;, whose pure virtual storage methods the members below override, so that the same storage is reached through virtual calls.</para>
+    /// <para>Класс методов дерева из библиотеки, которому служит это хранилище: по умолчанию статический SizedAndThreadedAVLBalancedTreeMethods&lt;TSelf, TElement&gt; или DynamicSizedAndThreadedAVLBalancedTreeMethods&lt;TElement&gt;, чисто виртуальные методы хранилища которого переопределяются членами ниже, так что к тому же хранилищу обращаются виртуальные вызовы.</para>
+    /// </typeparam>
+    template <typename TSelf, std::size_t N, typename TElement, typename TMethods = Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>> class SizedAndThreadedAVLBalancedTreeBase : public TMethods
     {
         /// <summary>
         /// <para>The library class with the sized and threaded AVL tree algorithms that this storage serves.</para>
         /// <para>Класс библиотеки с алгоритмами АВЛ-дерева с размерами и нитями, которому служит это хранилище.</para>
         /// </summary>
-        protected: using base = Platform::Collections::Methods::Trees::SizedAndThreadedAVLBalancedTreeMethods<TSelf, TElement>;
+        protected: using base = TMethods;
         /// <summary>
         /// <para>Lets the library tree methods call the storage members of this class, such as GetLeftReference and GetSize, through this->object().</para>
         /// <para>Позволяет методам дерева из библиотеки вызывать члены хранилища этого класса, такие как GetLeftReference и GetSize, через this->object().</para>
@@ -33,7 +37,7 @@
         /// <para>Lets SizedBinaryTreeMethodsBase, the base of the library tree methods, call the storage members of this class through this->object().</para>
         /// <para>Позволяет SizedBinaryTreeMethodsBase, базовому классу методов дерева из библиотеки, вызывать члены хранилища этого класса через this->object().</para>
         /// </summary>
-        friend typename base::base;
+        friend Platform::Collections::Methods::Trees::SizedBinaryTreeMethodsBase<TSelf, TElement>;
 
         /// <summary>
         /// <para>One node of the tree: its size, its two links, its balance and the flags that tell whether each link is a child or a thread.</para>
@@ -190,6 +194,20 @@
         /// <para>true, если индекс первого узла больше индекса второго; иначе false.</para>
         /// </returns>
         protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return first > second; }
+
+        /// <summary>
+        /// <para>Appends the value of the node to the text that PrintNode builds; the value of a node of this storage is its index, as in the C# tests.</para>
+        /// <para>Добавляет значение узла к тексту, который строит PrintNode; значение узла этого хранилища — его индекс, как в тестах C#.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node.</para>
+        /// <para>Индекс узла.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The text to append the value to.</para>
+        /// <para>Текст, к которому добавляется значение.</para>
+        /// </param>
+        protected: void PrintNodeValue(TElement node, std::string& sb) { sb.append(std::to_string(node)); }
 
         /// <summary>
         /// <para>Returns a pointer to the field that holds the left link (child or thread) of the node, so that the library can relink it in place.</para>
@@ -403,6 +421,22 @@
     /// <para>Беззнаковый целочисленный тип индексов и размеров узлов.</para>
     /// </typeparam>
     template <std::size_t N, typename TElement> class SizedAndThreadedAVLBalancedTree : public SizedAndThreadedAVLBalancedTreeBase<SizedAndThreadedAVLBalancedTree<N, TElement>, N, TElement>
+    {
+    };
+
+    /// <summary>
+    /// <para>The same plain sized and threaded AVL tree of N nodes with dynamic polymorphism: the algorithm of DynamicSizedAndThreadedAVLBalancedTreeMethods reaches the same storage through virtual calls.</para>
+    /// <para>То же АВЛ-дерево с размерами и нитями из N узлов с динамическим полиморфизмом: алгоритм DynamicSizedAndThreadedAVLBalancedTreeMethods обращается к тому же хранилищу через виртуальные вызовы.</para>
+    /// </summary>
+    /// <typeparam name="N">
+    /// <para>The number of node slots, including the slot of the null node 0.</para>
+    /// <para>Число ячеек узлов, включая ячейку нулевого узла 0.</para>
+    /// </typeparam>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices and sizes.</para>
+    /// <para>Беззнаковый целочисленный тип индексов и размеров узлов.</para>
+    /// </typeparam>
+    template <std::size_t N, typename TElement> class DynamicSizedAndThreadedAVLBalancedTree : public SizedAndThreadedAVLBalancedTreeBase<DynamicSizedAndThreadedAVLBalancedTree<N, TElement>, N, TElement, Platform::Collections::Methods::Trees::DynamicSizedAndThreadedAVLBalancedTreeMethods<TElement>>
     {
     };
 }

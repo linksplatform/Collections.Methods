@@ -143,10 +143,12 @@ export const findTypeParameters = (declaration) => {
   const names = (list) =>
     splitTopLevel(list)
       .map((parameter) => parameter.replace(/=.*$/, "").trim())
-      .filter((parameter) => !parameter.includes("..."))
+      // A parameter pack has no name to describe; a "..." nested in the
+      // parameter list of a template template parameter is not a pack.
+      .filter((parameter) => !parameter.replace(/<(?:[^<>]|<[^<>]*>)*>/g, "").includes("..."))
       .map((parameter) => /(\w+)$/.exec(parameter)?.[1])
       .filter(Boolean);
-  const template = /^(?:(?:public|protected|private)\s*:\s*)?template\s*<((?:[^<>]|<[^<>]*>)*)>\s*(?:class|struct|union|[\w:<>,\s*&]+\()/.exec(declaration);
+  const template = /^(?:(?:public|protected|private)\s*:\s*)?template\s*<((?:[^<>]|<[^<>]*>)*)>\s*(?:class|struct|union|using\s+\w+\s*=|[\w:<>,\s*&]+\()/.exec(declaration);
   if (template) {
     return names(template[1]);
   }
@@ -154,7 +156,11 @@ export const findTypeParameters = (declaration) => {
   if (csharpType) {
     return names(csharpType[1]);
   }
-  const csharpMethod = /\b\w+\s*<([^<>()]*(?:<[^<>()]*>[^<>()]*)*)>\s*\(/.exec(declaration);
+  // The initializer of a field may call a generic method, as in "T[] _path = Create<T>()":
+  // the declaration ends at an assignment that comes before any parameter list.
+  const initializer = /^[^(]*?[^=!<>]=(?![=>])/.exec(declaration);
+  const signature = initializer ? declaration.slice(0, initializer[0].length - 1) : declaration;
+  const csharpMethod = /\b\w+\s*<([^<>()]*(?:<[^<>()]*>[^<>()]*)*)>\s*\(/.exec(signature);
   if (csharpMethod && !/^template\b/.test(declaration)) {
     return names(csharpMethod[1]);
   }

@@ -68,10 +68,12 @@ jobs:
             cc: gcc
             cxx: g++
             benchmarks: '1'
+            dispatch-check: '1'
           - name: linux-clang
             os: ubuntu-24.04
             cc: clang
             cxx: clang++
+            dispatch-check: '1'
           # Every attach and detach validates the whole tree (sizes, order,
           # balance and, for the AVL tree, threads) under AddressSanitizer and
           # UBSan.
@@ -110,6 +112,14 @@ jobs:
             export CC="$MATRIX_CC" CXX="$MATRIX_CXX"
           fi
           cpp/build-and-test.sh
+
+      # Proves in the disassembly that the static (CRTP) methods make no
+      # virtual calls, while their dynamic versions do (issue #79).
+      - name: Count the virtual calls of the static and dynamic methods
+        if: ${{ matrix.dispatch-check == '1' }}
+        env:
+          MATRIX_CXX: ${{ matrix.cxx }}
+        run: CXX="$MATRIX_CXX" cpp/check-dispatch.sh build
 
   coverage:
     needs: plan
@@ -164,8 +174,8 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Test the build script
-        run: node --test .github/scripts/cpp-build-and-test.test.mjs
+      - name: Test the build and dispatch scripts
+        run: node --test .github/scripts/cpp-build-and-test.test.mjs experiments/check-dispatch-wide/fallback.test.mjs
 
       - name: Test the NuGet release scripts
         run: node --test .github/scripts/pack-cpp-nuget.test.mjs .github/scripts/check-cpp-nuget-package.test.mjs .github/scripts/preflight-nuget-release.test.mjs .github/scripts/push-nuget-package.test.mjs

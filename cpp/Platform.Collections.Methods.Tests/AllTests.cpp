@@ -3,11 +3,13 @@
 #include <atomic>
 #include <cstdint>
 #include <cstdlib>
+#include <deque>
 #include <memory>
 #include <new>
 #include <numeric>
 #include <random>
 #include <string>
+#include <type_traits>
 #include <vector>
 #include <Platform.Collections.Methods.h>
 #include "Trees.h"
@@ -19,3 +21,4 @@
 #include "TreeValidationTests.cpp"
 #include "DoublyLinkedListTests.cpp"
 #include "TreeAllocationTests.cpp"
+#include "PolymorphismTests.cpp"

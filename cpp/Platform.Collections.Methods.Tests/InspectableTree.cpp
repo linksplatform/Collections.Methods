@@ -20,7 +20,7 @@
     /// <para>The unsigned integer type of the node indices.</para>
     /// <para>Беззнаковый целочисленный тип индексов узлов.</para>
     /// </typeparam>
-    template <template <typename, std::size_t, typename> typename TTree, std::size_t N, typename TElement> class InspectableTree : public TTree<InspectableTree<TTree, N, TElement>, N, TElement>
+    template <template <typename, std::size_t, typename, typename...> typename TTree, std::size_t N, typename TElement> class InspectableTree : public TTree<InspectableTree<TTree, N, TElement>, N, TElement>
     {
         /// <summary>
         /// <para>The storage tree that this class extends with counters and inspection helpers.</para>
@@ -508,6 +508,20 @@
         protected: bool FirstIsToTheRightOfSecond(TElement first, TElement second) { return (first >> KeyShift) > (second >> KeyShift); }
 
         /// <summary>
+        /// <para>Appends the value of the node to the text that PrintNode builds; the value of a node of this storage is its index, as in the C# tests.</para>
+        /// <para>Добавляет значение узла к тексту, который строит PrintNode; значение узла этого хранилища — его индекс, как в тестах C#.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The index of the node.</para>
+        /// <para>Индекс узла.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The text to append the value to.</para>
+        /// <para>Текст, к которому добавляется значение.</para>
+        /// </param>
+        protected: void PrintNodeValue(TElement node, std::string& sb) { sb.append(std::to_string(node)); }
+
+        /// <summary>
         /// <para>Counts a size read in SizeReads and returns the size of the node.</para>
         /// <para>Учитывает чтение размера в SizeReads и возвращает размер узла.</para>
         /// </summary>
@@ -539,17 +553,41 @@
     /// <para>The inspectable recursive size balanced tree with N node slots (including the null node 0) and node indices of type TElement.</para>
     /// <para>Исследуемое рекурсивное дерево, сбалансированное по размеру, с N ячейками для узлов (включая нулевой узел 0) и индексами узлов типа TElement.</para>
     /// </summary>
+    /// <typeparam name="N">
+    /// <para>The number of node slots, including the null node 0.</para>
+    /// <para>Число ячеек для узлов, включая нулевой узел 0.</para>
+    /// </typeparam>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices.</para>
+    /// <para>Беззнаковый целочисленный тип индексов узлов.</para>
+    /// </typeparam>
     template <std::size_t N, typename TElement> using InspectableSizeBalancedTree = InspectableTree<SizeBalancedTreeBase, N, TElement>;
 
     /// <summary>
     /// <para>The inspectable recursionless size balanced tree with N node slots (including the null node 0) and node indices of type TElement.</para>
     /// <para>Исследуемое нерекурсивное дерево, сбалансированное по размеру, с N ячейками для узлов (включая нулевой узел 0) и индексами узлов типа TElement.</para>
     /// </summary>
+    /// <typeparam name="N">
+    /// <para>The number of node slots, including the null node 0.</para>
+    /// <para>Число ячеек для узлов, включая нулевой узел 0.</para>
+    /// </typeparam>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices.</para>
+    /// <para>Беззнаковый целочисленный тип индексов узлов.</para>
+    /// </typeparam>
     template <std::size_t N, typename TElement> using InspectableRecursionlessSizeBalancedTree = InspectableTree<RecursionlessSizeBalancedTreeBase, N, TElement>;
 
     /// <summary>
     /// <para>The inspectable sized and threaded AVL tree with N node slots (including the null node 0) and node indices of type TElement.</para>
     /// <para>Исследуемое АВЛ-дерево с размерами и нитями, с N ячейками для узлов (включая нулевой узел 0) и индексами узлов типа TElement.</para>
     /// </summary>
+    /// <typeparam name="N">
+    /// <para>The number of node slots, including the null node 0.</para>
+    /// <para>Число ячеек для узлов, включая нулевой узел 0.</para>
+    /// </typeparam>
+    /// <typeparam name="TElement">
+    /// <para>The unsigned integer type of the node indices.</para>
+    /// <para>Беззнаковый целочисленный тип индексов узлов.</para>
+    /// </typeparam>
     template <std::size_t N, typename TElement> using InspectableSizedAndThreadedAVLBalancedTree = InspectableTree<SizedAndThreadedAVLBalancedTreeBase, N, TElement>;
 }

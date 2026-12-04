@@ -7,8 +7,8 @@
     /// <para>Предоставляет основу для методов двоичных деревьев поиска, узлы которых обозначаются беззнаковыми целочисленными индексами и хранят размер своих поддеревьев, а левый потомок, правый потомок и размер каждого узла хранит производный класс.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The derived class <typeparamref name="TSelf"/> implements GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) and FirstIsToTheRightOfSecond(first, second), and the derived tree methods implement AttachCore(root, node) and DetachCore(root, node); the methods call all of them through this->object(), so a derived class can replace any step. The size of a node is the number of nodes in its subtree, including the node itself. The index zero means no node, so an empty tree has the root zero. The methods do not allocate memory.</para>
-    /// <para>Производный класс <typeparamref name="TSelf"/> реализует GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) и FirstIsToTheRightOfSecond(first, second), а производные методы дерева реализуют AttachCore(root, node) и DetachCore(root, node); методы вызывают их все через this->object(), поэтому производный класс может заменить любой шаг. Размер узла — это число узлов в его поддереве, включая сам узел. Индекс ноль означает отсутствие узла, поэтому у пустого дерева корень равен нулю. Методы не выделяют память.</para>
+    /// <para>The derived class <typeparamref name="TSelf"/> implements GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) and FirstIsToTheRightOfSecond(first, second), and the derived tree methods implement AttachCore(root, node) and DetachCore(root, node); the methods call all of them through this->object(), so a derived class can replace any step. BeforeAttach() and AfterAttach(), which do nothing unless a derived class replaces them, are called at the start and at the end of every Attach; PrintNodeValue(node, sb), which only a class that prints its nodes implements, appends the value of a node to the text of PrintNodes and PrintNode. The size of a node is the number of nodes in its subtree, including the node itself. The index zero means no node, so an empty tree has the root zero. The methods do not allocate memory, except PrintNodes and PrintNode, which build strings.</para>
+    /// <para>Производный класс <typeparamref name="TSelf"/> реализует GetLeft(node), GetRight(node), SetLeft(node, left), SetRight(node, right), GetLeftReference(node), GetRightReference(node), GetSize(node), SetSize(node, size), FirstIsToTheLeftOfSecond(first, second) и FirstIsToTheRightOfSecond(first, second), а производные методы дерева реализуют AttachCore(root, node) и DetachCore(root, node); методы вызывают их все через this->object(), поэтому производный класс может заменить любой шаг. BeforeAttach() и AfterAttach(), которые ничего не делают, если производный класс их не заменяет, вызываются в начале и в конце каждого Attach; PrintNodeValue(node, sb), который реализует только класс, печатающий свои узлы, добавляет значение узла к тексту PrintNodes и PrintNode. Размер узла — это число узлов в его поддереве, включая сам узел. Индекс ноль означает отсутствие узла, поэтому у пустого дерева корень равен нулю. Методы не выделяют память, кроме PrintNodes и PrintNode, которые строят строки.</para>
     /// </remarks>
     /// <typeparam name="TSelf">
     /// <para>The most derived class, which stores the nodes and implements their accessors and key comparison.</para>
@@ -438,6 +438,7 @@
         /// </exception>
         public: void Attach(TElement* root, TElement node)
         {
+            this->object().BeforeAttach();
 #if ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION
             this->object().ValidateSizes(*root);
             auto sizeBefore = this->object().GetSizeOrZero(*root);
@@ -461,7 +462,20 @@
                 throw std::runtime_error("Tree was broken after attach.");
             }
 #endif
+            this->object().AfterAttach();
         }
+
+        /// <summary>
+        /// <para>Is called at the start of every Attach, before the tree changes, also when the tree is empty. The base implementation does nothing.</para>
+        /// <para>Вызывается в начале каждого Attach, до изменения дерева, в том числе когда дерево пусто. Базовая реализация ничего не делает.</para>
+        /// </summary>
+        protected: void BeforeAttach() { }
+
+        /// <summary>
+        /// <para>Is called at the end of every Attach that succeeds, after the tree is rebalanced (and validated when ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION is enabled). The base implementation does nothing.</para>
+        /// <para>Вызывается в конце каждого успешного Attach, после перебалансировки дерева (и его проверки, когда включён ENABLE_TREE_AUTO_DEBUG_AND_VALIDATION). Базовая реализация ничего не делает.</para>
+        /// </summary>
+        protected: void AfterAttach() { }
 
         /// <summary>
         /// <para>Detaches the node from the tree that starts at the root with DetachCore of the derived tree methods, rebalances the tree and clears the links and the size of the node.</para>
@@ -639,6 +653,125 @@
             auto leftSize = this->object().GetLeftSize(node);
             auto rightSize = this->object().GetRightSize(node);
             return leftSize > rightSize ? leftSize : rightSize;
+        }
+
+        /// <summary>
+        /// <para>Returns the text of the subtree: one line per node in the key order, indented by one tab per level, as PrintNode prints the node.</para>
+        /// <para>Возвращает текст поддерева: по одной строке на узел в порядке ключей с отступом в одну табуляцию на уровень, как узел печатает PrintNode.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree, or zero for an empty subtree.</para>
+        /// <para>Корень поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The text of the subtree, or an empty string for an empty subtree.</para>
+        /// <para>Текст поддерева или пустая строка для пустого поддерева.</para>
+        /// </returns>
+        public: std::string PrintNodes(TElement node)
+        {
+            std::string sb;
+            this->object().PrintNodes(node, sb);
+            return sb;
+        }
+
+        /// <summary>
+        /// <para>Appends the text of the subtree to the string, starting at the level zero.</para>
+        /// <para>Добавляет текст поддерева к строке, начиная с уровня ноль.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree, or zero for an empty subtree.</para>
+        /// <para>Корень поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string that receives the text.</para>
+        /// <para>Строка, которая получает текст.</para>
+        /// </param>
+        public: void PrintNodes(TElement node, std::string& sb) { this->object().PrintNodes(node, sb, 0); }
+
+        /// <summary>
+        /// <para>Appends the text of the subtree to the string: the left subtree, the node and a line break, then the right subtree, so the nodes come in the key order.</para>
+        /// <para>Добавляет текст поддерева к строке: левое поддерево, узел и перевод строки, затем правое поддерево, так что узлы идут в порядке ключей.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The root of the subtree, or zero for an empty subtree.</para>
+        /// <para>Корень поддерева или ноль для пустого поддерева.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string that receives the text.</para>
+        /// <para>Строка, которая получает текст.</para>
+        /// </param>
+        /// <param name="level">
+        /// <para>The depth of the node, which is the number of tabs before it.</para>
+        /// <para>Глубина узла, равная числу табуляций перед ним.</para>
+        /// </param>
+        public: void PrintNodes(TElement node, std::string& sb, int level)
+        {
+            if (node == 0)
+            {
+                return;
+            }
+            this->object().PrintNodes(this->object().GetLeftOrDefault(node), sb, level + 1);
+            this->object().PrintNode(node, sb, level);
+            sb.push_back('\n');
+            this->object().PrintNodes(this->object().GetRightOrDefault(node), sb, level + 1);
+        }
+
+        /// <summary>
+        /// <para>Returns the text of one node without indentation, as PrintNode(node, sb, level) prints it.</para>
+        /// <para>Возвращает текст одного узла без отступа, как его печатает PrintNode(node, sb, level).</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to print; it must not be zero.</para>
+        /// <para>Печатаемый узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <returns>
+        /// <para>The text of the node.</para>
+        /// <para>Текст узла.</para>
+        /// </returns>
+        public: std::string PrintNode(TElement node)
+        {
+            std::string sb;
+            this->object().PrintNode(node, sb);
+            return sb;
+        }
+
+        /// <summary>
+        /// <para>Appends the text of one node to the string without indentation.</para>
+        /// <para>Добавляет текст одного узла к строке без отступа.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to print; it must not be zero.</para>
+        /// <para>Печатаемый узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string that receives the text.</para>
+        /// <para>Строка, которая получает текст.</para>
+        /// </param>
+        protected: void PrintNode(TElement node, std::string& sb) { this->object().PrintNode(node, sb, 0); }
+
+        /// <summary>
+        /// <para>Appends the text of one node to the string: the tabs of the level, the index of the node, its value from PrintNodeValue of the derived class, and " s" with the size of the node.</para>
+        /// <para>Добавляет текст одного узла к строке: табуляции уровня, индекс узла, его значение из PrintNodeValue производного класса и " s" с размером узла.</para>
+        /// </summary>
+        /// <param name="node">
+        /// <para>The node to print; it must not be zero.</para>
+        /// <para>Печатаемый узел; он не должен быть равен нулю.</para>
+        /// </param>
+        /// <param name="sb">
+        /// <para>The string that receives the text.</para>
+        /// <para>Строка, которая получает текст.</para>
+        /// </param>
+        /// <param name="level">
+        /// <para>The depth of the node, which is the number of tabs before it.</para>
+        /// <para>Глубина узла, равная числу табуляций перед ним.</para>
+        /// </param>
+        protected: void PrintNode(TElement node, std::string& sb, int level)
+        {
+            sb.append(static_cast<std::size_t>(level), '\t');
+            sb.append(std::to_string(node));
+            this->object().PrintNodeValue(node, sb);
+            sb.append(" s");
+            sb.append(std::to_string(this->object().GetSize(node)));
         }
     };
 }
