@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 
 namespace Platform.Collections.Methods.Lists
 {
@@ -24,6 +25,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The structure of the list; it is passed by reference, so a structure that keeps the size in its own field sees the change.</para>
         /// <para>Структура списка; она передаётся по ссылке, поэтому структура, хранящая размер в своём поле, видит изменение.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void IncrementSize<TSelf, TElement>(ref this TSelf list)
             where TSelf : struct, IAbsoluteDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
@@ -45,6 +47,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The structure of the list; it is passed by reference, so a structure that keeps the size in its own field sees the change.</para>
         /// <para>Структура списка; она передаётся по ссылке, поэтому структура, хранящая размер в своём поле, видит изменение.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void DecrementSize<TSelf, TElement>(ref this TSelf list)
             where TSelf : struct, IAbsoluteDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>

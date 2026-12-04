@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 
 namespace Platform.Collections.Methods.Lists
 {
@@ -28,6 +29,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The index of the head element that identifies the list.</para>
         /// <para>Индекс головного элемента, обозначающего список.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void IncrementSize<TSelf, TElement>(ref this TSelf list, TElement headElement)
             where TSelf : struct, IRelativeDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
@@ -53,6 +55,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The index of the head element that identifies the list.</para>
         /// <para>Индекс головного элемента, обозначающего список.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void DecrementSize<TSelf, TElement>(ref this TSelf list, TElement headElement)
             where TSelf : struct, IRelativeDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>

@@ -1,0 +1,168 @@
+using System;
+using System.Diagnostics;
+using System.Linq;
+using Platform.Collections.Methods.Lists;
+
+// Usage: dotnet run -c Release -- circular|open|relative-circular|relative-open [N] [rounds]
+// Prints the median and the minimum time of one attach-and-detach pass over N
+// elements of one list, after a warm-up long enough for tiered compilation and
+// dynamic PGO to produce the final code. Each process measures one list, as
+// BenchmarkDotNet does: the two lists share a base class, so a process that ran
+// both would give its call sites two receiver types and change what PGO sees.
+var kind = args.Length > 0 ? args[0] : "circular";
+var n = args.Length > 1 ? int.Parse(args[1]) : 1000;
+var rounds = args.Length > 2 ? int.Parse(args[2]) : 31;
+IList list = kind switch
+{
+    "circular" => new CircularList(n + 1),
+    "open" => new OpenList(n + 1),
+    "relative-circular" => new RelativeList(new RelativeCircularList(n + 1, 1)),
+    "relative-open" => new RelativeList(new RelativeOpenList(n + 1, 1)),
+    _ => throw new ArgumentException($"Unknown list kind {kind}."),
+};
+Measure(kind, list, n, rounds);
+
+static void Measure(string name, IList list, int n, int rounds)
+{
+    var passes = Math.Max(1, 2_000_000 / n);
+    var warmup = Stopwatch.StartNew();
+    while (warmup.ElapsedMilliseconds < 3000)
+    {
+        Pass(list, n);
+    }
+    var times = new double[rounds];
+    for (var round = 0; round < rounds; round++)
+    {
+        var watch = Stopwatch.StartNew();
+        for (var pass = 0; pass < passes; pass++)
+        {
+            Pass(list, n);
+        }
+        times[round] = watch.Elapsed.TotalNanoseconds / passes;
+    }
+    Array.Sort(times);
+    Console.WriteLine($"{name,-17} N={n,-7} median {times[rounds / 2] / 1000,9:F2} us  min {times[0] / 1000,9:F2} us");
+}
+
+static uint Pass(IList list, int n)
+{
+    for (var element = 1u; element <= n; element++)
+    {
+        list.AttachAsLast(element);
+    }
+    var size = list.Size;
+    for (var element = 1u; element <= n; element++)
+    {
+        list.Detach(element);
+    }
+    return size;
+}
+
+interface IList
+{
+    uint Size { get; }
+    void AttachAsLast(uint element);
+    void Detach(uint element);
+}
+
+// Adapts a relative list to IList with head 0, as ListBenchmarks does.
+class RelativeList : IList
+{
+    private readonly IRelativeList _list;
+    public RelativeList(IRelativeList list) => _list = list;
+    public uint Size => _list.SizeOf(0);
+    public void AttachAsLast(uint element) => _list.AttachAsLast(0, element);
+    public void Detach(uint element) => _list.Detach(0, element);
+}
+
+interface IRelativeList
+{
+    uint SizeOf(uint head);
+    void AttachAsLast(uint head, uint element);
+    void Detach(uint head, uint element);
+}
+
+// The same storage as the list classes and OpenList classes of the library tests.
+class CircularList : AbsoluteCircularDoublyLinkedListMethods<uint>, IList
+{
+    private readonly uint[] _previous;
+    private readonly uint[] _next;
+    private uint _first;
+    private uint _last;
+    private uint _size;
+    public CircularList(int capacity) => (_previous, _next) = (new uint[capacity], new uint[capacity]);
+    public uint Size => _size;
+    protected override uint GetFirst() => _first;
+    protected override uint GetLast() => _last;
+    protected override uint GetSize() => _size;
+    protected override void SetFirst(uint element) => _first = element;
+    protected override void SetLast(uint element) => _last = element;
+    protected override void SetSize(uint size) => _size = size;
+    protected override uint GetPrevious(uint element) => _previous[element];
+    protected override uint GetNext(uint element) => _next[element];
+    protected override void SetPrevious(uint element, uint previous) => _previous[element] = previous;
+    protected override void SetNext(uint element, uint next) => _next[element] = next;
+}
+
+class OpenList : AbsoluteOpenDoublyLinkedListMethods<uint>, IList
+{
+    private readonly uint[] _previous;
+    private readonly uint[] _next;
+    private uint _first;
+    private uint _last;
+    private uint _size;
+    public OpenList(int capacity) => (_previous, _next) = (new uint[capacity], new uint[capacity]);
+    public uint Size => _size;
+    protected override uint GetFirst() => _first;
+    protected override uint GetLast() => _last;
+    protected override uint GetSize() => _size;
+    protected override void SetFirst(uint element) => _first = element;
+    protected override void SetLast(uint element) => _last = element;
+    protected override void SetSize(uint size) => _size = size;
+    protected override uint GetPrevious(uint element) => _previous[element];
+    protected override uint GetNext(uint element) => _next[element];
+    protected override void SetPrevious(uint element, uint previous) => _previous[element] = previous;
+    protected override void SetNext(uint element, uint next) => _next[element] = next;
+}
+
+class RelativeCircularList : RelativeCircularDoublyLinkedListMethods<uint>, IRelativeList
+{
+    private readonly uint[] _previous;
+    private readonly uint[] _next;
+    private readonly uint[] _first;
+    private readonly uint[] _last;
+    private readonly uint[] _size;
+    public RelativeCircularList(int capacity, int heads) => (_previous, _next, _first, _last, _size) = (new uint[capacity], new uint[capacity], new uint[heads], new uint[heads], new uint[heads]);
+    public uint SizeOf(uint head) => _size[head];
+    protected override uint GetFirst(uint headElement) => _first[headElement];
+    protected override uint GetLast(uint headElement) => _last[headElement];
+    protected override uint GetSize(uint headElement) => _size[headElement];
+    protected override void SetFirst(uint headElement, uint element) => _first[headElement] = element;
+    protected override void SetLast(uint headElement, uint element) => _last[headElement] = element;
+    protected override void SetSize(uint headElement, uint size) => _size[headElement] = size;
+    protected override uint GetPrevious(uint element) => _previous[element];
+    protected override uint GetNext(uint element) => _next[element];
+    protected override void SetPrevious(uint element, uint previous) => _previous[element] = previous;
+    protected override void SetNext(uint element, uint next) => _next[element] = next;
+}
+
+class RelativeOpenList : RelativeOpenDoublyLinkedListMethods<uint>, IRelativeList
+{
+    private readonly uint[] _previous;
+    private readonly uint[] _next;
+    private readonly uint[] _first;
+    private readonly uint[] _last;
+    private readonly uint[] _size;
+    public RelativeOpenList(int capacity, int heads) => (_previous, _next, _first, _last, _size) = (new uint[capacity], new uint[capacity], new uint[heads], new uint[heads], new uint[heads]);
+    public uint SizeOf(uint head) => _size[head];
+    protected override uint GetFirst(uint headElement) => _first[headElement];
+    protected override uint GetLast(uint headElement) => _last[headElement];
+    protected override uint GetSize(uint headElement) => _size[headElement];
+    protected override void SetFirst(uint headElement, uint element) => _first[headElement] = element;
+    protected override void SetLast(uint headElement, uint element) => _last[headElement] = element;
+    protected override void SetSize(uint headElement, uint size) => _size[headElement] = size;
+    protected override uint GetPrevious(uint element) => _previous[element];
+    protected override uint GetNext(uint element) => _next[element];
+    protected override void SetPrevious(uint element, uint previous) => _previous[element] = previous;
+    protected override void SetNext(uint element, uint next) => _next[element] = next;
+}

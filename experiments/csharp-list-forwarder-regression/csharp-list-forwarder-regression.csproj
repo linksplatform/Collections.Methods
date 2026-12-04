@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Times the attach-and-detach loop of ListBenchmarks on the library's abstract
+       list classes, built from the library tree in $(LibraryRoot) (this repository
+       by default, or a worktree of main), so that both trees run under one runtime. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <Optimize>true</Optimize>
+    <LibraryRoot Condition="'$(LibraryRoot)' == ''">../..</LibraryRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(LibraryRoot)/csharp/Platform.Collections.Methods/Platform.Collections.Methods.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 
 namespace Platform.Collections.Methods.Lists
 {
@@ -36,6 +37,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The index of the element to insert; it must not belong to any list.</para>
         /// <para>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void AttachBefore<TSelf, TElement>(ref this TSelf list, TElement baseElement, TElement newElement)
             where TSelf : struct, IAbsoluteCircularDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
@@ -76,6 +78,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The index of the element to insert; it must not belong to any list.</para>
         /// <para>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void AttachAfter<TSelf, TElement>(ref this TSelf list, TElement baseElement, TElement newElement)
             where TSelf : struct, IAbsoluteCircularDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
@@ -112,6 +115,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The index of the element to insert; it must not belong to any list.</para>
         /// <para>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void AttachAsFirst<TSelf, TElement>(ref this TSelf list, TElement element)
             where TSelf : struct, IAbsoluteCircularDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
@@ -151,6 +155,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The index of the element to insert; it must not belong to any list.</para>
         /// <para>Индекс вставляемого элемента; он не должен принадлежать ни одному списку.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void AttachAsLast<TSelf, TElement>(ref this TSelf list, TElement element)
             where TSelf : struct, IAbsoluteCircularDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
@@ -186,6 +191,7 @@ namespace Platform.Collections.Methods.Lists
         /// <para>The index of an element that is in the list.</para>
         /// <para>Индекс элемента, который находится в списке.</para>
         /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void Detach<TSelf, TElement>(ref this TSelf list, TElement element)
             where TSelf : struct, IAbsoluteCircularDoublyLinkedListMethods<TElement>
             where TElement : IUnsignedNumber<TElement>, IComparisonOperators<TElement, TElement, bool>
