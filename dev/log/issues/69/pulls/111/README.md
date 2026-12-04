@@ -91,7 +91,13 @@ All commands ran on the final tree of this pull request.
   `xml-docs.yml`, which an offline zizmor run does not check. The
   `actions/setup-node` pin is commit `949feb2`, which is `v7.1.0`, and the
   other workflows already said so. Its comment now says `v7.1.0` too.
-* `markdownlint-cli2` on the README and `dev/log`: 0 errors.
+* `markdownlint-cli2` on the README, `dev/log` and `experiments`: 0 errors.
+* Codacy reported 51 new issues on this pull request, all in three files of
+  `experiments/`: long lines and bare XML tags in the agent brief, and
+  `console.log`, missing braces, a literal byte order mark and file reads with
+  computed paths in the two scripts. The brief now follows `.markdownlint.json`,
+  the comparison script reads both revisions through `git show`, and the filter
+  prototype reads standard input. ESLint with the same rules reports nothing.
 * `experiments/compare-code-without-comments.mjs`: 21 of 64 changed sources
   differ outside `///` comments. These are the `GenerateDocumentationFile`
   project settings, the test constructors with block bodies needed for their
