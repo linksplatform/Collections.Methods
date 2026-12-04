@@ -1,15 +1,17 @@
 name: auto-merge
 
-# pull_request_target is required because DEPENDABOT_AUTO_MERGE_TOKEN is an
-# Actions secret, and Dependabot's pull_request runs only receive Dependabot
-# secrets. No step checks out or executes code from the pull request.
+# GitHub blocks pull_request_target in public repositories without an Actions
+# event policy since 2026-12-02 (https://gh.io/securely-using-pull_request_target),
+# so the workflow never started. Dependabot's pull_request runs receive the
+# Dependabot secrets instead, so DEPENDABOT_AUTO_MERGE_TOKEN must be a
+# Dependabot secret too. No step checks out or executes code from the pull request.
 on:
-  pull_request_target:  # zizmor: ignore[dangerous-triggers]
+  pull_request:
 
 permissions: {}
 
-# github.ref is the base branch for pull_request_target, so the group is keyed
-# by pull request; a newer event for the same pull request supersedes an older one.
+# The group is keyed by pull request; a newer event for the same pull request
+# supersedes an older one.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -38,7 +40,7 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::error title=Auto-merge token missing::Configure the DEPENDABOT_AUTO_MERGE_TOKEN Actions secret with a token that can merge pull requests."
+            echo "::error title=Auto-merge token missing::Add DEPENDABOT_AUTO_MERGE_TOKEN in Settings > Secrets and variables > Dependabot with a token that can merge pull requests. Dependabot pull requests do not receive Actions secrets."
             exit 1
           fi
           if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .allow_auto_merge)" != true ]; then

@@ -379,5 +379,6 @@ also builds that consumer from nuget.org. If both credentials fail on `main`,
 correct the policy or replace the key in the repository settings. Then rerun
 the failed jobs or dispatch the workflow with __Retry publication from main__
 selected. Dependabot pull requests are merged
-automatically with the `DEPENDABOT_AUTO_MERGE_TOKEN` secret once "Allow
-auto-merge" is enabled.
+automatically once "Allow auto-merge" is enabled and `DEPENDABOT_AUTO_MERGE_TOKEN`
+is a Dependabot secret, since Dependabot pull requests do not receive Actions
+secrets.

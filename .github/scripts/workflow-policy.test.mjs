@@ -111,6 +111,17 @@ test("does not trust the spoofable github.actor for bot checks", () => {
   assert.deepEqual(findLines(/github\.(?:triggering_)?actor\s*==/), []);
 });
 
+// Since 2026-12-02 GitHub blocks pull_request_target in public repositories
+// without an Actions event policy, and the run fails before its first step, so
+// it cannot even report what to configure.
+test("does not use pull_request_target, which GitHub blocks in public repositories", () => {
+  assert.deepEqual(findLines(/^\s*pull_request_target\s*:/), []);
+  const autoMerge = workflows.find(({ name }) => name === "AutoMerge.yml").source;
+  assert.match(autoMerge, /\non:\n  pull_request:\n/);
+  // Dependabot pull requests receive only Dependabot secrets.
+  assert.match(autoMerge, /Settings > Secrets and variables > Dependabot/);
+});
+
 test("lets cancelled runs stop instead of forcing jobs with always()", () => {
   assert.deepEqual(findLines(/\balways\(\)/), []);
 });
