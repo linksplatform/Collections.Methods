@@ -114,7 +114,7 @@ jobs:
 
       - name: Test workflow policies
         run: >-
-          node --test .github/scripts/*workflow-policy.test.mjs .github/scripts/plan-ci.test.mjs
+          node --test .github/scripts/*workflow-policy.test.mjs .github/scripts/plan-ci.test.mjs .github/scripts/auto-merge.test.mjs
           .github/scripts/check-codeql-results.test.mjs .github/scripts/check-dependabot-health.test.mjs .github/scripts/check-credits.test.mjs
 
   dependencies:
