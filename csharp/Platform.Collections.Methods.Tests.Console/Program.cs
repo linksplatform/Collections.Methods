@@ -2,8 +2,20 @@ using Platform.Diagnostics;
 
 namespace Platform.Collections.Methods.Tests.Console
 {
+    /// <summary>
+    /// <para>A console application that measures how long the trees take to attach and detach nodes in order and at random.</para>
+    /// <para>Консольное приложение, которое измеряет, сколько времени деревьям требуется на присоединение и отсоединение узлов по порядку и случайно.</para>
+    /// </summary>
     class Program
     {
+        /// <summary>
+        /// <para>Warms up the recursionless size balanced tree, the size balanced tree and the sized and threaded AVL tree with the stress tests of <see cref="TestExtensions"/>, creates them anew and prints the time in milliseconds that each of them takes for the ordered and for the random stress test with cycles of up to 1999 nodes.</para>
+        /// <para>Прогревает безрекурсивное дерево, сбалансированное по размеру, дерево, сбалансированное по размеру, и прошитое АВЛ-дерево с размерами нагрузочными тестами из <see cref="TestExtensions"/>, создаёт их заново и выводит время в миллисекундах, которое каждое из них тратит на упорядоченный и на случайный нагрузочный тест с циклами до 1999 узлов.</para>
+        /// </summary>
+        /// <param name="args">
+        /// <para>The command line arguments; they are not used.</para>
+        /// <para>Аргументы командной строки; они не используются.</para>
+        /// </param>
         static void Main(string[] args)
         {
             const int _n = 2000;
