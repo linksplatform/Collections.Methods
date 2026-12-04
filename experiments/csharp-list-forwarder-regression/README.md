@@ -5,7 +5,8 @@ private `Forwarder` struct that holds the class. The Benchmarks workflow (run
 47313973178, .NET 8) measured the list classes about 1.4 to 2 times slower than
 on `main` and the tree classes 1.02 to 1.21 times slower. This experiment
 reproduces that, checks the fix of the lists and measures what remains for the
-trees.
+trees. It also reproduces the slower search of the size balanced tree classes
+that the runs 47325919529 and 47335749354 measured, and checks its fix.
 
 ## Usage
 
@@ -22,7 +23,15 @@ trees `sbt`, `recursionless`, `avl` in the random orders of `TreeBenchmarks`,
 and `sbt-search`, `recursionless-search`, `avl-search`, which search a tree of
 the nodes 1 to N attached in ascending order for every node, as the Ascending
 order of `TreeSearchBenchmarks` does),
-one structure per process, alternating the trees. One structure per process
+one structure per process, alternating the trees.
+Before a search, the setup attaches the nodes to all three trees, as the setup
+of `TreeSearchBenchmarks` does; a fourth argument `one` after the rounds of
+`Program.cs` attaches them only to the searched tree. The kinds
+`sbt-after-all`, `recursionless-after-all` and `avl-after-all` time the attach
+and detach of one tree after that setup of all three trees, as in a process
+that uses several tree classes. With `PRINT_TYPE_HANDLES=1` the program prints
+the method table address of each tree class, which names the class that a type
+guard of a `DOTNET_JitDisasm` listing tests. One structure per process
 matters: the structures share base classes, so a process that ran two of them
 would give its call sites two receiver types and change what dynamic PGO
 devirtualizes. `summarize.mjs` prints the median of the per-run medians and
@@ -64,34 +73,70 @@ the changes to its own fields.
 
 The Benchmarks run 47325919529 measured the search of the abstract size
 balanced trees 2.07 to 2.18 times as long as on `main` at N = 100000 in sorted
-order and 1.36 to 1.43 times at N = 1000 in random order; the AVL search, whose
-algorithm was not `AggressiveInlining`, was not slower. `DOTNET_JitDisasm` of
-the `sbt-search` kind on .NET 8 showed why:
+order and 1.36 to 1.43 times at N = 1000 in random order; the AVL search was
+not slower. `DOTNET_JitDisasm` of the `sbt-search` kind on .NET 8 showed that
+`SizedBinaryTreeAlgorithms.Contains` was `AggressiveInlining`, so the tier-1
+JIT inlined its loop into the class method `Contains`, whose tier-0 code has
+no loop and so reported "No PGO data"; on `main` the class method holds the
+loop and is "optimized using Dynamic PGO". `Contains`, `GetLeftest` and
+`GetRightest` are no longer `AggressiveInlining`, so the class methods call
+algorithms compiled with their own profile.
 
-* `SizedBinaryTreeAlgorithms.Contains` was `AggressiveInlining`, so the tier-1
-  JIT inlined its loop into the class method `Contains`. The tier-0 code of
-  that method has no loop and only calls the algorithm, so its tier-1 code
-  reported "No PGO data"; the JIT devirtualized the accessors behind type
-  guards but called `SizeBalancedTree<uint>.GetElement` of the test storage
-  instead of inlining it.
-* On `main` the class method holds the loop itself, so its tier-1 code is
-  "optimized using Dynamic PGO" and inlines `GetElement` into an array access.
-* With the attribute removed, the class method calls the algorithm, whose
-  tier-1 code is "optimized using Dynamic PGO" and inlines `GetElement` as
-  `main` does.
+That was not the cause of the regression: the Benchmarks run 47335749354 on
+that commit still measured the size balanced tree search 2.13 to 2.19 times as
+long as on `main` at N = 100000 in sorted order, while the recursionless search
+there took 1.02 to 1.04 times; at N = 1000 in random order both took 1.41 to
+1.42 times.
 
-`GetLeftest` and `GetRightest` of both algorithm classes, the only other
-`AggressiveInlining` algorithms with a loop, showed the same: their class
-methods reported "No PGO data" and called `GetElement`. They are no longer
-`AggressiveInlining` either, and their algorithms now inline `GetElement`.
+## Profiles shared between classes
 
-This machine could not time the difference: a search at N = 100000 misses the
-cache, so `main` and this branch before and after the change all took 9.1–12.1
-ms, with run-to-run noise of about 20%. The attach-and-detach times of the trees
-stayed within the noise: at N = 1000 the size balanced, recursionless and AVL
-trees took 1.17, 1.13 and 1.13 times their time on `main` before the change and
-1.16, 1.17 and 1.13 times after it. The Benchmarks workflow measures the result
-on its runner.
+Tier-0 code does not inline, so the virtual calls to the accessors of a class
+are made in the bodies of the members of the forwarder struct, and dynamic PGO
+records their receivers there. The size balanced and the recursionless trees
+shared one forwarder type, `SizedBinaryTreeMethodsBase<TElement>.Forwarder`,
+and so one profile for every accessor. The setup of `TreeSearchBenchmarks`
+attaches nodes to the size balanced, the recursionless and the AVL tree in this
+order, so when a search was compiled at tier 1, the profile of its accessors
+held mostly the other size balanced class, and the type guards tested that
+class. The AVL tree has its own forwarder type and was not slower.
+
+Locally (.NET 8, N = 100000, setup of all three trees), the tier-1
+`SizedBinaryTreeAlgorithms.Contains` of `recursionless-search` guarded 3 of
+its 4 accessor calls on the method table of `SizeBalancedTree<uint>` and took
+20.6 to 22.3 ms, while `sbt-search`, whose guards tested its own class, took
+10.7 to 12.7 ms. Which class loses depends on when the search is compiled: on
+the runner it was the size balanced tree. At N = 1000 the guards were right
+locally. The lists are not affected, because `ListBenchmarks` uses one storage
+per list base class.
+
+The same sharing slowed the attach and detach of one class in a process that
+also used the other: after the setup of all three trees, the
+`recursionless-after-all` kind took 458 to 494 ms at N = 100000 against 336 ms
+on `main`.
+
+## Fix of the shared profiles
+
+The forwarder is generic, `Forwarder<TSite>`, over an empty struct of
+`ForwarderSites`. The JIT compiles a generic type separately for every struct
+argument, so each site gets its own copy of the forwarder and of the algorithms
+that it runs, and with them its own profile. The sites follow the methods of
+`main`, which kept a profile per method: each class attaches and detaches
+through its own site (`SizeBalancedAttach`, `RecursionlessDetach`, ...), the
+size balanced trees search through `Search`, as they shared the method
+`Contains` on `main`, and the other operations run through `Other`.
+
+With the fix, the tier-1 `Contains` of each search guards all 4 accessor calls
+on its own class; `sbt-search` took 11.2 to 12.2 ms and `recursionless-search`
+12.2 ms in two runs each. After the setup of all three trees, at N = 100000:
+
+| Kind | `main` | One forwarder | Forwarder per site |
+| --- | ---: | ---: | ---: |
+| `sbt-after-all` | 236–237 ms | 255–264 ms | 242–251 ms |
+| `recursionless-after-all` | 336–337 ms | 458–494 ms | 330–333 ms |
+| `avl-after-all` | 182–186 ms | 175–192 ms | 177–183 ms |
+
+At N = 1000 the medians of two runs were 1.03 to 1.13 times `main` with the
+fix and 1.03 to 1.24 times with one forwarder, within the noise of each other.
 
 ## Results
 

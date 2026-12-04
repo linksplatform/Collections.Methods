@@ -5,15 +5,26 @@ using Platform.Collections.Methods.Lists;
 using Platform.Collections.Methods.Tests;
 using Platform.Collections.Methods.Trees;
 
-// Usage: dotnet run -c Release -- circular|open|relative-circular|relative-open|sbt|recursionless|avl|sbt-search|recursionless-search|avl-search [N] [rounds]
+// Usage: dotnet run -c Release -- circular|open|relative-circular|relative-open|sbt|recursionless|avl|sbt-after-all|recursionless-after-all|avl-after-all|sbt-search|recursionless-search|avl-search [N] [rounds] [all|one]
 // Prints the median and the minimum time of one attach-and-detach pass over N
 // elements of one list or tree (the trees take the random orders of TreeBenchmarks), after a warm-up long enough for tiered compilation and
 // dynamic PGO to produce the final code. Each process measures one list, as
 // BenchmarkDotNet does: the two lists share a base class, so a process that ran
 // both would give its call sites two receiver types and change what PGO sees.
+// Before a search, all (the default) attaches the nodes to all three trees, as
+// the setup of TreeSearchBenchmarks does, and one only to the searched tree.
+// The after-all kinds time the attach and detach of one tree after the setup of
+// all three trees, so the profile of the attach and detach code has seen all
+// three classes, as in a process that uses several trees.
 var kind = args.Length > 0 ? args[0] : "circular";
 var n = args.Length > 1 ? int.Parse(args[1]) : 1000;
 var rounds = args.Length > 2 ? int.Parse(args[2]) : 31;
+var setupAll = (args.Length > 3 ? args[3] : "all") switch
+{
+    "all" => true,
+    "one" => false,
+    var setup => throw new ArgumentException($"Unknown setup {setup}."),
+};
 IList list = kind switch
 {
     "circular" => new CircularList(n + 1),
@@ -23,12 +34,24 @@ IList list = kind switch
     "sbt" => CreateTreeList(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
     "recursionless" => CreateTreeList(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
     "avl" => CreateTreeList(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
-    "sbt-search" => CreateTreeSearch(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
-    "recursionless-search" => CreateTreeSearch(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
-    "avl-search" => CreateTreeSearch(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate, n),
+    "sbt-after-all" => AfterAll(n, () => CreateTreeList(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n)),
+    "recursionless-after-all" => AfterAll(n, () => CreateTreeList(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n)),
+    "avl-after-all" => AfterAll(n, () => CreateTreeList(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate, n)),
+    "sbt-search" => CreateTreeSearches(n, setupAll, kind)[0],
+    "recursionless-search" => CreateTreeSearches(n, setupAll, kind)[1],
+    "avl-search" => CreateTreeSearches(n, setupAll, kind)[2],
     _ => throw new ArgumentException($"Unknown list kind {kind}."),
 };
 Measure(kind, list, n, rounds);
+// The method table addresses of the tree classes, to name the class that a type
+// guard of the DOTNET_JitDisasm listing tests.
+if (Environment.GetEnvironmentVariable("PRINT_TYPE_HANDLES") == "1")
+{
+    foreach (var type in new[] { typeof(SizeBalancedTree<uint>), typeof(RecursionlessSizeBalancedTree<uint>), typeof(SizedAndThreadedAVLBalancedTree<uint>) })
+    {
+        Console.WriteLine($"0x{type.TypeHandle.Value:X} {type.Name}");
+    }
+}
 
 static void Measure(string name, IList list, int n, int rounds)
 {
@@ -56,6 +79,24 @@ static void Measure(string name, IList list, int n, int rounds)
 static TreeList CreateTreeList<TTree>(TTree tree, Func<TTree, Func<uint>> allocate, int n) where TTree : SizedBinaryTreeMethodsBase<uint> => new(tree, allocate(tree), n);
 
 static TreeSearch CreateTreeSearch<TTree>(TTree tree, Func<TTree, Func<uint>> allocate, int n) where TTree : SizedBinaryTreeMethodsBase<uint> => new(tree, allocate(tree), n);
+
+// The three searches in the order of the setup of TreeSearchBenchmarks; with
+// setupAll false only the one that is used gets nodes, so the others are null.
+static TreeSearch[] CreateTreeSearches(int n, bool setupAll, string kind)
+{
+    return new[]
+    {
+        setupAll || kind == "sbt-search" ? CreateTreeSearch(new SizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n) : null,
+        setupAll || kind == "recursionless-search" ? CreateTreeSearch(new RecursionlessSizeBalancedTree<uint>(n + 1), tree => tree.Allocate, n) : null,
+        setupAll || kind == "avl-search" ? CreateTreeSearch(new SizedAndThreadedAVLBalancedTree<uint>(n + 1), tree => tree.Allocate, n) : null,
+    };
+}
+
+static TreeList AfterAll(int n, Func<TreeList> create)
+{
+    GC.KeepAlive(CreateTreeSearches(n, true, ""));
+    return create();
+}
 
 static void Pass(IList list, int n)
 {
