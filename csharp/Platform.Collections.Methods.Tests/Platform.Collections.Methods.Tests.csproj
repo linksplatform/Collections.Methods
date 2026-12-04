@@ -1,22 +1,20 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <!-- xunit.v3 builds every test project as a self-hosting executable. -->
+    <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
-  <ItemGroup Condition="$(TargetFramework.StartsWith('net4')) AND '$(MSBuildRuntimeType)' == 'Core' AND '$(OS)' != 'Windows_NT'">
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="All" />
-  </ItemGroup>
-
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-    <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="All" />
-    <PackageReference Include="coverlet.collector" Version="3.1.2" PrivateAssets="All" />
+    <!-- Benchmarks and Tests.Console reuse the trees of this project, so xunit.v3's
+         build targets must not flow to them and give them a second entry point. -->
+    <PackageReference Include="xunit.v3" Version="4.0.3" PrivateAssets="build;buildTransitive;analyzers;contentFiles" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" PrivateAssets="All" />
   </ItemGroup>
 
   <!-- dotnet test -p:TreeValidation=true validates the trees, which allocates, so the tests learn about it too. -->
