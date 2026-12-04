@@ -38,6 +38,8 @@ jobs:
         id: select
       - name: Check source and documentation file sizes
         run: node .github/scripts/check-file-sizes.mjs
+      - name: Check credits to the original authors
+        run: node .github/scripts/check-credits.mjs
 
   actionlint:
     needs: plan
@@ -103,4 +105,4 @@ jobs:
       - name: Test workflow policies
         run: >-
           node --test .github/scripts/*workflow-policy.test.mjs .github/scripts/plan-ci.test.mjs
-          .github/scripts/check-codeql-results.test.mjs .github/scripts/check-dependabot-health.test.mjs
+          .github/scripts/check-codeql-results.test.mjs .github/scripts/check-dependabot-health.test.mjs .github/scripts/check-credits.test.mjs
