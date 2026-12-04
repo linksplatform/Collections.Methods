@@ -50,10 +50,10 @@ test("keeps NuGet feed checks enabled after the upstream empty-set fix", () => {
   assert.doesNotMatch(workflow, /CODEQL_EXTRACTOR_CSHARP_BUILDLESS_NUGET_FEEDS_CHECK/);
 });
 
-test("excludes only the queries that report the unity builds of the C++ tests and benchmarks", () => {
+test("excludes only the query that reports intentional C++ unity builds", () => {
   assert.match(workflow, /config-file: \.\/\.github\/codeql\/codeql-config\.yml/);
   const config = readFileSync(new URL("../codeql/codeql-config.yml", import.meta.url), "utf8");
   const excluded = [...config.matchAll(/^\s+id: (\S+)$/gm)].map(([, id]) => id);
-  assert.deepEqual(excluded, ["cpp/include-non-header", "cpp/unused-static-variable"]);
+  assert.deepEqual(excluded, ["cpp/include-non-header"]);
   assert.doesNotMatch(config, /paths-ignore|disable-default-queries/);
 });
