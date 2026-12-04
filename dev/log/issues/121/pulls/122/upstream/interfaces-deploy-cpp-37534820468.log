@@ -1,0 +1,174 @@
+releasePreflight	UNKNOWN STEP	﻿2026-10-06T21:36:24.8522797Z Current runner version: '2.337.0'
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8550510Z ##[group]Runner Image Provisioner
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8551679Z Hosted Compute Agent
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8552361Z Version: 20261002.596
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8553138Z Commit: c3d…8c0
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8553892Z Build Date: 2026-10-02T22:28:27Z
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8554654Z Worker ID: {51bd19e8-1a9c-4e75-970d-03cb3c06d450}
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8555415Z Region: westcentralus
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8556038Z Cloud: Azure
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8556744Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8558228Z ##[group]Operating System
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8558959Z Ubuntu
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8559540Z 24.04.5
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8560099Z LTS
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8560734Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8561328Z ##[group]Runner Image
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8562344Z Image: ubuntu-24.04
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8562980Z Version: 20261004.327.1
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8564404Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261004.327/images/ubuntu/Ubuntu2404-Readme.md
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8565978Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261004.327
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8567049Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8568245Z ##[group]GITHUB_TOKEN Permissions
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8570610Z Contents: read
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8571265Z Metadata: read
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8572270Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8574544Z Secret source: Actions
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8575556Z Cache mode: write
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8576409Z Prepare workflow directory
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.8982726Z Prepare all required actions
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:24.9032728Z Getting action download info
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.2125676Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4107660Z Complete job name: releasePreflight
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4946517Z ##[group]Run actions/checkout@v7
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4947357Z with:
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4947828Z   persist-credentials: false
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4948424Z   repository: linksplatform/Interfaces
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4952686Z   token: ***
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4953162Z   ssh-strict: true
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4953630Z   ssh-user: git
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4954083Z   clean: true
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4954566Z   sparse-checkout-cone-mode: true
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4955109Z   fetch-depth: 1
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4955563Z   fetch-tags: false
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4956030Z   show-progress: true
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4956502Z   lfs: false
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4956935Z   submodules: false
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4957412Z   set-safe-directory: true
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4957937Z   allow-unsafe-pr-checkout: false
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4958647Z env:
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4959075Z   GIT_CONFIG_COUNT: 1
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4959591Z   GIT_CONFIG_KEY_0: ini…nch
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4960185Z   GIT_CONFIG_VALUE_0: main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.4960678Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6028660Z Syncing repository: linksplatform/Interfaces
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6031245Z ##[group]Getting Git version info
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6032664Z Working directory is '/home/runner/work/Interfaces/Interfaces'
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6034385Z [command]/usr/bin/git version
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6112355Z git version 2.55.0
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6134711Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6147750Z Temporarily overriding HOME='/ho…967' before making global git config changes
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6149556Z Adding repository directory to the temporary git global config as a safe directory
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6160195Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Interfaces/Interfaces
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6222167Z Deleting the contents of '/home/runner/work/Interfaces/Interfaces'
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6226410Z ##[group]Determining repository object format
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6228339Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6229671Z ##[group]Initializing the repository
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6233134Z [command]/usr/bin/git init /home/runner/work/Interfaces/Interfaces
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6346935Z Initialized empty Git repository in /home/runner/work/Interfaces/Interfaces/.git/
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6357803Z [command]/usr/bin/git remote add origin https://github.com/linksplatform/Interfaces
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6408411Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6409604Z ##[group]Disabling automatic garbage collection
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6411215Z [command]/usr/bin/git config --local gc.auto 0
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6467220Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6468385Z ##[group]Setting up auth
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6469209Z Removing SSH command configuration
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6470438Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6496039Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6874383Z Removing HTTP extra header
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6882464Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.6944243Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7185834Z Removing includeIf entries pointing to credentials config files
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7192208Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7232400Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7480308Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7524012Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Interfaces/Interfaces/.git.path /home/runner/work/_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7560640Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Interfaces/Interfaces/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7601415Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7640132Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7674106Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7674878Z ##[group]Fetching the repository
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:25.7680804Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0b112169d41cdabbccaf431542b4e0bca72ddb1a:refs/remotes/origin/main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6854425Z From https://github.com/linksplatform/Interfaces
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6856777Z  * [new ref]         0b112169d41cdabbccaf431542b4e0bca72ddb1a -> origin/main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6864146Z [command]/usr/bin/git branch --list --remote origin/main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6902296Z   origin/main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6912856Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6945155Z 0b112169d41cdabbccaf431542b4e0bca72ddb1a
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6950115Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6951337Z ##[group]Determining the checkout info
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6953656Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.6959328Z [command]/usr/bin/git sparse-checkout disable
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7019166Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7059042Z ##[group]Checking out the ref
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7062952Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7641062Z Reset branch 'main'
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7646081Z branch 'main' set up to track 'origin/main'.
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7708258Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7712014Z [command]/usr/bin/git log -1 --format=%H
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7745437Z 0b112169d41cdabbccaf431542b4e0bca72ddb1a
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7758649Z ##[group]Removing auth
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7759264Z Removing SSH command configuration
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7762302Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.7803416Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8058223Z Removing HTTP extra header
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8062716Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8105007Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8354707Z Removing includeIf entries pointing to credentials config files
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8357252Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8392800Z includeif.gitdir:/home/runner/work/Interfaces/Interfaces/.git.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8395376Z includeif.gitdir:/home/runner/work/Interfaces/Interfaces/.git/worktrees/*.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8397315Z includeif.gitdir:/github/workspace/.git.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8398624Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8402386Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Interfaces/Interfaces/.git.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8441156Z /home/runner/work/_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8452782Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Interfaces/Interfaces/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a6a58798\-ce23\-4520\-a94e\-817bbe9c2f37\.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8495224Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Interfaces/Interfaces/.git/worktrees/*.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8526988Z /home/runner/work/_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8535843Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Interfaces/Interfaces/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a6a58798\-ce23\-4520\-a94e\-817bbe9c2f37\.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8575884Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8606655Z /github/runner_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8635536Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a6a58798\-ce23\-4520\-a94e\-817bbe9c2f37\.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8703314Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8736972Z /github/runner_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8745732Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a6a58798\-ce23\-4520\-a94e\-817bbe9c2f37\.config
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.8788637Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9032077Z Removing credentials config '/home/runner/work/_temp/git-credentials-a6a58798-ce23-4520-a94e-817bbe9c2f37.config'
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9043254Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9284254Z ##[group]Run node .github/scripts/preflight-nuget-release.mjs
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9285721Z ^[[36;1mnode .github/scripts/preflight-nuget-release.mjs^[[0m
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9545435Z shell: /usr/bin/bash -e {0}
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9546224Z env:
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9546712Z   GIT_CONFIG_COUNT: 1
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9547355Z   GIT_CONFIG_KEY_0: ini…nch
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9548145Z   GIT_CONFIG_VALUE_0: main
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9548939Z   PACKAGE_ID: Platform.Interfaces.TemplateLibrary
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9549881Z   PACKAGE_VERSION: 0.4.1
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9559919Z   GITHUB_TOKEN: ***
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9560858Z   NUGET_TOKEN: ***
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9561401Z   NUGET_USER: 
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:26.9562188Z ##[endgroup]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.6796701Z ##[error]nuget.org rejected the NUGET_TOKEN secret: [REDACTED]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.6808968Z Platform.Interfaces.TemplateLibrary 0.4.1 is not on nuget.org yet; it will be published using api-key.
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.6810302Z publish_required=true
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.6811138Z auth=[REDACTED]
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.7557499Z ##[error]Process completed with exit code 1.
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.7902669Z Post job cleanup.
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8799820Z [command]/usr/bin/git version
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8853883Z git version 2.55.0
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8892115Z Temporarily overriding HOME='/home/runner/work/_temp/2c299776-d84d-4b63-b4e3-20e0fbe8c238' before making global git config changes
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8894615Z Adding repository directory to the temporary git global config as a safe directory
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8900165Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Interfaces/Interfaces
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8935571Z Removing SSH command configuration
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8943770Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.8980799Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.9241625Z Removing HTTP extra header
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.9248547Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.9285433Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.9553490Z Removing includeIf entries pointing to credentials config files
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.9563165Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:27.9604240Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:28.0029534Z Evaluate and set job outputs
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:28.0037589Z Set output 'publishRequired'
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:28.0040137Z Set output 'auth'
+releasePreflight	UNKNOWN STEP	2026-10-06T21:36:28.0042418Z Cleaning up orphan processes
