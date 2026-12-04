@@ -1,0 +1,211 @@
+✔ a completed analysis with no findings is green (6.344123ms)
+✔ a successful analyzer process still fails the quality gate when it finds an alert (11.65024ms)
+✔ a missing or malformed report fails closed (2.191809ms)
+✔ restores and compiles against the packed package (7805.231593ms)
+✔ fails when the README with the benchmark results is missing (4460.281978ms)
+✔ fails when the MSBuild targets are missing (5347.364351ms)
+✔ fails when a header that Platform.Collections.Methods.h includes is missing (6783.629878ms)
+✔ counts only the library package and each line once per class (7.299013ms)
+✔ treats a line hit in any report or class as covered (0.929304ms)
+✔ fails with the file and line of every uncovered line (29.583166ms)
+✔ passes when every line is covered (1.799006ms)
+✔ fails when the report has no such package instead of passing vacuously (1.257184ms)
+✔ reports files relative to the workspace, so annotations find them (1.87628ms)
+✔ prints the usage without reports (0.594939ms)
+::error title=C# pipeline status invalid::The CI plan did not provide every job selection.
+✔ accepts a pull request after validation and documentation builds pass (3.361029ms)
+✔ rejects a skipped documentation assembly on pull requests (1.059656ms)
+✔ accepts expected documentation skips when no maintained input changed (0.454308ms)
+✔ turns a failed publish and its skipped release into an explicit failure (0.545647ms)
+✔ rejects a pull request whose coverage or tree validation failed (0.37024ms)
+✔ reports cancelled jobs instead of allowing a grey timeout (0.370291ms)
+✔ allows unrelated changes to skip tests with a successful planner (0.228026ms)
+✔ rejects a successful planner that omitted a job selection (8.802739ms)
+✔ rejects an unexpected PR publication (3.036153ms)
+✔ reports overdue open Dependabot updates across all pages (2.62739ms)
+✔ fails on an unexpected response or invalid Dependabot creation date (0.953839ms)
+✔ rejects the badge that broke in linksplatform/Interfaces#141 (149.899719ms)
+✔ accepts a badge naming an existing workflow (108.436216ms)
+✔ accepts the actions/workflows badge form without truncating the file name (68.265983ms)
+✔ accepts a plain actions/workflows link (86.179514ms)
+✔ rejects a link to a workflow file that does not exist (87.484367ms)
+✔ decodes + as a space in actions?workflow= links (82.541859ms)
+✔ decodes %20 as a space in actions?workflow= links (101.651912ms)
+✔ reads a quoted workflow name (240.062721ms)
+✔ fails when README has no workflow badges at all (96.080059ms)
+✔ the real README of this repository passes the check (125.851046ms)
+✔ uses current CodeQL language identifiers and build-free extraction (2.468112ms)
+✔ does not duplicate the repositories' language build pipelines (4.038742ms)
+✔ uses action versions backed by the current Node runtime (0.599478ms)
+✔ pins the runner and disables persisted checkout credentials (0.451151ms)
+✔ prevents checkout's default-branch warning (0.222214ms)
+✔ reviews dependency changes on pull requests (0.423238ms)
+✔ turns off the C# feed check that warns about an empty feed set (0.236171ms)
+✔ excludes only the queries that report the unity builds of the C++ tests and benchmarks (2.038722ms)
+✔ configures, builds and runs the tests, failing when no test ran (71.989868ms)
+✔ passes the CI options through to CMake (66.499368ms)
+✔ stops at the first failing step (110.124424ms)
+✔ keeps the workflow names that README badges reference (2.61083ms)
+✔ tests pull requests and merge groups and shares one C++ suite for main (0.545417ms)
+✔ runs the tests instead of only compiling them (0.609987ms)
+✔ tests every compiler that consumes the headers, with sanitizers and tree validation (0.501746ms)
+✔ lets the build script decide what is built (0.477451ms)
+✔ requires every line of the headers to be covered by the tests (0.366083ms)
+✔ packs with dotnet and verifies the package on every run (0.468815ms)
+✔ deploys only what the local test workflow built and tested (0.466449ms)
+✔ supports trusted publishing with the API key as a fallback (1.35162ms)
+✔ creates the GitHub release only after the NuGet push succeeded (0.529909ms)
+✔ runs the benchmarks only on request, but keeps them compiling on every change (0.535388ms)
+✔ configures Git's initial branch before checkout runs (5.796922ms)
+✔ validates every maintained C# workflow input on pull requests (0.336317ms)
+✔ uses repository-owned build scripts instead of mutable downloads (0.477801ms)
+✔ declares least-privilege checkout credentials (1.287712ms)
+✔ caps every job so hangs cannot run indefinitely (0.55736ms)
+✔ pins the runner image so latest-image migrations do not create warnings (0.866496ms)
+✔ gates nuget.org publication on preflight and validates both mirrors (0.442816ms)
+✔ pushes the same NuGet artifact that validation packaged (0.500071ms)
+✔ publishes to nuget.org only when the preflight found the version missing (0.580051ms)
+✔ detects changed documentation inputs without third-party actions (2.57379ms)
+✔ builds PDF and API documentation in parallel before publishing both (0.648419ms)
+✔ validates generated API pages before upload and after download (0.254244ms)
+✔ aggregates every job result so skipped dependents cannot hide failures (0.645324ms)
+✔ requires full line coverage of the library (2.00998ms)
+✔ runs the tests with trees that validate themselves after every change (0.758655ms)
+✔ runs the C# benchmarks only on request (5.353024ms)
+✔ maps every character of the C# sources in the PDF preamble (102.114485ms)
+✔ links the README only to absolute URLs and anchors (3.429637ms)
+✔ links the README to the DocFX PDF and to the namespace pages (4.603375ms)
+✔ reads the package identity and release notes from the nuspec (2.259364ms)
+✔ shows the README with the benchmark results on nuget.org (0.346556ms)
+✔ fails loudly when a required nuspec element is missing (0.755941ms)
+✔ adds the staged content after the metadata without editing it (0.424421ms)
+✔ expects the layout of the last package published to nuget.org (0.3.0) and the README (1.059197ms)
+✔ reports every expected entry that the package lacks (0.213648ms)
+✔ packs the headers of the Lists and Trees folders as in 0.3.0 (1.264368ms)
+✔ selects only workloads that consume the changed files (12.560677ms)
+✔ runs Markdown lint for evidence notes and changes to its configuration (0.687191ms)
+✔ reads changes past GitHub's 300-file filter and preserves spaces and newlines (3.243038ms)
+✔ selects both sides of a rename in a real Git diff after 350 earlier paths (229.597825ms)
+✔ runs all checks when the comparison is missing or fails (0.533605ms)
+published_state=false
+published_version=0.3.0
+Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be skipped.
+publish_required=false
+auth=none
+::error title=NuGet release preflight failed::nuget.org rejected the NUGET_TOKEN secret (NuGet verifykey returned HTTP 403): it is invalid, expired, or not scoped to push this package. Create a new key at https://www.nuget.org/account/apikeys with push scope for the package and store it as the NUGET_TOKEN repository secret, or configure trusted publishing (https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) and set the NUGET_USER repository variable
+publish_required=true
+auth=[REDACTED]
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
+publish_required=true
+auth=[REDACTED]
+Platform.Collections.Methods 0.5.0 is already on nuget.org; publishing will be skipped.
+publish_required=false
+auth=none
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: tru…ng.
+publish_required=true
+auth=tru…ing
+::warning title=NuGet release preflight::Trusted publishing login did not return a key. Check the policy's repository and workflow file and set NUGET_USER to the policy creator's username.
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
+publish_required=true
+auth=[REDACTED]
+::warning title=NuGet release preflight::NuGet rejected the trusted publishing key (NuGet verifykey returned HTTP 403). Check the policy's package owner and push scope.
+Publishing Platform.Collections.Methods 0.6.1 has an available credential: api-key.
+publish_required=true
+auth=[REDACTED]
+::warning title=NuGet release preflight::Trusted publishing login did not return a key. Check the policy's repository and workflow file and set NUGET_USER to the policy creator's username.
+publish_required=true
+auth=none
+::error title=NuGet release preflight failed::No NuGet publishing credential is available. Configure the nuget.org trusted publishing policy and set NUGET_USER to its creator's username, or configure the NUGET_TOKEN secret with push scope for this package
+published_state=false
+published_version=0.5.0
+Platform.Collections.Methods 0.6.1 is listed and available anonymously from nuget.org.
+::error title=NuGet indexing failed::Platform.Collections.Methods 0.6.1 was not verified as available and listed on nuget.org. Check its listing and rerun the failed job.
+✔ reads the C# package identity from the project file (3.237248ms)
+✔ queries the lower-case flat-container index (0.335816ms)
+✔ reads the C++ package identity before building its package (4.287396ms)
+✔ detects published, unpublished, unknown and unreachable packages (1.271291ms)
+✔ skips publishing an existing version without NuGet credentials (0.947607ms)
+✔ fails before pushing when an unpublished version has no credentials (0.297755ms)
+✔ prefers trusted publishing over the long-lived API key (0.251789ms)
+✔ still publishes with --skip-duplicate when nuget.org is unreachable (0.207968ms)
+✔ says why the API key could not be verified (0.727536ms)
+✔ verifies the original key and its package glob without publishing (4.851669ms)
+✔ rejects an invalid or expired API key (linksplatform/Interfaces#150) (0.710225ms)
+✔ rejects an API key that is not scoped to the package (5.273997ms)
+✔ does not claim a package scope it cannot check for a package that was never published (0.303997ms)
+✔ reports an unknown key state when nuget.org cannot answer (0.419713ms)
+✔ fails before pushing when nuget.org rejects NUGET_TOKEN (0.213627ms)
+✔ does not verify NUGET_TOKEN when nothing has to be published (7.369224ms)
+✔ fails the preflight with an expired NUGET_TOKEN for an unpublished version (4.808589ms)
+✔ verifies the package scope against the newest published version (4.572578ms)
+✔ writes the decision to GITHUB_OUTPUT (5.878174ms)
+✔ preflights the short-lived key without using the fallback (6.68006ms)
+✔ preflights the fallback when exchange fails or the short-lived key is denied (4.678937ms)
+✔ fails preflight when a configured trusted publisher does not return a key and fallback is missing (0.500765ms)
+✔ makes the version check available to the workflow before any credentials are used (9.093742ms)
+✔ waits for an anonymously downloadable and listed package (1.368462ms)
+✔ fails when the public registry still has no listed package after the polling budget (1.053876ms)
+✔ skips the push when the version is already published (26.970743ms)
+✔ fails without a key instead of silently skipping (20.494894ms)
+✔ pushes with --skip-duplicate to nuget.org (36.933615ms)
+✔ explains how to renew an expired NUGET_TOKEN (45.117439ms)
+✔ explains how to fix a rejected trusted publishing policy (29.41936ms)
+✔ keeps other push failures red without misleading guidance (31.932527ms)
+✔ uses the short-lived key first without printing it even in debug mode (37.737213ms)
+✔ pushes with the fallback if OIDC login returned no key (23.461859ms)
+✔ retries with the fallback only when the trusted key is denied (52.104009ms)
+✔ does not use the fallback after a non-authentication error (37.672703ms)
+Wrote 1 results to /tmp/render-benchmarks-Zu55LG/results.json.
+/tmp/render-benchmarks-Zu55LG/README.md does not show /tmp/render-benchmarks-Zu55LG/results.json; run: node .github/scripts/render-benchmarks.mjs readme
+Rendered /tmp/render-benchmarks-Zu55LG/results.json into /tmp/render-benchmarks-Zu55LG/README.md.
+/tmp/render-benchmarks-Zu55LG/README.md shows /tmp/render-benchmarks-Zu55LG/results.json.
+/tmp/gh-issue-solver-1796018519839/README.md shows /tmp/gh-issue-solver-1796018519839/benchmarks/results.json.
+✔ parses the parameters of both frameworks (4.033033ms)
+✔ reads the BenchmarkDotNet reports and skips failed benchmarks (2.674478ms)
+✔ refuses a directory without BenchmarkDotNet reports (1.504676ms)
+✔ reads the means of repeated Google Benchmark runs (2.197438ms)
+✔ reads single Google Benchmark runs (1.723023ms)
+✔ replaces only the languages that were measured again (0.87937ms)
+✔ formats times and sizes like BenchmarkDotNet (0.628273ms)
+✔ renders a table for every group with ratios against the first structure (4.217575ms)
+✔ wraps prose at the line width without starting markdown on a new line (1.418036ms)
+✔ replaces the section between the markers (3.206811ms)
+✔ normalizes, renders and checks the README from the command line (6.956414ms)
+✔ keeps the README in sync with the committed results (5.385464ms)
+✔ accepts a complete DocFX site (30.948452ms)
+✔ rejects a site missing index.html (11.016498ms)
+✔ rejects a site missing api/Platform.Collections.Methods.Lists.html (22.279865ms)
+✔ rejects a site missing api/Platform.Collections.Methods.Trees.html (25.770124ms)
+✔ rejects a site missing api/Platform.Collections.Methods.Trees.SizeBalancedTreeMethods-1.html (18.275146ms)
+✔ rejects a site missing api/Platform.Collections.Methods.Trees.RecursionlessSizeBalancedTreeMethods-1.html (22.852442ms)
+✔ rejects a site missing xrefmap.yml (20.739872ms)
+✔ rejects a site missing Platform.Collections.Methods.Documentation.pdf (21.638078ms)
+✔ rejects an invalid documentation PDF (25.609244ms)
+✔ rejects a site with no documentation PDF link (38.462477ms)
+✔ requires only pages that DocFX generates for the library (5.712294ms)
+✔ finds every workflow (13.234825ms)
+✔ pins runner images so -latest label migrations cannot change builds (9.198116ms)
+✔ caps every job that runs on a runner (1.827488ms)
+✔ declares least-privilege token permissions in every workflow (0.500282ms)
+✔ never persists checkout credentials (1.662771ms)
+✔ names the default branch so checkout prints no 'Using master' hint (0.65428ms)
+✔ uses no actions that run on the deprecated Node 20 runtime (1.544381ms)
+✔ pins all actions to a full commit hash (1.407977ms)
+✔ keeps CI definitions in this repository instead of a mutable @main (2.18696ms)
+✔ does not install the nuget CLI that Ubuntu 24.04 no longer ships (2.429211ms)
+✔ runs pull request checks on code changes, not only on edits (2.223808ms)
+✔ does not trust the spoofable github.actor for bot checks (1.761174ms)
+✔ lets cancelled runs stop instead of forcing jobs with always() (0.514539ms)
+✔ lets every workflow supersede stale runs without cancelling a writer (1.99989ms)
+✔ keeps pending release and documentation writers queued (1.127472ms)
+✔ scans the repository for committed secrets with a pinned scanner (0.332671ms)
+✔ runs the extra zizmor pass offline on purpose, so it prints no fallback warning (2.729691ms)
+✔ keeps every shell script executable, since the workflows run them directly (13.925603ms)
+ℹ tests 164
+ℹ suites 0
+ℹ pass 164
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41496.697612

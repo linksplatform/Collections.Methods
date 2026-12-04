@@ -1,25 +1,222 @@
 name: Test cpp
 
 on:
-  push:
-    branches:
-      - 'main'
-    paths:
-      - 'cpp/**.h'
-      - 'cpp/**.cpp'
-      - 'cpp/CMakeLists.txt'
-      - 'cpp/conanfile.txt'
   pull_request:
-    types:
-      - edited
-    branches:
-      - 'main'
-    paths:
-      - 'cpp/**.h'
-      - 'cpp/**.cpp'
-      - 'cpp/CMakeLists.txt'
-      - 'cpp/conanfile.txt'
-      
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_call:
+    outputs:
+      package_id:
+        description: NuGet package id read from the nuspec
+        value: ${{ jobs.pack.outputs.package_id }}
+      version:
+        description: NuGet package version read from the nuspec
+        value: ${{ jobs.pack.outputs.version }}
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
 jobs:
-  main:
-    uses: linksplatform/Workflows/.github/workflows/cpp-test.yml@main
+  plan:
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-plan
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cpp: ${{ steps.select.outputs.cpp }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-plan
+        id: select
+      - name: Explain why release jobs are skipped
+        if: ${{ steps.select.outputs.cpp == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
+        run: echo "::notice::C++ packages are validated here. Publishing and its credential checks run only on main."
+
+  test:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
+    name: test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    # Job-level groups: deploy-cpp.yml calls this workflow, and its own
+    # workflow-level group must not be shared with these jobs. The matrix name
+    # keeps the matrix jobs from cancelling each other.
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-test-${{ matrix.name }}
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    # The headers are consumed by every compiler that restores the NuGet or
+    # Conan package, so each one has to build and pass the tests.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Also builds the benchmarks, so they keep compiling; they run only
+          # in the manual Benchmarks workflow.
+          - name: linux-gcc
+            os: ubuntu-24.04
+            cc: gcc
+            cxx: g++
+            benchmarks: '1'
+          - name: linux-clang
+            os: ubuntu-24.04
+            cc: clang
+            cxx: clang++
+          # Every attach and detach validates the whole tree (sizes, order and
+          # the size balanced property) under AddressSanitizer and UBSan.
+          - name: linux-gcc-sanitizers-validation
+            os: ubuntu-24.04
+            cc: gcc
+            cxx: g++
+            build-type: Debug
+            sanitizers: address;undefined
+            tree-validation: '1'
+          - name: macos-appleclang
+            os: macos-15
+          - name: windows-msvc
+            os: windows-2025
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # The previous shared workflow only compiled the tests, so failing tests
+      # still passed CI. The script runs them through CTest.
+      - name: Build and run the tests
+        env:
+          MATRIX_CC: ${{ matrix.cc }}
+          MATRIX_CXX: ${{ matrix.cxx }}
+          BUILD_TYPE: ${{ matrix.build-type || 'Release' }}
+          SANITIZERS: ${{ matrix.sanitizers }}
+          TREE_VALIDATION: ${{ matrix.tree-validation }}
+          BENCHMARKS: ${{ matrix.benchmarks }}
+        run: |
+          # macOS and Windows use the platform compiler that CMake detects.
+          if [ -n "$MATRIX_CXX" ]; then
+            export CC="$MATRIX_CC" CXX="$MATRIX_CXX"
+          fi
+          cpp/build-and-test.sh
+
+  coverage:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-coverage
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Build and run the tests with gcov
+        env:
+          CC: gcc
+          CXX: g++
+          BUILD_TYPE: Debug
+          COVERAGE: '1'
+        run: cpp/build-and-test.sh
+
+      # Every line of the library headers has to be executed by the tests.
+      # --merge-lines merges the lines of all template instantiations.
+      - name: Require full line coverage of the headers
+        run: |
+          pipx run gcovr==8.8 --root cpp --object-directory cpp/build \
+            --filter '.*/Platform\.Collections\.Methods/.*' \
+            --merge-lines \
+            --txt --txt-summary --fail-under-line 100 \
+            --markdown "$RUNNER_TEMP/coverage.md"
+          cat "$RUNNER_TEMP/coverage.md" >> "$GITHUB_STEP_SUMMARY"
+
+  pack:
+    needs: plan
+    if: ${{ needs.plan.outputs.cpp == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-pack
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    outputs:
+      package_id: ${{ steps.pack.outputs.package_id }}
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Test the build script
+        run: node --test .github/scripts/cpp-build-and-test.test.mjs
+
+      - name: Test the NuGet release scripts
+        run: node --test .github/scripts/pack-cpp-nuget.test.mjs .github/scripts/check-cpp-nuget-package.test.mjs .github/scripts/preflight-nuget-release.test.mjs .github/scripts/push-nuget-package.test.mjs
+
+      # Ubuntu 24.04 has no nuget apt package, which the shared deploy workflow
+      # installed; dotnet pack builds the package layout of 0.3.0 from the nuspec.
+      - name: Pack NuGet package
+        id: pack
+        run: node .github/scripts/pack-cpp-nuget.mjs "$RUNNER_TEMP/cpp-nuget"
+
+      # A package that packs is not necessarily usable: restore it and its
+      # Platform.Interfaces dependency like a consumer and build a tree with
+      # its headers before it can be published.
+      - name: Restore and use the NuGet package
+        env:
+          PACKAGE_PATH: ${{ steps.pack.outputs.package_path }}
+        run: .github/scripts/check-cpp-nuget-package.sh "$PACKAGE_PATH"
+
+      - name: Upload NuGet package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: cpp-nuget-package
+          path: ${{ runner.temp }}/cpp-nuget
+          if-no-files-found: error
+          retention-days: 7
+
+  pipelineStatus:
+    name: C++ pipeline status
+    needs: [plan, test, coverage, pack]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-status
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    steps:
+      - name: Require each selected C++ check
+        env:
+          PLAN: ${{ needs.plan.result }}
+          SELECTED: ${{ needs.plan.outputs.cpp }}
+          TEST: ${{ needs.test.result }}
+          COVERAGE: ${{ needs.coverage.result }}
+          PACK: ${{ needs.pack.result }}
+        run: |
+          if [ "$PLAN" != success ] || [[ "$SELECTED" != true && "$SELECTED" != false ]]; then
+            echo "::error::C++ change detection failed."
+            exit 1
+          fi
+          expected=skipped
+          if [ "$SELECTED" = true ]; then expected=success; fi
+          if [[ "$TEST" != "$expected" || "$COVERAGE" != "$expected" || "$PACK" != "$expected" ]]; then
+            echo "::error::Expected C++ checks to be $expected. Tests: $TEST; coverage: $COVERAGE; package: $PACK."
+            exit 1
+          fi
+          echo "C++ tests, coverage and package checks: $expected."
