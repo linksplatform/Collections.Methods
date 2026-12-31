@@ -13,8 +13,8 @@
     "test:math": "node experiments/verify-math-lint.mjs"
   },
   "devDependencies": {
-    "markdownlint-cli2": "0.24.2",
-    "secretlint": "14.1.0",
+    "markdownlint-cli2": "0.25.0",
+    "secretlint": "15.1.0",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0"
   },
   "overrides": {
